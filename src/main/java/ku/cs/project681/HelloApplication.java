@@ -18,8 +18,8 @@ public class HelloApplication extends Application {
 
     private void configRoutes() {
         String viewPath = "ku/cs/views/";
-        FXRouter.when("hello",viewPath+"hello-view.fxml",1512,982);
-        FXRouter.when("register", viewPath + "register.fxml",1512,982);
+        FXRouter.when("hello",viewPath+"hello-view.fxml",1280,720);
+        FXRouter.when("register", viewPath + "register.fxml",1280,720 );
     }
 
     public static void main(String[] args) {
