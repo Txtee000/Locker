@@ -12,13 +12,14 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         configRoutes();
-        FXRouter.bind(this, stage, "Project 2568/1", 1512, 1024);
+        FXRouter.bind(this, stage, "Project 2568/1");
         FXRouter.goTo("register");
     }
 
     private void configRoutes() {
         String viewPath = "ku/cs/views/";
-        FXRouter.when("register", viewPath + "reister.fxml");
+        FXRouter.when("hello",viewPath+"hello-view.fxml",1512,982);
+        FXRouter.when("register", viewPath + "register.fxml",1512,982);
     }
 
     public static void main(String[] args) {
