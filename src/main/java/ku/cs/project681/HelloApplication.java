@@ -13,11 +13,12 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
         configRoutes();
         FXRouter.bind(this, stage, "Project 2568/1");
-        FXRouter.goTo("login-staff");
+        FXRouter.goTo("login");
     }
 
     private void configRoutes() {
         String viewPath = "ku/cs/views/";
+        FXRouter.when("login", viewPath + "login.fxml",1280, 720);
         FXRouter.when("register", viewPath + "register.fxml",1280,720 );
         FXRouter.when("login-staff", viewPath + "login-staff.fxml", 1280, 720);
         FXRouter.when("staff-manage-locker", viewPath + "staff-manage-locker.fxml", 1280, 720);
