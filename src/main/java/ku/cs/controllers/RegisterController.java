@@ -14,6 +14,7 @@ public class RegisterController {
     @FXML private Label errorPasswordConfirmLabel;
     @FXML private Label errorEmailLabel;
     @FXML private Label errorPhoneLabel;
+    @FXML private Label registerLabel;
 
     @FXML
     protected  void RegisterButton(){
