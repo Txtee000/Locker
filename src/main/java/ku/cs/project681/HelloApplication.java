@@ -13,7 +13,7 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
         configRoutes();
         FXRouter.bind(this, stage, "Project 2568/1");
-        FXRouter.goTo("login");
+        FXRouter.goTo("login-staff");
     }
 
     private void configRoutes() {
