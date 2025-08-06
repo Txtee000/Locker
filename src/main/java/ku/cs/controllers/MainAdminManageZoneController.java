@@ -30,7 +30,7 @@ public class MainAdminManageZoneController {
 
     @FXML private void onAddZone() {
         try{
-            FXRouter.goTo("");
+            FXRouter.goTo("admin-add-zone");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
