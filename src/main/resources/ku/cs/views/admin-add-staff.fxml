@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.AdminAddStaffController">
+   <children>
+      <Button layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#onCancel" text="ยกเลิก" />
+      <Label layoutX="547.0" layoutY="66.0" text="เพิ่มข้อมูลเจ้าหน้าที่" textAlignment="CENTER">
+         <font>
+            <Font size="26.0" />
+         </font>
+      </Label>
+      <TextField layoutX="286.0" layoutY="252.0" prefHeight="30.0" prefWidth="260.0" />
+      <TextField layoutX="286.0" layoutY="310.0" prefHeight="30.0" prefWidth="260.0" />
+      <TextField layoutX="286.0" layoutY="365.0" prefHeight="30.0" prefWidth="260.0" />
+      <TextField layoutX="287.0" layoutY="420.0" prefHeight="30.0" prefWidth="260.0" />
+      <TextField layoutX="286.0" layoutY="475.0" prefHeight="30.0" prefWidth="260.0" />
+      <Button layoutX="286.0" layoutY="538.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="260.0" text="ยืนยัน" />
+      <Label layoutX="207.0" layoutY="254.0" text="ชื่อบัญชี" textAlignment="RIGHT">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="243.0" layoutY="312.0" text="ชื่อ" textAlignment="RIGHT">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="205.0" layoutY="367.0" text="นามสกุล" textAlignment="RIGHT">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="205.0" layoutY="422.0" text="รหัสผ่าน" textAlignment="RIGHT">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="166.0" layoutY="477.0" text="ยืนยันรหัสผ่าน" textAlignment="RIGHT">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TableView layoutX="734.0" layoutY="232.0" prefHeight="315.0" prefWidth="408.0">
+        <columns>
+          <TableColumn prefWidth="75.0" text="C1" />
+          <TableColumn prefWidth="75.0" text="C2" />
+        </columns>
+      </TableView>
+      <Label layoutX="912.0" layoutY="187.0" text="จุดที่ดูแล">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
+      <Circle fill="DODGERBLUE" layoutX="326.0" layoutY="192.0" radius="40.0" stroke="BLACK" strokeType="INSIDE" />
+   </children>
+</AnchorPane>
