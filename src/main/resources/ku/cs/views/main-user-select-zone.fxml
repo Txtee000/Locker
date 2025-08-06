@@ -34,7 +34,7 @@
                         <Font size="20.0" />
                     </font>
                 </Button>
-                <Button layoutX="10.0" layoutY="267.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: white;" text="ข้อมูลตู้ล็อคเกอร์">
+                <Button layoutX="10.0" layoutY="267.0" mnemonicParsing="false" onAction="#onLockerInfoButton" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: white;" text="ข้อมูลตู้ล็อคเกอร์">
                     <font>
                         <Font size="20.0" />
                     </font>
