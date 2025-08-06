@@ -29,5 +29,11 @@ public class MainAdminManageStaffController {
         }
     }
 
-    @FXML private void onAddStaff() {}
+    @FXML private void onAddStaff() {
+        try {
+            FXRouter.goTo("admin-add-staff");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
