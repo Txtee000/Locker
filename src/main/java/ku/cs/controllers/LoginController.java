@@ -19,7 +19,7 @@ public class LoginController {
 
     @FXML public void loginStaff() {
         try {
-            FXRouter.goTo("staff-manage-locker");
+            FXRouter.goTo("login-staff");
         } catch (IOException e) {
             throw new RuntimeException();
         }
