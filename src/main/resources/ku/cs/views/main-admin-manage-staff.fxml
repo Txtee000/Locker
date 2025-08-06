@@ -21,7 +21,7 @@
                 </Label>
                 <AnchorPane layoutX="109.0" layoutY="66.0" prefHeight="28.0" prefWidth="63.0" style="-fx-background-color: Darkgray; -fx-background-radius: 10;">
                     <children>
-                        <Label layoutX="9.0" layoutY="6.0" text="ผู้ดูแล">
+                        <Label layoutX="9.0" layoutY="6.0" text="ผู้ดูแลระบบ">
                             <font>
                                 <Font size="12.0" />
                             </font>
