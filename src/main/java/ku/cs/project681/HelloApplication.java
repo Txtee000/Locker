@@ -20,6 +20,9 @@ public class HelloApplication extends Application {
         String viewPath = "ku/cs/views/";
         FXRouter.when("login-staff", viewPath + "login-staff.fxml", 1280, 720);
         FXRouter.when("staff-manage-locker", viewPath + "staff-manage-locker.fxml", 1280, 720);
+        FXRouter.when("staff-manage-key", viewPath + "staff-manage-key.fxml", 1280, 720);
+        FXRouter.when("staff-service-locker", viewPath + "staff-service-locker.fxml", 1280, 720);
+
 
     }
 
