@@ -22,7 +22,7 @@ public class HelloApplication extends Application {
         FXRouter.when("register", viewPath + "register.fxml",1280,720 );
         FXRouter.when("login-staff", viewPath + "login-staff.fxml", 1280, 720);
         FXRouter.when("staff-manage-locker", viewPath + "staff-manage-locker.fxml", 1280, 720);
-
+        FXRouter.when("main-user-zone", viewPath + "main-user-select-zone.fxml", 1280, 720);
     }
 
     public static void main(String[] args) {
