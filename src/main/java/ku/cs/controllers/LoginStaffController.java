@@ -13,7 +13,7 @@ public class LoginStaffController {
 
     @FXML void enterChangeNewPassword(){
         try{
-            FXRouter.goTo("staff-manage-locker");
+            FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
