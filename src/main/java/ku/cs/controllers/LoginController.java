@@ -40,4 +40,12 @@ public class LoginController {
             throw new RuntimeException();
         }
     }
+
+    @FXML public void onCreditButton() {
+        try {
+            FXRouter.goTo("credit");
+        } catch (IOException e) {
+            throw new RuntimeException();
+        }
+    }
 }

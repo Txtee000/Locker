@@ -31,7 +31,7 @@ public class HelloApplication extends Application {
         FXRouter.when("main-staff-manage-key", viewPath + "main-staff-manage-key.fxml", 1280, 720);
         FXRouter.when("main-staff-service-locker", viewPath + "main-staff-service-locker.fxml", 1280, 720);
         FXRouter.when("main-user-info-locker", viewPath + "main-user-info-locker.fxml", 1280, 720);
-
+        FXRouter.when("credit", viewPath + "credit.fxml", 1280, 720);
     }
 
     public static void main(String[] args) {
