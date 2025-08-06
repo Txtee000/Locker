@@ -14,4 +14,12 @@ public class MainUserInfoLockerController {
             throw new RuntimeException(e);
         }
     }
+    @FXML
+    protected  void onServicePointButton(){
+        try {
+            FXRouter.goTo("main-user-zone");
+        }catch(IOException e){
+            throw new RuntimeException(e);
+        }
+    }
 }
