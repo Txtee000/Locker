@@ -5,7 +5,7 @@ import ku.cs.services.FXRouter;
 
 public class MainAdminManageStaffController {
 
-    @FXML private void onBackButton() {
+    @FXML protected void onBackButton() {
         try{
             FXRouter.goTo("login");
         }catch (Exception e){
@@ -13,7 +13,7 @@ public class MainAdminManageStaffController {
         }
     }
 
-    @FXML private void onManageZone() {
+    @FXML protected void onManageZone() {
         try{
             FXRouter.goTo("main-admin-manage-zone");
         }catch (Exception e){
@@ -21,7 +21,7 @@ public class MainAdminManageStaffController {
         }
     }
 
-    @FXML private void onManageUser() {
+    @FXML protected void onManageUser() {
         try {
             FXRouter.goTo("main-admin-manage-user");
         } catch (Exception e) {
@@ -29,11 +29,12 @@ public class MainAdminManageStaffController {
         }
     }
 
-    @FXML private void onAddStaff() {
+    @FXML protected void onAddStaff() {
         try {
             FXRouter.goTo("admin-add-staff");
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
+
 }

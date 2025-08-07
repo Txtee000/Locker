@@ -51,6 +51,6 @@
                 <TableColumn prefWidth="75.0" text="C2" />
             </columns>
         </TableView>
-      <Button layoutX="369.0" layoutY="66.0" mnemonicParsing="false" onAction="#onAddStaff" text="เพิ่มข้อมูลเจ้าหนาที่" />
+      <Button layoutX="369.0" layoutY="66.0" mnemonicParsing="false" onAction="#onAddStaff" text="เพิ่มข้อมูลเจ้าหน้าที่" />
     </children>
 </AnchorPane>
