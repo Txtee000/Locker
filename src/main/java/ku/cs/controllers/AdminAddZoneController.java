@@ -5,7 +5,7 @@ import ku.cs.services.FXRouter;
 
 public class AdminAddZoneController {
 
-    @FXML private void onCancel() {
+    @FXML protected void onCancel() {
         try{
             FXRouter.goTo("main-admin-manage-zone");
         }catch (Exception e){
@@ -13,7 +13,7 @@ public class AdminAddZoneController {
         }
     }
 
-    @FXML private void onConfirm() {
+    @FXML protected void onConfirm() {
 
     }
 }
