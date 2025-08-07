@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import ku.cs.services.FXRouter;
 
 public class MainStaffServiceLockerHistoryController {
-    @FXML void onBackButton(){
+    @FXML protected void onBackButton(){
         try{
             FXRouter.goTo("main-staff-service-locker");
         }catch (Exception e){

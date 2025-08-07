@@ -11,7 +11,7 @@ public class LoginStaffController {
 
 
 
-    @FXML void enterChangeNewPassword(){
+    @FXML protected void enterChangeNewPassword(){
         try{
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
@@ -19,7 +19,7 @@ public class LoginStaffController {
         }
     }
 
-    @FXML void onBackButtonClick(){
+    @FXML protected void onBackButtonClick(){
         try{
             FXRouter.goTo("login");
         }catch (Exception e){

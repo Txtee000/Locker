@@ -9,14 +9,14 @@ import ku.cs.services.FXRouter;
 public class StaffAddLockerController {
 
 
-    @FXML void onCloseButton(){
+    @FXML protected void onCloseButton(){
         try{
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
     }
-    @FXML void onConfirmButton(){
+    @FXML protected void onConfirmButton(){
         try{
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
