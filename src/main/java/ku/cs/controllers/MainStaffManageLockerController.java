@@ -49,7 +49,7 @@ public class MainStaffManageLockerController {
     @FXML
     void onAddLockerButton() {
         try {
-            FXRouter.goTo("add-locker");
+            FXRouter.goTo("staff-add-locker");
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
