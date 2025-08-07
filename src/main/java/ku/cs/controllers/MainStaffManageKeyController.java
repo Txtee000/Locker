@@ -4,45 +4,44 @@ import javafx.fxml.FXML;
 import ku.cs.services.FXRouter;
 
 public class MainStaffManageKeyController {
-    @FXML
-    void onLogoutButton(){
+    @FXML protected void onLogoutButton(){
         try{
             FXRouter.goTo("login");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
     }
-    @FXML void onGoToManageKey(){
+    @FXML protected void onGoToManageKey(){
         try{
             FXRouter.goTo("main-staff-manage-key");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
     }
-    @FXML void onGoToManageLocker(){
+    @FXML protected void onGoToManageLocker(){
         try{
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
     }
-    @FXML void onGoToServiceLocker(){
+    @FXML protected void onGoToServiceLocker(){
         try{
             FXRouter.goTo("main-staff-service-locker");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
     }
-    @FXML void onSettingButton(){
+    @FXML protected void onSettingButton(){
         try{
             FXRouter.goTo("setting");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
     }
-    @FXML void onAddKeyButton(){
+    @FXML protected void onAddKeyButton(){
         try{
-            FXRouter.goTo("add-key");
+            FXRouter.goTo("staff-add-key");
         }catch (Exception e){
             throw new RuntimeException(e);
         }

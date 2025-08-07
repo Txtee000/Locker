@@ -2,22 +2,21 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 
-import javafx.stage.Stage;
 import ku.cs.services.FXRouter;
 
 
 
-public class AddLockerController {
+public class StaffAddLockerController {
 
 
-    @FXML void onCloseButton(){
+    @FXML protected void onCloseButton(){
         try{
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
     }
-    @FXML void onConfirmButton(){
+    @FXML protected void onConfirmButton(){
         try{
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
