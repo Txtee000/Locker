@@ -33,14 +33,14 @@
                         <Font size="20.0" />
                     </font>
                 </Button>
-                <Button layoutX="10.0" layoutY="267.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: A8A8A8;" text="ข้อมูลตู้ล็อคเกอร์">
+                <Button layoutX="10.0" layoutY="267.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: A8A8A8;" text="ข้อมูลตู้ล็อกเกอร์">
                     <font>
                         <Font size="20.0" />
                     </font>
                 </Button>
             </children>
         </AnchorPane>
-        <Label layoutX="418.0" layoutY="40.0" text="ข้อมูลตู้ล็อคเกอร์">
+        <Label layoutX="418.0" layoutY="40.0" text="ข้อมูลตู้ล็อกเกอร์">
             <font>
                 <Font size="20.0" />
             </font>
