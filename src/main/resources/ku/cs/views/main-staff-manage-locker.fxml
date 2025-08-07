@@ -14,7 +14,7 @@
       <AnchorPane layoutX="-2.0" prefHeight="720.0" prefWidth="340.0" style="-fx-background-color: Silver;">
          <children>
             <Circle fill="DODGERBLUE" layoutX="59.0" layoutY="61.0" radius="35.0" stroke="BLACK" strokeType="INSIDE" />
-            <Button layoutX="268.0" layoutY="48.0" mnemonicParsing="false" onAction="#onLogoutButton" text="Logout" />
+            <Button layoutX="268.0" layoutY="48.0" mnemonicParsing="false" onAction="#onLogoutButton" text="ออกจากระบบ" />
             <Label layoutX="109.0" layoutY="34.0" text="ชื่อผู้ใช้">
                <font>
                   <Font size="20.0" />
@@ -49,10 +49,10 @@
          </children>
       </AnchorPane>
       <TableView layoutX="387.0" layoutY="94.0" prefHeight="627.0" prefWidth="843.0" style="-fx-background-color: lightgray;">
-        <columns>
-          <TableColumn prefWidth="75.0" text="C1" />
-          <TableColumn prefWidth="75.0" text="C2" />
-        </columns>
+         <columns>
+            <TableColumn prefWidth="75.0" text="C1" />
+            <TableColumn prefWidth="75.0" text="C2" />
+         </columns>
       </TableView>
       <Button layoutX="388.0" layoutY="41.0" mnemonicParsing="false" onAction="#onAddLockerButton" prefHeight="34.0" prefWidth="118.0" style="-fx-background-color: lightGray; -fx-border-color: black;" text="+ เพิ่มตู้ล็อกเกอร์" />
    </children>
