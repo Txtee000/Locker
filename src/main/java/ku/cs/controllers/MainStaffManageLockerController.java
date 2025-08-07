@@ -10,8 +10,7 @@ import ku.cs.services.FXRouter;
 import java.io.IOException;
 
 public class MainStaffManageLockerController {
-    @FXML
-    void onLogoutButton() {
+    @FXML void onLogoutButton() {
         try {
             FXRouter.goTo("login");
         } catch (Exception e) {
@@ -19,8 +18,7 @@ public class MainStaffManageLockerController {
         }
     }
 
-    @FXML
-    void onGoToManageKey() {
+    @FXML void onGoToManageKey() {
         try {
             FXRouter.goTo("main-staff-manage-key");
         } catch (Exception e) {
@@ -28,8 +26,7 @@ public class MainStaffManageLockerController {
         }
     }
 
-    @FXML
-    void onGoToServiceLocker() {
+    @FXML void onGoToServiceLocker() {
         try {
             FXRouter.goTo("main-staff-service-locker");
         } catch (Exception e) {
@@ -37,8 +34,7 @@ public class MainStaffManageLockerController {
         }
     }
 
-    @FXML
-    void onSettingButton() {
+    @FXML void onSettingButton() {
         try {
             FXRouter.goTo("setting");
         } catch (Exception e) {
@@ -46,8 +42,7 @@ public class MainStaffManageLockerController {
         }
     }
 
-    @FXML
-    void onAddLockerButton() {
+    @FXML void onAddLockerButton() {
         try {
             FXRouter.goTo("staff-add-locker");
         } catch (Exception e) {

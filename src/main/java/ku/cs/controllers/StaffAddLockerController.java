@@ -2,12 +2,11 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 
-import javafx.stage.Stage;
 import ku.cs.services.FXRouter;
 
 
 
-public class AddLockerController {
+public class StaffAddLockerController {
 
 
     @FXML void onCloseButton(){

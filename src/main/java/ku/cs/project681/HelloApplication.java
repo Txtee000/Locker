@@ -34,8 +34,7 @@ public class HelloApplication extends Application {
         FXRouter.when("main-staff-service-locker-history", viewPath + "main-staff-service-locker-history.fxml", 1280, 720);
         FXRouter.when("main-staff-service-locker-request", viewPath + "main-staff-service-locker-request.fxml", 1280, 720);
         FXRouter.when("staff-add-locker", viewPath + "staff-add-locker.fxml", 1280, 720);
-
-
+        FXRouter.when("staff-add-key", viewPath + "staff-add-key.fxml", 1280, 720);
         FXRouter.when("main-user-info-locker", viewPath + "main-user-info-locker.fxml", 1280, 720);
         FXRouter.when("credit", viewPath + "credit.fxml", 1280, 720);
     }

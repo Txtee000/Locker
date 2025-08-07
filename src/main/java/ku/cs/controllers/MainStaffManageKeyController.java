@@ -42,7 +42,7 @@ public class MainStaffManageKeyController {
     }
     @FXML void onAddKeyButton(){
         try{
-            FXRouter.goTo("add-key");
+            FXRouter.goTo("staff-add-key");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
