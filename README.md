@@ -1,7 +1,7 @@
 # Project CS211
 
 ---
-> ## Release 1.0.0 
+> ## Release 1.0.2
 > ระบบปฏิบัติการที่ใช้สร้าง .jar file : Windows 11
 > 
 > youtube video : https://youtu.be/031Kwc3y7Q0
