@@ -34,7 +34,7 @@ public class MainStaffServiceLockerController {
     }
     @FXML protected void onSettingButton(){
         try{
-            FXRouter.goTo("settings");
+            FXRouter.goTo("settings", "main-staff-service-locker");
         }catch (Exception e){
             throw new RuntimeException(e);
         }

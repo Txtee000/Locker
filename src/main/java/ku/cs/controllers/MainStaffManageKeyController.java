@@ -34,7 +34,7 @@ public class MainStaffManageKeyController {
     }
     @FXML protected void onSettingButton(){
         try{
-            FXRouter.goTo("settings");
+            FXRouter.goTo("settings", "main-staff-manage-key");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
