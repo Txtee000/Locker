@@ -23,4 +23,12 @@ public class MainUserSelectZoneController {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML protected void onSettingButton() {
+        try {
+            FXRouter.goTo("settings", "main-user-zone");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

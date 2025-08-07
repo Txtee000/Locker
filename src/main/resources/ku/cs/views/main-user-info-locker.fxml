@@ -58,5 +58,6 @@
                 </TableView>
             </children>
         </AnchorPane>
+      <Button layoutX="24.0" layoutY="686.0" mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
     </children>
 </AnchorPane>

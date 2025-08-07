@@ -39,6 +39,7 @@
                         <Font size="20.0" />
                     </font>
                 </Button>
+            <Button layoutX="29.0" layoutY="681.0" mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
             </children>
         </AnchorPane>
       <Label layoutX="397.0" layoutY="15.0" text="จุดให้บริการ">

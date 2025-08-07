@@ -22,4 +22,12 @@ public class MainUserInfoLockerController {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML protected void onSettingButton() {
+        try {
+            FXRouter.goTo("settings", "main-user-info-locker");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
