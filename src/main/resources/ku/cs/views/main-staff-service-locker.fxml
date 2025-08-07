@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainStaffServiceLockerController">
+    <children>
+        <AnchorPane layoutX="-2.0" prefHeight="720.0" prefWidth="340.0" style="-fx-background-color: Silver;">
+            <children>
+                <Circle fill="DODGERBLUE" layoutX="59.0" layoutY="61.0" radius="35.0" stroke="BLACK" strokeType="INSIDE" />
+                <Button layoutX="268.0" layoutY="48.0" mnemonicParsing="false" onAction="#onLogoutButton" text="ออกจากระบบ" />
+                <Label layoutX="109.0" layoutY="34.0" text="ชื่อผู้ใช้">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Label>
+                <AnchorPane layoutX="109.0" layoutY="66.0" prefHeight="28.0" prefWidth="63.0" style="-fx-background-color: Darkgray; -fx-background-radius: 10;">
+                    <children>
+                        <Label layoutX="9.0" layoutY="6.0" text="เจ้าหน้าที่">
+                            <font>
+                                <Font size="12.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </AnchorPane>
+                <Button layoutX="10.0" layoutY="188.0" mnemonicParsing="false" onAction="#onGoToManageLocker" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: white;" text="จัดการตู้ล็อกเกอร์">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Button>
+                <Button layoutX="10.0" layoutY="267.0" mnemonicParsing="false" onAction="#onGoToManageKey" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: white;" text=" จัดการกุญแจล็อก manual">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Button>
+                <Button layoutX="10.0" layoutY="342.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: gray;" text=" การให้บริการตู้ล็อกเกอร์ ">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Button>
+                <Button layoutX="30.0" layoutY="651.0" mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
+                <ChoiceBox layoutX="97.0" layoutY="449.0" prefHeight="50.0" prefWidth="150.0" />
+            </children>
+        </AnchorPane>
+        <TableView layoutX="387.0" layoutY="94.0" prefHeight="627.0" prefWidth="843.0" style="-fx-background-color: lightgray;">
+            <columns>
+                <TableColumn prefWidth="75.0" text="C1" />
+                <TableColumn prefWidth="75.0" text="C2" />
+            </columns>
+        </TableView>
+        <Button layoutX="388.0" layoutY="41.0" mnemonicParsing="false" onAction="#onRequestButton" prefHeight="34.0" prefWidth="91.0" style="-fx-background-color: lightGray; -fx-border-color: black;" text="คำร้องขอ" />
+      <Button layoutX="494.0" layoutY="41.0" mnemonicParsing="false" onAction="#onHistoryLockerButton" prefHeight="34.0" prefWidth="132.0" style="-fx-background-color: lightGray; -fx-border-color: black;" text="ประวัติการเข้าใช้งาน" />
+    </children>
+</AnchorPane>

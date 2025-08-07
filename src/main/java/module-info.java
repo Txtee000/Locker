@@ -1,4 +1,4 @@
-module ku.cs.project681 {
+module ku.cs {
     requires javafx.controls;
     requires javafx.fxml;
 

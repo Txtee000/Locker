@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.SettingsController">
+   <children>
+      <Circle fill="DODGERBLUE" layoutX="562.0" layoutY="181.0" radius="67.0" stroke="BLACK" strokeType="INSIDE" />
+      <Button layoutX="678.0" layoutY="172.0" mnemonicParsing="false" text="เปลี่ยนรูปโปรไฟล์" />
+      <Label layoutX="529.0" layoutY="307.0" text="ชื่อบัญชี">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="576.0" layoutY="360.0" text="ชื่อ">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="630.0" layoutY="307.0" text="userabc1">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="630.0" layoutY="360.0" text="ต้นกล้วย ล้ม">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Button layoutX="629.0" layoutY="412.0" mnemonicParsing="false" onAction="#onChangePwd" text="เปลี่ยนรหัสผ่าน" />
+      <Slider layoutX="596.0" layoutY="505.0" />
+      <Label layoutX="459.0" layoutY="498.0" text="ปรับแต่งฟอนต์">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
+      <ChoiceBox layoutX="750.0" layoutY="498.0" prefWidth="150.0" />
+      <ChoiceBox layoutX="591.0" layoutY="567.0" prefWidth="150.0" />
+      <Label layoutX="501.0" layoutY="567.0" text="เลือกธีม">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
+      <Button layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#onBack" text="ย้อนกลับ" />
+   </children>
+</AnchorPane>
