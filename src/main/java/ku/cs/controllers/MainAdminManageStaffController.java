@@ -37,4 +37,11 @@ public class MainAdminManageStaffController {
         }
     }
 
+    @FXML protected void onSettingButton() {
+        try {
+            FXRouter.goTo("settings", "main-admin-manage-staff");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

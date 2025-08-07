@@ -33,7 +33,7 @@
             <Font size="24.0" />
          </font>
       </Label>
-      <Button fx:id="onChangePwd" layoutX="629.0" layoutY="412.0" mnemonicParsing="false" text="เปลี่ยนรหัสผ่าน" />
+      <Button layoutX="629.0" layoutY="412.0" mnemonicParsing="false" onAction="#onChangePwd" text="เปลี่ยนรหัสผ่าน" />
       <Slider layoutX="596.0" layoutY="505.0" />
       <Label layoutX="459.0" layoutY="498.0" text="ปรับแต่งฟอนต์">
          <font>
@@ -47,5 +47,6 @@
             <Font size="20.0" />
          </font>
       </Label>
+      <Button layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#onBack" text="ย้อนกลับ" />
    </children>
 </AnchorPane>

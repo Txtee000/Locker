@@ -35,4 +35,12 @@ public class MainAdminManageZoneController {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML protected void onSettingButton() {
+        try {
+            FXRouter.goTo("settings", "main-admin-manage-zone");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

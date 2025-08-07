@@ -43,6 +43,7 @@
                         <Font size="20.0" />
                     </font>
                 </Button>
+            <Button layoutX="14.0" layoutY="676.0" mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
             </children>
         </AnchorPane>
         <TableView layoutX="369.0" layoutY="121.0" prefHeight="566.0" prefWidth="890.0" style="-fx-background-radius: 20;">
