@@ -30,7 +30,7 @@ public class MainStaffManageLockerController {
 
     @FXML protected void onSettingButton() {
         try {
-            FXRouter.goTo("setting");
+            FXRouter.goTo("settings");
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

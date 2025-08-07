@@ -9,7 +9,7 @@ import java.io.IOException;
 public class LoginController {
 
 
-    @FXML public void loginAdmin() {
+    @FXML protected void loginAdmin() {
         try {
             FXRouter.goTo("main-admin-manage-user");
         } catch (IOException e) {
@@ -17,7 +17,7 @@ public class LoginController {
         }
     }
 
-    @FXML public void loginStaff() {
+    @FXML protected void loginStaff() {
         try {
             FXRouter.goTo("login-staff");
         } catch (IOException e) {
@@ -25,7 +25,7 @@ public class LoginController {
         }
     }
 
-    @FXML public void loginUser() {
+    @FXML protected void loginUser() {
         try {
             FXRouter.goTo("main-user-zone");
         } catch (IOException e) {
@@ -33,7 +33,7 @@ public class LoginController {
         }
     }
 
-    @FXML public void registerButton() {
+    @FXML protected void registerButton() {
         try {
             FXRouter.goTo("register");
         } catch (IOException e) {
@@ -41,7 +41,7 @@ public class LoginController {
         }
     }
 
-    @FXML public void onCreditButton() {
+    @FXML protected void onCreditButton() {
         try {
             FXRouter.goTo("credit");
         } catch (IOException e) {

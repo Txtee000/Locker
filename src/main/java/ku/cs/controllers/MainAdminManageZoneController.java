@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import ku.cs.services.FXRouter;
 
 public class MainAdminManageZoneController {
-    @FXML private void onBackButton() {
+    @FXML protected void onBackButton() {
         try{
             FXRouter.goTo("login");
         }catch (Exception e){
@@ -12,7 +12,7 @@ public class MainAdminManageZoneController {
         }
     }
 
-    @FXML private void onManageUser() {
+    @FXML protected void onManageUser() {
         try{
             FXRouter.goTo("main-admin-manage-user");
         }catch (Exception e){
@@ -20,7 +20,7 @@ public class MainAdminManageZoneController {
         }
     }
 
-    @FXML private void onManageStaff() {
+    @FXML protected void onManageStaff() {
         try{
             FXRouter.goTo("main-admin-manage-staff");
         }catch (Exception e){
@@ -28,10 +28,18 @@ public class MainAdminManageZoneController {
         }
     }
 
-    @FXML private void onAddZone() {
+    @FXML protected void onAddZone() {
         try{
             FXRouter.goTo("admin-add-zone");
         }catch (Exception e){
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML protected void onSettingButton() {
+        try {
+            FXRouter.goTo("settings", "main-admin-manage-zone");
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }

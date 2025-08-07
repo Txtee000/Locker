@@ -5,7 +5,7 @@ import ku.cs.services.FXRouter;
 
 public class AdminAddStaffController {
 
-    @FXML private void onCancel() {
+    @FXML protected void onCancel() {
         try{
             FXRouter.goTo("main-admin-manage-staff");
         }catch (Exception e){
