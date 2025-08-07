@@ -32,7 +32,7 @@ public class MainStaffManageKeyController {
             throw new RuntimeException(e);
         }
     }
-    @FXML protected onSettingButton(){
+    @FXML protected void onSettingButton(){
         try{
             FXRouter.goTo("setting");
         }catch (Exception e){
