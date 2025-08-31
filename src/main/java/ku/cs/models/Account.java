@@ -21,7 +21,7 @@ public class Account {
         profilePicturePath = "";
     }
 
-    public int ChangePassword(String currPassword, String newPassword) {
+    public int changePassword(String currPassword, String newPassword) {
         if (password.equals(currPassword) && !password.equals(newPassword)) { // all correct
             password = newPassword;
             return 0;
