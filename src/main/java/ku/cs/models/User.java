@@ -17,4 +17,8 @@ public class User extends Account {
         return phoneNumber;
     }
 
+    public boolean isUsername(String username) {
+        return this.username.equals(username);
+    }
+
 }
