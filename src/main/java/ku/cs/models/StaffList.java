@@ -27,6 +27,7 @@ public class StaffList {
                 return staff;
             }
         }
+        return null;
     }
     public ArrayList<Staff> getStaffList(){
         return staffList;
