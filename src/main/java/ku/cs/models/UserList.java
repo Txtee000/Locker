@@ -18,7 +18,7 @@ public class UserList {
 
     public User findUserListByUsername(String username){
         for(User user:userList){
-            if(user.isUsername(username)){
+            if(user.getUsername().equals(username)){
                 return user;
             }
         }
