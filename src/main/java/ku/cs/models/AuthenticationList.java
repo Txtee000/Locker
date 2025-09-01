@@ -27,6 +27,14 @@ public class AuthenticationList {
         return false;
     }
 
+    public void changePassword(String username, String password) {
+        for (Authentication authentication : authenticationList) {
+            if (authentication.getUsername().equals(username) ){
+                authentication.setPassword(password);
+            }
+        }
+    }
+
     public String login(String username, String password) {
         for (Authentication authentication : authenticationList) {
             if (authentication.getUsername().equals(username) && authentication.getPassword().equals(password)){
