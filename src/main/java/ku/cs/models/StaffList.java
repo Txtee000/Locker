@@ -23,7 +23,7 @@ public class StaffList {
     }
     public Staff findStaffListByUsername(String username){
         for(Staff staff : staffList){
-            if (staff.isUsername(username)){
+            if (staff.getUsername().equals(username)){
                 return staff;
             }
         }
