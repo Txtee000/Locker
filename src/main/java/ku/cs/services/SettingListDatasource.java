@@ -10,6 +10,11 @@ import java.util.logging.Logger;
 public class SettingListDatasource implements Datasource {
 
     @Override
+    public void checkFileExist() {
+
+    }
+
+    @Override
     public Object readData() {
         return null;
     }
