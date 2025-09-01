@@ -8,8 +8,8 @@ import java.nio.charset.StandardCharsets;
 
 public class StaffListDatasource implements Datasource<StaffList>{
     public static final String DIRECTORYNAME = "data";
-    private String FILENAME;
-    public StaffListDatasource(String directory, String fileName) {
+    private final String FILENAME;
+    public StaffListDatasource(String fileName) {
         this.FILENAME = fileName;
         checkFileIsExisted();
     }
@@ -51,7 +51,7 @@ public class StaffListDatasource implements Datasource<StaffList>{
         String line = "";
         try{
             while((line = buffer.readLine()) != null){
-                if(!line.equals("")) continue;
+                if(line.equals("")) continue;
 
                 String[] data = line.split(",");
 
