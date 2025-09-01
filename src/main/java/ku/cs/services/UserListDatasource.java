@@ -13,10 +13,11 @@ public class UserListDatasource implements Datasource<UserList> {
     public UserListDatasource(String directoryName, String fileName){
         this.directoryName = directoryName;
         this.fileName = fileName;
-        checkFileIsExisted();
+        checkFileExist();
     }
 
-    private void checkFileIsExisted() {
+    @Override
+    public void checkFileExist() {
         File file = new File(directoryName);
         if (!file.exists()) {
             file.mkdirs();
@@ -32,15 +33,9 @@ public class UserListDatasource implements Datasource<UserList> {
         }
     }
 
-public class UserListDatasource implements Datasource {
-    @Override
-    public void checkFileExist() {
-
-    }
-
     @Override
     public UserList readData() {
-        UserList students = new UserList();
+        UserList userList = new UserList();
         String filePath = directoryName + File.separator + fileName;
         File file = new File(filePath);
         FileInputStream fileInputStream = null;
@@ -61,18 +56,17 @@ public class UserListDatasource implements Datasource {
 
                 String[] lineArray = line.split(",");
                 String username = lineArray[0].trim();
-                String password = lineArray[1].trim();
-                String FirstName = lineArray[2].trim();
-                String LastName = lineArray[3].trim();
-                String email = lineArray[4].trim();
-                String phoneNumber = lineArray[5].trim();
-                students.addUser(username,password,FirstName,LastName,email,phoneNumber);
+                String FirstName = lineArray[1].trim();
+                String LastName = lineArray[2].trim();
+                String email = lineArray[3].trim();
+                String phoneNumber = lineArray[4].trim();
+                userList.addUser(username,FirstName,LastName,email,phoneNumber);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
-        return students;
+        return userList;
     }
 
 
@@ -92,7 +86,7 @@ public class UserListDatasource implements Datasource {
 
         try {
             for (User user : data.getUserList()) {
-                String line = user.getUsername() +","+user.getPassword()+"," + user.getFirstName() + "," + user.getLastName() + "," + user.getEmail() + "," + user.getPhoneNumber();
+                String line = user.getUsername() +"," + user.getFirstName() + "," + user.getLastName() + "," + user.getEmail() + "," + user.getPhoneNumber();
                 buffer.append(line);
                 buffer.newLine();
             }

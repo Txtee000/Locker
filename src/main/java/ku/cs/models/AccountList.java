@@ -24,14 +24,5 @@ public class AccountList {
         return accountList;
     }
 
-    public boolean loginValid(String username, String password) {
-        for (Account account : accountList) {
-            if (account.getUsername().equals(username) && account.password.equals(password)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
 
 }

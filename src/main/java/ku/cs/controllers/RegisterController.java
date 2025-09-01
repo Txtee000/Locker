@@ -4,7 +4,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
+import ku.cs.models.AuthenticationList;
 import ku.cs.models.UserList;
+import ku.cs.services.AuthenticationListFileDatasource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.UserListDatasource;
@@ -19,7 +21,6 @@ public class RegisterController {
     @FXML private Label errorPasswordConfirmLabel;
     @FXML private Label errorEmailLabel;
     @FXML private Label errorPhoneLabel;
-    @FXML private Label registerLabel;
     @FXML private TextField usernameTextField;
     @FXML private TextField passwordTextField;
     @FXML private TextField passwordConfirmTextField;
@@ -29,12 +30,16 @@ public class RegisterController {
     @FXML private TextField phoneNumberTextField;
     private boolean checkInputError;
     private UserList userList;
-    private Datasource<UserList> datasource;
+    private AuthenticationList authentications;
+    private Datasource<UserList> datasourceUser;
+    private Datasource<AuthenticationList> datasourceAuth;
 
     @FXML
     public void initialize() {
-        datasource = new UserListDatasource("data","user-list.csv");
-        userList = datasource.readData();
+        datasourceUser = new UserListDatasource("data","user-list.csv");
+        userList = datasourceUser.readData();
+        datasourceAuth = new AuthenticationListFileDatasource("authentication.csv");
+        authentications = datasourceAuth.readData();
     }
     @FXML
     public void RegisterButton(){
@@ -49,8 +54,10 @@ public class RegisterController {
                                               firstNameString,lastNameString,emailString,
                                               phoneNumberString);
         if(checkInputError){
-            userList.addUser(usernameString,passwordString,firstNameString,lastNameString,emailString,phoneNumberString);
-            datasource.writeData(userList);
+            userList.addUser(usernameString,firstNameString,lastNameString,emailString,phoneNumberString);
+            datasourceUser.writeData(userList);
+            authentications.addAuthentication(usernameString,passwordString,"user");
+            datasourceAuth.writeData(authentications);
             try{
                 FXRouter.goTo("login");
             }catch(IOException e){
@@ -117,6 +124,11 @@ public class RegisterController {
         if(phoneNumberString.trim().equals("")){
             errorPhoneLabel.setTextFill(Color.web("#FF0000"));
             errorPhoneLabel.setText("หมายเลขโทรศัพท์ไม่ถูกต้อง");
+            checkInput = false;
+        }
+        if(authentications.isUsernameUsed(usernameString)){
+            errorUsernameLabel.setTextFill(Color.web("#FF0000"));
+            errorUsernameLabel.setText("ชื่อบัญชีนี้ถูกใช้ไปแล้ว");
             checkInput = false;
         }
         return checkInput;

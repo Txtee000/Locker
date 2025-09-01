@@ -7,11 +7,11 @@ public class UserList {
     public UserList() {
         userList = new ArrayList<>();
     }
-    public void addUser(String username,String password,String firstName,String lastName,String email,String phoneNumber){
-        if(!username.equals("") && !password.equals("") && !firstName.equals("") && !lastName.equals("") && !email.equals("") && !phoneNumber.equals("")){
+    public void addUser(String username,String firstName,String lastName,String email,String phoneNumber){
+        if(!username.equals("") && !firstName.equals("") && !lastName.equals("") && !email.equals("") && !phoneNumber.equals("")){
             User exit = findUserListByUsername(username);
             if(exit==null){
-                userList.add(new User(username,password,firstName,lastName,email,phoneNumber));
+                userList.add(new User(username,firstName,lastName,email,phoneNumber));
             }
         }
     }

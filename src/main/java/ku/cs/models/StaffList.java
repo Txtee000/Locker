@@ -16,7 +16,7 @@ public class StaffList {
         if(!username.isEmpty() && !firstName.isEmpty() && !lastName.isEmpty() && !password.isEmpty()){
             Staff exits = findStaffListByUsername(username);
             if(exits == null){
-                staffList.add(new Staff(username,password,firstName,lastName));
+                staffList.add(new Staff(username,firstName,lastName));
             }
         }
 
