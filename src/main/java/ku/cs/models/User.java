@@ -8,12 +8,14 @@ public class User extends Account {
         this.email=email;
         this.phoneNumber=phoneNumber;
     }
-
-    String getEmail() {
+    public  String getPassword(){
+        return password;
+    }
+    public String getEmail() {
         return email;
     }
 
-    String getPhoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 

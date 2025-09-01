@@ -34,6 +34,7 @@ public class RegisterController {
     @FXML
     public void initialize() {
         datasource = new UserListDatasource("data","user-list.csv");
+        userList = datasource.readData();
     }
     @FXML
     public void RegisterButton(){
@@ -48,7 +49,13 @@ public class RegisterController {
                                               firstNameString,lastNameString,emailString,
                                               phoneNumberString);
         if(checkInputError){
+            userList.addUser(usernameString,passwordString,firstNameString,lastNameString,emailString,phoneNumberString);
             datasource.writeData(userList);
+            try{
+                FXRouter.goTo("login");
+            }catch(IOException e){
+                throw new RuntimeException(e);
+            }
         }
     }
     public boolean checkInputTextField(String usernameString,String passwordString ,String passwordConfirmString,
