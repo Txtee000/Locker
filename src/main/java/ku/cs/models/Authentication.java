@@ -1,5 +1,7 @@
 package ku.cs.models;
 
+import javafx.fxml.FXML;
+
 public class Authentication {
     private String username;
     private String password;
@@ -15,4 +17,9 @@ public class Authentication {
     public String getUsername() {return username;}
     public String getPassword() {return password;}
     public String getRole() {return role;}
+
+    @FXML
+    public String toString() {
+        return username + ", " + password + ", " + role;
+    }
 }
