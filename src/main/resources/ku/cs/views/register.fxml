@@ -18,19 +18,19 @@
             <Font size="60.0" />
          </font>
       </Label>
-      <TextField layoutX="496.0" layoutY="131.0" prefHeight="38.0" prefWidth="491.0" />
+      <TextField fx:id="usernameTextField" layoutX="496.0" layoutY="131.0" prefHeight="38.0" prefWidth="491.0" />
       <Label layoutX="307.0" layoutY="206.0" text="รหัสผ่าน">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="496.0" layoutY="290.0" prefHeight="38.0" prefWidth="491.0" />
+      <TextField fx:id="passwordConfirmTextField" layoutX="496.0" layoutY="290.0" prefHeight="38.0" prefWidth="491.0" />
       <Label layoutX="307.0" layoutY="287.0" text="ยืนยันรหัสผ่าน">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="496.0" layoutY="209.0" prefHeight="38.0" prefWidth="491.0" />
+      <TextField fx:id="passwordTextField" layoutX="496.0" layoutY="209.0" prefHeight="38.0" prefWidth="491.0" />
       <Label layoutX="309.0" layoutY="368.0" text="ชื่อ">
          <font>
             <Font size="20.0" />
@@ -42,19 +42,19 @@
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="749.0" layoutY="365.0" prefHeight="37.0" prefWidth="240.0" />
+      <TextField fx:id="lastNameTextField" layoutX="749.0" layoutY="365.0" prefHeight="37.0" prefWidth="240.0" />
       <Label layoutX="307.0" layoutY="449.0" text="อีเมล">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="396.0" layoutY="454.0" prefHeight="37.0" prefWidth="595.0" />
+      <TextField fx:id="emailTextField" layoutX="396.0" layoutY="454.0" prefHeight="37.0" prefWidth="595.0" />
       <Label layoutX="307.0" layoutY="530.0" text="หมายเลขโทรศัพท์">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="536.0" layoutY="527.0" prefHeight="38.0" prefWidth="454.0" />
+      <TextField fx:id="phoneNumberTextField" layoutX="536.0" layoutY="527.0" prefHeight="38.0" prefWidth="454.0" />
       <Button layoutX="650.0" layoutY="640.0" mnemonicParsing="false" onAction="#RegisterButton" prefHeight="49.0" prefWidth="140.0" text="ลงทะเบียน">
          <font>
             <Font size="24.0" />
