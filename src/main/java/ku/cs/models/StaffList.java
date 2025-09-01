@@ -7,13 +7,12 @@ public class StaffList {
     public StaffList(){
         staffList = new ArrayList<>();
     }
-    public void addStaff(String username, String firstName, String lastName, String password){
+    public void addStaff(String username, String firstName, String lastName){
         username = username.trim();
         firstName = firstName.trim();
         lastName = lastName.trim();
-        password = password.trim();
 
-        if(!username.isEmpty() && !firstName.isEmpty() && !lastName.isEmpty() && !password.isEmpty()){
+        if(!username.isEmpty() && !firstName.isEmpty() && !lastName.isEmpty()){
             Staff exits = findStaffListByUsername(username);
             if(exits == null){
                 staffList.add(new Staff(username,firstName,lastName));
