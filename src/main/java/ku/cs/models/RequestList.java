@@ -9,8 +9,8 @@ public class RequestList {
         requestList = new ArrayList();
     }
 
-    public void addRequest(int lockerRequestId, String requester, String startDate, String endDate) {
-        requestList.add(new Request(lockerRequestId, requester, startDate, endDate));
+    public void addRequest(int lockerRequestId, String lockerRequestZone, String requester, String startDate, String endDate) {
+        requestList.add(new Request(lockerRequestId, lockerRequestZone, requester, startDate, endDate));
     }
 
     public void acceptRequest(int lockerReqestId) {
