@@ -35,9 +35,6 @@ public class Staff extends Account{
     public void changeUsername(String newUsername){
         username = newUsername;
     }
-    public boolean isUsername(String username){
-        return this.username.equals(username);
-    }
     @Override
     public int changePassword(String currentPassword, String newPassword){
         if(this.password.equals(currentPassword) && !password.equals(newPassword)){
