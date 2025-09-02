@@ -5,9 +5,12 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import ku.cs.models.Authentication;
 import ku.cs.models.AuthenticationList;
+import ku.cs.models.Staff;
+import ku.cs.models.StaffList;
 import ku.cs.services.AuthenticationListFileDatasource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.StaffListDatasource;
 
 import java.io.IOException;
 
@@ -20,11 +23,24 @@ public class DebugController {
     private AuthenticationList authentications;
     private AuthenticationListFileDatasource datasource;
 
+
+    @FXML private ListView<Staff> staffListView;
+    @FXML private TextField usernameStaffTextField;
+    @FXML private TextField firstnameStaffTextField;
+    @FXML private TextField lastnameStaffTextField;
+    private StaffListDatasource datasourceStaff;
+    private StaffList staffList;
+
     @FXML
     public void initialize() {
         datasource = new AuthenticationListFileDatasource("authentication.csv");
         authentications = datasource.readData();
         showAuthentication(authentications);
+
+        // Staff
+        datasourceStaff = new StaffListDatasource("staffList.csv");
+        staffList = datasourceStaff.readData();
+        showStaffList(staffList);
     }
 
     protected void showAuthentication(AuthenticationList authentication) {
@@ -40,6 +56,21 @@ public class DebugController {
         roleAuthField.clear();
         datasource.writeData(authentications);
         showAuthentication(authentications);
+    }
+
+
+    protected void showStaffList(StaffList staffs) {
+        staffListView.getItems().clear();
+        staffListView.getItems().addAll(staffs.getStaffList());
+    }
+    @FXML
+    protected void onAddStaff() {
+        staffList.addStaff(usernameStaffTextField.getText(), firstnameStaffTextField.getText(), lastnameStaffTextField.getText());
+        usernameStaffTextField.clear();
+        firstnameStaffTextField.clear();
+        lastnameStaffTextField.clear();
+        datasourceStaff.writeData(staffList);
+        showStaffList(staffList);
     }
 
     @FXML

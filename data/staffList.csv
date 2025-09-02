@@ -1,1 +1,2 @@
-username,firstname, lastname, zonelist, status, lastlogin
+username,firstname,lastname,[],true
+tee,chon,lasat,[],true
