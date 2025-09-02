@@ -7,7 +7,7 @@ public class StaffList {
     public StaffList(){
         staffList = new ArrayList<>();
     }
-    public void addStaff(String username, String firstName, String lastName){
+    public void addStaff(String username, String firstName, String lastName, boolean firstTimeLogin){
         username = username.trim();
         firstName = firstName.trim();
         lastName = lastName.trim();
@@ -15,7 +15,7 @@ public class StaffList {
         if(!username.isEmpty() && !firstName.isEmpty() && !lastName.isEmpty()){
             Staff exits = findStaffListByUsername(username);
             if(exits == null){
-                staffList.add(new Staff(username,firstName,lastName));
+                staffList.add(new Staff(username,firstName,lastName,firstTimeLogin));
             }
         }
     }

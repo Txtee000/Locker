@@ -58,9 +58,11 @@ public class StaffListDatasource implements Datasource<StaffList>{
                 String username = data[0].trim();
                 String firstname = data[1].trim();
                 String lastname = data[2].trim();
+                String firstTimeLogin = data[4].trim();
+                boolean firstTimeLoginBool = Boolean.parseBoolean(firstTimeLogin);
 
 
-                staffList.addStaff(username, firstname, lastname);
+                staffList.addStaff(username, firstname, lastname, firstTimeLoginBool);
             }
         } catch (IOException e){
             throw new RuntimeException(e);
@@ -87,7 +89,7 @@ public class StaffListDatasource implements Datasource<StaffList>{
         BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
         try{
             for (Staff staff : staffList.getStaffList()) {
-                String line = staff.getUsername() + "," + staff.getFirstName() + "," + staff.getLastName() + "," + staff.getZoneList() + "," + staff.getAccountStatus();
+                String line = staff.getUsername() + "," + staff.getFirstName() + "," + staff.getLastName() + "," + staff.getZoneList() + "," + staff.isFirstTimeLogin() + "," + staff.getAccountStatus();
                 buffer.append(line);
                 buffer.append('\n');
             }
