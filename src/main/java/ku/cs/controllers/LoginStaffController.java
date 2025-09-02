@@ -52,7 +52,6 @@ public class LoginStaffController {
         try{
             errorLabel.setText("");
             datasourceAuthentication.writeData(authenticationList);
-            datasourceStaff.writeData(staffList);
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);
