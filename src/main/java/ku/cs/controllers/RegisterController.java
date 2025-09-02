@@ -11,7 +11,10 @@ import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.UserListDatasource;
 
+
 import java.io.IOException;
+import java.util.regex.Pattern;
+
 
 public class RegisterController {
     @FXML private Label errorUsernameLabel;
@@ -101,7 +104,7 @@ public class RegisterController {
             errorPasswordLabel.setText("รหัสผ่านไม่ถูกต้อง");
             checkInput = false;
         }
-        if(passwordConfirmString.trim().equals("")){
+        if(passwordConfirmString.trim().equals("") || !passwordConfirmString.trim().equals(passwordString)){
             errorPasswordConfirmLabel.setTextFill(Color.web("#FF0000"));
             errorPasswordConfirmLabel.setText("ยืนยันรหัสผ่านไม่ถูกต้อง");
             checkInput = false;
@@ -121,11 +124,17 @@ public class RegisterController {
             errorEmailLabel.setText("อีเมลไม่ถูกต้อง");
             checkInput = false;
         }
-        if(phoneNumberString.trim().equals("")){
+        else if(emailString.indexOf("@")==-1){
+            errorEmailLabel.setTextFill(Color.web("#FF0000"));
+            errorEmailLabel.setText("รูปแบบอีเมลไม่ถูกต้อง");
+            checkInput = false;
+        }
+        if(phoneNumberString.trim().equals("") || phoneNumberString.length()!=10 || !Pattern.compile("-?\\d+(\\.\\d+)?").matcher(phoneNumberString).matches()){
             errorPhoneLabel.setTextFill(Color.web("#FF0000"));
             errorPhoneLabel.setText("หมายเลขโทรศัพท์ไม่ถูกต้อง");
             checkInput = false;
         }
+
         if(authentications.isUsernameUsed(usernameString)){
             errorUsernameLabel.setTextFill(Color.web("#FF0000"));
             errorUsernameLabel.setText("ชื่อบัญชีนี้ถูกใช้ไปแล้ว");
