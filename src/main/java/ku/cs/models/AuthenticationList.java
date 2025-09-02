@@ -21,6 +21,7 @@ public class AuthenticationList {
     }
 
     public void changePassword(String username, String password) {
+
         for (Authentication authentication : authenticationList) {
             if (authentication.getUsername().equals(username) ){
                 authentication.setPassword(password);

@@ -24,10 +24,6 @@ public class LoginStaffController {
     private String username;
     @FXML public void initialize(){
         errorLabel.setText("");
-
-        // เอาข้อมูล studentId ที่ส่งมาจากหน้าอื่น
-        username = (String) FXRouter.getData();
-
         datasourceAuthentication = new AuthenticationListFileDatasource("authentication.csv");
         authenticationList = datasourceAuthentication.readData();
     }
@@ -48,7 +44,7 @@ public class LoginStaffController {
             errorLabel.setText("รหัสผ่านต้องไม่เหมือนรหัสผ่านปัจจุบัน");
             return;
         }
-        authenticationList.changePassword(username, newPassword);
+        authenticationList.changePassword(Authentication.currentUsername, newPassword);
         try{
             errorLabel.setText("");
             datasourceAuthentication.writeData(authenticationList);
