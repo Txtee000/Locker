@@ -65,7 +65,7 @@ public class DebugController {
     }
     @FXML
     protected void onAddStaff() {
-        staffList.addStaff(usernameStaffTextField.getText(), firstnameStaffTextField.getText(), lastnameStaffTextField.getText());
+        staffList.addStaff(usernameStaffTextField.getText(), firstnameStaffTextField.getText(), lastnameStaffTextField.getText(), true);
         usernameStaffTextField.clear();
         firstnameStaffTextField.clear();
         lastnameStaffTextField.clear();
