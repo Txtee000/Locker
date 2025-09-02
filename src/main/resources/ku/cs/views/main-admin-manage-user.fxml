@@ -16,7 +16,7 @@
             <children>
                 <Circle fill="DODGERBLUE" layoutX="59.0" layoutY="61.0" radius="35.0" stroke="BLACK" strokeType="INSIDE" />
                 <Button layoutX="240.0" layoutY="46.0" mnemonicParsing="false" onAction="#onBackButton" text="ออกจากระบบ" />
-                <Label layoutX="109.0" layoutY="34.0" text="ชื่อผู้ใช้">
+                <Label fx:id="usernameLabel" layoutX="109.0" layoutY="34.0" text="ชื่อผู้ใช้">
                     <font>
                         <Font size="20.0" />
                     </font>
