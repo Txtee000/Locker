@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 public class Authentication {
     public  static String currentUsername;
@@ -19,8 +20,8 @@ public class Authentication {
         this.username = username;
         this.password = password;
         this.role = role;
-        lastLoginDate = LocalDate.now().toString();
-        lastLoginTime = LocalTime.now().toString();
+        lastLoginDate = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));;
+        lastLoginTime = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
     }
 
     public Authentication(String username, String password, String role, String lastLoginDate, String lastLoginTime){
@@ -34,8 +35,8 @@ public class Authentication {
     public void setPassword(String password){
         this.password = password;
     }
-    public void updateLoginDate(){this.lastLoginDate = LocalDate.now().toString();}
-    public void updateLastLoginTime(){this.lastLoginTime = LocalTime.now().toString();}
+    public void updateLoginDate(){this.lastLoginDate = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));}
+    public void updateLastLoginTime(){this.lastLoginTime = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));}
 
     public String getUsername() {return username;}
     public String getPassword() {return password;}
