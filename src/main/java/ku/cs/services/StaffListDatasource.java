@@ -11,9 +11,9 @@ public class StaffListDatasource implements Datasource<StaffList>{
     private final String FILENAME;
     public StaffListDatasource(String fileName) {
         this.FILENAME = fileName;
-        checkFileIsExisted();
+        checkFileExist();
     }
-    private void checkFileIsExisted() {
+    public void checkFileExist() {
         File file = new File(DIRECTORYNAME);
         if (!file.exists()) {
             file.mkdir();
