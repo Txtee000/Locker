@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
+import ku.cs.models.Authentication;
 import ku.cs.models.AuthenticationList;
 import ku.cs.services.AuthenticationListFileDatasource;
 import ku.cs.services.FXRouter;
@@ -45,18 +46,21 @@ public class LoginController {
 
             if (role.equals("admin")) {
                 try {
+                    Authentication.currentUsername = usernameField.getText();
                     FXRouter.goTo("main-admin-manage-user");
                 } catch (IOException e) {
                     throw new RuntimeException();
                 }
             } else if (role.equals("staff")) {
                 try {
-                    FXRouter.goTo("login-staff", usernameField.getText());
+                    Authentication.currentUsername = usernameField.getText();
+                    FXRouter.goTo("login-staff");
                 } catch (IOException e) {
                     throw new RuntimeException();
                 }
             } else if (role.equals("user")) {
                 try {
+                    Authentication.currentUsername = usernameField.getText();
                     FXRouter.goTo("main-user-zone");
                 } catch (IOException e) {
                     throw new RuntimeException();

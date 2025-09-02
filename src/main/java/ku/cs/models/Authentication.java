@@ -3,6 +3,7 @@ package ku.cs.models;
 import javafx.fxml.FXML;
 
 public class Authentication {
+    public  static String currentUsername;
     private String username;
     private String password;
     private String role;
