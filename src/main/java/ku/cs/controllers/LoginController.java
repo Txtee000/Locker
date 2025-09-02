@@ -7,6 +7,7 @@ import javafx.scene.layout.AnchorPane;
 import ku.cs.models.Authentication;
 import ku.cs.models.AuthenticationList;
 import ku.cs.services.AuthenticationListFileDatasource;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
@@ -18,10 +19,11 @@ public class LoginController {
     @FXML private Label errorPassword;
 
     private AuthenticationList authentications;
+    private Datasource<AuthenticationList> datasource;
 
     @FXML
     public void initialize() {
-        AuthenticationListFileDatasource datasource = new AuthenticationListFileDatasource("authentication.csv");
+        datasource = new AuthenticationListFileDatasource("authentication.csv");
         authentications = datasource.readData();
         errorUsername.setText("");
         errorPassword.setText("");
@@ -29,38 +31,40 @@ public class LoginController {
 
     @FXML
     protected void onLogin() {
-        if (usernameField.getText().equals("") || !authentications.usernameAuthentication(usernameField.getText())) {
+        String username = usernameField.getText();
+        String password = passwordField.getText();
+
+        if (username.equals("") || authentications.loginAuthentication(username, password) != -1){
             errorUsername.setText("ชื่อบัญชีผู้ใช้ไม่ถูกต้อง");
         } else {
             errorUsername.setText("");
         }
 
-        if (passwordField.getText().equals("") || !authentications.passwordAuthentication(passwordField.getText())) {
+        if (password.equals("") || authentications.loginAuthentication(username, password) != 1) {
             errorPassword.setText("รหัสผ่านไม่ถูกต้อง");
         } else {
             errorPassword.setText("");
         }
 
-        if (authentications.usernameAuthentication(usernameField.getText()) && authentications.passwordAuthentication(passwordField.getText())) {
-            String role = authentications.login(usernameField.getText(), passwordField.getText());
+        if (authentications.loginAuthentication(username, password) == 1) {
+            String role = authentications.login(username, password);
+            datasource.writeData(authentications);
+            Authentication.currentUsername = username;
 
             if (role.equals("admin")) {
                 try {
-                    Authentication.currentUsername = usernameField.getText();
                     FXRouter.goTo("main-admin-manage-user");
                 } catch (IOException e) {
                     throw new RuntimeException();
                 }
             } else if (role.equals("staff")) {
                 try {
-                    Authentication.currentUsername = usernameField.getText();
                     FXRouter.goTo("login-staff");
                 } catch (IOException e) {
                     throw new RuntimeException();
                 }
             } else if (role.equals("user")) {
                 try {
-                    Authentication.currentUsername = usernameField.getText();
                     FXRouter.goTo("main-user-zone");
                 } catch (IOException e) {
                     throw new RuntimeException();

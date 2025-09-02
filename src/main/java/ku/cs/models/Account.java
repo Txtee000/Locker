@@ -4,7 +4,6 @@ public class Account {
     protected String username;
     protected String firstName;
     protected String lastName;
-    protected String lastLoginDate;
     protected static String profilePicturePath;
     protected boolean accountStatus;
 
@@ -13,7 +12,6 @@ public class Account {
         this.firstName = firstName;
         this.lastName = lastName;
         this.accountStatus = true;
-        this.lastLoginDate = "";
         profilePicturePath = "";
     }
 
@@ -22,12 +20,7 @@ public class Account {
         this.accountStatus = available;
     }
 
-    public void setLastLoginDate(String lastLoginDate) {
-        this.lastLoginDate = lastLoginDate;
-    }
-
     public boolean getAccountStatus() {return accountStatus;}
-    public String getLastLoginDate() {return lastLoginDate;}
     public String getUsername() {return username;}
     public String getFirstName() {return firstName;}
     public String getLastName() {return lastName;}
