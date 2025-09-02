@@ -56,11 +56,12 @@ public class UserListDatasource implements Datasource<UserList> {
 
                 String[] lineArray = line.split(",");
                 String username = lineArray[0].trim();
-                String FirstName = lineArray[1].trim();
-                String LastName = lineArray[2].trim();
+                String firstName = lineArray[1].trim();
+                String lastName = lineArray[2].trim();
                 String email = lineArray[3].trim();
                 String phoneNumber = lineArray[4].trim();
-                userList.addUser(username,FirstName,LastName,email,phoneNumber);
+                String lastLoginDate = lineArray[5].trim();
+                userList.addUser(username,firstName,lastName,email,phoneNumber);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -86,7 +87,7 @@ public class UserListDatasource implements Datasource<UserList> {
 
         try {
             for (User user : data.getUserList()) {
-                String line = user.getUsername() +"," + user.getFirstName() + "," + user.getLastName() + "," + user.getEmail() + "," + user.getPhoneNumber();
+                String line = user.getUsername() +"," + user.getFirstName() + "," + user.getLastName() + "," + user.getEmail() + "," + user.getPhoneNumber()+","+user.getLastLoginDate();
                 buffer.append(line);
                 buffer.newLine();
             }
