@@ -100,10 +100,5 @@
             <Font size="20.0" />
          </font>
       </Label>
-      <Label fx:id="registerLabel" layoutX="448.0" layoutY="651.0" text="registerLabel" textFill="#69e430">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
    </children>
 </AnchorPane>
