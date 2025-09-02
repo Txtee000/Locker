@@ -7,7 +7,7 @@ public class Staff extends Account{
     private boolean firstTimeLogin;
 
     public Staff(String username, String firstName, String lastName) {
-        super(username, firstName, lastName,"Staff");
+        super(username, firstName, lastName);
         this.firstTimeLogin = true;
         this.zoneList = new ArrayList<>();
     }
