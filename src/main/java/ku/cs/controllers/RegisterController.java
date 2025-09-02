@@ -129,7 +129,7 @@ public class RegisterController {
             errorEmailLabel.setText("รูปแบบอีเมลไม่ถูกต้อง");
             checkInput = false;
         }
-        if(phoneNumberString.trim().equals("") || phoneNumberString.length()!=10 || !Pattern.compile("-?\\d+(\\.\\d+)?").matcher(phoneNumberString).matches()){
+        if(phoneNumberString.trim().equals("") || phoneNumberString.length()!=10 || !Pattern.compile("^\\d+$").matcher(phoneNumberString).matches()){
             errorPhoneLabel.setTextFill(Color.web("#FF0000"));
             errorPhoneLabel.setText("หมายเลขโทรศัพท์ไม่ถูกต้อง");
             checkInput = false;
