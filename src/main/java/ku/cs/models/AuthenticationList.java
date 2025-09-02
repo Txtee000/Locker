@@ -34,6 +34,14 @@ public class AuthenticationList {
             }
         }
     }
+    public Authentication findAuthenticationByUsername(String username){
+        for (Authentication authentication : authenticationList) {
+            if (authentication.getUsername().equals(username)){
+                return authentication;
+            }
+        }
+        return null;
+    }
 
     public String login(String username, String password) {
         for (Authentication authentication : authenticationList) {

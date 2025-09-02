@@ -18,7 +18,6 @@ public class StaffList {
                 staffList.add(new Staff(username,firstName,lastName));
             }
         }
-
     }
     public Staff findStaffListByUsername(String username){
         for(Staff staff : staffList){

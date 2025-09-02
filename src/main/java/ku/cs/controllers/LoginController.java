@@ -51,7 +51,7 @@ public class LoginController {
                 }
             } else if (role.equals("staff")) {
                 try {
-                    FXRouter.goTo("login-staff");
+                    FXRouter.goTo("login-staff", usernameField.getText());
                 } catch (IOException e) {
                     throw new RuntimeException();
                 }
