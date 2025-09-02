@@ -60,7 +60,6 @@ public class UserListDatasource implements Datasource<UserList> {
                 String lastName = lineArray[2].trim();
                 String email = lineArray[3].trim();
                 String phoneNumber = lineArray[4].trim();
-                String lastLoginDate = lineArray[5].trim();
                 userList.addUser(username,firstName,lastName,email,phoneNumber);
             }
         } catch (IOException e) {
@@ -87,7 +86,7 @@ public class UserListDatasource implements Datasource<UserList> {
 
         try {
             for (User user : data.getUserList()) {
-                String line = user.getUsername() +"," + user.getFirstName() + "," + user.getLastName() + "," + user.getEmail() + "," + user.getPhoneNumber()+","+user.getLastLoginDate();
+                String line = user.getUsername() +"," + user.getFirstName() + "," + user.getLastName() + "," + user.getEmail() + "," + user.getPhoneNumber();
                 buffer.append(line);
                 buffer.newLine();
             }
