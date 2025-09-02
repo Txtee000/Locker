@@ -64,7 +64,9 @@ public class AuthenticationListFileDatasource implements Datasource<Authenticati
                 String username = lineArray[0].trim();
                 String password = lineArray[1].trim();
                 String role = lineArray[2].trim();
-                authentications.addAuthentication(username, password, role);
+                String lastLoginDate = lineArray[3].trim();
+                String lastLoginTime = lineArray[4].trim();
+                authentications.addAuthentication(username, password, role, lastLoginDate, lastLoginTime);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -89,7 +91,11 @@ public class AuthenticationListFileDatasource implements Datasource<Authenticati
 
         try {
             for (Authentication authentication : data.getAuthenticationList()) {
-                String line = authentication.getUsername() + "," + authentication.getPassword() + "," + authentication.getRole();
+                String line = authentication.getUsername() + ","
+                        + authentication.getPassword() + ","
+                        + authentication.getRole() + ","
+                        + authentication.getLastLoginDate() + ","
+                        + authentication.getLastLoginTime();
                 buffer.append(line);
                 buffer.newLine();
             }
