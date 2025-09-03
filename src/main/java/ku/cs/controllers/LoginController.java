@@ -6,9 +6,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import ku.cs.models.Authentication;
 import ku.cs.models.AuthenticationList;
+import ku.cs.models.Staff;
+import ku.cs.models.StaffList;
 import ku.cs.services.AuthenticationListFileDatasource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.StaffListDatasource;
 
 import java.io.IOException;
 
@@ -20,11 +23,15 @@ public class LoginController {
 
     private AuthenticationList authentications;
     private Datasource<AuthenticationList> datasource;
+    private Datasource<StaffList> datasourceStaff;
+    private StaffList staffList;
 
     @FXML
     public void initialize() {
         datasource = new AuthenticationListFileDatasource("authentication.csv");
         authentications = datasource.readData();
+        datasourceStaff = new StaffListDatasource("staffList.csv");
+        staffList = datasourceStaff.readData();
         errorUsername.setText("");
         errorPassword.setText("");
     }
@@ -58,8 +65,15 @@ public class LoginController {
                     throw new RuntimeException();
                 }
             } else if (role.equals("staff")) {
+                Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
                 try {
-                    FXRouter.goTo("login-staff");
+                    if (!staff.isFirstTimeLogin()){
+                        FXRouter.goTo("main-staff-manage-locker");
+                    }
+                    else{
+                        System.out.println(staff.isFirstTimeLogin());
+                        FXRouter.goTo("login-staff");
+                    }
                 } catch (IOException e) {
                     throw new RuntimeException();
                 }

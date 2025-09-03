@@ -5,6 +5,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
 import ku.cs.models.Authentication;
 import ku.cs.models.AuthenticationList;
+import ku.cs.models.Staff;
 import ku.cs.models.StaffList;
 import ku.cs.services.AuthenticationListFileDatasource;
 import ku.cs.services.Datasource;
@@ -25,13 +26,18 @@ public class LoginStaffController {
     @FXML public void initialize(){
         errorLabel.setText("");
         datasourceAuthentication = new AuthenticationListFileDatasource("authentication.csv");
+        datasourceStaff = new StaffListDatasource("staffList.csv");
+        staffList = datasourceStaff.readData();
         authenticationList = datasourceAuthentication.readData();
+
+
     }
 
     @FXML protected void enterChangeNewPassword(){
         String currentPassword = giveCurrentPasswordTextField.getText();
         String newPassword = giveNewPasswordTextField.getText();
         String confirmPassword = giveConfirmPasswordTextField.getText();
+
         if(currentPassword.equals("") || newPassword.equals("") || confirmPassword.equals("")){
             errorLabel.setText("กรุณากรอกรหัสผ่านให้ครบทุกช่อง");
             return;
@@ -44,10 +50,16 @@ public class LoginStaffController {
             errorLabel.setText("รหัสผ่านต้องไม่เหมือนรหัสผ่านปัจจุบัน");
             return;
         }
-        authenticationList.changePassword(Authentication.currentUsername, newPassword);
+
         try{
+            authenticationList.changePassword(Authentication.currentUsername, newPassword);
             errorLabel.setText("");
+
+            staffList.changeFirstTimeLogin(Authentication.currentUsername); // change true -> false
+            Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+
             datasourceAuthentication.writeData(authenticationList);
+            datasourceStaff.writeData(staffList);
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);

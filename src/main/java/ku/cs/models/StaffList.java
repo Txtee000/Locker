@@ -27,6 +27,13 @@ public class StaffList {
         }
         return null;
     }
+    public void changeFirstTimeLogin(String username){
+        for(Staff staff : staffList){
+            if (staff.getUsername().equals(username)){
+                staff.setFirstTimeLogin();
+            }
+        }
+    }
     public ArrayList<Staff> getStaffList(){
         return staffList;
     }
