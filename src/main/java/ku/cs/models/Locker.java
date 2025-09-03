@@ -1,8 +1,5 @@
 package ku.cs.models;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-
 public class Locker{
     protected int id;
     protected int status;
@@ -10,8 +7,9 @@ public class Locker{
     protected String typeLocker;
     protected String startDate;
     protected String endDate;
-    protected String request;
+    protected String requester;
     protected String passKey;
+    protected boolean inRequest;
 
     public Locker(int id, int size, String typeLocker) {
         this.id = id;
@@ -20,7 +18,7 @@ public class Locker{
         this.typeLocker = typeLocker;
         this.startDate = "00/00/00 00:00";
         this.endDate = "00/00/00 00:00";
-        this.request = "";
+        this.requester = "";
         this.passKey = "";
     }
 
@@ -36,6 +34,7 @@ public class Locker{
     public void setStatus(int status){
         this.status = status;
     }
+    public void setInRequest(boolean inRequest){this.inRequest = inRequest;}
     public int getSize(){
         return size;
     }
@@ -48,5 +47,7 @@ public class Locker{
     public int getStatus(){
         return status;
     }
+    public String getRequester(){return requester;}
+    public boolean getInRequest(){return inRequest;}
 
 }
