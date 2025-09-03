@@ -23,6 +23,15 @@ public class MainUserSelectZoneController {
     }
 
     @FXML
+    protected  void onLockerRequest(){
+        try {
+            FXRouter.goTo("user-request-locker");
+        }catch(IOException e){
+            throw new RuntimeException(e);
+        }
+    }
+
+    @FXML
     protected  void onLockerInfoButton(){
         try {
             FXRouter.goTo("main-user-info-locker");

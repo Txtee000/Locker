@@ -40,6 +40,7 @@
                     </font>
                 </Button>
             <Button layoutX="29.0" layoutY="681.0" mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
+            <Button layoutX="41.0" layoutY="365.0" mnemonicParsing="false" onAction="#onLockerRequest" text="Locker Request" />
             </children>
         </AnchorPane>
       <Label layoutX="397.0" layoutY="15.0" text="จุดให้บริการ">
