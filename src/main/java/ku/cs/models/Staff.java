@@ -12,9 +12,6 @@ public class Staff extends Account{
         super(username,firstName,lastName);
         this.firstTimeLogin = firstTimeLogin;
         this.zoneList = new ArrayList<>();
-        zoneList.add("A");
-        zoneList.add("B");
-        zoneList.add("C");
     }
     public void setFirstTimeLogin(){
         firstTimeLogin = false;
@@ -45,7 +42,7 @@ public class Staff extends Account{
     }
     @FXML
     public String toString() {
-        return username + ", " + firstName + ", " + lastName +  ", " + zoneList +  ", " + firstTimeLogin+ ", " + accountStatus;
+        return username + ", " + firstName + ", " + lastName +  ", " + "zone" +  ", " + firstTimeLogin+ ", " + accountStatus;
     }
 
 }

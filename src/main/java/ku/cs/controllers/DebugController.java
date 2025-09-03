@@ -28,7 +28,8 @@ public class DebugController {
     @FXML private TextField usernameStaffTextField;
     @FXML private TextField firstnameStaffTextField;
     @FXML private TextField lastnameStaffTextField;
-    private StaffListDatasource datasourceStaff;
+
+    private Datasource<StaffList> datasourceStaff;
     private StaffList staffList;
 
     @FXML

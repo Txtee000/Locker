@@ -89,7 +89,7 @@ public class StaffListDatasource implements Datasource<StaffList>{
         BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
         try{
             for (Staff staff : staffList.getStaffList()) {
-                String line = staff.getUsername() + "," + staff.getFirstName() + "," + staff.getLastName() + "," + staff.getZoneList() + "," + staff.isFirstTimeLogin() + "," + staff.getAccountStatus();
+                String line = staff.getUsername() + "," + staff.getFirstName() + "," + staff.getLastName() + "," + "zone" + "," + staff.isFirstTimeLogin() + "," + staff.getAccountStatus();
                 buffer.append(line);
                 buffer.append('\n');
             }
