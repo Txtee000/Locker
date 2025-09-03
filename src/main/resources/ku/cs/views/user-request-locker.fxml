@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainUserRequestLockerController">
+    <children>
+        <AnchorPane layoutX="-2.0" prefHeight="720.0" prefWidth="340.0" style="-fx-background-color: D9D9D9;">
+            <children>
+                <Circle fill="DODGERBLUE" layoutX="59.0" layoutY="61.0" radius="35.0" stroke="BLACK" strokeType="INSIDE" />
+                <Button layoutX="268.0" layoutY="48.0" mnemonicParsing="false" onAction="#onBackButton" text="ออกจากระบบ" />
+                <Label fx:id="usernameLabel" layoutX="109.0" layoutY="34.0" text="ชื่อผู้ใช้">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Label>
+                <AnchorPane layoutX="109.0" layoutY="66.0" prefHeight="28.0" prefWidth="71.0" style="-fx-background-color: Darkgray; -fx-background-radius: 10;">
+                    <children>
+                        <Label layoutX="9.0" layoutY="6.0" text="ผู้ใช้บริการ">
+                            <font>
+                                <Font size="12.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </AnchorPane>
+                <Button layoutX="10.0" layoutY="188.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: A8A8A8;" text="จุดให้บริการ">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Button>
+                <Button layoutX="10.0" layoutY="267.0" mnemonicParsing="false" onAction="#onLockerInfoButton" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: white;" text="ข้อมูลตู้ล็อกเกอร์">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Button>
+                <Button layoutX="29.0" layoutY="681.0" mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
+            </children>
+        </AnchorPane>
+        <Label layoutX="405.0" layoutY="50.0" text="ข้อมูลตู้ล็อกเกอร์">
+            <font>
+                <Font size="20.0" />
+            </font>
+        </Label>
+        <AnchorPane layoutX="395.0" layoutY="105.0" prefHeight="604.0" prefWidth="836.0" style="-fx-background-color: EDEDED; -fx-background-radius: 20;">
+         <children>
+            <Label layoutX="52.0" layoutY="21.0">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label layoutX="24.0" layoutY="14.0" text="หมายเลขตู้ล็อกเกอร์">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label layoutX="262.0" layoutY="14.0" text="ประเภทตู้ล็อกเกอร์">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label layoutX="451.0" layoutY="14.0" text="ประเภทกุญแจล็อค">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label layoutX="645.0" layoutY="15.0" text="ขนาดตู้ล็อกเกอร์">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Button layoutX="25.0" layoutY="54.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="776.0" style="-fx-background-color: #D9D9D9;">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Button>
+            <Label layoutX="34.0" layoutY="156.0" style="-fx-opacity: 50%;" text="ระบุวันเริ่มต้น-สิ้นสุดการใช้บริการ">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label layoutX="41.0" layoutY="214.0" text="วันเริ่มต้นใช้บริการ">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label layoutX="460.0" layoutY="215.0" text="วันสิ้นสุดใช้บริการ">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label fx:id="idLabel" layoutX="57.0" layoutY="84.0" text="idLabel">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label fx:id="typeLockerLabel" layoutX="264.0" layoutY="87.0" text="typeLockerLabel">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label fx:id="typekeyLabel" layoutX="457.0" layoutY="88.0" text="typekeyLabel">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label fx:id="sizeLockerLabel" layoutX="629.0" layoutY="87.0" text="sizeLockerLabel">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <DatePicker fx:id="startLockerDate" layoutX="220.0" layoutY="213.0" onAction="#handleStartDate" />
+            <DatePicker fx:id="endLockerDate" layoutX="633.0" layoutY="215.0" onAction="#handleEndDate" />
+         </children>
+        </AnchorPane>
+    </children>
+</AnchorPane>
