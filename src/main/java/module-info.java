@@ -2,6 +2,7 @@ module ku.cs {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
+    requires jakarta.json.bind;
 
 
     opens ku.cs.project681 to javafx.fxml;

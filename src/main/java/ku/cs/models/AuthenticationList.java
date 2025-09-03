@@ -1,5 +1,7 @@
 package ku.cs.models;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 
 public class AuthenticationList {
@@ -7,6 +9,10 @@ public class AuthenticationList {
 
     public AuthenticationList() {
         authenticationList = new ArrayList<>();
+    }
+
+    public void setNewList(ArrayList<Authentication> authenticationList) {
+        this.authenticationList = authenticationList;
     }
 
     public int loginAuthentication(String username, String password) { // for check username and password
@@ -21,7 +27,6 @@ public class AuthenticationList {
     }
 
     public void changePassword(String username, String password) {
-
         for (Authentication authentication : authenticationList) {
             if (authentication.getUsername().equals(username) ){
                 authentication.setPassword(password);
@@ -40,8 +45,8 @@ public class AuthenticationList {
     public String login(String username, String password) {
         for (Authentication authentication : authenticationList) {
             if (authentication.getUsername().equals(username) && authentication.getPassword().equals(password)){
-                authentication.updateLoginDate();
-                authentication.updateLastLoginTime();
+                authentication.setLastLoginDate(LocalDate.now().toString());
+                authentication.setLastLoginTime(LocalTime.now().toString());
                 return authentication.getRole();
             }
         }
@@ -53,9 +58,7 @@ public class AuthenticationList {
         authenticationList.add(new Authentication(username, password, role));
     }
 
-    public void addAuthentication(String username, String password, String role, String lastLoginDate, String lastLoginTime) {
-        authenticationList.add(new Authentication(username, password, role, lastLoginDate, lastLoginTime));
-    }
+
 
     public boolean isUsernameUsed(String username){
         for (Authentication authentication : authenticationList) {

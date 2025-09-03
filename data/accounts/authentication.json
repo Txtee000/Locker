@@ -1,0 +1,23 @@
+[
+    {
+        "role": "admin",
+        "username": "zxc",
+        "password": "zxc",
+        "lastLoginDate": "2025-09-03",
+        "lastLoginTime": "22:04:47"
+    },
+    {
+        "role": "admin",
+        "username": "adas",
+        "password": "asd",
+        "lastLoginDate": "2025-09-03",
+        "lastLoginTime": "22:03:44"
+    },
+    {
+        "role": "admin",
+        "username": "bbd",
+        "password": "asdas",
+        "lastLoginDate": "2025-09-03",
+        "lastLoginTime": "22:04:41"
+    }
+]

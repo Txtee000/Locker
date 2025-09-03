@@ -28,7 +28,7 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        datasource = new AuthenticationListFileDatasource("authentication.csv");
+        datasource = new AuthenticationListFileDatasource("authentication.json");
         authentications = datasource.readData();
         datasourceStaff = new StaffListDatasource("staffList.csv");
         staffList = datasourceStaff.readData();

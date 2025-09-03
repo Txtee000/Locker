@@ -1,51 +1,60 @@
 package ku.cs.models;
 
+import jakarta.json.bind.annotation.JsonbPropertyOrder;
 import javafx.fxml.FXML;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
+
+@JsonbPropertyOrder({"role", "username", "password", "lastLoginDate", "lastLoginTime"})
 public class Authentication {
     public  static String currentUsername;
     private String username;
     private String password;
     private String role;
 
-    private String lastLoginDate;
-    private String lastLoginTime;
+    private LocalDate lastLoginDate;
+    private LocalTime lastLoginTime;
 
+
+    public Authentication() {
+        this.username = "";
+        this.password = "";
+        this.role = "";
+        this.lastLoginDate = null;
+        this.lastLoginTime = null;
+    }
 
     public Authentication(String username, String password, String role){
         this.username = username;
         this.password = password;
         this.role = role;
-        lastLoginDate = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));;
-        lastLoginTime = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+        lastLoginDate = LocalDate.now();
+        lastLoginTime = LocalTime.now();
     }
 
-    public Authentication(String username, String password, String role, String lastLoginDate, String lastLoginTime){
-        this.username = username;
-        this.password = password;
-        this.role = role;
-        this.lastLoginDate = lastLoginDate;
-        this.lastLoginTime = lastLoginTime;
-    }
-
+    public void setUsername(String username){this.username = username;}
     public void setPassword(String password){
         this.password = password;
     }
-    public void updateLoginDate(){this.lastLoginDate = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));}
-    public void updateLastLoginTime(){this.lastLoginTime = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));}
+    public void setRole(String role){this.role = role;}
+
+
+    public void setLastLoginDate(String lastLoginDate){this.lastLoginDate = LocalDate.parse(lastLoginDate);}
+    public void setLastLoginTime(String lastLoginTime){this.lastLoginTime = LocalTime.parse(lastLoginTime);}
+
+
 
     public String getUsername() {return username;}
     public String getPassword() {return password;}
     public String getRole() {return role;}
-    public String getLastLoginDate() {return lastLoginDate;}
-    public String getLastLoginTime() {return lastLoginTime;}
+    public String getLastLoginDate() {return lastLoginDate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));}
+    public String getLastLoginTime() {return lastLoginTime.format(DateTimeFormatter.ofPattern("HH:mm:ss"));}
 
     @FXML
     public String toString() {
-        return username + ", " + password + ", " + role +  ", " + lastLoginDate +  ", " + lastLoginTime;
+        return username + ", " + password + ", " + role +  ", " + getLastLoginDate() + ", " + getLastLoginTime();
     }
 }

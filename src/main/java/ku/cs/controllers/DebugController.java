@@ -34,7 +34,7 @@ public class DebugController {
 
     @FXML
     public void initialize() {
-        datasource = new AuthenticationListFileDatasource("authentication.csv");
+        datasource = new AuthenticationListFileDatasource("authentication.json");
         authentications = datasource.readData();
         showAuthentication(authentications);
 
