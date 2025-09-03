@@ -1,18 +1,21 @@
 package ku.cs.services;
 
-public class RequestListDatasource implements Datasource {
+import ku.cs.models.RequestList;
+
+public class RequestListDatasource implements Datasource<RequestList> {
     @Override
     public void checkFileExist() {
 
     }
 
     @Override
-    public Object readData() {
+    public RequestList readData() {
         return null;
     }
 
     @Override
-    public void writeData(Object data) {
+    public void writeData(RequestList data) {
 
     }
+
 }
