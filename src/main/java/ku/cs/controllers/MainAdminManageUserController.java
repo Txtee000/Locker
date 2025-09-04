@@ -28,12 +28,12 @@ public class MainAdminManageUserController {
     @FXML
     public void initialize() {
         usernameLabel.setText(Authentication.currentUsername);
-        authenticationDatasource = new AuthenticationListFileDatasource("authentication.json");
+        authenticationDatasource = new AuthenticationListFileDatasource("authentications.json");
         authenticationList = authenticationDatasource.readData();
 
         userDatasource = new UserListDatasource("data/accounts","user-list.json");
         adminDatasource = new AdminListFileDatasource("admin-list.json");
-        staffDatasource = new StaffListDatasource("staffList.json");
+        staffDatasource = new StaffListDatasource("staff-list.json");
         UserList users = userDatasource.readData();
         AccountList admins = adminDatasource.readData();
         StaffList staffs = staffDatasource.readData();
