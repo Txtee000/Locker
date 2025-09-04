@@ -10,6 +10,10 @@ public class AccountList {
     }
 
 
+    public void setNewList(ArrayList<Account> accounts) {
+        this.accountList = accounts;
+    }
+
     public Account findAccountByUsername(String username) {
         for (Account account : accountList) {
             if (account.getUsername().equals(username)) {
@@ -17,6 +21,10 @@ public class AccountList {
             }
         }
         return null;
+    }
+
+    public void addAccount(String username, String firstName, String lastName) {
+        accountList.add(new Account(username, firstName, lastName));
     }
 
 

@@ -3,14 +3,8 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
-import ku.cs.models.Authentication;
-import ku.cs.models.AuthenticationList;
-import ku.cs.models.Staff;
-import ku.cs.models.StaffList;
-import ku.cs.services.AuthenticationListFileDatasource;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.StaffListDatasource;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.io.IOException;
 
@@ -32,6 +26,14 @@ public class DebugController {
     private Datasource<StaffList> datasourceStaff;
     private StaffList staffList;
 
+    @FXML private ListView<Account> adminListView;
+    @FXML private TextField usernameAdminTextField;
+    @FXML private TextField firstnameAdminTextField;
+    @FXML private TextField lastnameAdminTextField;
+
+    private Datasource<AccountList> datasourceAdmin;
+    private AccountList adminList;
+
     @FXML
     public void initialize() {
         datasource = new AuthenticationListFileDatasource("authentication.json");
@@ -42,6 +44,12 @@ public class DebugController {
         datasourceStaff = new StaffListDatasource("staffList.json");
         staffList = datasourceStaff.readData();
         showStaffList(staffList);
+
+        // Admin
+        datasourceAdmin = new AdminListFileDatasource("admin-list.json");
+        adminList = datasourceAdmin.readData();
+        showAdminList(adminList);
+
     }
 
     protected void showAuthentication(AuthenticationList authentication) {
@@ -72,6 +80,21 @@ public class DebugController {
         lastnameStaffTextField.clear();
         datasourceStaff.writeData(staffList);
         showStaffList(staffList);
+    }
+
+    protected void showAdminList(AccountList admins) {
+        adminListView.getItems().clear();
+        adminListView.getItems().addAll(admins.getAccountList());
+    }
+
+    @FXML
+    protected void onAddAdmin() {
+        adminList.addAccount(usernameAdminTextField.getText(), firstnameAdminTextField.getText(), lastnameAdminTextField.getText());
+        usernameAdminTextField.clear();
+        firstnameAdminTextField.clear();
+        lastnameAdminTextField.clear();
+        datasourceAdmin.writeData(adminList);
+        showAdminList(adminList);
     }
 
     @FXML
