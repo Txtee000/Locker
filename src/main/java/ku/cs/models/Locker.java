@@ -38,9 +38,7 @@ public class Locker{
     public int getSize(){
         return size;
     }
-    public String getPassKey(){
-        return passKey;
-    }
+    public String getPassKey(){return passKey;}
     public int getId(){
         return id;
     }
@@ -49,5 +47,5 @@ public class Locker{
     }
     public String getRequester(){return requester;}
     public boolean getInRequest(){return inRequest;}
-
+    public String getTypeLocker(){return typeLocker;}
 }
