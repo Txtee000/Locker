@@ -1,16 +1,45 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import ku.cs.models.Authentication;
+import ku.cs.models.Staff;
+import ku.cs.models.StaffList;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.StaffListDatasource;
+
+import java.util.ArrayList;
 
 public class MainStaffManageLockerController {
     @FXML private Label usernameLabel;
+    @FXML private ChoiceBox<String> zoneListChoiceBox;
+    private Datasource<StaffList> datasourceStaff;
+    private StaffList staffList;
 
     @FXML
     public void initialize() {
+
+
         usernameLabel.setText(Authentication.currentUsername);
+        datasourceStaff = new StaffListDatasource("staff-list.json");
+        staffList = datasourceStaff.readData();
+        Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+
+        ArrayList<String> zoneList = staff.getZoneList();
+
+        zoneListChoiceBox.getItems().addAll(zoneList);
+        zoneListChoiceBox.setValue(zoneList.get(0));
+
+
+        // ดัก event เวลาเลือกค่า
+        zoneListChoiceBox.getSelectionModel().selectedItemProperty()
+                .addListener((obs, oldVal, newVal) -> {
+                    System.out.println("เลือกโซน: " + newVal);
+                    staff.setCurrentZone(newVal);
+                    datasourceStaff.writeData(staffList);
+                });
     }
 
     @FXML protected void onLogoutButton() {
@@ -52,5 +81,13 @@ public class MainStaffManageLockerController {
             throw new RuntimeException(e);
         }
 
+    }
+
+    @FXML protected void addZone(){ // must remove on final version
+        try {
+            FXRouter.goTo("debug-add-zone");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }

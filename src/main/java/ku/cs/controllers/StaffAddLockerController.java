@@ -2,10 +2,11 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import ku.cs.models.Locker;
-import ku.cs.models.LockerZone;
+import ku.cs.models.*;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-
+import ku.cs.services.LockerZoneListDatasource;
+import ku.cs.services.StaffListDatasource;
 
 
 public class StaffAddLockerController {
@@ -24,18 +25,31 @@ public class StaffAddLockerController {
     @FXML private Label typeKeyLabel;
     @FXML private RadioButton masterKeyRadio;
     @FXML private RadioButton cableKeyRadio;
-
     private LockerZone lockerZone;
     private Locker locker;
+    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private Datasource<StaffList> staffListDatasource;
+    private LockerZoneList lockerZoneList;
+    private StaffList staffList;
 
     @FXML
     public void initialize(){
+        lockerZoneListDatasource = new LockerZoneListDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
+        staffListDatasource = new StaffListDatasource("staff-list.json");
+        staffList = staffListDatasource.readData();
+
+        Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+        lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
+
         errorLabel.setText("");
         digitalRadio.setSelected(true);
         showDigitalField();
         manualRadio.setOnAction(actionEvent -> showManualField());
         digitalRadio.setOnAction(actionEvent -> showDigitalField());
+
     }
+
     private void showManualField(){
         givePassKeyTextField.setVisible(false);
         passKeyDigitalLabel.setVisible(false);
@@ -113,6 +127,9 @@ public class StaffAddLockerController {
             }
         }
         try{
+            lockerZone.addLocker(1,lockerSize,lockerType);
+            lockerZoneList.updateZone(lockerZone);
+            lockerZoneListDatasource.writeData(lockerZoneList);
             System.out.println(lockerType + "," + passKey +"," + typeKey + "," + lockerSize);
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){

@@ -5,13 +5,15 @@ import javafx.fxml.FXML;
 
 import java.util.ArrayList;
 
-@JsonbPropertyOrder({"username", "firstname", "lastname", "zoneList", "firstTimeLogin","accountStatus"})
+@JsonbPropertyOrder({"username", "firstname", "lastname", "zoneList", "currentZone", "firstTimeLogin","accountStatus"})
 public class Staff extends Account{
     private ArrayList<String> zoneList;
+    private String currentZone;
     private boolean firstTimeLogin;
 
     public Staff(){
         super();
+        this.currentZone = "";
         this.zoneList = new ArrayList<>();
         this.firstTimeLogin = true;
     }
@@ -19,6 +21,7 @@ public class Staff extends Account{
         super(username,firstName,lastName);
         this.firstTimeLogin = firstTimeLogin;
         this.zoneList = new ArrayList<>();
+        this.currentZone = zoneList.get(0);
     }
     public void setZoneList(ArrayList<String> zoneList){
         this.zoneList = zoneList;
@@ -29,15 +32,21 @@ public class Staff extends Account{
     public void setFirstTimeLogin(boolean firstTimeLogin){
         this.firstTimeLogin = firstTimeLogin;
     }
+    public void setCurrentZone(String currentZone){
+        this.currentZone = currentZone;
+    }
 
     public boolean getFirstTimeLogin() {
         return firstTimeLogin;
     }
+    public ArrayList<String> getZoneList(){
+        return this.zoneList;
+    }
     public void addZone(String zone){
         this.zoneList.add(zone);
     }
-    public ArrayList<String> getZoneList(){
-        return this.zoneList;
+    public String getCurrentZone(){
+        return this.currentZone;
     }
     public void removeZone(String zone){
         this.zoneList.remove(zone);
@@ -57,7 +66,7 @@ public class Staff extends Account{
     }
     @FXML
     public String toString() {
-        return username + ", " + firstName + ", " + lastName +  ", " + "zone" +  ", " + firstTimeLogin+ ", " + accountStatus;
+        return username + ", " + firstName + ", " + lastName +  ", " + "zone" + "," + currentZone +  ", " + firstTimeLogin+ ", " + accountStatus;
     }
 
 }
