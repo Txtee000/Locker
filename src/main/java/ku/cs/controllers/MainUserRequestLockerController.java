@@ -1,36 +1,53 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.Spinner;
+import javafx.scene.control.*;
 import ku.cs.models.Authentication;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 import java.time.LocalDate;
 
+
 public class MainUserRequestLockerController {
     @FXML private DatePicker startLockerDate;
     @FXML private DatePicker endLockerDate;
     @FXML private Label usernameLabel;
+    @FXML private ComboBox<String> startHour;
+    @FXML private ComboBox<String> endHour;
+    @FXML private ComboBox<String> startMinute;
+    @FXML private ComboBox<String> endMinute;
 
     public void initialize() {
         usernameLabel.setText(Authentication.currentUsername);
+        for(int i=0;i<24;i++){
+            String hour = String.format("%02d", i);
+            startHour.getItems().add(hour);
+            endHour.getItems().add(hour);
+        }
+        for(int i=0;i<60;i++){
+            String minute = String.format("%02d", i);
+            startMinute.getItems().add(minute);
+            endMinute.getItems().add(minute);
+        }
     }
 
-
     @FXML
-    protected void handleStartDate() {
+    protected void OnRequestLocker(){
         LocalDate startDate = startLockerDate.getValue();
         System.out.println("startDate: " + startDate);
-    }
-
-    @FXML
-    protected void handleEndDate() {
         LocalDate endDate = endLockerDate.getValue();
         System.out.println("endDate: " + endDate);
+        String startHourValue = startHour.getValue();
+        String endHourValue = endHour.getValue();
+        String startMinuteValue = startMinute.getValue();
+        String endMinuteValue = endMinute.getValue();
+        System.out.println("startHourValue: " + startHourValue);
+        System.out.println("endHourValue: " + endHourValue);
+        System.out.println("startMinuteValue: " + startMinuteValue);
+        System.out.println("endMinuteValue: " + endMinuteValue);
     }
+
     @FXML
     protected  void onBackButton(){
         try{
