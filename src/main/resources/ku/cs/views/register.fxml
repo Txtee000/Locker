@@ -18,43 +18,43 @@
             <Font size="60.0" />
          </font>
       </Label>
-      <TextField layoutX="496.0" layoutY="131.0" prefHeight="38.0" prefWidth="491.0" />
+      <TextField fx:id="usernameTextField" layoutX="496.0" layoutY="131.0" prefHeight="38.0" prefWidth="491.0" />
       <Label layoutX="307.0" layoutY="206.0" text="รหัสผ่าน">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="496.0" layoutY="290.0" prefHeight="38.0" prefWidth="491.0" />
+      <TextField fx:id="passwordConfirmTextField" layoutX="496.0" layoutY="290.0" prefHeight="38.0" prefWidth="491.0" />
       <Label layoutX="307.0" layoutY="287.0" text="ยืนยันรหัสผ่าน">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="496.0" layoutY="209.0" prefHeight="38.0" prefWidth="491.0" />
+      <TextField fx:id="passwordTextField" layoutX="496.0" layoutY="209.0" prefHeight="38.0" prefWidth="491.0" />
       <Label layoutX="309.0" layoutY="368.0" text="ชื่อ">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="395.0" layoutY="365.0" prefHeight="37.0" prefWidth="224.0" />
+      <TextField fx:id="firstNameTextField" layoutX="395.0" layoutY="365.0" prefHeight="37.0" prefWidth="224.0" />
       <Label layoutX="644.0" layoutY="368.0" text="นามสกุล">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="749.0" layoutY="365.0" prefHeight="37.0" prefWidth="240.0" />
+      <TextField fx:id="lastNameTextField" layoutX="749.0" layoutY="365.0" prefHeight="37.0" prefWidth="240.0" />
       <Label layoutX="307.0" layoutY="449.0" text="อีเมล">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="396.0" layoutY="454.0" prefHeight="37.0" prefWidth="595.0" />
+      <TextField fx:id="emailTextField" layoutX="396.0" layoutY="454.0" prefHeight="37.0" prefWidth="595.0" />
       <Label layoutX="307.0" layoutY="530.0" text="หมายเลขโทรศัพท์">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <TextField layoutX="536.0" layoutY="527.0" prefHeight="38.0" prefWidth="454.0" />
+      <TextField fx:id="phoneNumberTextField" layoutX="536.0" layoutY="527.0" prefHeight="38.0" prefWidth="454.0" />
       <Button layoutX="650.0" layoutY="640.0" mnemonicParsing="false" onAction="#RegisterButton" prefHeight="49.0" prefWidth="140.0" text="ลงทะเบียน">
          <font>
             <Font size="24.0" />
@@ -65,42 +65,37 @@
             <Font size="24.0" />
          </font>
       </Button>
-      <Label fx:id="errorIDLabel" layoutX="510.0" layoutY="175.0" text="errorIDLabel" textFill="RED">
+      <Label fx:id="errorUsernameLabel" layoutX="510.0" layoutY="175.0" textFill="RED">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Label fx:id="errorPasswordLabel" layoutX="517.0" layoutY="249.0" text="errorPasswordLabel" textFill="RED">
+      <Label fx:id="errorPasswordLabel" layoutX="517.0" layoutY="249.0" textFill="RED">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Label fx:id="errorPasswordConfirmLabel" layoutX="511.0" layoutY="332.0" text="errorPasswordConfirmLabel" textFill="RED">
+      <Label fx:id="errorPasswordConfirmLabel" layoutX="511.0" layoutY="332.0" textFill="RED">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Label fx:id="errorFirstNameLabel" layoutX="416.0" layoutY="410.0" text="errorFirstNameLabel" textFill="RED">
+      <Label fx:id="errorFirstNameLabel" layoutX="416.0" layoutY="410.0" textFill="RED">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Label fx:id="errorLastNameLabel" layoutX="767.0" layoutY="408.0" text="errorLastNameLabel" textFill="RED">
+      <Label fx:id="errorLastNameLabel" layoutX="767.0" layoutY="408.0" textFill="RED">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Label fx:id="errorEmailLabel" layoutX="413.0" layoutY="496.0" text="errorEmailLabel" textFill="RED">
+      <Label fx:id="errorEmailLabel" layoutX="413.0" layoutY="496.0" textFill="RED">
          <font>
             <Font size="20.0" />
          </font>
       </Label>
-      <Label fx:id="errorPhoneLabel" layoutX="567.0" layoutY="569.0" text="errorPhoneLabel" textFill="RED">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label fx:id="registerLabel" layoutX="448.0" layoutY="651.0" text="registerLabel" textFill="#69e430">
+      <Label fx:id="errorPhoneLabel" layoutX="567.0" layoutY="569.0" textFill="RED">
          <font>
             <Font size="20.0" />
          </font>

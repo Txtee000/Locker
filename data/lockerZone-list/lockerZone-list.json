@@ -1,0 +1,24 @@
+[
+    {
+        "zoneName": "C",
+        "lockerIdCount": 0,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
+    },
+    {
+        "zoneName": "S",
+        "lockerIdCount": 0,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
+    }
+]

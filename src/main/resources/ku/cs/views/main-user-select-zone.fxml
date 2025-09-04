@@ -3,8 +3,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
@@ -15,7 +14,7 @@
             <children>
                 <Circle fill="DODGERBLUE" layoutX="59.0" layoutY="61.0" radius="35.0" stroke="BLACK" strokeType="INSIDE" />
                 <Button layoutX="268.0" layoutY="48.0" mnemonicParsing="false" onAction="#onBackButton" text="ออกจากระบบ" />
-                <Label layoutX="109.0" layoutY="34.0" text="ชื่อผู้ใช้">
+                <Label fx:id="usernameLabel" layoutX="109.0" layoutY="34.0" text="ชื่อผู้ใช้">
                     <font>
                         <Font size="20.0" />
                     </font>
@@ -40,6 +39,7 @@
                     </font>
                 </Button>
             <Button layoutX="29.0" layoutY="681.0" mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
+            <Button layoutX="41.0" layoutY="365.0" mnemonicParsing="false" onAction="#onLockerRequest" text="Locker Request" />
             </children>
         </AnchorPane>
       <Label layoutX="397.0" layoutY="15.0" text="จุดให้บริการ">
@@ -50,14 +50,7 @@
       <ChoiceBox layoutX="390.0" layoutY="53.0" prefHeight="32.0" prefWidth="311.0" style="-fx-background-radius: 0;" />
       <AnchorPane layoutX="396.0" layoutY="105.0" prefHeight="604.0" prefWidth="836.0" style="-fx-background-color: EDEDED; -fx-background-radius: 20;">
          <children>
-            <TableView layoutX="31.0" layoutY="34.0" prefHeight="541.0" prefWidth="767.0">
-              <columns>
-                <TableColumn prefWidth="75.0" text="Number Locker" />
-                <TableColumn prefWidth="75.0" text="Type Locker" />
-                  <TableColumn prefWidth="75.0" text="Type Key" />
-                  <TableColumn prefWidth="75.0" text="Locker Size" />
-              </columns>
-            </TableView>
+            <ScrollPane fx:id="lockerListScollPane" layoutX="15.0" layoutY="11.0" prefHeight="578.0" prefWidth="802.0" style="-fx-border-radius: 20;" />
          </children>
       </AnchorPane>
     </children>

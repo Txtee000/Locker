@@ -1,0 +1,14 @@
+[
+    {
+        "accountStatus": true,
+        "firstName": "1",
+        "lastName": "1",
+        "username": "tee",
+        "zoneList": [
+            "C",
+            "Z"
+        ],
+        "currentZone": "Z",
+        "firstTimeLogin": false
+    }
+]

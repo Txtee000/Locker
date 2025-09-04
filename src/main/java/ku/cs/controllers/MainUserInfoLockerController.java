@@ -1,11 +1,18 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import ku.cs.models.Authentication;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 
 public class MainUserInfoLockerController {
+    @FXML private Label usernameLabel;
+    @FXML
+    public void initialize() {
+        usernameLabel.setText(Authentication.currentUsername);
+    }
     @FXML
     protected  void onBackButton(){
         try{
