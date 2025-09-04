@@ -7,6 +7,9 @@ public class UserList {
     public UserList() {
         userList = new ArrayList<>();
     }
+    public void setNewList(ArrayList<User> userList) {
+        this.userList = userList;
+    }
     public void addUser(String username,String firstName,String lastName,String email,String phoneNumber){
         if(!username.equals("") && !firstName.equals("") && !lastName.equals("") && !email.equals("") && !phoneNumber.equals("")){
             User exit = findUserListByUsername(username);
