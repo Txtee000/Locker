@@ -17,9 +17,17 @@ public class MainUserRequestLockerController {
     @FXML private ComboBox<String> endHour;
     @FXML private ComboBox<String> startMinute;
     @FXML private ComboBox<String> endMinute;
+    @FXML private Label idLabel;
+    @FXML private Label typeLockerLabel;
+    @FXML private Label typekeyLabel;
+    @FXML private Label sizeLockerLabel;
 
     public void initialize() {
         usernameLabel.setText(Authentication.currentUsername);
+        idLabel.setText("");
+        typeLockerLabel.setText("");
+        typekeyLabel.setText("");
+        sizeLockerLabel.setText("");
         for(int i=0;i<24;i++){
             String hour = String.format("%02d", i);
             startHour.getItems().add(hour);
