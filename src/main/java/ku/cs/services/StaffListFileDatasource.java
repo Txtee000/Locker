@@ -3,7 +3,6 @@ package ku.cs.services;
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
 import jakarta.json.bind.JsonbConfig;
-import ku.cs.models.Authentication;
 import ku.cs.models.Staff;
 import ku.cs.models.StaffList;
 
@@ -12,11 +11,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 
-public class StaffListDatasource implements Datasource<StaffList>{
+public class StaffListFileDatasource implements Datasource<StaffList>{
     private static final String DIRECTORYNAME = "data/accounts";
     private final String FILENAME;
 
-    public StaffListDatasource(String FILENAME) {
+    public StaffListFileDatasource(String FILENAME) {
         this.FILENAME = FILENAME;
         checkFileExist();
     }

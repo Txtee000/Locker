@@ -9,7 +9,7 @@ import ku.cs.models.UserList;
 import ku.cs.services.AuthenticationListFileDatasource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.UserListDatasource;
+import ku.cs.services.UserListFileDatasource;
 
 
 import java.io.IOException;
@@ -39,7 +39,7 @@ public class RegisterController {
 
     @FXML
     public void initialize() {
-        datasourceUser = new UserListDatasource("data/accounts","user-list.json");
+        datasourceUser = new UserListFileDatasource("data/accounts","user-list.json");
         userList = datasourceUser.readData();
         datasourceAuth = new AuthenticationListFileDatasource("authentications.json");
         authentications = datasourceAuth.readData();

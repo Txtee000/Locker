@@ -7,7 +7,7 @@ import ku.cs.models.LockerZone;
 import ku.cs.models.LockerZoneList;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListDatasource;
+import ku.cs.services.LockerZoneListFileDatasource;
 
 public class DebugAddZoneController {
 
@@ -18,7 +18,7 @@ public class DebugAddZoneController {
     private LockerZoneList lockerZoneList;
 
     public void initialize(){
-        datasource = new LockerZoneListDatasource("lockerZone-list.json");
+        datasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = datasource.readData();
         showLockerZoneList(lockerZoneList);
     }

@@ -9,7 +9,6 @@ import ku.cs.services.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 
 public class DebugController {
     @FXML private ListView<Authentication> authenticationListView;
@@ -44,7 +43,7 @@ public class DebugController {
         showAuthentication(authentications);
 
         // Staff
-        staffListDatasource = new StaffListDatasource("staff-list.json");
+        staffListDatasource = new StaffListFileDatasource("staff-list.json");
         staffList = staffListDatasource.readData();
         showStaffList(staffList);
 

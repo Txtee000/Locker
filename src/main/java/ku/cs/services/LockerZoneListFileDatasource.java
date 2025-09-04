@@ -3,46 +3,44 @@ package ku.cs.services;
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
 import jakarta.json.bind.JsonbConfig;
-import ku.cs.models.Authentication;
-import ku.cs.models.User;
-import ku.cs.models.UserList;
+import ku.cs.models.LockerZone;
+import ku.cs.models.LockerZoneList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 
-public class UserListDatasource implements Datasource<UserList> {
-    private String directoryName;
-    private String fileName;
+public class LockerZoneListFileDatasource implements Datasource<LockerZoneList> {
+    private static final String DIRECTORYNAME = "data/lockerZone-list";
+    private final String FILENAME;
 
-    public UserListDatasource(String directoryName, String fileName){
-        this.directoryName = directoryName;
-        this.fileName = fileName;
+    public LockerZoneListFileDatasource(String FILENAME) {
+        this.FILENAME = FILENAME;
         checkFileExist();
     }
-
     @Override
     public void checkFileExist() {
-        File file = new File(directoryName);
+        File file = new File(DIRECTORYNAME);
         if (!file.exists()) {
             file.mkdirs();
         }
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = DIRECTORYNAME + File.separator + FILENAME;
         file = new File(filePath);
         if (!file.exists()) {
-            try {
+            try{
                 file.createNewFile();
-            } catch (IOException e) {
+            }catch (IOException e){
                 throw new RuntimeException(e);
             }
         }
     }
 
     @Override
-    public UserList readData() {
-        UserList userList = new UserList();
-        String filePath = directoryName + File.separator + fileName;
+    public LockerZoneList readData() {
+        LockerZoneList lockerZones = new LockerZoneList();
+
+        String filePath = DIRECTORYNAME + File.separator + FILENAME;
         File file = new File(filePath);
 
         FileInputStream fileInputStream = null;
@@ -62,26 +60,25 @@ public class UserListDatasource implements Datasource<UserList> {
 
         try {  // check Is file empty or not
             if (Files.size(file.toPath()) == 0) {
-                return userList;
+                return lockerZones;
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
         try (Jsonb jsonb = JsonbBuilder.create()) {  // read from json
-            ArrayList<User> users = jsonb.fromJson(buffer, new ArrayList<User>() {}.getClass().getGenericSuperclass());
-            userList.setNewList(users);
+            ArrayList<LockerZone> lockerZoneList = jsonb.fromJson(buffer, new ArrayList<LockerZone>() {}.getClass().getGenericSuperclass());
+            lockerZones.setNewList(lockerZoneList);
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }
 
-        return userList;
+        return lockerZones;
     }
 
-
     @Override
-    public void writeData(UserList data) {
-        String filePath = directoryName + File.separator + fileName;
+    public void writeData(LockerZoneList data) {
+        String filePath = DIRECTORYNAME + File.separator + FILENAME;
         File file = new File(filePath);
         FileOutputStream fileOutputStream = null;
 
@@ -96,7 +93,7 @@ public class UserListDatasource implements Datasource<UserList> {
 
         JsonbConfig config = new JsonbConfig().withFormatting(true);
         try (Jsonb jsonb = JsonbBuilder.create(config)) {
-            jsonb.toJson(data.getUserList(), buffer);
+            jsonb.toJson(data.getZoneList(), buffer);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

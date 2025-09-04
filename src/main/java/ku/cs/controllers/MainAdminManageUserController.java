@@ -31,9 +31,9 @@ public class MainAdminManageUserController {
         authenticationDatasource = new AuthenticationListFileDatasource("authentications.json");
         authenticationList = authenticationDatasource.readData();
 
-        userDatasource = new UserListDatasource("data/accounts","user-list.json");
+        userDatasource = new UserListFileDatasource("data/accounts","user-list.json");
         adminDatasource = new AdminListFileDatasource("admin-list.json");
-        staffDatasource = new StaffListDatasource("staff-list.json");
+        staffDatasource = new StaffListFileDatasource("staff-list.json");
         UserList users = userDatasource.readData();
         AccountList admins = adminDatasource.readData();
         StaffList staffs = staffDatasource.readData();

@@ -3,7 +3,6 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.AnchorPane;
 import ku.cs.models.Authentication;
 import ku.cs.models.AuthenticationList;
 import ku.cs.models.Staff;
@@ -11,7 +10,7 @@ import ku.cs.models.StaffList;
 import ku.cs.services.AuthenticationListFileDatasource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.StaffListDatasource;
+import ku.cs.services.StaffListFileDatasource;
 
 import java.io.IOException;
 
@@ -30,7 +29,7 @@ public class LoginController {
     public void initialize() {
         datasource = new AuthenticationListFileDatasource("authentications.json");
         authentications = datasource.readData();
-        datasourceStaff = new StaffListDatasource("staff-list.json");
+        datasourceStaff = new StaffListFileDatasource("staff-list.json");
         staffList = datasourceStaff.readData();
         errorUsername.setText("");
         errorPassword.setText("");

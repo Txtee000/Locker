@@ -10,7 +10,7 @@ import ku.cs.models.StaffList;
 import ku.cs.services.AuthenticationListFileDatasource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.StaffListDatasource;
+import ku.cs.services.StaffListFileDatasource;
 
 public class LoginStaffController {
     @FXML private TextField giveCurrentPasswordTextField;
@@ -26,7 +26,7 @@ public class LoginStaffController {
     @FXML public void initialize(){
         errorLabel.setText("");
         datasourceAuthentication = new AuthenticationListFileDatasource("authentications.json");
-        datasourceStaff = new StaffListDatasource("staff-list.json");
+        datasourceStaff = new StaffListFileDatasource("staff-list.json");
         staffList = datasourceStaff.readData();
         authenticationList = datasourceAuthentication.readData();
 

@@ -8,7 +8,7 @@ import ku.cs.models.Staff;
 import ku.cs.models.StaffList;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.StaffListDatasource;
+import ku.cs.services.StaffListFileDatasource;
 
 import java.util.ArrayList;
 
@@ -23,7 +23,7 @@ public class MainStaffManageLockerController {
 
 
         usernameLabel.setText(Authentication.currentUsername);
-        datasourceStaff = new StaffListDatasource("staff-list.json");
+        datasourceStaff = new StaffListFileDatasource("staff-list.json");
         staffList = datasourceStaff.readData();
         Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
 
