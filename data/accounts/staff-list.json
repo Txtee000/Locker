@@ -5,9 +5,10 @@
         "lastName": "1",
         "username": "tee",
         "zoneList": [
-            "C"
+            "C",
+            "Z"
         ],
-        "currentZone": "C",
+        "currentZone": "Z",
         "firstTimeLogin": false
     }
 ]

@@ -40,7 +40,8 @@ public class StaffAddLockerController {
         staffList = staffListDatasource.readData();
 
         Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
-        lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
+        String zone = staff.getCurrentZone();
+        lockerZone = lockerZoneList.findZoneByName(zone);
 
         errorLabel.setText("");
         digitalRadio.setSelected(true);
