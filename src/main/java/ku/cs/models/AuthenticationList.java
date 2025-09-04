@@ -18,18 +18,18 @@ public class AuthenticationList {
     public int loginAuthentication(String username, String password) { // for check username and password
         for (Authentication authentication : authenticationList) {
             if (authentication.getUsername().equals(username) && authentication.getPassword().equals(password) ){
-                return 1;
+                return 1;  // username and password match
             } else if (authentication.getUsername().equals(username) ){
-                return -1;
+                return -1; // match only username
             }
         }
-        return 0;
+        return 0;  // no match
     }
 
     public void changePassword(String username, String password) {
         for (Authentication authentication : authenticationList) {
             if (authentication.getUsername().equals(username) ){
-                authentication.setPassword(password);
+                authentication.changePassword(password);
             }
         }
     }
@@ -45,12 +45,10 @@ public class AuthenticationList {
     public String login(String username, String password) {
         for (Authentication authentication : authenticationList) {
             if (authentication.getUsername().equals(username) && authentication.getPassword().equals(password)){
-                authentication.setLastLoginDate(LocalDate.now().toString());
-                authentication.setLastLoginTime(LocalTime.now().toString());
+                authentication.recordLogin();
                 return authentication.getRole();
             }
         }
-
         return null;
     }
 
