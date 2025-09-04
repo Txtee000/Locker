@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
@@ -12,6 +13,7 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         configRoutes();
+        registerComponents();
         FXRouter.bind(this, stage, "Project 2568/1");
         FXRouter.goTo("login");
     }
@@ -41,6 +43,12 @@ public class HelloApplication extends Application {
         FXRouter.when("change-password", viewPath + "change-password.fxml", 1280, 720);
         FXRouter.when("debug", viewPath + "debug.fxml", 1280, 720);
         FXRouter.when("user-request-locker", viewPath + "user-request-locker.fxml", 1280, 720);
+    }
+
+
+    private static void registerComponents() {
+        String componentPath = "ku/cs/components/";
+        FXComponent.register("account-component", componentPath + "account-component.fxml");
     }
 
     public static void main(String[] args) {

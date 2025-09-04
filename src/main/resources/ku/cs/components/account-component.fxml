@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.AccountComponentController">
+   <children>
+      <Label fx:id="usernameLabel" layoutX="417.0" layoutY="26.0" text="username" />
+      <Label fx:id="nameLabel" layoutX="631.0" layoutY="26.0" text="name" />
+      <Label fx:id="roleLabel" layoutX="212.0" layoutY="27.0" text="role" />
+      <Label fx:id="lastLoginDateLabel" layoutX="786.0" layoutY="21.0" text="lastLoginDate" textAlignment="CENTER">
+         <font>
+            <Font size="11.0" />
+         </font>
+      </Label>
+      <Label fx:id="lastLoginTimeLabel" layoutX="786.0" layoutY="37.0" text="lastLoginTime" textAlignment="CENTER">
+         <font>
+            <Font size="11.0" />
+         </font>
+      </Label>
+      <Separator layoutX="5.0" layoutY="69.0" prefHeight="6.0" prefWidth="894.0" />
+   </children>
+</AnchorPane>

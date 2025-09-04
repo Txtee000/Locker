@@ -7,6 +7,9 @@ import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class DebugController {
     @FXML private ListView<Authentication> authenticationListView;
@@ -53,8 +56,10 @@ public class DebugController {
     }
 
     protected void showAuthentication(AuthenticationList authentication) {
+        ArrayList<Authentication> authenticationListSort = authentication.getAuthenticationList();
+        Collections.sort(authenticationListSort);
         authenticationListView.getItems().clear();
-        authenticationListView.getItems().addAll(authentication.getAuthenticationList());
+        authenticationListView.getItems().addAll(authenticationListSort.reversed());
     }
 
     @FXML
