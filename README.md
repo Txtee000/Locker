@@ -1,5 +1,45 @@
 # Project CS211
 
+> ## Release 2.0.0
+> ระบบปฏิบัติการที่ใช้สร้าง .jar file : Windows 11
+>
+> youtube video : https://youtu.be/8TX_EqUu00w
+
+### ชลสิทธิ์ เสถียรฤทัย (ตี้) 6710450678 `ทำระบบ เจ้าหน้าที่`
+- สร้าง model staff
+- สร้าง model  staffList
+- สร้าง model locker
+- สร้าง model manualLocker
+- สร้าง StaffListFileDatasource
+- สร้าง LockerZoneListFileDatasource
+- สร้าง DebugAddZoneController
+- เพิ่มคำสั่งทดสอบใน DebugController
+- เพิ่มคำสั่งใน LoginController ในส่วนของการเช็กสถานะ staff loginFirstTime
+- สร้าง LoginStaffController เพื่อเปลี่ยนรหัสเข้าใช้ครั้งแรก
+- MainStaffManageLockerController สร้าง choice button ในการเลือก zone
+- สร้าง StaffAddLockerController
+
+### ณฐพล นาคประสงค์ (เก่ง) 6710450724 `ทำระบบ ผู้ใช้บริการ`
+- สร้าง model Key
+- สร้าง model Setting
+- สร้าง model SettingList
+- สร้าง model User
+- สร้าง model UserList
+- สร้าง LockerComponent  ในการแสดงหน้าของการเลือกตู้ล็อกเกอร์ที่จะใช้บริการ
+- เช็กความถูกต้องในการ register
+- สร้างหน้า request ล็อกเกอร์ user เมื่อ user ขอใช้บริการตู้ ล็อกเกอร์
+- สร้าง UserListFileDatasource ให้ user สามารถเก็บใน json
+### ณัชพล ทำนุ (ก้อง) 6710450767 `ทำระบบ ผู้ดูแลระบบ`
+- สร้าง model ของ Authenticator และ AuthenticatorList สำหรับรหัสผ่านและการล็อกอิน
+- สร้าง model ของ Account และ AccountList เป็น superclass สำหรับเก็บข้อมูลบัญชีผู้ใช้ต่าง ๆ
+- สร้าง model ของ lockerZone และ lockerZoneList สำหรับเก็บจุดให้บริการต่าง ๆ
+- สร้าง model ของ Request และ RequestList สำหรับให้ผู้ใช้ส่งคำขอใช้งานล็อกเกอร์
+- สร้าง AdminListFileDatasource สำหรับเก็บข้อมูลของ admin ลงในไฟล์ json
+- สร้าง AuthenticationListFileDatasource สำหรับเก็บข้อมูลของ Authenticator (ระบบล็อกอิน) เก็บลงในไฟล์ json
+- สร้าง component สำหรับแสดง ประวัติการล็อกอินของทุกบัญชี ในหน้าหลักของ ผู้ดูแลระบบ
+- ทำให้ระบบสามารถล็อกอินด้วย ชื่อผู้ใช้และรหัสผ่าน เพื่อเข้าไปใช้งานตามบทบาทของตัวเองได้
+- ระบบล็อกอินมีการตรวจสอบความถูกต้องของชื่อบัญชีผู้ใช้และรหัสผ่าน
+
 ---
 > ## Release 1.0.3
 > ระบบปฏิบัติการที่ใช้สร้าง .jar file : Windows 11
