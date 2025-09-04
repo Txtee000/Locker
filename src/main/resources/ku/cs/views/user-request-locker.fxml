@@ -116,7 +116,7 @@
             </Label>
             <DatePicker fx:id="startLockerDate" layoutX="220.0" layoutY="213.0" />
             <DatePicker fx:id="endLockerDate" layoutX="240.0" layoutY="411.0" />
-            <Label layoutX="43.0" layoutY="278.0" text="เวลาที่ใช้บริการ">
+            <Label layoutX="43.0" layoutY="278.0" text="เวลาเริ่มต้นใช้บริการ">
                <font>
                   <Font size="20.0" />
                </font>
@@ -126,12 +126,12 @@
                   <Font size="20.0" />
                </font>
             </Label>
-            <Label layoutX="48.0" layoutY="468.0" text="เวลาที่ใช้บริการ">
+            <Label layoutX="47.0" layoutY="468.0" text="เวลาสิ้นสุดใช้บริการ">
                <font>
                   <Font size="20.0" />
                </font>
             </Label>
-            <Label layoutX="281.0" layoutY="468.0" text=":">
+            <Label layoutX="321.0" layoutY="468.0" text=":">
                <font>
                   <Font size="20.0" />
                </font>
@@ -146,8 +146,8 @@
             <Button layoutX="741.0" layoutY="559.0" mnemonicParsing="false" text="ยกเลิก" />
             <ComboBox fx:id="startMinute" layoutX="310.0" layoutY="278.0" prefHeight="26.0" prefWidth="70.0" />
             <ComboBox fx:id="startHour" layoutX="222.0" layoutY="278.0" prefHeight="26.0" prefWidth="70.0" />
-            <ComboBox fx:id="endMinute" layoutX="293.0" layoutY="470.0" prefHeight="26.0" prefWidth="70.0" />
-            <ComboBox fx:id="endHour" layoutX="205.0" layoutY="470.0" prefHeight="26.0" prefWidth="70.0" />
+            <ComboBox fx:id="endMinute" layoutX="333.0" layoutY="470.0" prefHeight="26.0" prefWidth="70.0" />
+            <ComboBox fx:id="endHour" layoutX="245.0" layoutY="470.0" prefHeight="26.0" prefWidth="70.0" />
          </children>
         </AnchorPane>
     </children>

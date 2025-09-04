@@ -2,6 +2,7 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import ku.cs.models.Authentication;
 import ku.cs.services.FXRouter;
 
@@ -9,6 +10,8 @@ import java.io.IOException;
 
 public class MainUserSelectZoneController {
     @FXML private Label usernameLabel;
+    @FXML private ScrollPane lockerListScollPane;
+
     @FXML
     public void initialize() {
         usernameLabel.setText(Authentication.currentUsername);
