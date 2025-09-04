@@ -26,7 +26,7 @@ public class DebugController {
     @FXML private TextField firstnameStaffTextField;
     @FXML private TextField lastnameStaffTextField;
 
-    private Datasource<StaffList> datasourceStaff;
+    private Datasource<StaffList> staffListDatasource;
     private StaffList staffList;
 
     @FXML private ListView<Account> adminListView;
@@ -39,13 +39,13 @@ public class DebugController {
 
     @FXML
     public void initialize() {
-        datasource = new AuthenticationListFileDatasource("authentication.json");
+        datasource = new AuthenticationListFileDatasource("authentications.json");
         authentications = datasource.readData();
         showAuthentication(authentications);
 
         // Staff
-        datasourceStaff = new StaffListDatasource("staffList.json");
-        staffList = datasourceStaff.readData();
+        staffListDatasource = new StaffListDatasource("staff-list.json");
+        staffList = staffListDatasource.readData();
         showStaffList(staffList);
 
         // Admin
@@ -83,7 +83,7 @@ public class DebugController {
         usernameStaffTextField.clear();
         firstnameStaffTextField.clear();
         lastnameStaffTextField.clear();
-        datasourceStaff.writeData(staffList);
+        staffListDatasource.writeData(staffList);
         showStaffList(staffList);
     }
 

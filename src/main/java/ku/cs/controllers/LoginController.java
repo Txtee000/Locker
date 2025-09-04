@@ -28,9 +28,9 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        datasource = new AuthenticationListFileDatasource("authentication.json");
+        datasource = new AuthenticationListFileDatasource("authentications.json");
         authentications = datasource.readData();
-        datasourceStaff = new StaffListDatasource("staffList.json");
+        datasourceStaff = new StaffListDatasource("staff-list.json");
         staffList = datasourceStaff.readData();
         errorUsername.setText("");
         errorPassword.setText("");

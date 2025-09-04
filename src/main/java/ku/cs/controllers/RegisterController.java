@@ -41,7 +41,7 @@ public class RegisterController {
     public void initialize() {
         datasourceUser = new UserListDatasource("data/accounts","user-list.json");
         userList = datasourceUser.readData();
-        datasourceAuth = new AuthenticationListFileDatasource("authentication.json");
+        datasourceAuth = new AuthenticationListFileDatasource("authentications.json");
         authentications = datasourceAuth.readData();
     }
     @FXML

@@ -1,8 +1,11 @@
 package ku.cs.models;
 
+import jakarta.json.bind.annotation.JsonbPropertyOrder;
+
 import java.util.ArrayList;
 import java.util.Objects;
 
+@JsonbPropertyOrder({"zoneName", "lockerIdCount", "totalLocker", "availableLocker", "unavailableLocker","lockerList","keyList"})
 public class LockerZone {
     private String zoneName;
     private int lockerIdCount;
@@ -11,6 +14,7 @@ public class LockerZone {
     private int unavailableLocker;
     private ArrayList<Locker> lockerList;
     private ArrayList<Key> keyList;
+
 
     public LockerZone(String zoneName) {
         this.zoneName = zoneName;
@@ -21,11 +25,14 @@ public class LockerZone {
         this.lockerList = new ArrayList<Locker>();
         this.keyList = new ArrayList<Key>();
     }
+    public LockerZone(){
+        this("");
+    }
 
     public void addLocker(int lockerId, int lockerSize, String lockerType) {
-        if (lockerType.equals("digital")) {
+        if (lockerType.equals("Digital")) {
             lockerList.add(new Locker(lockerId, lockerSize, lockerType));
-        } else if (lockerType.equals("manual")) {
+        } else if (lockerType.equals("Manual")) {
             lockerList.add(new ManualLocker(lockerId, lockerSize, lockerType));
         }
 
@@ -35,24 +42,50 @@ public class LockerZone {
 
     }
 
-    public Locker findLockerById(int LcokerId){
+    public Locker findLockerById(int LockerId){
         for (Locker locker : lockerList){
-            if (locker.getId() == LcokerId){
+            if (locker.getId() == LockerId){
                 return locker;
             }
         }
         return null;
     }
 
-    public void setName(String zoneName) {this.zoneName = zoneName;}
+    public void setZoneName(String zoneName) {
+        this.zoneName = zoneName;
+    }
 
+    public void setLockerIdCount(int lockerIdCount) {
+        this.lockerIdCount = lockerIdCount;
+    }
+
+    public void setTotalLocker(int totalLocker) {
+        this.totalLocker = totalLocker;
+    }
+
+    public void setAvailableLocker(int availableLocker) {
+        this.availableLocker = availableLocker;
+    }
+
+    public void setUnavailableLocker(int unavailableLocker) {
+        this.unavailableLocker = unavailableLocker;
+    }
+
+    public void setLockerList(ArrayList<Locker> lockerList) {
+        this.lockerList = lockerList;
+    }
+
+    public void setKeyList(ArrayList<Key> keyList) {
+        this.keyList = keyList;
+    }
+
+    public ArrayList<Locker> getLockerList() {return lockerList;}
+    public ArrayList<Key> getKeyList() {return keyList;}
     public String getZoneName() {return zoneName;}
     public int getAvailableLocker() {return availableLocker;}
     public int getUnavailableLocker() {return unavailableLocker;}
     public int getTotalLocker() {return totalLocker;}
     public int getLockerIdCount() {return lockerIdCount;}
-    public ArrayList<Locker> getLockerList() {return lockerList;}
-    public ArrayList<Key> getKeyList() {return keyList;}
 
     public ArrayList<Locker> getOwnLockerList(String username) {
         ArrayList<Locker> ownLocker = new ArrayList<>();

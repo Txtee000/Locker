@@ -75,7 +75,7 @@ public class StaffListDatasource implements Datasource<StaffList>{
     }
 
     @Override
-    public void writeData(StaffList staffList) {
+    public void writeData(StaffList data) {
         String filePath = DIRECTORYNAME + File.separator + FILENAME;
         File file = new File(filePath);
 
@@ -91,7 +91,7 @@ public class StaffListDatasource implements Datasource<StaffList>{
 
         JsonbConfig config = new JsonbConfig().withFormatting(true);
         try (Jsonb jsonb = JsonbBuilder.create(config)) {
-            jsonb.toJson(staffList.getStaffList(), buffer);
+            jsonb.toJson(data.getStaffList(), buffer);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
