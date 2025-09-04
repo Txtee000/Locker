@@ -13,22 +13,22 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 
 public class AuthenticationListFileDatasource implements Datasource<AuthenticationList> {
-    private static final String directoryName = "data/accounts";
-    private final String fileName;
+    private static final String DIRECTORYNAME = "data/accounts";
+    private final String FILENAME;
 
-    public AuthenticationListFileDatasource(String fileName) {
-        this.fileName = fileName;
+    public AuthenticationListFileDatasource(String FILENAME) {
+        this.FILENAME = FILENAME;
         checkFileExist();
     }
 
 
     @Override
     public void checkFileExist() {
-        File file = new File(directoryName);
+        File file = new File(DIRECTORYNAME);
         if (!file.exists()) {
             file.mkdirs();
         }
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = DIRECTORYNAME + File.separator + FILENAME;
         file = new File(filePath);
         if (!file.exists()) {
             try {
@@ -43,7 +43,7 @@ public class AuthenticationListFileDatasource implements Datasource<Authenticati
     public AuthenticationList readData() {
         AuthenticationList authentications = new AuthenticationList();
 
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = DIRECTORYNAME + File.separator + FILENAME;
         File file = new File(filePath);
 
         FileInputStream fileInputStream = null;
@@ -81,7 +81,7 @@ public class AuthenticationListFileDatasource implements Datasource<Authenticati
 
     @Override
     public void writeData(AuthenticationList data) {
-        String filePath = directoryName + File.separator + fileName;
+        String filePath = DIRECTORYNAME + File.separator + FILENAME;
         File file = new File(filePath);
         FileOutputStream fileOutputStream = null;
 

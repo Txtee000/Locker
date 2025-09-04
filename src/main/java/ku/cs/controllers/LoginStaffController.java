@@ -25,8 +25,8 @@ public class LoginStaffController {
     private String username;
     @FXML public void initialize(){
         errorLabel.setText("");
-        datasourceAuthentication = new AuthenticationListFileDatasource("authentication.csv");
-        datasourceStaff = new StaffListDatasource("staffList.csv");
+        datasourceAuthentication = new AuthenticationListFileDatasource("authentication.json");
+        datasourceStaff = new StaffListDatasource("staffList.json");
         staffList = datasourceStaff.readData();
         authenticationList = datasourceAuthentication.readData();
 

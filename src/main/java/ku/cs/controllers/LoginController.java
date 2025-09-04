@@ -30,7 +30,7 @@ public class LoginController {
     public void initialize() {
         datasource = new AuthenticationListFileDatasource("authentication.json");
         authentications = datasource.readData();
-        datasourceStaff = new StaffListDatasource("staffList.csv");
+        datasourceStaff = new StaffListDatasource("staffList.json");
         staffList = datasourceStaff.readData();
         errorUsername.setText("");
         errorPassword.setText("");
@@ -67,11 +67,11 @@ public class LoginController {
             } else if (role.equals("staff")) {
                 Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
                 try {
-                    if (!staff.isFirstTimeLogin()){
+                    if (!staff.getFirstTimeLogin()){
                         FXRouter.goTo("main-staff-manage-locker");
                     }
                     else{
-                        System.out.println(staff.isFirstTimeLogin());
+                        System.out.println(staff.getFirstTimeLogin());
                         FXRouter.goTo("login-staff");
                     }
                 } catch (IOException e) {

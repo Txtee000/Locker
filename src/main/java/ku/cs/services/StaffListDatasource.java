@@ -1,16 +1,23 @@
 package ku.cs.services;
 
+import jakarta.json.bind.Jsonb;
+import jakarta.json.bind.JsonbBuilder;
+import jakarta.json.bind.JsonbConfig;
+import ku.cs.models.Authentication;
 import ku.cs.models.Staff;
 import ku.cs.models.StaffList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
 
 public class StaffListDatasource implements Datasource<StaffList>{
-    public static final String DIRECTORYNAME = "data";
+    private static final String DIRECTORYNAME = "data/accounts";
     private final String FILENAME;
-    public StaffListDatasource(String fileName) {
-        this.FILENAME = fileName;
+
+    public StaffListDatasource(String FILENAME) {
+        this.FILENAME = FILENAME;
         checkFileExist();
     }
     public void checkFileExist() {
@@ -31,7 +38,7 @@ public class StaffListDatasource implements Datasource<StaffList>{
 
     @Override
     public StaffList readData() {
-        StaffList staffList = new StaffList();
+        StaffList staffs = new StaffList();
         String filePath = DIRECTORYNAME + File.separator + FILENAME;
         File file = new File(filePath);
 
@@ -48,26 +55,23 @@ public class StaffListDatasource implements Datasource<StaffList>{
                 StandardCharsets.UTF_8
         );
         BufferedReader buffer = new BufferedReader(inputStreamReader);
-        String line = "";
+
         try{
-            while((line = buffer.readLine()) != null){
-                if(line.equals("")) continue;
-
-                String[] data = line.split(",");
-
-                String username = data[0].trim();
-                String firstname = data[1].trim();
-                String lastname = data[2].trim();
-                String firstTimeLogin = data[4].trim();
-                boolean firstTimeLoginBool = Boolean.parseBoolean(firstTimeLogin);
-
-
-                staffList.addStaff(username, firstname, lastname, firstTimeLoginBool);
+            if (Files.size(file.toPath()) == 0){
+                return staffs;
             }
-        } catch (IOException e){
+        }catch (IOException e){
             throw new RuntimeException(e);
         }
-        return staffList;
+
+        try (Jsonb jsonb = JsonbBuilder.create()) {  // read from json
+            ArrayList<Staff> staffList = jsonb.fromJson(buffer, new ArrayList<Staff>() {}.getClass().getGenericSuperclass());
+            staffs.setNewList(staffList);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+
+        return staffs;
     }
 
     @Override
@@ -82,26 +86,14 @@ public class StaffListDatasource implements Datasource<StaffList>{
             throw new RuntimeException(e);
         }
 
-        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
-                fileOutputStream,
-                StandardCharsets.UTF_8
-        );
+        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(fileOutputStream, StandardCharsets.UTF_8);
         BufferedWriter buffer = new BufferedWriter(outputStreamWriter);
-        try{
-            for (Staff staff : staffList.getStaffList()) {
-                String line = staff.getUsername() + "," + staff.getFirstName() + "," + staff.getLastName() + "," + "zone" + "," + staff.isFirstTimeLogin() + "," + staff.getAccountStatus();
-                buffer.append(line);
-                buffer.append('\n');
-            }
-        }catch (IOException e){
+
+        JsonbConfig config = new JsonbConfig().withFormatting(true);
+        try (Jsonb jsonb = JsonbBuilder.create(config)) {
+            jsonb.toJson(staffList.getStaffList(), buffer);
+        } catch (Exception e) {
             throw new RuntimeException(e);
-        }finally {
-            try{
-                buffer.flush();
-                buffer.close();
-            }catch (IOException e){
-                throw new RuntimeException(e);
-            }
         }
     }
 }

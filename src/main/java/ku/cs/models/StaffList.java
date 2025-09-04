@@ -19,6 +19,9 @@ public class StaffList {
             }
         }
     }
+    public void setNewList(ArrayList<Staff> staffList) {
+        this.staffList = staffList;
+    }
     public Staff findStaffListByUsername(String username){
         for(Staff staff : staffList){
             if (staff.getUsername().equals(username)){

@@ -39,7 +39,7 @@ public class DebugController {
         showAuthentication(authentications);
 
         // Staff
-        datasourceStaff = new StaffListDatasource("staffList.csv");
+        datasourceStaff = new StaffListDatasource("staffList.json");
         staffList = datasourceStaff.readData();
         showStaffList(staffList);
     }
