@@ -11,7 +11,8 @@ public class Locker{
     protected String passKey;
     protected boolean inRequest;
 
-    public Locker(int id, int size, String typeLocker) {
+
+    public Locker(int id, int size, String typeLocker, String passKey) {
         this.id = id;
         this.status = 0; // 0 ว่าง -1 พัง 1 กำลังใช้
         this.size = size;
@@ -19,7 +20,10 @@ public class Locker{
         this.startDate = "00/00/00 00:00";
         this.endDate = "00/00/00 00:00";
         this.requester = "";
-        this.passKey = "";
+        this.passKey = passKey;
+    }
+    public Locker(int id, int size, String typeLocker) {
+        this(id, size, typeLocker, "");
     }
 
     public void setStartDate(String startDate) {

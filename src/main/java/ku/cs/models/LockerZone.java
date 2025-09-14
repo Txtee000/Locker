@@ -29,9 +29,9 @@ public class LockerZone {
         this("");
     }
 
-    public void addLocker(int lockerId, int lockerSize, String lockerType) {
+    public void addLocker(int lockerId, int lockerSize, String lockerType, String passKey) {
         if (lockerType.equals("Digital")) {
-            lockerList.add(new Locker(lockerId, lockerSize, lockerType));
+            lockerList.add(new Locker(lockerId, lockerSize, lockerType, passKey));
         } else if (lockerType.equals("Manual")) {
             lockerList.add(new ManualLocker(lockerId, lockerSize, lockerType));
         }

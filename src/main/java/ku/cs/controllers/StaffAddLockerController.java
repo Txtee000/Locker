@@ -128,10 +128,16 @@ public class StaffAddLockerController {
             }
         }
         try{
-            lockerZone.addLocker(1,lockerSize,lockerType);
+            System.out.println(lockerType + "," + passKey +"," + typeKey + "," + lockerSize);
+            if(lockerType.equals("Digital")){
+                lockerZone.addLocker(lockerZone.,lockerSize,lockerType,passKey);
+            }
+            else if(lockerType.equals("Manual")){
+                lockerZone.addLocker(1,lockerSize,lockerType);
+            }
             lockerZoneList.updateZone(lockerZone);
             lockerZoneListDatasource.writeData(lockerZoneList);
-            System.out.println(lockerType + "," + passKey +"," + typeKey + "," + lockerSize);
+
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);

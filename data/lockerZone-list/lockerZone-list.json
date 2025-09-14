@@ -6,17 +6,15 @@
         "availableLocker": 0,
         "unavailableLocker": 0,
         "lockerList": [
-        ],
-        "keyList": [
-        ]
-    },
-    {
-        "zoneName": "S",
-        "lockerIdCount": 0,
-        "totalLocker": 0,
-        "availableLocker": 0,
-        "unavailableLocker": 0,
-        "lockerList": [
+            {
+                "id": 1,
+                "inRequest": false,
+                "passKey": "",
+                "requester": "",
+                "size": 1,
+                "status": 0,
+                "typeLocker": "Digital"
+            }
         ],
         "keyList": [
         ]
