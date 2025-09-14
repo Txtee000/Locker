@@ -43,12 +43,13 @@ public class StaffAddLockerController {
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 
+        idLabel.setText(Integer.toString(lockerZone.getLockerIdCount()));
+
         errorLabel.setText("");
         digitalRadio.setSelected(true);
         showDigitalField();
         manualRadio.setOnAction(actionEvent -> showManualField());
         digitalRadio.setOnAction(actionEvent -> showDigitalField());
-
     }
 
     private void showManualField(){
@@ -80,19 +81,20 @@ public class StaffAddLockerController {
             errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
             return;
         }
-        else if(digitalRadio.isSelected()){
+        if(digitalRadio.isSelected()){
             if(givePassKeyTextField.getText().equals("")){
                 errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
                 return;
             }
         }
-        else if(manualRadio.isSelected()){
+        if(manualRadio.isSelected()){
             if(!masterKeyRadio.isSelected() && !cableKeyRadio.isSelected()){
                 errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
                 return;
             }
         }
-        else if(!smallSizeRadio.isSelected() && !mediumSizeRadio.isSelected() && !largeSizeRadio.isSelected()){
+        if(!smallSizeRadio.isSelected() && !mediumSizeRadio.isSelected() && !largeSizeRadio.isSelected()){
+
             errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
             return;
         }
@@ -128,12 +130,11 @@ public class StaffAddLockerController {
             }
         }
         try{
-            System.out.println(lockerType + "," + passKey +"," + typeKey + "," + lockerSize);
             if(lockerType.equals("Digital")){
-                lockerZone.addLocker(lockerZone.,lockerSize,lockerType,passKey);
+                lockerZone.addLocker(lockerSize,lockerType,passKey);
             }
             else if(lockerType.equals("Manual")){
-                lockerZone.addLocker(1,lockerSize,lockerType);
+                lockerZone.addLocker(lockerSize,lockerType);
             }
             lockerZoneList.updateZone(lockerZone);
             lockerZoneListDatasource.writeData(lockerZoneList);

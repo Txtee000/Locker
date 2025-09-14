@@ -67,7 +67,13 @@ public class LockerZoneListFileDatasource implements Datasource<LockerZoneList> 
         }
 
         try (Jsonb jsonb = JsonbBuilder.create()) {  // read from json
-            ArrayList<LockerZone> lockerZoneList = jsonb.fromJson(buffer, new ArrayList<LockerZone>() {}.getClass().getGenericSuperclass());
+            LockerZone[] lockerZoneArray = jsonb.fromJson(buffer, LockerZone[].class);
+            ArrayList<LockerZone> lockerZoneList = new ArrayList<>();
+            if (lockerZoneArray != null) {
+                for (LockerZone l : lockerZoneArray) {
+                    lockerZoneList.add(l);
+                }
+            }
             lockerZones.setNewList(lockerZoneList);
         } catch (Exception e) {
             System.err.println(e.getMessage());

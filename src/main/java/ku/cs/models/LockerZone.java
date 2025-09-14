@@ -18,7 +18,7 @@ public class LockerZone {
 
     public LockerZone(String zoneName) {
         this.zoneName = zoneName;
-        this.lockerIdCount = 0;
+        this.lockerIdCount = 1;
         this.totalLocker = 0;
         this.availableLocker = 0;
         this.unavailableLocker = 0;
@@ -29,13 +29,17 @@ public class LockerZone {
         this("");
     }
 
-    public void addLocker(int lockerId, int lockerSize, String lockerType, String passKey) {
-        if (lockerType.equals("Digital")) {
-            lockerList.add(new Locker(lockerId, lockerSize, lockerType, passKey));
-        } else if (lockerType.equals("Manual")) {
-            lockerList.add(new ManualLocker(lockerId, lockerSize, lockerType));
-        }
-
+    public void addLocker(int lockerSize, String lockerType, String passKey) {
+        lockerList.add(new Locker(lockerIdCount, lockerSize, lockerType, passKey));
+        lockerIdCount++;
+        totalLocker++;
+        availableLocker++;
+    }
+    public void addLocker(int lockerSize, String lockerType) {
+        lockerList.add(new ManualLocker(lockerIdCount, lockerSize, lockerType));
+        lockerIdCount++;
+        totalLocker++;
+        availableLocker++;
     }
 
     public void addKey(String passKey, String typeKey){
@@ -96,7 +100,10 @@ public class LockerZone {
         }
         return ownLocker;
     }
-
+    @Override
+    public String toString() {
+        return zoneName;
+    }
 
 
 
