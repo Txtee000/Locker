@@ -25,21 +25,6 @@ public class LockerZoneList {
             }
         }
     }
-    public void updateZone(LockerZone zone) {
-//        boolean found = false;
-        for (int i = 0; i < lockerZoneList.size(); i++) {
-            if (lockerZoneList.get(i).getZoneName().equals(zone.getZoneName())) {
-                lockerZoneList.set(i, zone); // update zone
-//                found = true;
-                break;
-            }
-        }
-//        if (!found) {
-//            lockerZoneList.add(zone); // ถ้าไม่เจอ zone เดิม เพิ่มเข้า list
-//        }
-    }
-
-
     public void setNewList(ArrayList<LockerZone> lockerZoneList) {
         this.lockerZoneList = lockerZoneList;
     }
