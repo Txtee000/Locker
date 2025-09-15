@@ -1,25 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.AccountComponentController">
+<HBox id="topPane" alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="81.0" prefWidth="876.0" spacing="10.0" stylesheets="@../../../css/components/account-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.AccountComponentController">
    <children>
-      <Label fx:id="usernameLabel" layoutX="417.0" layoutY="26.0" text="username" />
-      <Label fx:id="nameLabel" layoutX="631.0" layoutY="26.0" text="name" />
-      <Label fx:id="roleLabel" layoutX="212.0" layoutY="27.0" text="role" />
-      <Label fx:id="lastLoginDateLabel" layoutX="786.0" layoutY="21.0" text="lastLoginDate" textAlignment="CENTER">
+      <ImageView fx:id="pfp" fitHeight="68.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+         <HBox.margin>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </HBox.margin>
+         <image>
+            <Image url="@../../../images/defaultPfp.jpg" />
+         </image>
+      </ImageView>
+      <Label id="usernameLabel" fx:id="usernameLabel" prefHeight="21.0" prefWidth="150.0" text="username" HBox.hgrow="NEVER">
          <font>
-            <Font size="11.0" />
+            <Font size="15.0" />
          </font>
+         <HBox.margin>
+            <Insets bottom="15.0" left="10.0" right="15.0" top="15.0" />
+         </HBox.margin>
       </Label>
-      <Label fx:id="lastLoginTimeLabel" layoutX="786.0" layoutY="37.0" text="lastLoginTime" textAlignment="CENTER">
+      <VBox alignment="CENTER_LEFT" prefHeight="103.0" prefWidth="105.0">
+         <children>
+            <Label id="roleLabel" fx:id="roleLabel" alignment="CENTER" text="role">
+               <font>
+                  <Font size="15.0" />
+               </font>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <padding>
+                  <Insets left="15.0" right="15.0" />
+               </padding>
+            </Label>
+         </children>
+      </VBox>
+      <Label fx:id="nameLabel" prefHeight="21.0" prefWidth="114.0" text="name" HBox.hgrow="NEVER">
          <font>
-            <Font size="11.0" />
+            <Font size="15.0" />
          </font>
+         <HBox.margin>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </HBox.margin>
       </Label>
-      <Separator layoutX="5.0" layoutY="69.0" prefHeight="6.0" prefWidth="894.0" />
+      <Label fx:id="lastLogin" prefHeight="21.0" prefWidth="147.0" text="lastLogin" HBox.hgrow="NEVER">
+         <font>
+            <Font size="15.0" />
+         </font>
+         <HBox.margin>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </HBox.margin>
+      </Label>
    </children>
-</AnchorPane>
+</HBox>
