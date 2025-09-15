@@ -21,6 +21,10 @@ public class MainUserRequestLockerController {
     @FXML private Label typeLockerLabel;
     @FXML private Label typekeyLabel;
     @FXML private Label sizeLockerLabel;
+    @FXML private Label errorStartDate;
+    @FXML private Label errorEndDate;
+    @FXML private Label errorStartTime;
+    @FXML private Label errorEndTime;
 
     public void initialize() {
         usernameLabel.setText(Authentication.currentUsername);
@@ -38,10 +42,15 @@ public class MainUserRequestLockerController {
             startMinute.getItems().add(minute);
             endMinute.getItems().add(minute);
         }
+        errorStartDate.setText("");
+        errorEndDate.setText("");
+        errorStartTime.setText("");
+        errorEndTime.setText("");
     }
 
     @FXML
     protected void OnRequestLocker(){
+
         LocalDate startDate = startLockerDate.getValue();
         System.out.println("startDate: " + startDate);
         LocalDate endDate = endLockerDate.getValue();
@@ -50,6 +59,15 @@ public class MainUserRequestLockerController {
         String endHourValue = endHour.getValue();
         String startMinuteValue = startMinute.getValue();
         String endMinuteValue = endMinute.getValue();
+        if(startDate==null){errorStartDate.setText("กรอกวันที่ในการเริ่มใช้บริการ");}
+        if(startDate!=null){errorStartDate.setText("");}
+        if(startHourValue==null || startMinuteValue==null){errorStartTime.setText("กรอกเวลาในการเริ่มใช้บริการ");}
+        if(startHourValue!=null || startMinuteValue!=null){errorStartTime.setText("");}
+        if(endDate==null){errorEndDate.setText("กรอกวันที่สิ้นสุดการใช้บริการ");}
+        if(endDate!=null){errorEndDate.setText("");}
+        if(endHourValue==null || endMinuteValue==null){errorEndTime.setText("กรอกเวลาในการสิ้นสุดการใช้บริการ");}
+        if(endHourValue!=null || endMinuteValue!=null){errorEndTime.setText("");}
+
         System.out.println("startHourValue: " + startHourValue);
         System.out.println("endHourValue: " + endHourValue);
         System.out.println("startMinuteValue: " + startMinuteValue);
