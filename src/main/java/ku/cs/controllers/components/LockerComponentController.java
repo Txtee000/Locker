@@ -19,25 +19,28 @@ public class LockerComponentController implements FXComponent.ComponentControlle
 
     @Override
     public void receiveData(Object data){
-        locker = (Locker) data;
-        if(locker.getTypeLocker().equals("Manual")){
+        locker = null;
+        if(data instanceof ManualLocker){
             manualLocker =  (ManualLocker) data;
+            locker = manualLocker;
+        }else{
+            locker = (Locker) data;
         }
         showLocker();
     }
     private void showLocker(){
         if(locker != null){
-            if(locker.getTypeLocker().equals("Manual")){
+            if(manualLocker != null){
                 idLabel.setText(String.valueOf(manualLocker.getId()));
                 typeLockerLabel.setText(String.valueOf(manualLocker.getTypeLocker()));
                 sizeLockerLabel.setText(String.valueOf(manualLocker.getSize()));
-                typeKeyLabel.setText(manualLocker.getKey());
+                typeKeyLabel.setText(manualLocker.getTypeLocker());
             }
             else{
                 idLabel.setText(String.valueOf(locker.getId()));
                 typeLockerLabel.setText(String.valueOf(locker.getTypeLocker()));
                 sizeLockerLabel.setText(String.valueOf(locker.getSize()));
-                typeLockerLabel.setText(locker.getPassKey());
+                typeLockerLabel.setText(locker.getTypeLocker());
             }
         }
     }

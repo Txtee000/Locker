@@ -6,29 +6,25 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="177.0" prefWidth="947.0" style="-fx-background-color: #D9D9D9;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.LockerComponentController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="799.0" style="-fx-background-color: #D9D9D9;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.LockerComponentController">
    <children>
-      <Label fx:id="idLabel" layoutX="70.0" layoutY="80.0" text="idLabel">
+      <Label fx:id="idLabel" layoutX="36.0" layoutY="34.0" text="idLabel">
          <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label fx:id="typeLockerLabel" layoutX="224.0" layoutY="80.0" text="typeLockerLabel">
+            <Font size="15.0" />
+         </font></Label>
+      <Label fx:id="typeLockerLabel" layoutX="198.0" layoutY="34.0" text="typeLockerLabel">
          <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label fx:id="typekeyLabel" layoutX="457.0" layoutY="78.0" text="typekeyLabel">
+            <Font size="15.0" />
+         </font></Label>
+      <Label fx:id="typekeyLabel" layoutX="383.0" layoutY="33.0" text="typekeyLabel">
          <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label fx:id="sizeLockerLabel" layoutX="639.0" layoutY="77.0" text="sizeLockerLabel">
+            <Font size="15.0" />
+         </font></Label>
+      <Label fx:id="sizeLockerLabel" layoutX="538.0" layoutY="33.0" text="sizeLockerLabel">
          <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Button layoutX="826.0" layoutY="72.0" mnemonicParsing="false" onAction="#onSelectLockerButton" prefHeight="33.0" prefWidth="61.0" text="เลือก" />
-      <Separator layoutY="160.0" prefHeight="0.0" prefWidth="947.0" />
+            <Font size="15.0" />
+         </font></Label>
+      <Button layoutX="714.0" layoutY="30.0" mnemonicParsing="false" onAction="#onSelectLockerButton" prefHeight="17.0" prefWidth="52.0" text="เลือก" />
+      <Separator layoutX="-115.0" layoutY="83.0" prefHeight="0.0" prefWidth="916.0" />
    </children>
 </AnchorPane>
