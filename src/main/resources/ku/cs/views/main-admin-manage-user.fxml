@@ -59,6 +59,6 @@
             <Font size="19.0" />
          </font>
       </Label>
-      <ScrollPane fx:id="accountListScrollPane" layoutX="357.0" layoutY="160.0" prefHeight="542.0" prefWidth="907.0" />
+      <ScrollPane fx:id="accountListScrollPane" layoutX="357.0" layoutY="160.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="542.0" prefWidth="907.0" />
     </children>
 </AnchorPane>

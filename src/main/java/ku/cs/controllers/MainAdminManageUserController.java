@@ -1,6 +1,7 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
@@ -54,6 +55,7 @@ public class MainAdminManageUserController {
         try {
             VBox vBox = new VBox();
             vBox.setSpacing(10);
+            vBox.setPadding(new Insets(10,10,10,10));
 
             ArrayList<Authentication> authentications = authenticationList.getAuthenticationList();
             Collections.sort(authentications);
