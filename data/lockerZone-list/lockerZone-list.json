@@ -1,35 +1,26 @@
-[
-    {
-        "zoneName": "C",
-        "lockerIdCount": 5,
-        "totalLocker": 4,
-        "availableLocker": 4,
-        "unavailableLocker": 0,
-        "lockerList": [
-            {
-                "id": 3,
-                "status": 0,
-                "size": 1,
-                "typeLocker": "Digital",
-                "passKey": "1234",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "00/00/00 00:00",
-                "endDate": "00/00/00 00:00"
-            },
-            {
-                "id": 4,
-                "status": 0,
-                "size": 2,
-                "typeLocker": "Digital",
-                "passKey": "4132",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "00/00/00 00:00",
-                "endDate": "00/00/00 00:00"
-            }
-        ],
-        "keyList": [
-        ]
-    }
-]
+{
+    "zoneList": [
+        {
+            "zoneName": "C",
+            "lockerIdCount": 1,
+            "totalLocker": 0,
+            "availableLocker": 0,
+            "unavailableLocker": 0,
+            "lockerList": [
+            ],
+            "keyList": [
+            ]
+        },
+        {
+            "zoneName": "Z",
+            "lockerIdCount": 1,
+            "totalLocker": 0,
+            "availableLocker": 0,
+            "unavailableLocker": 0,
+            "lockerList": [
+            ],
+            "keyList": [
+            ]
+        }
+    ]
+}
