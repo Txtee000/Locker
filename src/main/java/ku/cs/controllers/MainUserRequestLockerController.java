@@ -3,7 +3,10 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import ku.cs.models.Authentication;
+import ku.cs.models.RequestList;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.RequestListFileDatasource;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -25,7 +28,9 @@ public class MainUserRequestLockerController {
     @FXML private Label errorEndDate;
     @FXML private Label errorStartTime;
     @FXML private Label errorEndTime;
-
+    private  boolean checkInputError;
+    private RequestList requestList;
+    private Datasource<RequestList> datasourceRequest;
     public void initialize() {
         usernameLabel.setText(Authentication.currentUsername);
         idLabel.setText("");
@@ -50,7 +55,6 @@ public class MainUserRequestLockerController {
 
     @FXML
     protected void OnRequestLocker(){
-
         LocalDate startDate = startLockerDate.getValue();
         System.out.println("startDate: " + startDate);
         LocalDate endDate = endLockerDate.getValue();
@@ -59,19 +63,28 @@ public class MainUserRequestLockerController {
         String endHourValue = endHour.getValue();
         String startMinuteValue = startMinute.getValue();
         String endMinuteValue = endMinute.getValue();
-        if(startDate==null){errorStartDate.setText("กรอกวันที่ในการเริ่มใช้บริการ");}
-        if(startDate!=null){errorStartDate.setText("");}
-        if(startHourValue==null || startMinuteValue==null){errorStartTime.setText("กรอกเวลาในการเริ่มใช้บริการ");}
-        if(startHourValue!=null || startMinuteValue!=null){errorStartTime.setText("");}
-        if(endDate==null){errorEndDate.setText("กรอกวันที่สิ้นสุดการใช้บริการ");}
-        if(endDate!=null){errorEndDate.setText("");}
-        if(endHourValue==null || endMinuteValue==null){errorEndTime.setText("กรอกเวลาในการสิ้นสุดการใช้บริการ");}
-        if(endHourValue!=null || endMinuteValue!=null){errorEndTime.setText("");}
+        checkInputError = checkInputTextField(startDate, endDate, startHourValue, endHourValue, startMinuteValue, endMinuteValue);
+        if(checkInputError){
 
+        }
         System.out.println("startHourValue: " + startHourValue);
         System.out.println("endHourValue: " + endHourValue);
         System.out.println("startMinuteValue: " + startMinuteValue);
         System.out.println("endMinuteValue: " + endMinuteValue);
+    }
+    public boolean checkInputTextField(LocalDate startDate, LocalDate endDate,
+                                        String startHourValue,String endHourValue,
+                                        String startMinuteValue,String endMinuteValue){
+        boolean checkInput = true;
+        if(startDate==null){errorStartDate.setText("กรอกวันที่ในการเริ่มใช้บริการ");checkInput = false;}
+        if(startDate!=null){errorStartDate.setText("");}
+        if(startHourValue==null || startMinuteValue==null){errorStartTime.setText("กรอกเวลาในการเริ่มใช้บริการ");checkInput = false;}
+        if(startHourValue!=null || startMinuteValue!=null){errorStartTime.setText("");}
+        if(endDate==null){errorEndDate.setText("กรอกวันที่สิ้นสุดการใช้บริการ");checkInput = false;}
+        if(endDate!=null){errorEndDate.setText("");}
+        if(endHourValue==null || endMinuteValue==null){errorEndTime.setText("กรอกเวลาในการสิ้นสุดการใช้บริการ");checkInput = false;}
+        if(endHourValue!=null || endMinuteValue!=null){errorEndTime.setText("");}
+        return checkInput;
     }
 
     @FXML
