@@ -36,8 +36,6 @@ public class MainStaffManageLockerController {
             zoneListChoiceBox.setValue(null); // หรือข้อความ placeholder
         }
 
-
-
         // ดัก event เวลาเลือกค่า
         zoneListChoiceBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
