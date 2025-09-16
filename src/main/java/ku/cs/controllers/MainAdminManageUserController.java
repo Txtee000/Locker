@@ -73,9 +73,15 @@ public class MainAdminManageUserController {
                 if (account != null) {
                     accountDetailes.put("firstName", account.getFirstName());
                     accountDetailes.put("lastName", account.getLastName());
+                    if (account.getAccountStatus()) {
+                        accountDetailes.put("status", "ปกติ");
+                    } else {
+                        accountDetailes.put("status", "ถูกระงับ");
+                    }
                 } else {
                     accountDetailes.put("firstName", "");
                     accountDetailes.put("lastName", "");
+                    accountDetailes.put("status", "");
                 }
 
 

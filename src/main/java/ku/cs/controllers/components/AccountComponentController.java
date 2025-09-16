@@ -15,6 +15,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
     @FXML private Label usernameLabel;
     @FXML private Label nameLabel;
     @FXML private Label lastLogin;
+    @FXML private Label statusLabel;
 
     private HashMap<String, String> accountDetails;
 
@@ -26,6 +27,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
     }
 
     private void displayAccount() {
+
         if (accountDetails != null) {
             switch (accountDetails.get("role")) {
                 case "admin":
@@ -38,6 +40,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
                     roleLabel.setText("เจ้าหน้าที่");
                     break;
             }
+            statusLabel.setText(accountDetails.get("status"));
             usernameLabel.setText(accountDetails.get("username"));
             lastLogin.setText(accountDetails.get("lastLoginDate") + " " + accountDetails.get("lastLoginTime"));
             nameLabel.setText(accountDetails.get("firstName") + " " + accountDetails.get("lastName"));
