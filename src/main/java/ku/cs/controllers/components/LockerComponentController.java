@@ -12,35 +12,41 @@ import java.io.IOException;
 public class LockerComponentController implements FXComponent.ComponentController {
     @FXML private Label idLabel;
     @FXML private Label typeLockerLabel;
-    @FXML private Label typeKeyLabel;
+    @FXML private Label typekeyLabel;
     @FXML private Label sizeLockerLabel;
     private Locker locker;
     private ManualLocker manualLocker;
 
     @Override
     public void receiveData(Object data){
-        locker = null;
-        if(data instanceof ManualLocker){
-            manualLocker =  (ManualLocker) data;
-            locker = manualLocker;
-        }else{
-            locker = (Locker) data;
+        if(data instanceof Locker l){
+            locker = l;
+            if(l instanceof ManualLocker){
+                manualLocker = (ManualLocker) l;
+            }else{
+                manualLocker = null;
+            }
+
         }
+        clearLocker();
         showLocker();
+    }
+    private void clearLocker(){
+        idLabel.setText("");
+        typeLockerLabel.setText("");
+        typekeyLabel.setText("");
+        sizeLockerLabel.setText("");
     }
     private void showLocker(){
         if(locker != null){
-            if(manualLocker != null){
-                idLabel.setText(String.valueOf(manualLocker.getId()));
-                typeLockerLabel.setText(String.valueOf(manualLocker.getTypeLocker()));
-                sizeLockerLabel.setText(String.valueOf(manualLocker.getSize()));
-                typeKeyLabel.setText(manualLocker.getTypeLocker());
+            idLabel.setText(String.valueOf(locker.getId()));
+            typeLockerLabel.setText(String.valueOf(locker.getTypeLocker()));
+            sizeLockerLabel.setText(String.valueOf(locker.getSize()));
+            if (locker instanceof ManualLocker manualLocker) {
+                typekeyLabel.setText(manualLocker.getKey());
             }
             else{
-                idLabel.setText(String.valueOf(locker.getId()));
-                typeLockerLabel.setText(String.valueOf(locker.getTypeLocker()));
-                sizeLockerLabel.setText(String.valueOf(locker.getSize()));
-                typeLockerLabel.setText(locker.getTypeLocker());
+                typekeyLabel.setText("Digital key");
             }
         }
     }
