@@ -4,6 +4,7 @@
     -fx-border-radius: 10px;
     -fx-border-color: #909090;
     -fx-background-radius: 10px;
+    -fx-background-color: #D9D9D9;
 }
 
 #usernameLabel {

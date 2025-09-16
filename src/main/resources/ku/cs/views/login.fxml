@@ -58,5 +58,6 @@
       <Label fx:id="errorUsername" layoutX="517.0" layoutY="342.0" text="errorUsername" textFill="RED" />
       <Label fx:id="errorPassword" layoutX="517.0" layoutY="443.0" text="errorPassword" textFill="RED" />
       <Button layoutX="1066.0" layoutY="472.0" mnemonicParsing="false" onAction="#onDebug" text="debug" />
+      <Label fx:id="error" layoutX="517.0" layoutY="462.0" text="error" textFill="RED" />
    </children>
 </AnchorPane>

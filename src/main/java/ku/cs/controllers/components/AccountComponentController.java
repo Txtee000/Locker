@@ -4,9 +4,15 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
+import ku.cs.models.*;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
+import ku.cs.services.StaffListFileDatasource;
+import ku.cs.services.UserListFileDatasource;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Objects;
 
 public class AccountComponentController implements FXComponent.ComponentController {
 
@@ -15,6 +21,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
     @FXML private Label usernameLabel;
     @FXML private Label nameLabel;
     @FXML private Label lastLogin;
+    @FXML private Label statusLabel;
 
     private HashMap<String, String> accountDetails;
 
@@ -26,6 +33,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
     }
 
     private void displayAccount() {
+
         if (accountDetails != null) {
             switch (accountDetails.get("role")) {
                 case "admin":
@@ -38,6 +46,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
                     roleLabel.setText("เจ้าหน้าที่");
                     break;
             }
+            statusLabel.setText(accountDetails.get("status"));
             usernameLabel.setText(accountDetails.get("username"));
             lastLogin.setText(accountDetails.get("lastLoginDate") + " " + accountDetails.get("lastLoginTime"));
             nameLabel.setText(accountDetails.get("firstName") + " " + accountDetails.get("lastName"));
@@ -49,6 +58,51 @@ public class AccountComponentController implements FXComponent.ComponentControll
         Circle circle = new Circle(33, 33, 33);
         pfp.setPreserveRatio(true);
         pfp.setClip(circle);
+    }
+
+    @FXML
+    protected void onBan() {
+        if (accountDetails.get("status").equals("ปกติ")) {
+            Datasource<UserList> userDatasource =  new UserListFileDatasource("data/accounts","user-list.json");
+            Datasource<StaffList> staffDatasource =  new StaffListFileDatasource("staff-list.json");
+            UserList userList = userDatasource.readData();
+            StaffList staffList = staffDatasource.readData();
+
+            System.out.println(accountDetails.get("username"));
+            if (staffList.findStaffListByUsername(accountDetails.get("username")) != null) {
+                Staff staff =  staffList.findStaffListByUsername(accountDetails.get("username"));
+                staff.setAccountStatus(false);
+                staffDatasource.writeData(staffList);
+            } else if (userList.findUserListByUsername(accountDetails.get("username")) != null) {
+                User user =  userList.findUserListByUsername(accountDetails.get("username"));
+                user.setAccountStatus(false);
+                userDatasource.writeData(userList);
+            }
+            accountDetails.put("status", "ถูกระงับ");
+            statusLabel.setText("ถูกระงับ");
+        }
+    }
+
+    @FXML
+    protected void onUnban() {
+        if (accountDetails.get("status").equals("ถูกระงับ")) {
+            Datasource<StaffList> staffDatasource = new StaffListFileDatasource("staff-list.json");
+            Datasource<UserList> userDatasource =  new UserListFileDatasource("data/accounts","user-list.json");
+
+            StaffList staffList = staffDatasource.readData();
+            UserList userList = userDatasource.readData();
+            if (staffList.findStaffListByUsername(accountDetails.get("username")) != null) {
+                Staff staff =  staffList.findStaffListByUsername(accountDetails.get("username"));
+                staff.setAccountStatus(true);
+                staffDatasource.writeData(staffList);
+            } else if (userList.findUserListByUsername(accountDetails.get("username")) != null) {
+                User user =  userList.findUserListByUsername(accountDetails.get("username"));
+                user.setAccountStatus(true);
+                userDatasource.writeData(userList);
+            }
+            accountDetails.put("status", "ปกติ");
+            statusLabel.setText("ปกติ");
+        }
     }
 
 
