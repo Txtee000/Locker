@@ -1,5 +1,8 @@
 package ku.cs.models;
 import jakarta.json.bind.annotation.*;
+
+import java.io.Serializable;
+
 @JsonbPropertyOrder({
         "id",
         "status",
@@ -12,7 +15,7 @@ import jakarta.json.bind.annotation.*;
         "endDate"
 })
 
-public class Locker{
+public class Locker implements Comparable<Locker>{
     protected int id;
     protected int status;
     protected int size;
@@ -89,5 +92,10 @@ public class Locker{
     public String getTypeLocker(){return typeLocker;}
     public boolean isInRequest() {
         return inRequest;
+    }
+
+    @Override
+    public int compareTo(Locker o) {
+        return this.getId() - o.getId();
     }
 }
