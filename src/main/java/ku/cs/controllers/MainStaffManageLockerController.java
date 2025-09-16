@@ -28,13 +28,7 @@ public class MainStaffManageLockerController {
         Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
 
         ArrayList<String> zoneList = staff.getZoneList();
-
         zoneListChoiceBox.getItems().addAll(zoneList);
-        if (!zoneList.isEmpty()) {
-            zoneListChoiceBox.setValue(zoneList.get(0));
-        } else {
-            zoneListChoiceBox.setValue(null); // หรือข้อความ placeholder
-        }
 
         // ดัก event เวลาเลือกค่า
         zoneListChoiceBox.getSelectionModel().selectedItemProperty()

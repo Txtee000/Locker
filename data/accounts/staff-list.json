@@ -65,9 +65,10 @@
         "lastname": "จันทร์ประภา",
         "accountStatus": true,
         "zoneList": [
+            "C"
         ],
-        "currentZone": "",
-        "firstTimeLogin": true
+        "currentZone": "C",
+        "firstTimeLogin": false
     },
     {
         "username": "staff_beam",
@@ -85,10 +86,10 @@
         "lastname": "Satianrutai",
         "accountStatus": true,
         "zoneList": [
-          "C",
-          "D"
+            "C",
+            "D"
         ],
-        "currentZone": "",
+        "currentZone": "C",
         "firstTimeLogin": false
     }
 ]
