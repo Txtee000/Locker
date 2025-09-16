@@ -1,11 +1,13 @@
 package ku.cs.models;
 
+import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.concurrent.locks.Lock;
 
-@JsonbPropertyOrder({"zoneName", "lockerIdCount", "totalLocker", "availableLocker", "unavailableLocker","lockerList","keyList"})
+@JsonbPropertyOrder({"zoneName", "lockerIdCount", "totalLocker", "availableLocker", "unavailableLocker","lockerList","manualLockerList","keyList"})
 public class LockerZone {
     private String zoneName;
     private int lockerIdCount;
@@ -13,16 +15,17 @@ public class LockerZone {
     private int availableLocker;
     private int unavailableLocker;
     private ArrayList<Locker> lockerList;
+    private ArrayList<ManualLocker> manualLockerList;
     private ArrayList<Key> keyList;
 
-
-    public LockerZone(String zoneName) {
+    public LockerZone(@JsonbProperty("zoneName") String zoneName){
         this.zoneName = zoneName;
         this.lockerIdCount = 1;
         this.totalLocker = 0;
         this.availableLocker = 0;
         this.unavailableLocker = 0;
         this.lockerList = new ArrayList<Locker>();
+        this.manualLockerList = new ArrayList<ManualLocker>();
         this.keyList = new ArrayList<Key>();
     }
     public LockerZone(){
@@ -36,7 +39,7 @@ public class LockerZone {
         availableLocker++;
     }
     public void addLocker(int lockerSize, String lockerType) {
-        lockerList.add(new ManualLocker(lockerIdCount, lockerSize, lockerType));
+        manualLockerList.add(new ManualLocker(lockerIdCount, lockerSize, lockerType));
         lockerIdCount++;
         totalLocker++;
         availableLocker++;
@@ -52,8 +55,14 @@ public class LockerZone {
                 return locker;
             }
         }
+        for (ManualLocker manualLocker : manualLockerList){
+            if (manualLocker.getId() == LockerId){
+                return manualLocker;
+            }
+        }
         return null;
     }
+
     public boolean isKeyExists(String passKey){
         for (Key key : keyList){
             if (key.getPassKey().equals(passKey)){
@@ -61,6 +70,10 @@ public class LockerZone {
             }
         }
         return false;
+    }
+
+    public ArrayList<ManualLocker> getManualLockerList() {
+        return manualLockerList;
     }
 
     public void setZoneName(String zoneName) {
@@ -89,6 +102,10 @@ public class LockerZone {
 
     public void setKeyList(ArrayList<Key> keyList) {
         this.keyList = keyList;
+    }
+
+    public void setManualLockerList(ArrayList<ManualLocker> manualLockerList) {
+        this.manualLockerList = manualLockerList;
     }
 
     public ArrayList<Locker> getLockerList() {return lockerList;}
