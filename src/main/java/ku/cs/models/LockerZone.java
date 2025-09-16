@@ -54,6 +54,14 @@ public class LockerZone {
         }
         return null;
     }
+    public boolean isKeyExists(String passKey){
+        for (Key key : keyList){
+            if (key.getPassKey().equals(passKey)){
+                return true;
+            }
+        }
+        return false;
+    }
 
     public void setZoneName(String zoneName) {
         this.zoneName = zoneName;

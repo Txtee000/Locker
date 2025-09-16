@@ -32,9 +32,7 @@ public class LockerZoneList {
 
     public LockerZone findZoneByName(String zoneName) {
         for (LockerZone lockerZone : lockerZoneList) {
-            System.out.println(lockerZone.getZoneName()+  "=="+ zoneName);
             if (lockerZone.getZoneName().trim().equalsIgnoreCase(zoneName.trim())) {
-
                 return lockerZone;
             }
         }

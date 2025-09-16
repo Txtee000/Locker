@@ -6,9 +6,9 @@
         "username": "tee",
         "zoneList": [
             "C",
-            "Z"
+            "D"
         ],
-        "currentZone": "C",
+        "currentZone": "D",
         "firstTimeLogin": false
     }
 ]

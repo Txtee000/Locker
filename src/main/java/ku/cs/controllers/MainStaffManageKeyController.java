@@ -1,16 +1,41 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import ku.cs.models.Authentication;
+import ku.cs.models.Staff;
+import ku.cs.models.StaffList;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.StaffListFileDatasource;
+
+import java.util.ArrayList;
 
 public class MainStaffManageKeyController {
     @FXML private Label usernameLabel;
+    @FXML private ChoiceBox<String> zoneListChoiceBox;
 
+    private Datasource<StaffList> datasourceStaffList;
+    private StaffList staffList;
     @FXML
     public void initialize() {
+
         usernameLabel.setText(Authentication.currentUsername);
+        datasourceStaffList = new StaffListFileDatasource("staff-list.json");
+        staffList = datasourceStaffList.readData();
+        Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+
+        ArrayList<String> zoneList = staff.getZoneList();
+        zoneListChoiceBox.getItems().addAll(zoneList);
+        zoneListChoiceBox.getSelectionModel().select(0);
+
+        zoneListChoiceBox.getSelectionModel().selectedItemProperty()
+                .addListener((obs, oldValue, newValue) -> {
+                    System.out.println("Zone: " + newValue);
+                    staff.setCurrentZone(newValue);
+                    datasourceStaffList.writeData(staffList);
+                });
     }
 
     @FXML protected void onLogoutButton(){

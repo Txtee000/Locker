@@ -11,6 +11,6 @@ public class ManualLocker extends Locker {
         this.passKey = passKey;
     }
     public String getKey(){
-        return this.typeKey;
+        return typeKey;
     }
 }

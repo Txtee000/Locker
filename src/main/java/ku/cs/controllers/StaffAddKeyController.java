@@ -35,12 +35,7 @@ public class StaffAddKeyController {
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 
-
         errorLabel.setText("");
-        // debug
-        System.out.println(lockerZoneList.findZoneByName(zone));
-
-
     }
 
     @FXML protected void onBackButton() {
@@ -51,6 +46,9 @@ public class StaffAddKeyController {
         }
     }
     @FXML protected void onConfirmButton() {
+
+
+
         if (!masterKeyRadio.isSelected() && !cableKeyRadio.isSelected()) {
             errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
             return;
@@ -68,6 +66,11 @@ public class StaffAddKeyController {
         else if (cableKeyRadio.isSelected()) {
             typeKey = "สายสลิงล็อก";
             passKey = givePassKeyTextField.getText();
+        }
+
+        if(lockerZone.isKeyExists(passKey)){
+            errorLabel.setText("มีกุญเเจรหัสนี้อยู่เเล้ว");
+            return;
         }
         try{
 

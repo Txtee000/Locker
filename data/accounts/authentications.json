@@ -3,14 +3,7 @@
         "role": "staff",
         "username": "tee",
         "password": "1234",
-        "lastLoginDate": "2025-09-15",
-        "lastLoginTime": "22:32:56"
-    },
-    {
-        "role": "user",
-        "username": "a",
-        "password": "a",
-        "lastLoginDate": "2025-09-15",
-        "lastLoginTime": "20:54:30"
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "12:04:52"
     }
 ]
