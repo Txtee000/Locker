@@ -21,7 +21,13 @@ public class Staff extends Account{
         super(username,firstName,lastName);
         this.firstTimeLogin = firstTimeLogin;
         this.zoneList = new ArrayList<>();
-        this.currentZone = zoneList.get(0);
+        if (!zoneList.isEmpty()){
+            this.currentZone = zoneList.get(0);
+        }
+        else {
+            this.currentZone = "";
+        }
+
     }
     public void setZoneList(ArrayList<String> zoneList){
         this.zoneList = zoneList;
