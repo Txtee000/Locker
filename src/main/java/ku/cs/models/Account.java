@@ -1,46 +1,56 @@
 package ku.cs.models;
 
+import jakarta.json.bind.annotation.JsonbCreator;
+import jakarta.json.bind.annotation.JsonbProperty;
+import jakarta.json.bind.annotation.JsonbPropertyOrder;
+
+
+@JsonbPropertyOrder({"username", "firstname", "lastname", "accountStatus"})
 public class Account {
     protected String username;
-    protected String firstName;
-    protected String lastName;
+    protected String firstname;
+    protected String lastname;
     protected static String profilePicturePath = "";
     protected boolean accountStatus;
 
-    public Account(){
-        this.username = "";
-        this.firstName = "";
-        this.lastName = "";
-        this.accountStatus = true;
-    }
-    public Account(String username, String firstName, String lastName) {
-        this.username = username;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.accountStatus = true;
+    public Account( String userName, String firstName, String lastName) {
+        this(userName,firstName,lastName,true);
     }
 
-    
-    public void setUsername(String username) {
-        this.username = username;
+    @JsonbCreator
+    public Account(@JsonbProperty("username") String userName,
+                   @JsonbProperty("firstname") String firstName,
+                   @JsonbProperty("lastname") String lastName,
+                   @JsonbProperty("accountStatus") boolean accountStatus) {
+        this.username = userName;
+        this.firstname = firstName;
+        this.lastname = lastName;
+        this.accountStatus = accountStatus;
     }
+
+
     public void setFirstName(String firstName) {
-        this.firstName = firstName;
+        this.firstname = firstName;
     }
     public void setLastName(String lastName) {
-        this.lastName = lastName;
+        this.lastname = lastName;
     }
     public void setAccountStatus(boolean available) {
         this.accountStatus = available;
     }
+
+    @JsonbProperty("accountStatus")
     public boolean getAccountStatus() {return accountStatus;}
+    @JsonbProperty("username")
     public String getUsername() {return username;}
-    public String getFirstName() {return firstName;}
-    public String getLastName() {return lastName;}
+    @JsonbProperty("firstname")
+    public String getFirstname() {return firstname;}
+    @JsonbProperty("lastname")
+    public String getLastname() {return lastname;}
 
     @Override
     public String toString() {
-        return  username + ", " + firstName + ", " + lastName;
+        return  username + ", " + firstname + ", " + lastname;
     }
 
 }

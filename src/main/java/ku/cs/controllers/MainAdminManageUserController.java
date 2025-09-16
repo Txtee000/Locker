@@ -70,8 +70,8 @@ public class MainAdminManageUserController {
                 accountDetailes.put("lastLoginTime", authentication.getLastLoginTime());
                 Account account = accountList.findAccountByUsername(authentication.getUsername());
                 if (account != null) {
-                    accountDetailes.put("firstName", account.getFirstName());
-                    accountDetailes.put("lastName", account.getLastName());
+                    accountDetailes.put("firstName", account.getFirstname());
+                    accountDetailes.put("lastName", account.getLastname());
                     if (account.getAccountStatus()) {
                         accountDetailes.put("status", "ปกติ");
                     } else {

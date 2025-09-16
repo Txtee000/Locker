@@ -1,14 +1,82 @@
 [
     {
+        "username": "staff_natch",
+        "firstname": "ณัฐพล",
+        "lastname": "นครินทร์",
         "accountStatus": true,
-        "firstName": "1",
-        "lastName": "1",
-        "username": "tee",
         "zoneList": [
-            "C",
-            "D"
         ],
-        "currentZone": "C",
-        "firstTimeLogin": false
+        "currentZone": "",
+        "firstTimeLogin": true
+    },
+    {
+        "username": "staff_mint",
+        "firstname": "มินทร์",
+        "lastname": "สร้อยทอง",
+        "accountStatus": true,
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
+    },
+    {
+        "username": "staff_keng",
+        "firstname": "เก่ง",
+        "lastname": "นิคม",
+        "accountStatus": true,
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
+    },
+    {
+        "username": "staff_tin",
+        "firstname": "ทินกร",
+        "lastname": "แสงเดือน",
+        "accountStatus": true,
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
+    },
+    {
+        "username": "staff_pim",
+        "firstname": "พิมพ์ชนก",
+        "lastname": "สุขใจ",
+        "accountStatus": true,
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
+    },
+    {
+        "username": "staff_joe",
+        "firstname": "จอห์น",
+        "lastname": "สิงห์โต",
+        "accountStatus": true,
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
+    },
+    {
+        "username": "staff_ok",
+        "firstname": "โอ๊ค",
+        "lastname": "จันทร์ประภา",
+        "accountStatus": true,
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
+    },
+    {
+        "username": "staff_beam",
+        "firstname": "บีม",
+        "lastname": "วัฒนกูล",
+        "accountStatus": true,
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
     }
 ]
