@@ -1,15 +1,26 @@
 [
     {
         "zoneName": "C",
-        "lockerIdCount": 4,
-        "totalLocker": 3,
-        "availableLocker": 3,
+        "lockerIdCount": 5,
+        "totalLocker": 4,
+        "availableLocker": 4,
         "unavailableLocker": 0,
         "lockerList": [
             {
                 "id": 1,
                 "status": 0,
                 "size": 1,
+                "typeLocker": "Digital",
+                "passKey": "1234",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "00/00/00 00:00",
+                "endDate": "00/00/00 00:00"
+            },
+            {
+                "id": 4,
+                "status": 0,
+                "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "1234",
                 "requester": "",
@@ -59,6 +70,19 @@
     },
     {
         "zoneName": "D",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "lockerList": [
+        ],
+        "manualLockerList": [
+        ],
+        "keyList": [
+        ]
+    },
+    {
+        "zoneName": "Z",
         "lockerIdCount": 1,
         "totalLocker": 0,
         "availableLocker": 0,

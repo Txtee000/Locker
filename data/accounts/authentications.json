@@ -1,58 +1,16 @@
 [
     {
         "role": "staff",
-        "username": "staff_ok",
-        "password": "OkStaff00",
-        "lastLoginDate": "2025-09-16",
-        "lastLoginTime": "13:13:52"
-    },
-    {
-        "role": "staff",
-        "username": "staff_natch",
-        "password": "Password123!",
-        "lastLoginDate": "2025-09-16",
-        "lastLoginTime": "15:47:15"
-    },
-    {
-        "role": "staff",
-        "username": "staff_mint",
-        "password": "M1ntTest!",
-        "lastLoginDate": "2025-09-16",
-        "lastLoginTime": "15:47:15"
-    },
-    {
-        "role": "staff",
-        "username": "staff_keng",
-        "password": "Pass@keng",
-        "lastLoginDate": "2025-09-16",
-        "lastLoginTime": "15:47:15"
-    },
-    {
-        "role": "staff",
-        "username": "staff_tin",
-        "password": "SecretTin9",
-        "lastLoginDate": "2025-09-16",
-        "lastLoginTime": "15:47:15"
-    },
-    {
-        "role": "staff",
-        "username": "staff_pim",
-        "password": "PimPim2025",
-        "lastLoginDate": "2025-09-16",
-        "lastLoginTime": "15:47:15"
-    },
-    {
-        "role": "staff",
-        "username": "staff_joe",
-        "password": "JoeStaff#1",
-        "lastLoginDate": "2025-09-16",
-        "lastLoginTime": "15:47:15"
-    },
-    {
-        "role": "staff",
         "username": "tee",
         "password": "1",
         "lastLoginDate": "2025-09-16",
-        "lastLoginTime": "20:32:52"
+        "lastLoginTime": "21:43:43"
+    },
+    {
+        "role": "staff",
+        "username": "staff_ok",
+        "password": "12",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "21:26:11"
     }
 ]
