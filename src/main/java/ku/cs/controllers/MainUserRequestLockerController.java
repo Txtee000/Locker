@@ -2,14 +2,14 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import ku.cs.models.Authentication;
-import ku.cs.models.RequestList;
+import ku.cs.models.*;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.RequestListFileDatasource;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.HashMap;
 
 
 public class MainUserRequestLockerController {
@@ -31,12 +31,24 @@ public class MainUserRequestLockerController {
     private  boolean checkInputError;
     private RequestList requestList;
     private Datasource<RequestList> datasourceRequest;
+    private Locker locker;
+    private ManualLocker manualLocker;
+    private HashMap<String,String> lockerDetails;
     public void initialize() {
+        Object data = FXRouter.getData();
+        lockerDetails = (HashMap<String,String>) data;
+        datasourceRequest = new RequestListFileDatasource("request-list.json");
+        requestList = datasourceRequest.readData();
+
         usernameLabel.setText(Authentication.currentUsername);
-        idLabel.setText("");
-        typeLockerLabel.setText("");
-        typekeyLabel.setText("");
-        sizeLockerLabel.setText("");
+        idLabel.setText(lockerDetails.get("id"));
+        typeLockerLabel.setText(lockerDetails.get("typeLocker"));
+        sizeLockerLabel.setText(lockerDetails.get("sizeLocker"));
+        if(lockerDetails.get("typeLocker").equals("Manual")){
+            typekeyLabel.setText(lockerDetails.get("typeKey"));
+        }else{
+            typekeyLabel.setText("Digital key");
+        }
         for(int i=0;i<24;i++){
             String hour = String.format("%02d", i);
             startHour.getItems().add(hour);
@@ -56,16 +68,19 @@ public class MainUserRequestLockerController {
     @FXML
     protected void OnRequestLocker(){
         LocalDate startDate = startLockerDate.getValue();
-        System.out.println("startDate: " + startDate);
+        System.out.println("startDate: " + startDate+startHour+startMinute);
         LocalDate endDate = endLockerDate.getValue();
-        System.out.println("endDate: " + endDate);
+        System.out.println("endDate: " + endDate+endHour+endMinute);
         String startHourValue = startHour.getValue();
         String endHourValue = endHour.getValue();
         String startMinuteValue = startMinute.getValue();
         String endMinuteValue = endMinute.getValue();
+        String start = startDate + " " + startHourValue + ":" + startMinuteValue;
+        String end = endDate + " " + endHourValue + ":" + endMinuteValue;
         checkInputError = checkInputTextField(startDate, endDate, startHourValue, endHourValue, startMinuteValue, endMinuteValue);
         if(checkInputError){
-
+            requestList.addRequest(Integer.parseInt(lockerDetails.get("id")),lockerDetails.get("zone"),Authentication.currentUsername,start,end);
+            datasourceRequest.writeData(requestList);
         }
         System.out.println("startHourValue: " + startHourValue);
         System.out.println("endHourValue: " + endHourValue);

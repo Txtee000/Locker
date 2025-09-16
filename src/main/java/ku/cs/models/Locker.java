@@ -25,8 +25,6 @@ public class Locker implements Comparable<Locker>{
     protected String requester;
     protected String passKey;
     protected boolean inRequest;
-
-
     @JsonbCreator
     public Locker(@JsonbProperty("id") int id,
                   @JsonbProperty("size") int size,
@@ -56,7 +54,7 @@ public class Locker implements Comparable<Locker>{
     public void setTypeLocker(String typeLocker) {
         this.typeLocker = typeLocker;
     }
-
+//    public void setZoneName(String zoneName) {this.zoneName = zoneName;}
     public void setRequester(String requester){
         this.requester = requester;
     }
@@ -79,6 +77,9 @@ public class Locker implements Comparable<Locker>{
     public int getSize(){
         return size;
     }
+//    public String getZoneName() {
+//        return zoneName;
+//    }
     public String getPassKey(){return passKey;}
     public int getId(){
         return id;

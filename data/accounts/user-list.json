@@ -62,5 +62,13 @@
         "accountStatus": true,
         "phoneNumber": "09355443322",
         "email": "nok.arun@example.com"
+    },
+    {
+        "username": "A",
+        "firstname": "Nata",
+        "lastname": "Pon",
+        "accountStatus": true,
+        "phoneNumber": "0000000000",
+        "email": "natapon@gm.com"
     }
 ]

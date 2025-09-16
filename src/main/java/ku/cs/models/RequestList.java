@@ -6,9 +6,11 @@ public class RequestList {
     private ArrayList<Request> requestList;
 
     public RequestList() {
-        requestList = new ArrayList();
+        requestList = new ArrayList<>();
     }
-
+    public void setNewList(ArrayList<Request> requestList ) {
+        this.requestList = requestList;
+    }
     public void addRequest(int lockerRequestId, String lockerRequestZone, String requester, String startDate, String endDate) {
         requestList.add(new Request(lockerRequestId, lockerRequestZone, requester, startDate, endDate));
     }

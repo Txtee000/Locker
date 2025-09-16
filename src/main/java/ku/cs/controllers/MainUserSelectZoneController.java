@@ -15,12 +15,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 
 public class MainUserSelectZoneController {
     @FXML private Label usernameLabel;
     @FXML private ScrollPane lockerListScollPane;
     @FXML private ComboBox<String> selectZone;
-
+    private HashMap<String,String> SelectedLocker = new HashMap<>();
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private LockerZoneList lockerZoneList;
     ArrayList<Locker> lockerList;
@@ -58,12 +59,23 @@ public class MainUserSelectZoneController {
         try {
             VBox vBox = new VBox();
             vBox.setSpacing(10);
-            lockerList = new ArrayList();
+            lockerList = new ArrayList<>();
             lockerList.addAll(selectedZone.getLockerList());
             lockerList.addAll(selectedZone.getManualLockerList());
             Collections.sort(lockerList);
             for (Locker locker : lockerList) {
-                FXComponent.addTo(vBox, "locker-component", locker);
+                HashMap<String,String> lockerDetails = new HashMap<>();
+                lockerDetails.put("zone",selectedZone.getZoneName());
+                lockerDetails.put("id", String.valueOf(locker.getId()));
+                lockerDetails.put("typeLocker",locker.getTypeLocker());
+                lockerDetails.put("sizeLocker", String.valueOf(locker.getSize()));
+                if(locker instanceof ManualLocker ml){
+                    lockerDetails.put("typeKey",ml.getTypeKey());
+                }
+
+
+
+                FXComponent.addTo(vBox, "locker-component", lockerDetails);
             }
 
             lockerListScollPane.setContent(vBox);
@@ -75,11 +87,7 @@ public class MainUserSelectZoneController {
         catch(Exception e){
                     e.printStackTrace();
         }
-
-
     }
-
-
     @FXML
     protected  void onLockerRequest(){
         try {
