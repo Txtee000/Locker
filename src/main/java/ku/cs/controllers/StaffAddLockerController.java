@@ -123,7 +123,7 @@ public class StaffAddLockerController {
         }
         else if (manualRadio.isSelected()) {
             if(masterKeyRadio.isSelected()) {
-                typeKey = "ลูกกุญแจ";
+                typeKey = "เเม่กุญแจ-ลูกกุญแจ";
             }
             else if(cableKeyRadio.isSelected()) {
                 typeKey = "สายสลิง";
@@ -134,7 +134,7 @@ public class StaffAddLockerController {
                 lockerZone.addLocker(lockerSize,lockerType,passKey);
             }
             else if(lockerType.equals("Manual")){
-                lockerZone.addLocker(lockerSize,lockerType);
+                lockerZone.addLocker(lockerSize,lockerType,typeKey);
             }
             lockerZoneListDatasource.writeData(lockerZoneList);
 

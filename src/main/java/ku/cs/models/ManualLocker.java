@@ -30,9 +30,9 @@ public class ManualLocker extends Locker {
 
 
 
-    public ManualLocker(int id, int size, String typeLocker){
+    public ManualLocker(int id, int size, String typeLocker,String typeKey) {
         super(id,size, typeLocker);
-        this.typeKey = typeLocker;
+        this.typeKey = typeKey;
     }
 
     // รับกุญเเจจากตอน request/

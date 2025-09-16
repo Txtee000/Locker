@@ -32,19 +32,17 @@ public class LockerZone {
         this("");
     }
 
-    public void addLocker(int lockerSize, String lockerType, String passKey) {
-        lockerList.add(new Locker(lockerIdCount, lockerSize, lockerType, passKey));
+    public void addLocker(int lockerSize, String lockerType, String key) {
+        if(lockerType == "Digital"){
+            lockerList.add(new Locker(lockerIdCount, lockerSize, lockerType, key));
+        }
+        else{
+            manualLockerList.add(new ManualLocker(lockerIdCount, lockerSize, lockerType, key));
+        }
         lockerIdCount++;
         totalLocker++;
         availableLocker++;
     }
-    public void addLocker(int lockerSize, String lockerType) {
-        manualLockerList.add(new ManualLocker(lockerIdCount, lockerSize, lockerType));
-        lockerIdCount++;
-        totalLocker++;
-        availableLocker++;
-    }
-
     public void addKey(String typeKey, String passKey) {
         keyList.add(new Key(typeKey, passKey));
     }
