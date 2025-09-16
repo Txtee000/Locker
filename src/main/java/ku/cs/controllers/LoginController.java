@@ -3,36 +3,49 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import ku.cs.models.Authentication;
-import ku.cs.models.AuthenticationList;
-import ku.cs.models.Staff;
-import ku.cs.models.StaffList;
-import ku.cs.services.AuthenticationListFileDatasource;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.StaffListFileDatasource;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class LoginController {
     @FXML private TextField usernameField;
     @FXML private TextField passwordField;
     @FXML private Label errorUsername;
     @FXML private Label errorPassword;
+    @FXML private Label error;
 
     private AuthenticationList authentications;
-    private Datasource<AuthenticationList> datasource;
+    private Datasource<AuthenticationList> datasourceAuthentication;
     private Datasource<StaffList> datasourceStaff;
+    private Datasource<AccountList> datasourceAdmin;
+    private Datasource<UserList> datasourceUser;
     private StaffList staffList;
+    private AccountList accountList;
 
     @FXML
     public void initialize() {
-        datasource = new AuthenticationListFileDatasource("authentications.json");
-        authentications = datasource.readData();
+        datasourceAuthentication = new AuthenticationListFileDatasource("authentications.json");
+        authentications = datasourceAuthentication.readData();
         datasourceStaff = new StaffListFileDatasource("staff-list.json");
         staffList = datasourceStaff.readData();
+        datasourceAdmin = new AdminListFileDatasource("admin-list.json");
+        datasourceUser = new UserListFileDatasource("data/accounts","user-list.json");
+
+        accountList = datasourceAdmin.readData();
+        UserList userList = datasourceUser.readData();
+
+        ArrayList<Account> accounts = new ArrayList<>();
+        accounts.addAll(accountList.getAccountList());
+        accounts.addAll(staffList.getStaffList());
+        accounts.addAll(userList.getUserList());
+
+        accountList.setNewList(accounts);
+
         errorUsername.setText("");
         errorPassword.setText("");
+        error.setText("");
     }
 
     @FXML
@@ -40,21 +53,34 @@ public class LoginController {
         String username = usernameField.getText();
         String password = passwordField.getText();
 
-        if (username.equals("") || authentications.loginAuthentication(username, password) != -1){
+        errorUsername.setText("");
+        errorPassword.setText("");
+        error.setText("");
+
+        if (username.equals("") || authentications.loginAuthentication(username, password) == 0){
             errorUsername.setText("ชื่อบัญชีผู้ใช้ไม่ถูกต้อง");
+            return;
         } else {
             errorUsername.setText("");
         }
 
-        if (password.equals("") || authentications.loginAuthentication(username, password) != 1) {
+        if (password.equals("") || authentications.loginAuthentication(username, password) == -1) {
             errorPassword.setText("รหัสผ่านไม่ถูกต้อง");
+            return;
         } else {
             errorPassword.setText("");
         }
 
+
         if (authentications.loginAuthentication(username, password) == 1) {
+            Account account = accountList.findAccountByUsername(username);
+            if (!account.getAccountStatus()) {
+                error.setText("บัญชีของคุณถูกระงับการใช้งาน");
+                return;
+            }
+
             String role = authentications.login(username, password);
-            datasource.writeData(authentications);
+            datasourceAuthentication.writeData(authentications);
             Authentication.currentUsername = username;
 
             if (role.equals("admin")) {

@@ -32,7 +32,7 @@
         "email": "123456@gmail.com"
     },
     {
-        "accountStatus": true,
+        "accountStatus": false,
         "firstName": "12",
         "lastName": "12",
         "username": "23456",

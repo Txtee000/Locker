@@ -63,7 +63,6 @@ public class MainAdminManageUserController {
             HashMap<String, String> accountDetailes = new HashMap<>();
 
 
-
             for (Authentication authentication : authentications.reversed()) {
                 accountDetailes.put("username", authentication.getUsername());
                 accountDetailes.put("role", authentication.getRole());

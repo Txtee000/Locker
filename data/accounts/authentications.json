@@ -7,13 +7,6 @@
         "lastLoginTime": "20:28:57"
     },
     {
-        "role": "admin",
-        "username": "admin",
-        "password": "admin",
-        "lastLoginDate": "2025-09-15",
-        "lastLoginTime": "13:21:58"
-    },
-    {
         "role": "user",
         "username": "2323124213131",
         "password": "32131231",
@@ -21,17 +14,38 @@
         "lastLoginTime": "20:29:35"
     },
     {
+        "role": "admin",
+        "username": "a",
+        "password": "a",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "11:37:03"
+    },
+    {
         "role": "user",
         "username": "123",
         "password": "123",
-        "lastLoginDate": "2025-09-15",
-        "lastLoginTime": "23:51:58"
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "11:47:25"
     },
     {
         "role": "staff",
         "username": "tee",
         "password": "1234",
-        "lastLoginDate": "2025-09-15",
-        "lastLoginTime": "23:52:18"
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "11:52:30"
+    },
+    {
+        "role": "admin",
+        "username": "admin",
+        "password": "admin",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "11:53:39"
+    },
+    {
+        "role": "staff",
+        "username": "h",
+        "password": "h",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "12:42:49"
     }
 ]

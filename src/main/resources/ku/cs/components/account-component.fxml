@@ -59,12 +59,12 @@
          </HBox.margin>
       </Label>
       <Label fx:id="statusLabel" prefHeight="20.0" prefWidth="65.0" text="status" HBox.hgrow="ALWAYS" />
-      <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="33.0" HBox.hgrow="ALWAYS">
+      <Button mnemonicParsing="false" onAction="#onBan" prefHeight="30.0" prefWidth="33.0" HBox.hgrow="ALWAYS">
          <HBox.margin>
             <Insets bottom="10.0" left="10.0" top="10.0" />
          </HBox.margin>
       </Button>
-      <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="33.0" HBox.hgrow="ALWAYS">
+      <Button mnemonicParsing="false" onAction="#onUnban" prefHeight="30.0" prefWidth="33.0" HBox.hgrow="ALWAYS">
          <HBox.margin>
             <Insets bottom="10.0" left="10.0" top="10.0" />
          </HBox.margin>
