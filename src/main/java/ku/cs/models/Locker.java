@@ -1,4 +1,6 @@
 package ku.cs.models;
+import jakarta.json.bind.annotation.JsonbCreator;
+import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
 
 @JsonbPropertyOrder({
@@ -23,8 +25,13 @@ public class Locker{
     protected String passKey;
     protected boolean inRequest;
 
-    public Locker(){}
-    public Locker(int id, int size, String typeLocker, String passKey) {
+
+    @JsonbCreator
+    public Locker(@JsonbProperty("id") int id,
+                  @JsonbProperty("size") int size,
+                  @JsonbProperty("typeLocker") String typeLocker,
+                  @JsonbProperty("passKey") String passKey,
+                  @JsonbProperty("inRequest") boolean inRequest){
         this.id = id;
         this.status = 0; // 0 ว่าง -1 พัง 1 กำลังใช้
         this.size = size;
@@ -33,6 +40,10 @@ public class Locker{
         this.endDate = "00/00/00 00:00";
         this.requester = "";
         this.passKey = passKey;
+        this.inRequest = inRequest;
+    }
+    public Locker(int id, int size, String typeLocker, String passKey) {
+        this(id, size, typeLocker,passKey,false);
     }
     public Locker(int id, int size, String typeLocker) {
         this(id, size, typeLocker, "");

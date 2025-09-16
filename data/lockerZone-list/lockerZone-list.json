@@ -1,15 +1,15 @@
 [
     {
         "zoneName": "C",
-        "lockerIdCount": 5,
-        "totalLocker": 4,
-        "availableLocker": 4,
+        "lockerIdCount": 3,
+        "totalLocker": 2,
+        "availableLocker": 2,
         "unavailableLocker": 0,
         "lockerList": [
             {
-                "id": 3,
+                "id": 1,
                 "status": 0,
-                "size": 1,
+                "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "1234",
                 "requester": "",
@@ -18,11 +18,11 @@
                 "endDate": "00/00/00 00:00"
             },
             {
-                "id": 4,
+                "id": 2,
                 "status": 0,
-                "size": 2,
-                "typeLocker": "Digital",
-                "passKey": "4132",
+                "size": 3,
+                "typeLocker": "Manual",
+                "passKey": "",
                 "requester": "",
                 "inRequest": false,
                 "startDate": "00/00/00 00:00",
@@ -30,6 +30,55 @@
             }
         ],
         "keyList": [
+            {
+                "passKey": "134",
+                "avaliable": false
+            },
+            {
+                "passKey": "1234",
+                "avaliable": false
+            }
+        ]
+    },
+    {
+        "zoneName": "D",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+            {
+                "TYPEKEY": "เเม่กุญเเจ-ลูกกุญเเจ",
+                "passKey": "1234",
+                "avaliable": false
+            },
+            {
+                "TYPEKEY": "สายสลิงล็อก",
+                "passKey": "1234",
+                "avaliable": false
+            },
+            {
+                "TYPEKEY": "เเม่กุญเเจ-ลูกกุญเเจ",
+                "passKey": "1234",
+                "avaliable": false
+            },
+            {
+                "TYPEKEY": "เเม่กุญเเจ-ลูกกุญเเจ",
+                "passKey": "12345",
+                "avaliable": false
+            },
+            {
+                "TYPEKEY": "เเม่กุญเเจ-ลูกกุญเเจ",
+                "passKey": "1",
+                "avaliable": false
+            },
+            {
+                "TYPEKEY": "สายสลิงล็อก",
+                "passKey": "2",
+                "avaliable": false
+            }
         ]
     }
 ]

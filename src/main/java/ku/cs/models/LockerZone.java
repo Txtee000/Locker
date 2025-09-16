@@ -42,8 +42,8 @@ public class LockerZone {
         availableLocker++;
     }
 
-    public void addKey(String passKey, String typeKey){
-
+    public void addKey(String typeKey, String passKey) {
+        keyList.add(new Key(typeKey, passKey));
     }
 
     public Locker findLockerById(int LockerId){
@@ -53,6 +53,14 @@ public class LockerZone {
             }
         }
         return null;
+    }
+    public boolean isKeyExists(String passKey){
+        for (Key key : keyList){
+            if (key.getPassKey().equals(passKey)){
+                return true;
+            }
+        }
+        return false;
     }
 
     public void setZoneName(String zoneName) {

@@ -8,7 +8,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.StaffAddKeyController">
    <children>
       <Button layoutX="1119.0" layoutY="60.0" mnemonicParsing="false" onAction="#onBackButton" text="กลับ">
@@ -31,7 +30,7 @@
             <Font size="30.0" />
          </font>
       </Label>
-      <RadioButton layoutX="656.0" layoutY="242.0" mnemonicParsing="false" text="เเม่กุญเเจ-ลูกกุญแจ">
+      <RadioButton fx:id="masterKeyRadio" layoutX="656.0" layoutY="242.0" mnemonicParsing="false" text="เเม่กุญเเจ-ลูกกุญแจ">
          <font>
             <Font size="20.0" />
          </font>
@@ -39,16 +38,21 @@
             <ToggleGroup fx:id="typeKey" />
          </toggleGroup>
       </RadioButton>
-      <RadioButton layoutX="657.0" layoutY="296.0" mnemonicParsing="false" text="สายสลิงล็อกเข้ารหัส" toggleGroup="$typeKey">
+      <RadioButton fx:id="cableKeyRadio" layoutX="657.0" layoutY="296.0" mnemonicParsing="false" text="สายสลิงล็อกเข้ารหัส" toggleGroup="$typeKey">
          <font>
             <Font size="20.0" />
          </font>
       </RadioButton>
-      <TextField layoutX="656.0" layoutY="382.0" prefHeight="26.0" prefWidth="200.0" />
+      <TextField fx:id="givePassKeyTextField" layoutX="656.0" layoutY="373.0" prefHeight="35.0" prefWidth="200.0" />
       <Button layoutX="483.0" layoutY="504.0" mnemonicParsing="false" onAction="#onConfirmButton" prefHeight="39.0" prefWidth="371.0" text="ตกลง">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
+      <Label fx:id="errorLabel" layoutX="487.0" layoutY="477.0" text="error" textFill="RED">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

@@ -60,6 +60,7 @@ public class Staff extends Account{
     public void changeUsername(String newUsername){
         username = newUsername;
     }
+
     public void changeProfile(){
 
 
