@@ -32,7 +32,6 @@ public class MainStaffManageKeyController {
 
         zoneListChoiceBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldValue, newValue) -> {
-                    System.out.println("Zone: " + newValue);
                     staff.setCurrentZone(newValue);
                     datasourceStaffList.writeData(staffList);
                 });

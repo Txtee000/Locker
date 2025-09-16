@@ -68,6 +68,16 @@
                 "TYPEKEY": "เเม่กุญเเจ-ลูกกุญเเจ",
                 "passKey": "12345",
                 "avaliable": false
+            },
+            {
+                "TYPEKEY": "เเม่กุญเเจ-ลูกกุญเเจ",
+                "passKey": "1",
+                "avaliable": false
+            },
+            {
+                "TYPEKEY": "สายสลิงล็อก",
+                "passKey": "2",
+                "avaliable": false
             }
         ]
     }

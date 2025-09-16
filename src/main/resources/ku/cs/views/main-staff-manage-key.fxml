@@ -55,6 +55,5 @@
             </columns>
         </TableView>
         <Button layoutX="388.0" layoutY="41.0" mnemonicParsing="false" onAction="#onAddKeyButton" prefHeight="34.0" prefWidth="118.0" style="-fx-background-color: lightGray; -fx-border-color: black;" text="+ เพิ่มกุญแจล็อก" />
-      <Button layoutX="118.0" layoutY="558.0" mnemonicParsing="false" onAction="#addZone" text="Debug add zone " />
     </children>
 </AnchorPane>

@@ -36,7 +36,6 @@ public class MainStaffManageLockerController {
         // ดัก event เวลาเลือกค่า
         zoneListChoiceBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
-                    System.out.println("เลือกโซน: " + newVal);
                     staff.setCurrentZone(newVal);
                     datasourceStaff.writeData(staffList);
                 });
