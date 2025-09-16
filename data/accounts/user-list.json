@@ -19,7 +19,7 @@
         "username": "user_fah",
         "firstname": "ฟ้า",
         "lastname": "สุดา",
-        "accountStatus": true,
+        "accountStatus": false,
         "phoneNumber": "08234567890",
         "email": "fah.suda@example.com"
     },

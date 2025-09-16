@@ -60,31 +60,33 @@ public class MainAdminManageUserController {
             ArrayList<Authentication> authentications = authenticationList.getAuthenticationList();
             Collections.sort(authentications);
 
-            HashMap<String, String> accountDetailes = new HashMap<>();
 
 
             for (Authentication authentication : authentications.reversed()) {
-                accountDetailes.put("username", authentication.getUsername());
-                accountDetailes.put("role", authentication.getRole());
-                accountDetailes.put("lastLoginDate", authentication.getLastLoginDate());
-                accountDetailes.put("lastLoginTime", authentication.getLastLoginTime());
+                HashMap<String, String> accountDetails = new HashMap<>();
+
+                accountDetails.put("username", authentication.getUsername());
+                accountDetails.put("role", authentication.getRole());
+                accountDetails.put("lastLoginDate", authentication.getLastLoginDate());
+                accountDetails.put("lastLoginTime", authentication.getLastLoginTime());
+
                 Account account = accountList.findAccountByUsername(authentication.getUsername());
                 if (account != null) {
-                    accountDetailes.put("firstName", account.getFirstname());
-                    accountDetailes.put("lastName", account.getLastname());
+                    accountDetails.put("firstName", account.getFirstname());
+                    accountDetails.put("lastName", account.getLastname());
                     if (account.getAccountStatus()) {
-                        accountDetailes.put("status", "ปกติ");
+                        accountDetails.put("status", "ปกติ");
                     } else {
-                        accountDetailes.put("status", "ถูกระงับ");
+                        accountDetails.put("status", "ถูกระงับ");
                     }
                 } else {
-                    accountDetailes.put("firstName", "");
-                    accountDetailes.put("lastName", "");
-                    accountDetailes.put("status", "");
+                    accountDetails.put("firstName", "");
+                    accountDetails.put("lastName", "");
+                    accountDetails.put("status", "");
                 }
 
 
-                FXComponent.addTo(vBox, "account-component", accountDetailes);
+                FXComponent.addTo(vBox, "account-component", accountDetails);
             }
 
             accountListScrollPane.setContent(vBox);
