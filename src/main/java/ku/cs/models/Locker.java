@@ -1,8 +1,5 @@
 package ku.cs.models;
-import jakarta.json.bind.annotation.JsonbCreator;
-import jakarta.json.bind.annotation.JsonbProperty;
-import jakarta.json.bind.annotation.JsonbPropertyOrder;
-
+import jakarta.json.bind.annotation.*;
 @JsonbPropertyOrder({
         "id",
         "status",
@@ -14,6 +11,7 @@ import jakarta.json.bind.annotation.JsonbPropertyOrder;
         "startDate",
         "endDate"
 })
+
 public class Locker{
     protected int id;
     protected int status;
@@ -46,7 +44,7 @@ public class Locker{
         this(id, size, typeLocker,passKey,false);
     }
     public Locker(int id, int size, String typeLocker) {
-        this(id, size, typeLocker, "");
+        this(id, size, typeLocker, "",false);
     }
 
     public void setId(int id) {

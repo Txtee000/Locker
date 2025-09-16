@@ -1,28 +1,17 @@
 [
     {
         "zoneName": "C",
-        "lockerIdCount": 4,
-        "totalLocker": 3,
-        "availableLocker": 3,
+        "lockerIdCount": 7,
+        "totalLocker": 6,
+        "availableLocker": 6,
         "unavailableLocker": 0,
         "lockerList": [
-            {
-                "id": 1,
-                "status": 0,
-                "size": 2,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "00/00/00 00:00",
-                "endDate": "00/00/00 00:00"
-            },
             {
                 "id": 2,
                 "status": 0,
                 "size": 1,
                 "typeLocker": "Digital",
-                "passKey": "1234",
+                "passKey": "13",
                 "requester": "",
                 "inRequest": false,
                 "startDate": "00/00/00 00:00",
@@ -32,6 +21,19 @@
                 "id": 3,
                 "status": 0,
                 "size": 2,
+                "typeLocker": "Digital",
+                "passKey": "1234",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "00/00/00 00:00",
+                "endDate": "00/00/00 00:00"
+            }
+        ],
+        "manualLockerList": [
+            {
+                "id": 4,
+                "status": 0,
+                "size": 3,
                 "typeLocker": "Manual",
                 "passKey": "",
                 "requester": "",
@@ -39,20 +41,38 @@
                 "startDate": "00/00/00 00:00",
                 "endDate": "00/00/00 00:00",
                 "typeKey": ""
+            },
+            {
+                "id": 5,
+                "status": 0,
+                "size": 2,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "00/00/00 00:00",
+                "endDate": "00/00/00 00:00",
+                "typeKey": "Manual"
+            },
+            {
+                "id": 6,
+                "status": 0,
+                "size": 3,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "00/00/00 00:00",
+                "endDate": "00/00/00 00:00",
+                "typeKey": "Manual"
             }
         ],
         "keyList": [
-        ]
-    },
-    {
-        "zoneName": "D",
-        "lockerIdCount": 1,
-        "totalLocker": 0,
-        "availableLocker": 0,
-        "unavailableLocker": 0,
-        "lockerList": [
-        ],
-        "keyList": [
+            {
+                "TYPEKEY": "สายสลิงล็อก",
+                "passKey": "1234",
+                "avaliable": false
+            }
         ]
     }
 ]

@@ -1,4 +1,5 @@
 package ku.cs.models;
+import jakarta.json.bind.annotation.JsonbCreator;
 import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
 @JsonbPropertyOrder({
@@ -14,16 +15,33 @@ import jakarta.json.bind.annotation.JsonbPropertyOrder;
         "endDate"
 })
 public class ManualLocker extends Locker {
-    @JsonbProperty("typeKey")
     private String typeKey;
+
+    @JsonbCreator
+    public ManualLocker(@JsonbProperty("id") int id,
+                        @JsonbProperty("size") int size,
+                        @JsonbProperty("typeLocker") String typeLocker,
+                        @JsonbProperty("passKey") String passKey,
+                        @JsonbProperty("typeKey") String typeKey,
+                        @JsonbProperty("inRequest") boolean inRequest) {
+        super(id, size, typeLocker, passKey, inRequest);
+        this.typeKey = typeKey;
+    }
+
+
+
     public ManualLocker(int id, int size, String typeLocker){
         super(id,size, typeLocker);
-        this.typeKey = "";
+        this.typeKey = typeLocker;
     }
+
     // รับกุญเเจจากตอน request/
     public void setKey(String typeKey, String passKey){
         this.typeKey = typeKey;
         this.passKey = passKey;
+    }
+    public void setTypeKey(String typeKey) {
+        this.typeKey = typeKey;
     }
     public String getTypeKey(){
         return typeKey;
