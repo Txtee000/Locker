@@ -43,7 +43,7 @@ public class LockerComponentController implements FXComponent.ComponentControlle
             typeLockerLabel.setText(String.valueOf(locker.getTypeLocker()));
             sizeLockerLabel.setText(String.valueOf(locker.getSize()));
             if (locker instanceof ManualLocker manualLocker) {
-                typekeyLabel.setText(manualLocker.getKey());
+                typekeyLabel.setText(manualLocker.getTypeLocker());
             }
             else{
                 typekeyLabel.setText("Digital key");
@@ -54,10 +54,10 @@ public class LockerComponentController implements FXComponent.ComponentControlle
     public void onSelectLockerButton(){
         try{
             if(locker.getTypeLocker().equals("Manual")){
-                FXRouter.goTo("user-request-locker",manualLocker.getId());
+                FXRouter.goTo("user-request-locker",manualLocker);
             }
             else{
-                FXRouter.goTo("user-request-locker",locker.getId());
+                FXRouter.goTo("user-request-locker",locker);
             }
         }catch(IOException e){
             throw new RuntimeException(e);
