@@ -30,7 +30,12 @@ public class MainStaffManageLockerController {
         ArrayList<String> zoneList = staff.getZoneList();
 
         zoneListChoiceBox.getItems().addAll(zoneList);
-        zoneListChoiceBox.setValue(zoneList.get(0));
+        if (!zoneList.isEmpty()) {
+            zoneListChoiceBox.setValue(zoneList.get(0));
+        } else {
+            zoneListChoiceBox.setValue(null); // หรือข้อความ placeholder
+        }
+
 
 
         // ดัก event เวลาเลือกค่า

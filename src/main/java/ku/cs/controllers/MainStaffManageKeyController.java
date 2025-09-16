@@ -28,7 +28,11 @@ public class MainStaffManageKeyController {
 
         ArrayList<String> zoneList = staff.getZoneList();
         zoneListChoiceBox.getItems().addAll(zoneList);
-        zoneListChoiceBox.getSelectionModel().select(0);
+        if (!zoneList.isEmpty()) {
+            zoneListChoiceBox.setValue(zoneList.get(0));
+        } else {
+            zoneListChoiceBox.setValue(null); // หรือข้อความ placeholder
+        }
 
         zoneListChoiceBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldValue, newValue) -> {

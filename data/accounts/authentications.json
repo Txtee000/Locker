@@ -1,6 +1,13 @@
 [
     {
         "role": "staff",
+        "username": "staff_ok",
+        "password": "OkStaff00",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "13:13:52"
+    },
+    {
+        "role": "staff",
         "username": "staff_natch",
         "password": "Password123!",
         "lastLoginDate": "2025-09-16",
@@ -43,9 +50,9 @@
     },
     {
         "role": "staff",
-        "username": "staff_ok",
-        "password": "OkStaff00",
+        "username": "tee",
+        "password": "1",
         "lastLoginDate": "2025-09-16",
-        "lastLoginTime": "13:13:52"
+        "lastLoginTime": "20:09:11"
     }
 ]

@@ -78,5 +78,17 @@
         ],
         "currentZone": "",
         "firstTimeLogin": true
+    },
+    {
+        "username": "tee",
+        "firstname": "Chonlasit",
+        "lastname": "Satianrutai",
+        "accountStatus": true,
+        "zoneList": [
+          "C",
+          "D"
+        ],
+        "currentZone": "",
+        "firstTimeLogin": false
     }
 ]
