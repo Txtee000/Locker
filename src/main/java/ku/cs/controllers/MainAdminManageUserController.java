@@ -74,6 +74,7 @@ public class MainAdminManageUserController {
                 if (account != null) {
                     accountDetails.put("firstName", account.getFirstname());
                     accountDetails.put("lastName", account.getLastname());
+                    accountDetails.put("profilePicturePath", account.getProfilePicturePath());
                     if (account.getAccountStatus()) {
                         accountDetails.put("status", "ปกติ");
                     } else {
@@ -83,6 +84,7 @@ public class MainAdminManageUserController {
                     accountDetails.put("firstName", "");
                     accountDetails.put("lastName", "");
                     accountDetails.put("status", "");
+                    accountDetails.put("profilePicturePath", "");
                 }
 
 

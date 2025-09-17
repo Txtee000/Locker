@@ -3,7 +3,6 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -15,9 +14,6 @@
          <HBox.margin>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
          </HBox.margin>
-         <image>
-            <Image url="@../../../images/defaultPfp.jpg" />
-         </image>
       </ImageView>
       <Label id="usernameLabel" fx:id="nameLabel" prefHeight="21.0" prefWidth="135.0" text="name" HBox.hgrow="ALWAYS">
          <font>

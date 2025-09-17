@@ -3,9 +3,7 @@ package ku.cs.models;
 import jakarta.json.bind.annotation.JsonbCreator;
 import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
-import javafx.fxml.FXML;
 
-import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -16,9 +14,9 @@ import java.time.temporal.ChronoUnit;
 @JsonbPropertyOrder({"role", "username", "password", "lastLoginDate", "lastLoginTime"})
 public class Authentication implements Comparable<Authentication> {
     public  static String currentUsername;
-    private String username;
+    private final String USERNAME;
     private String password;
-    private String role;
+    private final String ROLE;
     private LocalDate lastLoginDate;
     private LocalTime lastLoginTime;
 
@@ -38,9 +36,9 @@ public class Authentication implements Comparable<Authentication> {
                           @JsonbProperty("role") String role,
                           @JsonbProperty("lastLoginDate") String lastLoginDate,
                           @JsonbProperty("lastLoginTime") String lastLoginTime) {
-        this.username = username;
+        this.USERNAME = username;
         this.password = password;
-        this.role = role;
+        this.ROLE = role;
         this.lastLoginDate = LocalDate.parse(lastLoginDate, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
         this.lastLoginTime = LocalTime.parse(lastLoginTime, DateTimeFormatter.ofPattern("HH:mm:ss"));
     }
@@ -63,13 +61,13 @@ public class Authentication implements Comparable<Authentication> {
     }
 
     @JsonbProperty("username")
-    public String getUsername() {return username;}
+    public String getUsername() {return USERNAME;}
 
     @JsonbProperty("password")
     public String getPassword() {return password;}
 
     @JsonbProperty("role")
-    public String getRole() {return role;}
+    public String getRole() {return ROLE;}
 
     @JsonbProperty("lastLoginDate")
     public String getLastLoginDate() {return lastLoginDate.toString();}
@@ -93,7 +91,7 @@ public class Authentication implements Comparable<Authentication> {
 
     @Override
     public String toString() {
-        return username + ", " + password + ", " + role +  ", " + getLastLoginDate() + ", " + getLastLoginTime();
+        return USERNAME + ", " + password + ", " + ROLE +  ", " + getLastLoginDate() + ", " + getLastLoginTime();
     }
 
 

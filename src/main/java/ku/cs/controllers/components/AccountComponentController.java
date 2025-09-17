@@ -2,6 +2,7 @@ package ku.cs.controllers.components;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
@@ -10,6 +11,10 @@ import ku.cs.services.FXComponent;
 import ku.cs.services.StaffListFileDatasource;
 import ku.cs.services.UserListFileDatasource;
 
+import java.io.File;
+import java.io.InputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Objects;
@@ -58,6 +63,10 @@ public class AccountComponentController implements FXComponent.ComponentControll
         Circle circle = new Circle(33, 33, 33);
         pfp.setPreserveRatio(true);
         pfp.setClip(circle);
+        if (!accountDetails.get("profilePicturePath").equals("")) {
+            pfp.setImage(new Image(accountDetails.get("profilePicturePath")));
+        }
+
     }
 
     @FXML
@@ -68,7 +77,6 @@ public class AccountComponentController implements FXComponent.ComponentControll
             UserList userList = userDatasource.readData();
             StaffList staffList = staffDatasource.readData();
 
-            System.out.println(accountDetails.get("username"));
             if (staffList.findStaffListByUsername(accountDetails.get("username")) != null) {
                 Staff staff =  staffList.findStaffListByUsername(accountDetails.get("username"));
                 staff.setAccountStatus(false);
@@ -78,6 +86,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
                 user.setAccountStatus(false);
                 userDatasource.writeData(userList);
             }
+            
             accountDetails.put("status", "ถูกระงับ");
             statusLabel.setText("ถูกระงับ");
         }
@@ -91,6 +100,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
 
             StaffList staffList = staffDatasource.readData();
             UserList userList = userDatasource.readData();
+
             if (staffList.findStaffListByUsername(accountDetails.get("username")) != null) {
                 Staff staff =  staffList.findStaffListByUsername(accountDetails.get("username"));
                 staff.setAccountStatus(true);
@@ -100,6 +110,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
                 user.setAccountStatus(true);
                 userDatasource.writeData(userList);
             }
+
             accountDetails.put("status", "ปกติ");
             statusLabel.setText("ปกติ");
         }

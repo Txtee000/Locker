@@ -7,7 +7,7 @@ import javafx.fxml.FXML;
 
 import java.util.ArrayList;
 
-@JsonbPropertyOrder({"username", "firstname", "lastname", "zoneList", "currentZone", "firstTimeLogin","accountStatus"})
+@JsonbPropertyOrder({"zoneList", "currentZone", "firstTimeLogin"})
 public class Staff extends Account{
     private ArrayList<String> zoneList;
     private String currentZone;
@@ -15,7 +15,7 @@ public class Staff extends Account{
 
 
     public Staff(String username, String firstname, String lastname, boolean firstTimeLogin) {
-        this(username, firstname, lastname, new ArrayList<String>(), "", firstTimeLogin);
+        this(username, firstname, lastname, new ArrayList<String>(), "", firstTimeLogin, true, "");
     }
 
     @JsonbCreator
@@ -24,9 +24,11 @@ public class Staff extends Account{
                  @JsonbProperty("lastname") String lastname,
                  @JsonbProperty("zoneList") ArrayList<String> zoneList,
                  @JsonbProperty("currentZone") String currentZone,
-                 @JsonbProperty("firstTimeLogin") boolean firstTimeLogin) {
+                 @JsonbProperty("firstTimeLogin") boolean firstTimeLogin,
+                 @JsonbProperty("accountStatus") boolean accountStatus,
+                 @JsonbProperty("profilePicturePath") String profilePicturePath) {
 
-        super(username, firstname, lastname);
+        super(username, firstname, lastname, accountStatus, profilePicturePath);
         this.firstTimeLogin = firstTimeLogin;
         this.zoneList = zoneList;
         this.currentZone = currentZone;
@@ -62,15 +64,6 @@ public class Staff extends Account{
     public void removeZone(String zone){
         this.zoneList.remove(zone);
     }
-    public void changeFirstName(String newFirstName){
-        firstname = newFirstName;
-    }
-    public void changeLastName(String newLastName){
-        lastname = newLastName;
-    }
-    public void changeUsername(String newUsername){
-        username = newUsername;
-    }
 
     public void changeProfile(){
 
@@ -78,7 +71,7 @@ public class Staff extends Account{
     }
     @FXML
     public String toString() {
-        return username + ", " + firstname + ", " + lastname +  ", " + "zone" + "," + currentZone +  ", " + firstTimeLogin+ ", " + accountStatus;
+        return getUsername() + ", " + getFirstname() + ", " + getLastname() +  ", " + "zone" + "," + currentZone +  ", " + firstTimeLogin+ ", " + getAccountStatus();
     }
 
 }
