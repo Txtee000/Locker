@@ -4,8 +4,8 @@
         "firstname": "ณัฐพล",
         "lastname": "นครินทร์",
         "accountStatus": true,
-        "zoneList": [
-        ],
+        "profilePicturePath": "",
+        "zoneList": [],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -14,8 +14,8 @@
         "firstname": "มินทร์",
         "lastname": "สร้อยทอง",
         "accountStatus": true,
-        "zoneList": [
-        ],
+        "profilePicturePath": "",
+        "zoneList": [],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -24,8 +24,8 @@
         "firstname": "เก่ง",
         "lastname": "นิคม",
         "accountStatus": true,
-        "zoneList": [
-        ],
+        "profilePicturePath": "",
+        "zoneList": [],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -34,8 +34,8 @@
         "firstname": "ทินกร",
         "lastname": "แสงเดือน",
         "accountStatus": true,
-        "zoneList": [
-        ],
+        "profilePicturePath": "",
+        "zoneList": [],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -44,8 +44,8 @@
         "firstname": "พิมพ์ชนก",
         "lastname": "สุขใจ",
         "accountStatus": true,
-        "zoneList": [
-        ],
+        "profilePicturePath": "",
+        "zoneList": [],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -54,8 +54,8 @@
         "firstname": "จอห์น",
         "lastname": "สิงห์โต",
         "accountStatus": true,
-        "zoneList": [
-        ],
+        "profilePicturePath": "",
+        "zoneList": [],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -64,32 +64,19 @@
         "firstname": "โอ๊ค",
         "lastname": "จันทร์ประภา",
         "accountStatus": true,
-        "zoneList": [
-            "C"
-        ],
-        "currentZone": "C",
-        "firstTimeLogin": false
+        "profilePicturePath": "",
+        "zoneList": [],
+        "currentZone": "",
+        "firstTimeLogin": true
     },
     {
         "username": "staff_beam",
         "firstname": "บีม",
         "lastname": "วัฒนกูล",
         "accountStatus": true,
-        "zoneList": [
-        ],
+        "profilePicturePath": "",
+        "zoneList": [],
         "currentZone": "",
         "firstTimeLogin": true
-    },
-    {
-        "username": "tee",
-        "firstname": "Chonlasit",
-        "lastname": "Satianrutai",
-        "accountStatus": true,
-        "zoneList": [
-            "C",
-            "D"
-        ],
-        "currentZone": "C",
-        "firstTimeLogin": false
     }
 ]

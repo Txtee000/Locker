@@ -4,13 +4,13 @@ import jakarta.json.bind.annotation.JsonbCreator;
 import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
 
-@JsonbPropertyOrder({"username", "firstname", "lastname", "phoneNumber", "email","accountStatus"})
+@JsonbPropertyOrder({ "phoneNumber", "email"})
 public class User extends Account {
     private String email;
     private String phoneNumber;
 
     public User(String username, String firstname, String lastname, String email, String phoneNumber) {
-        this(username, firstname, lastname, email, phoneNumber, true);
+        this(username, firstname, lastname, email, phoneNumber, true, "");
     }
 
     @JsonbCreator
@@ -19,8 +19,9 @@ public class User extends Account {
                 @JsonbProperty("lastname") String lastname,
                 @JsonbProperty("email") String email,
                 @JsonbProperty("phoneNumber") String phoneNumber,
-                @JsonbProperty("accountStatus") boolean accountStatus) {
-        super(username, firstname, lastname, accountStatus);
+                @JsonbProperty("accountStatus") boolean accountStatus,
+                @JsonbProperty("profilePicturePath") String profilePicturePath) {
+        super(username, firstname, lastname, accountStatus, profilePicturePath);
         this.email=email;
         this.phoneNumber=phoneNumber;
     }
