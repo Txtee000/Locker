@@ -54,7 +54,6 @@ public class Locker implements Comparable<Locker>{
     public void setTypeLocker(String typeLocker) {
         this.typeLocker = typeLocker;
     }
-//    public void setZoneName(String zoneName) {this.zoneName = zoneName;}
     public void setRequester(String requester){
         this.requester = requester;
     }
@@ -77,9 +76,7 @@ public class Locker implements Comparable<Locker>{
     public int getSize(){
         return size;
     }
-//    public String getZoneName() {
-//        return zoneName;
-//    }
+
     public String getPassKey(){return passKey;}
     public int getId(){
         return id;
