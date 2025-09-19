@@ -51,18 +51,18 @@ public class LockerStaffComponentController implements FXComponent.ComponentCont
             else endDateLabel.setText("-");
 
             if(locker.getStatus() == 0) statusLockerLabel.setText("ว่าง");
-            else if(locker.getStatus() == 1) statusLockerLabel.setText("กำลังใช้");
-            else if(locker.getStatus() == -1) statusLockerLabel.setText("พัง");
+            else if(locker.getStatus() == 1) statusLockerLabel.setText("กำลังใช้งาน");
+            else if(locker.getStatus() == -1) statusLockerLabel.setText("ชำรุด");
         }
     }
     @FXML
     public void onSelectLockerButton(){
         try{
             if(locker.getTypeLocker().equals("Manual")){
-                FXRouter.goTo("user-request-locker",manualLocker);
+                FXRouter.goTo("manage-locker-info",manualLocker);
             }
             else{
-                FXRouter.goTo("user-request-locker",locker);
+                FXRouter.goTo("manage-locker-info",locker);
             }
         }catch(IOException e){
             throw new RuntimeException(e);

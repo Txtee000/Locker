@@ -4,6 +4,7 @@ module ku.cs {
     requires java.sql;
     requires jakarta.json.bind;
     requires javafx.graphics;
+    requires jakarta.json;
 
     opens ku.cs.project681 to javafx.fxml;
     exports ku.cs.project681;

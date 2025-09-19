@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -10,45 +11,40 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/ManageLockerInfo.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.ManageLockerInfoController">
    <center>
-      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Pane prefHeight="720.0" prefWidth="578.0">
+            <Pane prefHeight="720.0" prefWidth="517.0" styleClass="box1" stylesheets="@../../../css/page/ManageLockerInfo.css">
                <children>
-                  <ImageView fitHeight="412.0" fitWidth="448.0" layoutX="69.0" layoutY="142.0" pickOnBounds="true" preserveRatio="true" />
-                  <ImageView fitHeight="54.0" fitWidth="57.0" layoutX="20.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView id="img" fx:id="itemsView" fitHeight="412.0" fitWidth="448.0" layoutX="31.0" layoutY="150.0" pickOnBounds="true" preserveRatio="true" styleClass="img">
+                     <image>
+                        <Image url="@../../../../../../../../Downloads/close-large-line-2.png" />
+                     </image>
+                  </ImageView>
+                  <Button id="backButton" layoutX="20.0" layoutY="20.0" maxHeight="200.0" maxWidth="200.0" minHeight="0.0" minWidth="0.0" mnemonicParsing="false" onAction="#onBackButton" prefHeight="100.0" prefWidth="100.0" stylesheets="@../../../css/page/ManageLockerInfo.css">
+                     <graphic>
+                        <ImageView fitHeight="55.0" fitWidth="55.0">
+                           <image>
+                              <Image url="@../../../images/arrow-left-line.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
                </children>
             </Pane>
-            <VBox prefHeight="730.0" prefWidth="654.0">
+            <VBox prefHeight="720.0" prefWidth="740.0">
                <children>
-                  <HBox maxHeight="600.0" maxWidth="719.0" prefHeight="600.0" prefWidth="719.0">
+                  <HBox maxHeight="600.0" maxWidth="719.0" prefHeight="553.0" prefWidth="719.0">
                      <children>
-                        <VBox prefHeight="600.0" prefWidth="312.0">
+                        <VBox prefHeight="600.0" prefWidth="360.0">
                            <children>
                               <Label prefHeight="45.0" prefWidth="157.0" text="User">
                                  <font>
                                     <Font size="24.0" />
                                  </font>
                                  <VBox.margin>
-                                    <Insets bottom="20.0" left="20.0" right="20.0" top="80.0" />
-                                 </VBox.margin>
-                              </Label>
-                              <Label prefHeight="45.0" prefWidth="157.0" text="Start Date">
-                                 <font>
-                                    <Font size="24.0" />
-                                 </font>
-                                 <VBox.margin>
-                                    <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
-                                 </VBox.margin>
-                              </Label>
-                              <Label prefHeight="45.0" prefWidth="157.0" text="End Date">
-                                 <font>
-                                    <Font size="24.0" />
-                                 </font>
-                                 <VBox.margin>
-                                    <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+                                    <Insets bottom="10.0" right="20.0" top="140.0" />
                                  </VBox.margin>
                               </Label>
                               <Label prefHeight="45.0" prefWidth="222.0" text="TypeLocker">
@@ -56,7 +52,7 @@
                                     <Font size="24.0" />
                                  </font>
                                  <VBox.margin>
-                                    <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+                                    <Insets bottom="10.0" right="20.0" top="10.0" />
                                  </VBox.margin>
                               </Label>
                               <Label prefHeight="45.0" prefWidth="143.0" text="TypeKey">
@@ -64,7 +60,15 @@
                                     <Font size="24.0" />
                                  </font>
                                  <VBox.margin>
-                                    <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+                                    <Insets bottom="10.0" right="20.0" top="10.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <Label prefHeight="45.0" prefWidth="157.0" text="Start Date">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="10.0" right="20.0" top="10.0" />
                                  </VBox.margin>
                               </Label>
                               <Label prefHeight="45.0" prefWidth="109.0" text="Size">
@@ -72,7 +76,7 @@
                                     <Font size="24.0" />
                                  </font>
                                  <VBox.margin>
-                                    <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+                                    <Insets bottom="10.0" right="20.0" top="10.0" />
                                  </VBox.margin>
                               </Label>
                               <Label prefHeight="45.0" prefWidth="129.0" text="Status">
@@ -80,35 +84,19 @@
                                     <Font size="24.0" />
                                  </font>
                                  <VBox.margin>
-                                    <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+                                    <Insets bottom="10.0" right="20.0" top="10.0" />
                                  </VBox.margin>
                               </Label>
                            </children>
                         </VBox>
-                        <VBox maxHeight="600.0" maxWidth="779.0" prefHeight="600.0" prefWidth="514.0">
+                        <VBox maxHeight="600.0" maxWidth="779.0" prefHeight="591.0" prefWidth="380.0">
                            <children>
                               <Label fx:id="userLabel" prefHeight="45.0" prefWidth="157.0" text="userLabel">
                                  <font>
                                     <Font size="24.0" />
                                  </font>
                                  <VBox.margin>
-                                    <Insets bottom="20.0" right="20.0" top="80.0" />
-                                 </VBox.margin>
-                              </Label>
-                              <Label fx:id="startLabel" prefHeight="45.0" prefWidth="157.0" text="startLabel">
-                                 <font>
-                                    <Font size="24.0" />
-                                 </font>
-                                 <VBox.margin>
-                                    <Insets bottom="20.0" right="20.0" top="10.0" />
-                                 </VBox.margin>
-                              </Label>
-                              <Label fx:id="endLabel" prefHeight="45.0" prefWidth="157.0" text="endLabel">
-                                 <font>
-                                    <Font size="24.0" />
-                                 </font>
-                                 <VBox.margin>
-                                    <Insets bottom="20.0" right="20.0" top="10.0" />
+                                    <Insets bottom="10.0" right="20.0" top="140.0" />
                                  </VBox.margin>
                               </Label>
                               <Label fx:id="typeLockerLabel" prefHeight="45.0" prefWidth="261.0" text="typeLockerLabel">
@@ -116,34 +104,85 @@
                                     <Font size="24.0" />
                                  </font>
                                  <VBox.margin>
-                                    <Insets bottom="20.0" right="20.0" top="10.0" />
+                                    <Insets bottom="10.0" right="20.0" top="10.0" />
                                  </VBox.margin>
                               </Label>
-                              <Label fx:id="typeKeyLabel" prefHeight="45.0" prefWidth="236.0" text="typeKeyLabel">
+                              <Label fx:id="typeKeyLabel" prefHeight="45.0" prefWidth="151.0" text="typeKeyLabel">
                                  <font>
                                     <Font size="24.0" />
                                  </font>
                                  <VBox.margin>
-                                    <Insets bottom="20.0" right="20.0" top="10.0" />
+                                    <Insets bottom="10.0" right="20.0" top="10.0" />
                                  </VBox.margin>
                               </Label>
-                              <Label fx:id="sizeLabel" prefHeight="45.0" prefWidth="109.0" text="Size">
+                              <Label fx:id="startDateLabel" prefHeight="45.0" prefWidth="157.0" text="startDateLabel">
                                  <font>
                                     <Font size="24.0" />
                                  </font>
                                  <VBox.margin>
-                                    <Insets bottom="20.0" right="20.0" top="10.0" />
+                                    <Insets bottom="10.0" right="20.0" top="10.0" />
                                  </VBox.margin>
                               </Label>
-                              <Label fx:id="statusLabel" prefHeight="45.0" prefWidth="129.0" text="Status">
+                              <Label fx:id="sizeLabel" prefHeight="45.0" prefWidth="109.0" text="sizeLabel">
                                  <font>
                                     <Font size="24.0" />
                                  </font>
                                  <VBox.margin>
-                                    <Insets bottom="20.0" right="20.0" top="10.0" />
+                                    <Insets bottom="10.0" right="20.0" top="10.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <Label fx:id="statusLabel" prefHeight="45.0" prefWidth="129.0" text="statusLabel">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="10.0" right="20.0" top="10.0" />
                                  </VBox.margin>
                               </Label>
                            </children>
+                        </VBox>
+                        <VBox prefHeight="623.0" prefWidth="300.0">
+                           <children>
+                              <Label fx:id="userLabel1" prefHeight="45.0" prefWidth="159.0" text="PassKey">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="10.0" top="270.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <Label prefHeight="45.0" prefWidth="157.0" text="End Date">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="600.0" prefWidth="355.0">
+                           <children>
+                              <Label fx:id="userLabel11" prefHeight="45.0" prefWidth="157.0" text="passKeyLabel">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="10.0" top="270.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <Label fx:id="endDateLabel" prefHeight="45.0" prefWidth="157.0" text="endDateLabel">
+                                 <font>
+                                    <Font size="24.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Label>
+                           </children>
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
                         </VBox>
                      </children>
                   </HBox>

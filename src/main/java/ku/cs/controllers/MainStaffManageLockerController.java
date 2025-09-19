@@ -43,10 +43,8 @@ public class MainStaffManageLockerController {
                     staff.setCurrentZone(newVal);
                     datasourceStaff.writeData(staffList);
 
-                    System.out.println("this zone: " + staff.getCurrentZone());
                     lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
                     if(lockerZone != null){
-                        System.out.println("pass");
                         showGrid(lockerZone);
                     }
                 });

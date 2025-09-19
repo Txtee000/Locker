@@ -1,4 +1,5 @@
 package ku.cs.models;
+import jakarta.json.Json;
 import jakarta.json.bind.annotation.JsonbCreator;
 import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
@@ -10,6 +11,7 @@ import jakarta.json.bind.annotation.JsonbPropertyOrder;
         "passKey",
         "typeKey",
         "requester",
+        "itemsPicturePath",
         "inRequest",
         "startDate",
         "endDate"
@@ -23,8 +25,9 @@ public class ManualLocker extends Locker {
                         @JsonbProperty("typeLocker") String typeLocker,
                         @JsonbProperty("passKey") String passKey,
                         @JsonbProperty("typeKey") String typeKey,
-                        @JsonbProperty("inRequest") boolean inRequest) {
-        super(id, size, typeLocker, passKey, inRequest);
+                        @JsonbProperty("inRequest") boolean inRequest,
+                        @JsonbProperty("itemsPicturePath") String itemsPicturePath) {
+        super(id, size, typeLocker, passKey, inRequest,"");
         this.typeKey = typeKey;
     }
 
