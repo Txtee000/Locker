@@ -25,6 +25,7 @@ public class Locker implements Comparable<Locker>{
     protected String requester;
     protected String passKey;
     protected boolean inRequest;
+    protected String itemsPicturePath;
 
 
     @JsonbCreator
@@ -32,7 +33,8 @@ public class Locker implements Comparable<Locker>{
                   @JsonbProperty("size") int size,
                   @JsonbProperty("typeLocker") String typeLocker,
                   @JsonbProperty("passKey") String passKey,
-                  @JsonbProperty("inRequest") boolean inRequest){
+                  @JsonbProperty("inRequest") boolean inRequest,
+                  @JsonbProperty("itemsPicturePath") String profilePicturePath){
         this.id = id;
         this.status = 0; // 0 ว่าง -1 พัง 1 กำลังใช้
         this.size = size;
@@ -42,6 +44,11 @@ public class Locker implements Comparable<Locker>{
         this.requester = "";
         this.passKey = passKey;
         this.inRequest = inRequest;
+        if (!profilePicturePath.isEmpty()) {
+            this.itemsPicturePath = itemsPicturePath;
+        } else {
+            this.itemsPicturePath = getClass().getResource("/images/defaultPfp.jpg").toExternalForm();
+        }
     }
     public Locker(int id, int size, String typeLocker, String passKey) {
         this(id, size, typeLocker,passKey,false);
