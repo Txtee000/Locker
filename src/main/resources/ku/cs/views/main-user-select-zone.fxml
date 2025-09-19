@@ -49,7 +49,7 @@
       </Label>
       <AnchorPane layoutX="396.0" layoutY="105.0" prefHeight="604.0" prefWidth="836.0" style="-fx-background-color: EDEDED; -fx-background-radius: 20;">
          <children>
-            <ScrollPane fx:id="lockerListScollPane" layoutX="15.0" layoutY="11.0" prefHeight="578.0" prefWidth="802.0" style="-fx-border-radius: 20;" />
+            <ScrollPane fx:id="lockerListScrollPane" layoutX="15.0" layoutY="11.0" prefHeight="578.0" prefWidth="802.0" style="-fx-border-radius: 20;" />
          </children>
       </AnchorPane>
       <Button layoutX="721.0" layoutY="57.0" mnemonicParsing="false" onAction="#OnSearchZone" text="ค้นหา" />

@@ -35,13 +35,19 @@ public class StaffAddLockerController {
     @FXML
     public void initialize(){
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-        lockerZoneList = lockerZoneListDatasource.readData();
         staffListDatasource = new StaffListFileDatasource("staff-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
         staffList = staffListDatasource.readData();
 
         Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
+
+        for (Staff s : staffList.getStaffList()) {
+            System.out.println(s.getUsername() + " -> " + s.getCurrentZone());
+        }
+        System.out.println("AddLocker sees currentZone = " + staff.getCurrentZone());
+
 
         idLabel.setText(Integer.toString(lockerZone.getLockerIdCount()));
 

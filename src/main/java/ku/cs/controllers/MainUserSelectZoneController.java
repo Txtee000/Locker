@@ -18,7 +18,7 @@ import java.util.Collections;
 
 public class MainUserSelectZoneController {
     @FXML private Label usernameLabel;
-    @FXML private ScrollPane lockerListScollPane;
+    @FXML private ScrollPane lockerListScrollPane;
     @FXML private ComboBox<String> selectZone;
 
     private Datasource<LockerZoneList> lockerZoneListDatasource;
@@ -66,10 +66,10 @@ public class MainUserSelectZoneController {
                 FXComponent.addTo(vBox, "locker-component", locker);
             }
 
-            lockerListScollPane.setContent(vBox);
-            lockerListScollPane.setFitToWidth(true);
-            lockerListScollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-            lockerListScollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            lockerListScrollPane.setContent(vBox);
+            lockerListScrollPane.setFitToWidth(true);
+            lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            lockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         }
 
         catch(Exception e){

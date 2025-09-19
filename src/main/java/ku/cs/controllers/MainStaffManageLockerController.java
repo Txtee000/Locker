@@ -3,20 +3,24 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
-import ku.cs.models.Authentication;
-import ku.cs.models.Staff;
-import ku.cs.models.StaffList;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.StaffListFileDatasource;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class MainStaffManageLockerController {
     @FXML private Label usernameLabel;
     @FXML private ChoiceBox<String> zoneListChoiceBox;
+    @FXML private ScrollPane lockerListScrollPane;
+
     private Datasource<StaffList> datasourceStaff;
+    private Datasource<LockerZoneList> datasourceLockerZoneList;
     private StaffList staffList;
+    private LockerZoneList lockerZoneList;
+    private LockerZone lockerZone;
 
     @FXML
     public void initialize() {
@@ -25,6 +29,9 @@ public class MainStaffManageLockerController {
         usernameLabel.setText(Authentication.currentUsername);
         datasourceStaff = new StaffListFileDatasource("staff-list.json");
         staffList = datasourceStaff.readData();
+        datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = datasourceLockerZoneList.readData();
+
         Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
 
         ArrayList<String> zoneList = staff.getZoneList();
@@ -35,9 +42,37 @@ public class MainStaffManageLockerController {
                 .addListener((obs, oldVal, newVal) -> {
                     staff.setCurrentZone(newVal);
                     datasourceStaff.writeData(staffList);
+
+                    System.out.println("this zone: " + staff.getCurrentZone());
+                    lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
+                    if(lockerZone != null){
+                        System.out.println("pass");
+                        showGrid(lockerZone);
+                    }
                 });
     }
 
+    @FXML private void showGrid(LockerZone lockerZone){
+        try {
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            ArrayList<Locker> lockerList = new ArrayList();
+            lockerList.addAll(lockerZone.getLockerList());
+            lockerList.addAll(lockerZone.getManualLockerList());
+            Collections.sort(lockerList);
+            for (Locker locker : lockerList) {
+                FXComponent.addTo(vBox, "lockerStaff-component", locker);
+            }
+
+            lockerListScrollPane.setContent(vBox);
+            lockerListScrollPane.setFitToWidth(true);
+            lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            lockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+    }
     @FXML protected void onLogoutButton() {
         try {
             FXRouter.goTo("login");

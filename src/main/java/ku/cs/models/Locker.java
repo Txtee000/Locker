@@ -37,8 +37,8 @@ public class Locker implements Comparable<Locker>{
         this.status = 0; // 0 ว่าง -1 พัง 1 กำลังใช้
         this.size = size;
         this.typeLocker = typeLocker;
-        this.startDate = "00/00/00 00:00";
-        this.endDate = "00/00/00 00:00";
+        this.startDate = "";
+        this.endDate = "";
         this.requester = "";
         this.passKey = passKey;
         this.inRequest = inRequest;

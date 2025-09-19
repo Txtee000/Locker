@@ -52,6 +52,8 @@ public class HelloApplication extends Application {
         String componentPath = "ku/cs/components/";
         FXComponent.register("account-component", componentPath + "account-component.fxml");
         FXComponent.register("locker-component", componentPath + "locker-component.fxml");
+        FXComponent.register("lockerStaff-component", componentPath + "lockerStaff-component.fxml");
+
     }
 
     public static void main(String[] args) {
