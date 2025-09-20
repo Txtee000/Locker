@@ -9,19 +9,27 @@ public class User extends Account {
     private String email;
     private String phoneNumber;
 
-    public User(String username, String firstname, String lastname, String email, String phoneNumber) {
-        this(username, firstname, lastname, email, phoneNumber, true, "");
+    public User(String username, String password, String firstname, String lastname, String email, String phoneNumber) {
+        this(new Authentication(username,password),
+                firstname,
+                lastname,
+                "user",
+                true,
+                "",
+                email,
+                phoneNumber);
     }
 
     @JsonbCreator
-    public User(@JsonbProperty("username") String username,
+    public User(@JsonbProperty("authentication") Authentication authentication,
                 @JsonbProperty("firstname") String firstname,
                 @JsonbProperty("lastname") String lastname,
-                @JsonbProperty("email") String email,
-                @JsonbProperty("phoneNumber") String phoneNumber,
+                @JsonbProperty("role") String role,
                 @JsonbProperty("accountStatus") boolean accountStatus,
-                @JsonbProperty("profilePicturePath") String profilePicturePath) {
-        super(username, firstname, lastname, accountStatus, profilePicturePath);
+                @JsonbProperty("profilePicturePath") String profilePicturePath,
+                @JsonbProperty("email") String email,
+                @JsonbProperty("phoneNumber") String phoneNumber) {
+        super(authentication, firstname, lastname, role, accountStatus, profilePicturePath);
         this.email=email;
         this.phoneNumber=phoneNumber;
     }
