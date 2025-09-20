@@ -16,23 +16,29 @@ public class MainStaffManageKeyController {
     @FXML private Label usernameLabel;
     @FXML private ChoiceBox<String> zoneListChoiceBox;
 
-    private Datasource<StaffList> datasourceStaffList;
+    private Datasource<StaffList> staffListDatasource;
     private StaffList staffList;
     @FXML
     public void initialize() {
 
         usernameLabel.setText(Authentication.currentUsername);
-        datasourceStaffList = new StaffListFileDatasource("staff-list.json");
-        staffList = datasourceStaffList.readData();
+        staffListDatasource = new StaffListFileDatasource("staff-list.json");
+        staffList = staffListDatasource.readData();
         Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
 
         ArrayList<String> zoneList = staff.getZoneList();
         zoneListChoiceBox.getItems().addAll(zoneList);
+        if(staff.getCurrentZone() != null) {
+            zoneListChoiceBox.setValue(staff.getCurrentZone());
+        }
+        else{
+            zoneListChoiceBox.setValue(null);
+        }
 
         zoneListChoiceBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldValue, newValue) -> {
                     staff.setCurrentZone(newValue);
-                    datasourceStaffList.writeData(staffList);
+                    staffListDatasource.writeData(staffList);
                 });
     }
 

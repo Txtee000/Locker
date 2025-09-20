@@ -35,8 +35,8 @@ public class StaffAddLockerController {
     @FXML
     public void initialize(){
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-        lockerZoneList = lockerZoneListDatasource.readData();
         staffListDatasource = new StaffListFileDatasource("staff-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
         staffList = staffListDatasource.readData();
 
         Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
@@ -123,10 +123,10 @@ public class StaffAddLockerController {
         }
         else if (manualRadio.isSelected()) {
             if(masterKeyRadio.isSelected()) {
-                typeKey = "เเม่กุญแจ-ลูกกุญแจ";
+                typeKey = "Master Key";
             }
             else if(cableKeyRadio.isSelected()) {
-                typeKey = "สายสลิง";
+                typeKey = "Cable Key";
             }
         }
         try{

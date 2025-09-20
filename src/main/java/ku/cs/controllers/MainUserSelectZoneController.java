@@ -19,7 +19,7 @@ import java.util.HashMap;
 
 public class MainUserSelectZoneController {
     @FXML private Label usernameLabel;
-    @FXML private ScrollPane lockerListScollPane;
+    @FXML private ScrollPane lockerListScrollPane;
     @FXML private ComboBox<String> selectZone;
     private HashMap<String,String> SelectedLocker = new HashMap<>();
     private Datasource<LockerZoneList> lockerZoneListDatasource;
@@ -78,10 +78,10 @@ public class MainUserSelectZoneController {
                 FXComponent.addTo(vBox, "locker-component", lockerDetails);
             }
 
-            lockerListScollPane.setContent(vBox);
-            lockerListScollPane.setFitToWidth(true);
-            lockerListScollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
-            lockerListScollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            lockerListScrollPane.setContent(vBox);
+            lockerListScrollPane.setFitToWidth(true);
+            lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            lockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         }
 
         catch(Exception e){

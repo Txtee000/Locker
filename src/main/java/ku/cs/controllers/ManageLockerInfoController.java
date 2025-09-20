@@ -1,0 +1,132 @@
+package ku.cs.controllers;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import ku.cs.models.*;
+import ku.cs.services.Datasource;
+import ku.cs.services.FXRouter;
+import ku.cs.services.LockerZoneListFileDatasource;
+import ku.cs.services.StaffListFileDatasource;
+
+import java.io.IOException;
+
+public class ManageLockerInfoController {
+    @FXML private Label idLockerLabel;
+    @FXML private Label userLabel;
+    @FXML private Label startDateLabel;
+    @FXML private Label endDateLabel;
+    @FXML private Label typeLockerLabel;
+    @FXML private Label typeKeyLabel;
+    @FXML private Label sizeLabel;
+    @FXML private Label statusLabel;
+    @FXML private ImageView itemsView;
+    @FXML private Button suspendButton;
+
+    private Locker locker, locker_tmp;
+    private ManualLocker manualLocker;
+    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private Datasource<StaffList> staffListDatasource;
+    private LockerZoneList lockerZoneList;
+    private LockerZone lockerZone;
+    private Locker l;
+    private StaffList staffList;
+    private Staff staff;
+
+    @FXML
+    public void initialize(){
+
+        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
+        staffListDatasource = new StaffListFileDatasource("staff-list.json");
+        staffList = staffListDatasource.readData();
+
+        staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+        String zone = staff.getCurrentZone();
+        lockerZone = lockerZoneList.findZoneByName(zone);
+
+
+        Object data = FXRouter.getData();
+        if(data instanceof Locker l){
+            locker_tmp = l;
+        }
+
+        locker = findLocker(locker_tmp);
+
+        showLocker();
+        if(locker.getStatus() == 1){
+            suspendButton.setDisable(true);
+        }
+        else if(locker.getStatus() == 0){
+            resume();
+            suspendButton.setDisable(false);
+        }
+        else if(locker.getStatus() == -1){
+            suspend();
+            suspendButton.setDisable(false);
+        }
+
+    }
+    private Locker findLocker(Locker locker_tmp){
+        for (ManualLocker ml : lockerZone.getManualLockerList()) {
+            if (ml.getId() == locker_tmp.getId()) return ml;
+        }
+        for (Locker l : lockerZone.getLockerList()) {
+            if (l.getId() == locker_tmp.getId()) return l;
+        }
+        return null;
+    }
+
+    private void showLocker(){
+        idLockerLabel.setText("Locker ID:   "+locker.getId());
+
+        if(locker.getRequester().isEmpty()) userLabel.setText("-");
+        else userLabel.setText(locker.getRequester());
+
+        if(locker.getStartDate().isEmpty()) startDateLabel.setText("-");
+        else startDateLabel.setText(locker.getStartDate());
+
+        if(locker.getStartDate().isEmpty()) endDateLabel.setText("-");
+        else endDateLabel.setText(locker.getEndDate());
+
+
+        typeLockerLabel.setText(locker.getTypeLocker());
+        if (locker instanceof ManualLocker manualLocker) typeKeyLabel.setText(manualLocker.getTypeKey());
+        else typeKeyLabel.setText("Digital key");
+
+        sizeLabel.setText(String.valueOf(locker.getSize()));
+
+        if (locker.getStatus() == 0) statusLabel.setText("ว่าง");
+        else if(locker.getStatus() == 1) statusLabel.setText("กำลังใช้งาน");
+        else statusLabel.setText("ชำรุด");
+
+        itemsView.setImage(null);
+    }
+    private void suspend(){
+        locker.setStatus(-1);
+        suspendButton.setText("Resume");
+        statusLabel.setText("ชำรุด");
+    }
+    private void resume(){
+        locker.setStatus(0);
+        suspendButton.setText("Suspend");
+        statusLabel.setText("ว่าง");
+    }
+    @FXML public void onBackButton(){
+        try {
+            FXRouter.goTo("main-staff-manage-locker");
+        } catch (IOException e) {
+            throw new RuntimeException();
+        }
+    }
+    @FXML public void onSuspendButton(){
+        if (locker.getStatus() == 0){
+            suspend();
+        }
+        else if(locker.getStatus() == -1){
+            resume();
+        }
+        lockerZoneListDatasource.writeData(lockerZoneList);
+    }
+}

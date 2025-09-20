@@ -1,9 +1,9 @@
 [
     {
         "zoneName": "C",
-        "lockerIdCount": 4,
-        "totalLocker": 3,
-        "availableLocker": 3,
+        "lockerIdCount": 8,
+        "totalLocker": 7,
+        "availableLocker": 7,
         "unavailableLocker": 0,
         "lockerList": [
             {
@@ -12,10 +12,43 @@
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "1234",
+                "requester": "Chonlasit",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": ""
+            },
+            {
+                "id": 4,
+                "status": 0,
+                "size": 2,
+                "typeLocker": "Digital",
+                "passKey": "1234",
                 "requester": "",
                 "inRequest": false,
-                "startDate": "00/00/00 00:00",
-                "endDate": "00/00/00 00:00"
+                "startDate": "",
+                "endDate": ""
+            },
+            {
+                "id": 5,
+                "status": 0,
+                "size": 2,
+                "typeLocker": "Digital",
+                "passKey": "1234",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": ""
+            },
+            {
+                "id": 7,
+                "status": 0,
+                "size": 2,
+                "typeLocker": "Digital",
+                "passKey": "1231",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": ""
             }
         ],
         "manualLockerList": [
@@ -26,10 +59,11 @@
                 "typeLocker": "Manual",
                 "passKey": "",
                 "requester": "",
+                "itemsPicturePath": "",
                 "inRequest": false,
-                "startDate": "00/00/00 00:00",
-                "endDate": "00/00/00 00:00",
-                "typeKey": "เเม่กุญแจ-ลูกกุญแจ"
+                "startDate": "",
+                "endDate": "",
+                "typeKey": "Master Key"
             },
             {
                 "id": 3,
@@ -38,9 +72,23 @@
                 "typeLocker": "Manual",
                 "passKey": "",
                 "requester": "",
+                "itemsPicturePath": "",
                 "inRequest": false,
-                "startDate": "00/00/00 00:00",
-                "endDate": "00/00/00 00:00",
+                "startDate": "",
+                "endDate": "",
+                "typeKey": "สายสลิง"
+            },
+            {
+                "id": 6,
+                "status": 0,
+                "size": 2,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "",
+                "itemsPicturePath": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
                 "typeKey": "สายสลิง"
             }
         ],
@@ -59,11 +107,22 @@
     },
     {
         "zoneName": "D",
-        "lockerIdCount": 1,
-        "totalLocker": 0,
-        "availableLocker": 0,
+        "lockerIdCount": 2,
+        "totalLocker": 1,
+        "availableLocker": 1,
         "unavailableLocker": 0,
         "lockerList": [
+            {
+                "id": 5,
+                "status": 0,
+                "size": 2,
+                "typeLocker": "Digital",
+                "passKey": "1234",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": ""
+            }
         ],
         "manualLockerList": [
         ],

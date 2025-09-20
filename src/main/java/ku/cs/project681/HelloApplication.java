@@ -45,6 +45,8 @@ public class HelloApplication extends Application {
         FXRouter.when("debug-add-zone", viewPath + "debug-add-zone.fxml");
 
         FXRouter.when("user-request-locker", viewPath + "user-request-locker.fxml");
+        FXRouter.when("manage-locker-info", viewPath + "manage-locker-info.fxml");
+
     }
 
 
@@ -52,6 +54,8 @@ public class HelloApplication extends Application {
         String componentPath = "ku/cs/components/";
         FXComponent.register("account-component", componentPath + "account-component.fxml");
         FXComponent.register("locker-component", componentPath + "locker-component.fxml");
+        FXComponent.register("lockerStaff-component", componentPath + "lockerStaff-component.fxml");
+
     }
 
     public static void main(String[] args) {

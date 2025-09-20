@@ -25,27 +25,33 @@ public class Locker implements Comparable<Locker>{
     protected String requester;
     protected String passKey;
     protected boolean inRequest;
+    protected String itemsPicturePath;
+
+
     @JsonbCreator
     public Locker(@JsonbProperty("id") int id,
                   @JsonbProperty("size") int size,
                   @JsonbProperty("typeLocker") String typeLocker,
                   @JsonbProperty("passKey") String passKey,
-                  @JsonbProperty("inRequest") boolean inRequest){
+                  @JsonbProperty("inRequest") boolean inRequest,
+                  @JsonbProperty("itemsPicturePath") String itemsPicturePath){
         this.id = id;
         this.status = 0; // 0 ว่าง -1 พัง 1 กำลังใช้
         this.size = size;
         this.typeLocker = typeLocker;
-        this.startDate = "00/00/00 00:00";
-        this.endDate = "00/00/00 00:00";
+        this.startDate = "";
+        this.endDate = "";
         this.requester = "";
         this.passKey = passKey;
         this.inRequest = inRequest;
+        this.itemsPicturePath = itemsPicturePath;
+
     }
     public Locker(int id, int size, String typeLocker, String passKey) {
-        this(id, size, typeLocker,passKey,false);
+        this(id, size, typeLocker,passKey,false,"");
     }
     public Locker(int id, int size, String typeLocker) {
-        this(id, size, typeLocker, "",false);
+        this(id, size, typeLocker, "",false,"");
     }
 
     public void setId(int id) {
@@ -54,6 +60,10 @@ public class Locker implements Comparable<Locker>{
     public void setTypeLocker(String typeLocker) {
         this.typeLocker = typeLocker;
     }
+    public void changeItemsPicturePath(String itemsPicturePath) {
+        this.itemsPicturePath = itemsPicturePath;
+    }
+
     public void setRequester(String requester){
         this.requester = requester;
     }
@@ -76,7 +86,6 @@ public class Locker implements Comparable<Locker>{
     public int getSize(){
         return size;
     }
-
     public String getPassKey(){return passKey;}
     public int getId(){
         return id;
@@ -91,6 +100,7 @@ public class Locker implements Comparable<Locker>{
     public boolean isInRequest() {
         return inRequest;
     }
+    public String getItemsPicturePath(){return itemsPicturePath;}
 
     @Override
     public int compareTo(Locker o) {

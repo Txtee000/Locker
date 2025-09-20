@@ -31,12 +31,8 @@ public class Staff extends Account{
         super(username, firstname, lastname, accountStatus, profilePicturePath);
         this.firstTimeLogin = firstTimeLogin;
         this.zoneList = zoneList;
-        if (!zoneList.isEmpty()){
-            this.currentZone = zoneList.get(0);
-        }
-        else {
-            this.currentZone = "";
-        }
+        this.currentZone = currentZone;
+
 
     }
     public void setZoneList(ArrayList<String> zoneList){
@@ -74,6 +70,7 @@ public class Staff extends Account{
 
 
     }
+
     @FXML
     public String toString() {
         return getUsername() + ", " + getFirstname() + ", " + getLastname() +  ", " + "zone" + "," + currentZone +  ", " + firstTimeLogin+ ", " + getAccountStatus();
