@@ -171,7 +171,7 @@
                         </VBox>
                         <VBox prefHeight="600.0" prefWidth="355.0">
                            <children>
-                              <Label fx:id="userLabel11" prefHeight="45.0" prefWidth="157.0" text="passKeyLabel">
+                              <Label fx:id="passKeyLabel" prefHeight="45.0" prefWidth="157.0" text="passKeyLabel">
                                  <font>
                                     <Font size="24.0" />
                                  </font>

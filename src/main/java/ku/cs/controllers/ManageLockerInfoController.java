@@ -19,10 +19,12 @@ public class ManageLockerInfoController {
     @FXML private Label endDateLabel;
     @FXML private Label typeLockerLabel;
     @FXML private Label typeKeyLabel;
+    @FXML private Label passKeyLabel;
     @FXML private Label sizeLabel;
     @FXML private Label statusLabel;
     @FXML private ImageView itemsView;
     @FXML private Button suspendButton;
+
 
     private Locker locker, locker_tmp;
     private ManualLocker manualLocker;
@@ -91,7 +93,11 @@ public class ManageLockerInfoController {
         typeLockerLabel.setText(locker.getTypeLocker());
         if (locker instanceof ManualLocker manualLocker) typeKeyLabel.setText(manualLocker.getTypeKey());
         else typeKeyLabel.setText("Digital key");
-
+        if (locker instanceof  ManualLocker manualLocker){
+            if(locker.getPassKey().isEmpty()) passKeyLabel.setText("-");
+            else passKeyLabel.setText(locker.getPassKey());
+        }
+        else passKeyLabel.setText(locker.getPassKey());
         sizeLabel.setText(String.valueOf(locker.getSize()));
 
         if (locker.getStatus() == 0) statusLabel.setText("ว่าง");
