@@ -3,12 +3,13 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import ku.cs.models.AccountList;
 import ku.cs.models.Authentication;
+import ku.cs.models.LockerZoneList;
 import ku.cs.models.Staff;
-import ku.cs.models.StaffList;
+import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.StaffListFileDatasource;
 
 import java.util.ArrayList;
 
@@ -16,15 +17,15 @@ public class MainStaffManageKeyController {
     @FXML private Label usernameLabel;
     @FXML private ChoiceBox<String> zoneListChoiceBox;
 
-    private Datasource<StaffList> staffListDatasource;
-    private StaffList staffList;
+    private Datasource<AccountList>  accountDataSource;
+    private AccountList accountList;
     @FXML
     public void initialize() {
 
         usernameLabel.setText(Authentication.currentUsername);
-        staffListDatasource = new StaffListFileDatasource("staff-list.json");
-        staffList = staffListDatasource.readData();
-        Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+        accountDataSource = new AccountListDataSource("account-list.json");
+        accountList = accountDataSource.readData();
+        Staff staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
 
         ArrayList<String> zoneList = staff.getZoneList();
         zoneListChoiceBox.getItems().addAll(zoneList);
@@ -38,7 +39,7 @@ public class MainStaffManageKeyController {
         zoneListChoiceBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldValue, newValue) -> {
                     staff.setCurrentZone(newValue);
-                    staffListDatasource.writeData(staffList);
+                    accountDataSource.writeData(accountList);
                 });
     }
 

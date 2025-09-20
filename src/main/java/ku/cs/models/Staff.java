@@ -14,21 +14,30 @@ public class Staff extends Account{
     private boolean firstTimeLogin;
 
 
-    public Staff(String username, String firstname, String lastname, boolean firstTimeLogin) {
-        this(username, firstname, lastname, new ArrayList<String>(), "", firstTimeLogin, true, "");
+    public Staff(String username, String password, String firstname, String lastname) {
+        this(new Authentication(username, password),
+                firstname,
+                lastname,
+                "user",
+                new ArrayList<String>(),
+                "",
+                true,
+                true,
+                "");
     }
 
     @JsonbCreator
-    public Staff(@JsonbProperty("username") String username,
+    public Staff(@JsonbProperty("authentication") Authentication authentication,
                  @JsonbProperty("firstname") String firstname,
                  @JsonbProperty("lastname") String lastname,
+                 @JsonbProperty("role") String role,
                  @JsonbProperty("zoneList") ArrayList<String> zoneList,
                  @JsonbProperty("currentZone") String currentZone,
                  @JsonbProperty("firstTimeLogin") boolean firstTimeLogin,
                  @JsonbProperty("accountStatus") boolean accountStatus,
                  @JsonbProperty("profilePicturePath") String profilePicturePath) {
 
-        super(username, firstname, lastname, accountStatus, profilePicturePath);
+        super(authentication, firstname, lastname, role, accountStatus, profilePicturePath);
         this.firstTimeLogin = firstTimeLogin;
         this.zoneList = zoneList;
         this.currentZone = currentZone;
@@ -71,9 +80,6 @@ public class Staff extends Account{
 
     }
 
-    @FXML
-    public String toString() {
-        return getUsername() + ", " + getFirstname() + ", " + getLastname() +  ", " + "zone" + "," + currentZone +  ", " + firstTimeLogin+ ", " + getAccountStatus();
-    }
+
 
 }

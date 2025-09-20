@@ -1,6 +1,10 @@
 package ku.cs.models;
 
+import jakarta.json.bind.annotation.JsonbSubtype;
+import jakarta.json.bind.annotation.JsonbTypeInfo;
+
 import java.util.ArrayList;
+
 
 public class AccountList {
     private ArrayList<Account> accountList;
@@ -16,20 +20,44 @@ public class AccountList {
 
     public Account findAccountByUsername(String username) {
         for (Account account : accountList) {
-            if (account.getUsername().equals(username)) {
+            if (account.getAuthentication().getUsername().equals(username)) {
                 return account;
             }
         }
         return null;
     }
 
-    public void addAccount(String username, String firstName, String lastName) {
-        accountList.add(new Account(username, firstName, lastName));
+    public void addAccount(String username, String password, String firstname, String lastname, String role) {
+        accountList.add(new Account(username, password, firstname, lastname, role));
+    }
+
+    public void addAccount(Account account) {
+        accountList.add(account);
     }
 
 
     public ArrayList<Account> getAccountList() {
         return accountList;
+    }
+
+    public ArrayList<Staff> getStaffList() {
+        ArrayList<Staff> staffList = new ArrayList<>();
+        for (Account account : accountList) {
+            if (account instanceof  Staff) {
+                staffList.add((Staff) account);
+            }
+        }
+        return staffList;
+    }
+
+    public ArrayList<User> getUserList() {
+        ArrayList<User> userList = new ArrayList<>();
+        for (Account account : accountList) {
+            if (account instanceof  User) {
+                userList.add((User) account);
+            }
+        }
+        return userList;
     }
 
 

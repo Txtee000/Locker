@@ -3,20 +3,20 @@ package ku.cs.services;
 import jakarta.json.bind.Jsonb;
 import jakarta.json.bind.JsonbBuilder;
 import jakarta.json.bind.JsonbConfig;
-import ku.cs.models.Authentication;
-import ku.cs.models.AuthenticationList;
-import ku.cs.models.User;
+import ku.cs.models.Account;
+import ku.cs.models.AccountList;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 
-public class AuthenticationListFileDatasource implements Datasource<AuthenticationList> {
+public class AccountListDataSource implements Datasource<AccountList> {
     private static final String DIRECTORYNAME = "data/accounts";
     private final String FILENAME;
 
-    public AuthenticationListFileDatasource(String FILENAME) {
+
+    public AccountListDataSource(String FILENAME) {
         this.FILENAME = FILENAME;
         checkFileExist();
     }
@@ -40,8 +40,8 @@ public class AuthenticationListFileDatasource implements Datasource<Authenticati
     }
 
     @Override
-    public AuthenticationList readData() {
-        AuthenticationList authentications = new AuthenticationList();
+    public AccountList readData() {
+        AccountList accountList = new AccountList();
 
         String filePath = DIRECTORYNAME + File.separator + FILENAME;
         File file = new File(filePath);
@@ -63,24 +63,24 @@ public class AuthenticationListFileDatasource implements Datasource<Authenticati
 
         try {  // check Is file empty or not
             if (Files.size(file.toPath()) == 0) {
-                return authentications;
+                return accountList;
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
         try (Jsonb jsonb = JsonbBuilder.create()) {  // read from json
-            ArrayList<Authentication> authenticationList = jsonb.fromJson(buffer, new ArrayList<Authentication>() {}.getClass().getGenericSuperclass());
-            authentications.setNewList(authenticationList);
+            ArrayList<Account> accounts = jsonb.fromJson(buffer, new ArrayList<Account>() {}.getClass().getGenericSuperclass());
+            accountList.setNewList(accounts);
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }
 
-        return authentications;
+        return accountList;
     }
 
     @Override
-    public void writeData(AuthenticationList data) {
+    public void writeData(AccountList data) {
         String filePath = DIRECTORYNAME + File.separator + FILENAME;
         File file = new File(filePath);
         FileOutputStream fileOutputStream = null;
@@ -96,7 +96,7 @@ public class AuthenticationListFileDatasource implements Datasource<Authenticati
 
         JsonbConfig config = new JsonbConfig().withFormatting(true);
         try (Jsonb jsonb = JsonbBuilder.create(config)) {
-            jsonb.toJson(data.getAuthenticationList(), buffer);
+            jsonb.toJson(data.getAccountList(), buffer);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

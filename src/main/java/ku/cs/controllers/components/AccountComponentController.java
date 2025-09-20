@@ -1,15 +1,16 @@
 package ku.cs.controllers.components;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
+import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
-import ku.cs.services.StaffListFileDatasource;
-import ku.cs.services.UserListFileDatasource;
+
 
 import java.io.File;
 import java.io.InputStream;
@@ -28,11 +29,20 @@ public class AccountComponentController implements FXComponent.ComponentControll
     @FXML private Label lastLogin;
     @FXML private Label statusLabel;
 
-    private HashMap<String, String> accountDetails;
+    @FXML private Button unBanButton;
+    @FXML private Button banButton;
+
+    private Account accountDetails;
 
     @Override
     public void receiveData(Object data) {
-        accountDetails = (HashMap<String, String>) data;
+        accountDetails = (Account) data;
+
+        if (accountDetails.getRole().equals("admin")) {
+            unBanButton.setDisable(true);
+            banButton.setDisable(true);
+        }
+
         displayAccount();
         displayPfp();
     }
@@ -40,7 +50,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
     private void displayAccount() {
 
         if (accountDetails != null) {
-            switch (accountDetails.get("role")) {
+            switch (accountDetails.getRole()) {
                 case "admin":
                     roleLabel.setText("ผู้ดูแลระบบ");
                     break;
@@ -51,10 +61,15 @@ public class AccountComponentController implements FXComponent.ComponentControll
                     roleLabel.setText("เจ้าหน้าที่");
                     break;
             }
-            statusLabel.setText(accountDetails.get("status"));
-            usernameLabel.setText(accountDetails.get("username"));
-            lastLogin.setText(accountDetails.get("lastLoginDate") + " " + accountDetails.get("lastLoginTime"));
-            nameLabel.setText(accountDetails.get("firstName") + " " + accountDetails.get("lastName"));
+
+            if (accountDetails.getAccountStatus()) {
+                statusLabel.setText("ปกติ");
+            } else {
+                statusLabel.setText("ถูกระงับ");
+            }
+            usernameLabel.setText(accountDetails.getAuthentication().getUsername());
+            lastLogin.setText(accountDetails.getAuthentication().getLastLoginDateTime());
+            nameLabel.setText(accountDetails.getFirstname() + " " + accountDetails.getLastname());
 
         }
     }
@@ -63,55 +78,39 @@ public class AccountComponentController implements FXComponent.ComponentControll
         Circle circle = new Circle(33, 33, 33);
         pfp.setPreserveRatio(true);
         pfp.setClip(circle);
-        if (!accountDetails.get("profilePicturePath").equals("")) {
-            pfp.setImage(new Image(accountDetails.get("profilePicturePath")));
+        if (!accountDetails.getProfilePicturePath().equals("")) {
+            pfp.setImage(new Image(accountDetails.getProfilePicturePath()));
         }
 
     }
 
     @FXML
     protected void onBan() {
-        if (accountDetails.get("status").equals("ปกติ")) {
-            Datasource<UserList> userDatasource =  new UserListFileDatasource("data/accounts","user-list.json");
-            Datasource<StaffList> staffDatasource =  new StaffListFileDatasource("staff-list.json");
-            UserList userList = userDatasource.readData();
-            StaffList staffList = staffDatasource.readData();
+        if (accountDetails.getAccountStatus()) {
+            Datasource<AccountList> datasourceAccount = new AccountListDataSource("account-list.json");
+            AccountList accountList = datasourceAccount.readData();
 
-            if (staffList.findStaffListByUsername(accountDetails.get("username")) != null) {
-                Staff staff =  staffList.findStaffListByUsername(accountDetails.get("username"));
-                staff.setAccountStatus(false);
-                staffDatasource.writeData(staffList);
-            } else if (userList.findUserListByUsername(accountDetails.get("username")) != null) {
-                User user =  userList.findUserListByUsername(accountDetails.get("username"));
-                user.setAccountStatus(false);
-                userDatasource.writeData(userList);
+            Account account = accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername());
+            if (account != null) {
+                account.setAccountStatus(false);
+                datasourceAccount.writeData(accountList);
             }
-            
-            accountDetails.put("status", "ถูกระงับ");
             statusLabel.setText("ถูกระงับ");
         }
     }
 
     @FXML
     protected void onUnban() {
-        if (accountDetails.get("status").equals("ถูกระงับ")) {
-            Datasource<StaffList> staffDatasource = new StaffListFileDatasource("staff-list.json");
-            Datasource<UserList> userDatasource =  new UserListFileDatasource("data/accounts","user-list.json");
+        if (!accountDetails.getAccountStatus()) {
+            Datasource<AccountList> datasourceAccount = new AccountListDataSource("account-list.json");
+            AccountList accountList = datasourceAccount.readData();
 
-            StaffList staffList = staffDatasource.readData();
-            UserList userList = userDatasource.readData();
-
-            if (staffList.findStaffListByUsername(accountDetails.get("username")) != null) {
-                Staff staff =  staffList.findStaffListByUsername(accountDetails.get("username"));
-                staff.setAccountStatus(true);
-                staffDatasource.writeData(staffList);
-            } else if (userList.findUserListByUsername(accountDetails.get("username")) != null) {
-                User user =  userList.findUserListByUsername(accountDetails.get("username"));
-                user.setAccountStatus(true);
-                userDatasource.writeData(userList);
+            Account account = accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername());
+            if (account != null) {
+                account.setAccountStatus(true);
+                datasourceAccount.writeData(accountList);
             }
 
-            accountDetails.put("status", "ปกติ");
             statusLabel.setText("ปกติ");
         }
     }
