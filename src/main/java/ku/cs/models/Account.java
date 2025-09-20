@@ -81,6 +81,7 @@ public class Account implements Comparable<Account> {
     @JsonbProperty("role")
     public String getRole() {return ROLE;}
 
+    @JsonbProperty("authentication")
     public Authentication getAuthentication() {return authentication;}
 
     @Override

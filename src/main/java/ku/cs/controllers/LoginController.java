@@ -7,7 +7,6 @@ import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
-import java.util.ArrayList;
 
 public class LoginController {
     @FXML private TextField usernameField;
@@ -53,7 +52,7 @@ public class LoginController {
             errorPassword.setText("");
         }
 
-        AuthenticationService authService = new AuthenticationService(accountList);
+        AccountService authService = new AccountService(accountList);
         if (authService.loginValidate(username,  password)) {
             Account account = accountList.findAccountByUsername(username);
 

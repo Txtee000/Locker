@@ -3,10 +3,10 @@ package ku.cs.services;
 import ku.cs.models.Account;
 import ku.cs.models.AccountList;
 
-public class AuthenticationService {
+public class AccountService {
     private AccountList accountList;
 
-    public AuthenticationService(AccountList accountList) {
+    public AccountService(AccountList accountList) {
         this.accountList = accountList;
     }
 

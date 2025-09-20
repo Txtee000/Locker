@@ -56,5 +56,12 @@ public class Authentication{
     @JsonbProperty("lastLoginDateTime")
     public String getLastLoginDateTime() {return lastLoginDateTime;}
 
-
+    @Override
+    public String toString() {
+        return "Authentication{" +
+                "USERNAME='" + USERNAME + '\'' +
+                ", password='" + password + '\'' +
+                ", lastLoginDateTime='" + lastLoginDateTime + '\'' +
+                '}';
+    }
 }

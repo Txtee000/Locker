@@ -27,7 +27,7 @@ public class Staff extends Account{
     }
 
     @JsonbCreator
-    public Staff(@JsonbProperty("username") Authentication authentication,
+    public Staff(@JsonbProperty("authentication") Authentication authentication,
                  @JsonbProperty("firstname") String firstname,
                  @JsonbProperty("lastname") String lastname,
                  @JsonbProperty("role") String role,
