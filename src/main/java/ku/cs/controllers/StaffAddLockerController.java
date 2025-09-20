@@ -43,12 +43,6 @@ public class StaffAddLockerController {
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 
-        for (Staff s : staffList.getStaffList()) {
-            System.out.println(s.getUsername() + " -> " + s.getCurrentZone());
-        }
-        System.out.println("AddLocker sees currentZone = " + staff.getCurrentZone());
-
-
         idLabel.setText(Integer.toString(lockerZone.getLockerIdCount()));
 
         errorLabel.setText("");
@@ -129,10 +123,10 @@ public class StaffAddLockerController {
         }
         else if (manualRadio.isSelected()) {
             if(masterKeyRadio.isSelected()) {
-                typeKey = "เเม่กุญแจ-ลูกกุญแจ";
+                typeKey = "Master Key";
             }
             else if(cableKeyRadio.isSelected()) {
-                typeKey = "สายสลิง";
+                typeKey = "Cable Key";
             }
         }
         try{

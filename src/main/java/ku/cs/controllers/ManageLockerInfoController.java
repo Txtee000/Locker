@@ -1,15 +1,19 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
-import ku.cs.models.Locker;
-import ku.cs.models.ManualLocker;
+import ku.cs.models.*;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.LockerZoneListFileDatasource;
+import ku.cs.services.StaffListFileDatasource;
 
 import java.io.IOException;
 
 public class ManageLockerInfoController {
+    @FXML private Label idLockerLabel;
     @FXML private Label userLabel;
     @FXML private Label startDateLabel;
     @FXML private Label endDateLabel;
@@ -18,25 +22,65 @@ public class ManageLockerInfoController {
     @FXML private Label sizeLabel;
     @FXML private Label statusLabel;
     @FXML private ImageView itemsView;
+    @FXML private Button suspendButton;
 
-    private Locker locker;
+    private Locker locker, locker_tmp;
     private ManualLocker manualLocker;
+    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private Datasource<StaffList> staffListDatasource;
+    private LockerZoneList lockerZoneList;
+    private LockerZone lockerZone;
+    private Locker l;
+    private StaffList staffList;
+    private Staff staff;
 
     @FXML
     public void initialize(){
+
+        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
+        staffListDatasource = new StaffListFileDatasource("staff-list.json");
+        staffList = staffListDatasource.readData();
+
+        staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+        String zone = staff.getCurrentZone();
+        lockerZone = lockerZoneList.findZoneByName(zone);
+
+
         Object data = FXRouter.getData();
         if(data instanceof Locker l){
-            locker = l;
-            if(l instanceof ManualLocker){
-                manualLocker = (ManualLocker) l;
-            }else{
-                manualLocker = null;
-            }
-
+            locker_tmp = l;
         }
+
+        locker = findLocker(locker_tmp);
+
         showLocker();
+        if(locker.getStatus() == 1){
+            suspendButton.setDisable(true);
+        }
+        else if(locker.getStatus() == 0){
+            resume();
+            suspendButton.setDisable(false);
+        }
+        else if(locker.getStatus() == -1){
+            suspend();
+            suspendButton.setDisable(false);
+        }
+
     }
+    private Locker findLocker(Locker locker_tmp){
+        for (ManualLocker ml : lockerZone.getManualLockerList()) {
+            if (ml.getId() == locker_tmp.getId()) return ml;
+        }
+        for (Locker l : lockerZone.getLockerList()) {
+            if (l.getId() == locker_tmp.getId()) return l;
+        }
+        return null;
+    }
+
     private void showLocker(){
+        idLockerLabel.setText("Locker ID:   "+locker.getId());
+
         if(locker.getRequester().isEmpty()) userLabel.setText("-");
         else userLabel.setText(locker.getRequester());
 
@@ -59,6 +103,16 @@ public class ManageLockerInfoController {
 
         itemsView.setImage(null);
     }
+    private void suspend(){
+        locker.setStatus(-1);
+        suspendButton.setText("Resume");
+        statusLabel.setText("ชำรุด");
+    }
+    private void resume(){
+        locker.setStatus(0);
+        suspendButton.setText("Suspend");
+        statusLabel.setText("ว่าง");
+    }
     @FXML public void onBackButton(){
         try {
             FXRouter.goTo("main-staff-manage-locker");
@@ -67,6 +121,12 @@ public class ManageLockerInfoController {
         }
     }
     @FXML public void onSuspendButton(){
-
+        if (locker.getStatus() == 0){
+            suspend();
+        }
+        else if(locker.getStatus() == -1){
+            resume();
+        }
+        lockerZoneListDatasource.writeData(lockerZoneList);
     }
 }

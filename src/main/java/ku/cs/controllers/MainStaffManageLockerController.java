@@ -36,6 +36,14 @@ public class MainStaffManageLockerController {
 
         ArrayList<String> zoneList = staff.getZoneList();
         zoneListChoiceBox.getItems().addAll(zoneList);
+        if(staff.getCurrentZone() != null) {
+            zoneListChoiceBox.setValue(staff.getCurrentZone());
+            lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
+            showGrid(lockerZone);
+        }
+        else{
+            zoneListChoiceBox.setValue(null);
+        }
 
         // ดัก event เวลาเลือกค่า
         zoneListChoiceBox.getSelectionModel().selectedItemProperty()

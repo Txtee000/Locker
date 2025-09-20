@@ -59,10 +59,11 @@
                 "typeLocker": "Manual",
                 "passKey": "",
                 "requester": "",
+                "itemsPicturePath": "",
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
-                "typeKey": "เเม่กุญแจ-ลูกกุญแจ"
+                "typeKey": "Master Key"
             },
             {
                 "id": 3,
@@ -71,6 +72,7 @@
                 "typeLocker": "Manual",
                 "passKey": "",
                 "requester": "",
+                "itemsPicturePath": "",
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
@@ -83,6 +85,7 @@
                 "typeLocker": "Manual",
                 "passKey": "",
                 "requester": "",
+                "itemsPicturePath": "",
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
