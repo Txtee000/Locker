@@ -145,5 +145,19 @@
         "password": "1",
         "lastLoginDate": "2025-09-21",
         "lastLoginTime": "13:15:43"
+    },
+    {
+        "role": "user",
+        "username": "a",
+        "password": "1234",
+        "lastLoginDate": "2025-09-20",
+        "lastLoginTime": "22:48:26"
+    },
+    {
+        "role": "user",
+        "username": "b",
+        "password": "1234",
+        "lastLoginDate": "2025-09-20",
+        "lastLoginTime": "23:05:42"
     }
 ]

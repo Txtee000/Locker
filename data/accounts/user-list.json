@@ -1,0 +1,92 @@
+[
+    {
+        "username": "user_tom",
+        "firstname": "ต้น",
+        "lastname": "ฤทธิ์",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "phoneNumber": "09123456789",
+        "email": "tom.rujit@example.com"
+    },
+    {
+        "username": "user_noi",
+        "firstname": "น้อย",
+        "lastname": "ใจดี",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "phoneNumber": "08987654321",
+        "email": "noi.jaidee@example.com"
+    },
+    {
+        "username": "user_fah",
+        "firstname": "ฟ้า",
+        "lastname": "สุดา",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "phoneNumber": "08234567890",
+        "email": "fah.suda@example.com"
+    },
+    {
+        "username": "user_ken",
+        "firstname": "เก็น",
+        "lastname": "ประจวบ",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "phoneNumber": "09011223344",
+        "email": "ken.prajuab@example.com"
+    },
+    {
+        "username": "user_pear",
+        "firstname": "แพร",
+        "lastname": "ทองมี",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "phoneNumber": "06122334455",
+        "email": "pear.thongmee@example.com"
+    },
+    {
+        "username": "user_benz",
+        "firstname": "เบนซ์",
+        "lastname": "วิชัย",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "phoneNumber": "09566778899",
+        "email": "benz.vichai@example.com"
+    },
+    {
+        "username": "user_kai",
+        "firstname": "ไก่",
+        "lastname": "สมบัติ",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "phoneNumber": "08699887766",
+        "email": "kai.sombat@example.com"
+    },
+    {
+        "username": "user_nok",
+        "firstname": "นก",
+        "lastname": "อรุณ",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "phoneNumber": "09355443322",
+        "email": "nok.arun@example.com"
+    },
+    {
+        "username": "a",
+        "firstname": "nat",
+        "lastname": "nae",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "phoneNumber": "0911111111",
+        "email": "natapong@gmail.com"
+    },
+    {
+        "username": "b",
+        "firstname": "nataa",
+        "lastname": "nataaa",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "phoneNumber": "0000000000",
+        "email": "natapong@gmail.com"
+    }
+]

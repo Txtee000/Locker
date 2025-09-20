@@ -24,7 +24,7 @@ public class MainUserSelectZoneController {
     private HashMap<String,String> SelectedLocker = new HashMap<>();
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private LockerZoneList lockerZoneList;
-    ArrayList<Locker> lockerList;
+    private ArrayList<Locker> lockerList;
     @FXML
     public void initialize() {
         usernameLabel.setText(Authentication.currentUsername);

@@ -8,6 +8,7 @@ public class Request {
     private String requester;
     private String startDate;
     private String endDate;
+    private int status; //0=รอ 1=อนุมัติ -1= ไม่อนุมัติ
     public Request() {}
     public Request(int lockerRequestId, String lockerRequestZone, String requester, String startDate, String endDate) {
         this.lockerRequestId = lockerRequestId;
@@ -16,6 +17,7 @@ public class Request {
         this.startDate = startDate;
         this.endDate = endDate;
         this.requestId = ++requestIdCount;
+        this.status = 0;
     }
 
     public static void setRequestIdCount(int requestIdCount) {
@@ -52,6 +54,14 @@ public class Request {
 
     public String getLockerRequestZone() {
         return lockerRequestZone;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
     }
 
     public int getRequestId() {return requestId;}
