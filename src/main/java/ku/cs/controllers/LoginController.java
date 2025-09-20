@@ -16,32 +16,14 @@ public class LoginController {
     @FXML private Label errorPassword;
     @FXML private Label error;
 
-    private AuthenticationList authentications;
-    private Datasource<AuthenticationList> datasourceAuthentication;
-    private Datasource<StaffList> datasourceStaff;
-    private Datasource<AccountList> datasourceAdmin;
-    private Datasource<UserList> datasourceUser;
-    private StaffList staffList;
+    private Datasource<AccountList> datasourceAccount;
     private AccountList accountList;
 
     @FXML
     public void initialize() {
-        datasourceAuthentication = new AuthenticationListFileDatasource("authentications.json");
-        authentications = datasourceAuthentication.readData();
-        datasourceStaff = new StaffListFileDatasource("staff-list.json");
-        staffList = datasourceStaff.readData();
-        datasourceAdmin = new AdminListFileDatasource("admin-list.json");
-        datasourceUser = new UserListFileDatasource("data/accounts","user-list.json");
 
-        accountList = datasourceAdmin.readData();
-        UserList userList = datasourceUser.readData();
-
-        ArrayList<Account> accounts = new ArrayList<>();
-        accounts.addAll(accountList.getAccountList());
-        accounts.addAll(staffList.getStaffList());
-        accounts.addAll(userList.getUserList());
-
-        accountList.setNewList(accounts);
+        datasourceAccount = new AccountListDataSource("account-list.json");
+        accountList = datasourceAccount.readData();
 
         errorUsername.setText("");
         errorPassword.setText("");
@@ -57,30 +39,26 @@ public class LoginController {
         errorPassword.setText("");
         error.setText("");
 
-        if (username.equals("") || authentications.loginAuthentication(username, password) == 0){
+        if (username.equals("") || accountList.findAccountByUsername(username) == null) {
             errorUsername.setText("ชื่อบัญชีผู้ใช้ไม่ถูกต้อง");
             return;
         } else {
             errorUsername.setText("");
         }
 
-        if (password.equals("") || authentications.loginAuthentication(username, password) == -1) {
+        if (password.equals("") || !accountList.findAccountByUsername(username).getAuthentication().checkPassword(password)) {
             errorPassword.setText("รหัสผ่านไม่ถูกต้อง");
             return;
         } else {
             errorPassword.setText("");
         }
 
-
-        if (authentications.loginAuthentication(username, password) == 1) {
+        AuthenticationService authService = new AuthenticationService(accountList);
+        if (authService.loginValidate(username,  password)) {
             Account account = accountList.findAccountByUsername(username);
-            if (!account.getAccountStatus()) {
-                error.setText("บัญชีของคุณถูกระงับการใช้งาน");
-                return;
-            }
 
-            String role = authentications.login(username, password);
-            datasourceAuthentication.writeData(authentications);
+            String role = accountList.findAccountByUsername(username).getRole();
+            datasourceAccount.writeData(accountList);
             Authentication.currentUsername = username;
 
             if (role.equals("admin")) {
@@ -90,7 +68,7 @@ public class LoginController {
                     throw new RuntimeException();
                 }
             } else if (role.equals("staff")) {
-                Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+                Staff staff = (Staff) account;
                 try {
                     if (!staff.getFirstTimeLogin()){
                         FXRouter.goTo("main-staff-manage-locker");
@@ -109,8 +87,9 @@ public class LoginController {
                     throw new RuntimeException();
                 }
             }
-        }
-
+        } else {
+                error.setText("บัญชีของคุณถูกระงับการใช้งาน");
+            }
     }
 
     @FXML protected void onDebug() {
@@ -161,4 +140,6 @@ public class LoginController {
             throw new RuntimeException();
         }
     }
+
 }
+

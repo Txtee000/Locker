@@ -5,10 +5,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import ku.cs.models.*;
+import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDatasource;
-import ku.cs.services.StaffListFileDatasource;
 
 
 public class StaffAddKeyController {
@@ -17,21 +17,21 @@ public class StaffAddKeyController {
     @FXML private TextField givePassKeyTextField ;
     @FXML private Label errorLabel;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<StaffList>  staffListDatasource;
+    private Datasource<AccountList>  accountDataSource;
 
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
-    private StaffList staffList;
+    private AccountList accountList;
     private Staff staff;
 
     @FXML
     public void initialize() {
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
-        staffListDatasource = new StaffListFileDatasource("staff-list.json");
-        staffList = staffListDatasource.readData();
+        accountDataSource = new AccountListDataSource("account-list.json");
+        accountList = accountDataSource.readData();
 
-        staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+        staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 

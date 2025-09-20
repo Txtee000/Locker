@@ -3,10 +3,10 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import ku.cs.models.*;
+import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDatasource;
-import ku.cs.services.StaffListFileDatasource;
 
 
 public class StaffAddLockerController {
@@ -28,18 +28,18 @@ public class StaffAddLockerController {
     private LockerZone lockerZone;
     private Locker locker;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<StaffList> staffListDatasource;
+    private Datasource<AccountList>  accountDataSource;
     private LockerZoneList lockerZoneList;
-    private StaffList staffList;
+    private AccountList accountList;
 
     @FXML
     public void initialize(){
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-        staffListDatasource = new StaffListFileDatasource("staff-list.json");
+        accountDataSource = new AccountListDataSource("account-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
-        staffList = staffListDatasource.readData();
+        accountList = accountDataSource.readData();
 
-        Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+        Staff staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 

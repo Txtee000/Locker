@@ -11,42 +11,18 @@ import ku.cs.services.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 
 public class MainAdminManageUserController {
     @FXML private Label usernameLabel;
     @FXML private ScrollPane accountListScrollPane;
 
-    private Datasource<AuthenticationList> authenticationDatasource;
-    private AuthenticationList  authenticationList;
-
-    private Datasource<UserList> userDatasource;
-    private Datasource<StaffList>  staffDatasource;
-    private Datasource<AccountList> adminDatasource;
-
-
+    private Datasource<AccountList> datasourceAccount;
 
     @FXML
     public void initialize() {
         usernameLabel.setText(Authentication.currentUsername);
-        authenticationDatasource = new AuthenticationListFileDatasource("authentications.json");
-        authenticationList = authenticationDatasource.readData();
-
-        userDatasource = new UserListFileDatasource("data/accounts","user-list.json");
-        adminDatasource = new AdminListFileDatasource("admin-list.json");
-        staffDatasource = new StaffListFileDatasource("staff-list.json");
-        UserList users = userDatasource.readData();
-        AccountList admins = adminDatasource.readData();
-        StaffList staffs = staffDatasource.readData();
-
-        ArrayList<Account> accounts = new ArrayList<>();
-
-        accounts.addAll(users.getUserList());
-        accounts.addAll(staffs.getStaffList());
-        accounts.addAll(admins.getAccountList());
-
-        AccountList  accountList = new AccountList();
-        accountList.setNewList(accounts);
+        datasourceAccount = new AccountListDataSource("account-list.json");
+        AccountList accountList = datasourceAccount.readData();
 
         showGrid(accountList);
     }
@@ -57,38 +33,11 @@ public class MainAdminManageUserController {
             vBox.setSpacing(10);
             vBox.setPadding(new Insets(10,10,10,10));
 
-            ArrayList<Authentication> authentications = authenticationList.getAuthenticationList();
-            Collections.sort(authentications);
+            ArrayList<Account> accounts = accountList.getAccountList();
+            Collections.sort(accounts);
 
-
-
-            for (Authentication authentication : authentications.reversed()) {
-                HashMap<String, String> accountDetails = new HashMap<>();
-
-                accountDetails.put("username", authentication.getUsername());
-                accountDetails.put("role", authentication.getRole());
-                accountDetails.put("lastLoginDate", authentication.getLastLoginDate());
-                accountDetails.put("lastLoginTime", authentication.getLastLoginTime());
-
-                Account account = accountList.findAccountByUsername(authentication.getUsername());
-                if (account != null) {
-                    accountDetails.put("firstName", account.getFirstname());
-                    accountDetails.put("lastName", account.getLastname());
-                    accountDetails.put("profilePicturePath", account.getProfilePicturePath());
-                    if (account.getAccountStatus()) {
-                        accountDetails.put("status", "ปกติ");
-                    } else {
-                        accountDetails.put("status", "ถูกระงับ");
-                    }
-                } else {
-                    accountDetails.put("firstName", "");
-                    accountDetails.put("lastName", "");
-                    accountDetails.put("status", "");
-                    accountDetails.put("profilePicturePath", "");
-                }
-
-
-                FXComponent.addTo(vBox, "account-component", accountDetails);
+            for (Account account : accounts.reversed()) {
+                FXComponent.addTo(vBox, "account-component", account);
             }
 
             accountListScrollPane.setContent(vBox);

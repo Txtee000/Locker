@@ -39,12 +39,8 @@ public class Authentication{
     }
 
     // if new password same as old return false otherwise true and change password
-    public boolean changePassword(String password, String newPassword) {
-        if (!this.password.equals(password)){
-            this.password = password;
-            return true;
-        }
-        return false;
+    public void changePassword(String newPassword) {
+        this.password = newPassword;
     }
 
     public void recordLogin() {

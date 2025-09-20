@@ -13,7 +13,7 @@ import java.time.temporal.ChronoUnit;
         @JsonbSubtype(alias = "staff", type = Staff.class),
         @JsonbSubtype(alias = "user", type = User.class),
 })
-@JsonbPropertyOrder({"authentication", "firstname", "lastname", "accountStatus", "profilePicturePath"})
+@JsonbPropertyOrder({"authentication", "firstname", "lastname", "role","accountStatus", "profilePicturePath"})
 public class Account implements Comparable<Account> {
     private String firstname;
     private String lastname;
@@ -77,6 +77,9 @@ public class Account implements Comparable<Account> {
 
     @JsonbProperty("profilePicturePath")
     public String getProfilePicturePath() {return profilePicturePath;}
+
+    @JsonbProperty("role")
+    public String getRole() {return ROLE;}
 
     public Authentication getAuthentication() {return authentication;}
 
