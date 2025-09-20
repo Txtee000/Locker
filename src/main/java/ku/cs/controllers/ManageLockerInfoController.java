@@ -69,9 +69,6 @@ public class ManageLockerInfoController {
 
     }
     private Locker findLocker(Locker locker_tmp){
-        for (ManualLocker ml : lockerZone.getManualLockerList()) {
-            if (ml.getId() == locker_tmp.getId()) return ml;
-        }
         for (Locker l : lockerZone.getLockerList()) {
             if (l.getId() == locker_tmp.getId()) return l;
         }

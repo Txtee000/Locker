@@ -61,7 +61,6 @@ public class MainUserSelectZoneController {
             vBox.setSpacing(10);
             lockerList = new ArrayList<>();
             lockerList.addAll(selectedZone.getLockerList());
-            lockerList.addAll(selectedZone.getManualLockerList());
             Collections.sort(lockerList);
             for (Locker locker : lockerList) {
                 HashMap<String,String> lockerDetails = new HashMap<>();

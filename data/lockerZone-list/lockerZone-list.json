@@ -1,9 +1,9 @@
 [
     {
         "zoneName": "C",
-        "lockerIdCount": 8,
-        "totalLocker": 7,
-        "availableLocker": 7,
+        "lockerIdCount": 4,
+        "totalLocker": 3,
+        "availableLocker": 3,
         "unavailableLocker": 0,
         "lockerList": [
             {
@@ -11,85 +11,40 @@
                 "status": 0,
                 "size": 1,
                 "typeLocker": "Digital",
-                "passKey": "1234",
-                "requester": "Chonlasit",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": ""
-            },
-            {
-                "id": 4,
-                "status": 0,
-                "size": 2,
-                "typeLocker": "Digital",
-                "passKey": "1234",
+                "passKey": "2134",
                 "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": ""
-            },
-            {
-                "id": 5,
-                "status": 0,
-                "size": 2,
-                "typeLocker": "Digital",
-                "passKey": "1234",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": ""
-            },
-            {
-                "id": 7,
-                "status": 0,
-                "size": 2,
-                "typeLocker": "Digital",
-                "passKey": "1231",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": ""
-            }
-        ],
-        "manualLockerList": [
-            {
-                "id": 2,
-                "status": 0,
-                "size": 3,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
-                "itemsPicturePath": "",
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
+                "itemsPicturePath": ""
+            },
+            {
+                "type": "ManualLocker",
+                "id": 2,
+                "status": 0,
+                "size": 2,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "",
                 "typeKey": "Master Key"
             },
             {
+                "type": "ManualLocker",
                 "id": 3,
-                "status": 0,
-                "size": 1,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
-                "itemsPicturePath": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "typeKey": "สายสลิง"
-            },
-            {
-                "id": 6,
                 "status": 0,
                 "size": 2,
                 "typeLocker": "Manual",
                 "passKey": "",
                 "requester": "",
-                "itemsPicturePath": "",
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
-                "typeKey": "สายสลิง"
+                "itemsPicturePath": "",
+                "typeKey": "Cable Key"
             }
         ],
         "keyList": [
@@ -100,33 +55,51 @@
             },
             {
                 "TYPEKEY": "สายสลิงล็อก",
-                "passKey": "12344",
+                "passKey": "4313",
                 "avaliable": false
             }
         ]
     },
     {
         "zoneName": "D",
-        "lockerIdCount": 2,
-        "totalLocker": 1,
-        "availableLocker": 1,
+        "lockerIdCount": 3,
+        "totalLocker": 2,
+        "availableLocker": 2,
         "unavailableLocker": 0,
         "lockerList": [
             {
-                "id": 5,
+                "type": "ManualLocker",
+                "id": 1,
                 "status": 0,
-                "size": 2,
-                "typeLocker": "Digital",
-                "passKey": "1234",
+                "size": 3,
+                "typeLocker": "Manual",
+                "passKey": "",
                 "requester": "",
                 "inRequest": false,
                 "startDate": "",
-                "endDate": ""
+                "endDate": "",
+                "itemsPicturePath": "",
+                "typeKey": "Master Key"
+            },
+            {
+                "id": 2,
+                "status": 0,
+                "size": 1,
+                "typeLocker": "Digital",
+                "passKey": "213",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": ""
             }
         ],
-        "manualLockerList": [
-        ],
         "keyList": [
+            {
+                "TYPEKEY": "สายสลิงล็อก",
+                "passKey": "444",
+                "avaliable": false
+            }
         ]
     }
 ]

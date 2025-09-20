@@ -4,8 +4,9 @@
         "firstname": "ณัฐพล",
         "lastname": "นครินทร์",
         "accountStatus": true,
-        "profilePicturePath": "",
-        "zoneList": [],
+        "profilePicturePath": "file:/Users/txtee/Desktop/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "zoneList": [
+        ],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -14,8 +15,9 @@
         "firstname": "มินทร์",
         "lastname": "สร้อยทอง",
         "accountStatus": true,
-        "profilePicturePath": "",
-        "zoneList": [],
+        "profilePicturePath": "file:/Users/txtee/Desktop/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "zoneList": [
+        ],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -24,8 +26,9 @@
         "firstname": "เก่ง",
         "lastname": "นิคม",
         "accountStatus": true,
-        "profilePicturePath": "",
-        "zoneList": [],
+        "profilePicturePath": "file:/Users/txtee/Desktop/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "zoneList": [
+        ],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -34,8 +37,9 @@
         "firstname": "ทินกร",
         "lastname": "แสงเดือน",
         "accountStatus": true,
-        "profilePicturePath": "",
-        "zoneList": [],
+        "profilePicturePath": "file:/Users/txtee/Desktop/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "zoneList": [
+        ],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -44,8 +48,9 @@
         "firstname": "พิมพ์ชนก",
         "lastname": "สุขใจ",
         "accountStatus": true,
-        "profilePicturePath": "",
-        "zoneList": [],
+        "profilePicturePath": "file:/Users/txtee/Desktop/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "zoneList": [
+        ],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -54,8 +59,9 @@
         "firstname": "จอห์น",
         "lastname": "สิงห์โต",
         "accountStatus": true,
-        "profilePicturePath": "",
-        "zoneList": [],
+        "profilePicturePath": "file:/Users/txtee/Desktop/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "zoneList": [
+        ],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -64,8 +70,9 @@
         "firstname": "โอ๊ค",
         "lastname": "จันทร์ประภา",
         "accountStatus": true,
-        "profilePicturePath": "",
-        "zoneList": [],
+        "profilePicturePath": "file:/Users/txtee/Desktop/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "zoneList": [
+        ],
         "currentZone": "",
         "firstTimeLogin": true
     },
@@ -74,9 +81,23 @@
         "firstname": "บีม",
         "lastname": "วัฒนกูล",
         "accountStatus": true,
-        "profilePicturePath": "",
-        "zoneList": [],
+        "profilePicturePath": "file:/Users/txtee/Desktop/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "zoneList": [
+        ],
         "currentZone": "",
         "firstTimeLogin": true
+    },
+    {
+        "username": "tee",
+        "firstname": "1",
+        "lastname": "2",
+        "accountStatus": true,
+        "profilePicturePath": "file:/Users/txtee/Desktop/project681-git-push-force/target/classes/images/defaultPfp.jpg",
+        "zoneList": [
+            "C",
+            "D"
+        ],
+        "currentZone": "D",
+        "firstTimeLogin": false
     }
 ]

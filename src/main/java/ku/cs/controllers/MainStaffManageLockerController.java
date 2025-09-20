@@ -64,7 +64,6 @@ public class MainStaffManageLockerController {
             vBox.setSpacing(10);
             ArrayList<Locker> lockerList = new ArrayList();
             lockerList.addAll(lockerZone.getLockerList());
-            lockerList.addAll(lockerZone.getManualLockerList());
             Collections.sort(lockerList);
             for (Locker locker : lockerList) {
                 FXComponent.addTo(vBox, "lockerStaff-component", locker);
