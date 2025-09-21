@@ -1,325 +1,304 @@
 [
-    {
-        "type": "account",
-        "authentication": {
-            "username": "admin_sup",
-            "password": "AdminSup#1",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "สุดใจ",
-        "lastname": "ประดิษฐ์",
-        "role": "admin",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg"
+  {
+    "type": "account",
+    "authentication": {
+      "username": "admin_sup",
+      "password": "AdminSup#1",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "account",
-        "authentication": {
-            "username": "admin_lek",
-            "password": "LekAdmin09",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "เล็ก",
-        "lastname": "ณรงค์",
-        "role": "admin",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg"
+    "firstname": "สุดใจ",
+    "lastname": "ประดิษฐ์",
+    "role": "admin",
+    "accountStatus": true,
+    "profilePicturePath": ""
+  },
+  {
+    "type": "account",
+    "authentication": {
+      "username": "admin_lek",
+      "password": "LekAdmin09",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "account",
-        "authentication": {
-            "username": "admin_yai",
-            "password": "YaiAdm!23",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "ใหญ่",
-        "lastname": "ศรีสุข",
-        "role": "admin",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg"
+    "firstname": "เล็ก",
+    "lastname": "ณรงค์",
+    "role": "admin",
+    "accountStatus": true,
+    "profilePicturePath": ""
+  },
+  {
+    "type": "account",
+    "authentication": {
+      "username": "admin_yai",
+      "password": "YaiAdm!23",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "account",
-        "authentication": {
-            "username": "admin_der",
-            "password": "DerAdmin007",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "เดียร์",
-        "lastname": "พงศ์พิพัฒน์",
-        "role": "admin",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg"
+    "firstname": "ใหญ่",
+    "lastname": "ศรีสุข",
+    "role": "admin",
+    "accountStatus": true,
+    "profilePicturePath": ""
+  },
+  {
+    "type": "account",
+    "authentication": {
+      "username": "admin_der",
+      "password": "DerAdmin007",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_natch",
-            "password": "Password123!",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "ณัฐพล",
-        "lastname": "นครินทร์",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
+    "firstname": "เดียร์",
+    "lastname": "พงศ์พิพัฒน์",
+    "role": "admin",
+    "accountStatus": true,
+    "profilePicturePath": ""
+  },
+
+  {
+    "type": "staff",
+    "authentication": {
+      "username": "staff_natch",
+      "password": "Password123!",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_mint",
-            "password": "M1ntTest!",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "มินทร์",
-        "lastname": "สร้อยทอง",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
+    "firstname": "ณัฐพล",
+    "lastname": "นครินทร์",
+    "role": "staff",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "zoneList": [],
+    "currentZone": "",
+    "firstTimeLogin": true
+  },
+  {
+    "type": "staff",
+    "authentication": {
+      "username": "staff_mint",
+      "password": "M1ntTest!",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_keng",
-            "password": "Pass@keng",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "เก่ง",
-        "lastname": "นิคม",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
+    "firstname": "มินทร์",
+    "lastname": "สร้อยทอง",
+    "role": "staff",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "zoneList": [],
+    "currentZone": "",
+    "firstTimeLogin": true
+  },
+  {
+    "type": "staff",
+    "authentication": {
+      "username": "staff_keng",
+      "password": "Pass@keng",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_tin",
-            "password": "SecretTin9",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "ทินกร",
-        "lastname": "แสงเดือน",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
+    "firstname": "เก่ง",
+    "lastname": "นิคม",
+    "role": "staff",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "zoneList": [],
+    "currentZone": "",
+    "firstTimeLogin": true
+  },
+  {
+    "type": "staff",
+    "authentication": {
+      "username": "staff_tin",
+      "password": "SecretTin9",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_pim",
-            "password": "PimPim2025",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "พิมพ์ชนก",
-        "lastname": "สุขใจ",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
+    "firstname": "ทินกร",
+    "lastname": "แสงเดือน",
+    "role": "staff",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "zoneList": [],
+    "currentZone": "",
+    "firstTimeLogin": true
+  },
+  {
+    "type": "staff",
+    "authentication": {
+      "username": "staff_pim",
+      "password": "PimPim2025",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_joe",
-            "password": "JoeStaff#1",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "จอห์น",
-        "lastname": "สิงห์โต",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
+    "firstname": "พิมพ์ชนก",
+    "lastname": "สุขใจ",
+    "role": "staff",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "zoneList": [],
+    "currentZone": "",
+    "firstTimeLogin": true
+  },
+  {
+    "type": "staff",
+    "authentication": {
+      "username": "staff_joe",
+      "password": "JoeStaff#1",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_ok",
-            "password": "OkStaff00",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "โอ๊ค",
-        "lastname": "จันทร์ประภา",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
+    "firstname": "จอห์น",
+    "lastname": "สิงห์โต",
+    "role": "staff",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "zoneList": [],
+    "currentZone": "",
+    "firstTimeLogin": true
+  },
+  {
+    "type": "staff",
+    "authentication": {
+      "username": "staff_ok",
+      "password": "OkStaff00",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_beam",
-            "password": "Beam!321",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "บีม",
-        "lastname": "วัฒนกูล",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
+    "firstname": "โอ๊ค",
+    "lastname": "จันทร์ประภา",
+    "role": "staff",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "zoneList": [],
+    "currentZone": "",
+    "firstTimeLogin": true
+  },
+  {
+    "type": "staff",
+    "authentication": {
+      "username": "staff_beam",
+      "password": "Beam!321",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_tom",
-            "password": "TomUser@1",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "ต้น",
-        "lastname": "ฤทธิ์",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "phoneNumber": "09123456789",
-        "email": "tom.rujit@example.com"
+    "firstname": "บีม",
+    "lastname": "วัฒนกูล",
+    "role": "staff",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "zoneList": [],
+    "currentZone": "",
+    "firstTimeLogin": true
+  },
+
+  {
+    "type": "user",
+    "authentication": {
+      "username": "user_tom",
+      "password": "TomUser@1",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_noi",
-            "password": "NoiPass99!",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "น้อย",
-        "lastname": "ใจดี",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "phoneNumber": "08987654321",
-        "email": "noi.jaidee@example.com"
+    "firstname": "ต้น",
+    "lastname": "ฤทธิ์",
+    "role": "user",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "phoneNumber": "09123456789",
+    "email": "tom.rujit@example.com"
+  },
+  {
+    "type": "user",
+    "authentication": {
+      "username": "user_noi",
+      "password": "NoiPass99!",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_fah",
-            "password": "Fah2025*",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "ฟ้า",
-        "lastname": "สุดา",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "phoneNumber": "08234567890",
-        "email": "fah.suda@example.com"
+    "firstname": "น้อย",
+    "lastname": "ใจดี",
+    "role": "user",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "phoneNumber": "08987654321",
+    "email": "noi.jaidee@example.com"
+  },
+  {
+    "type": "user",
+    "authentication": {
+      "username": "user_fah",
+      "password": "Fah2025*",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_ken",
-            "password": "Ken!ken88",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "เก็น",
-        "lastname": "ประจวบ",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "phoneNumber": "09011223344",
-        "email": "ken.prajuab@example.com"
+    "firstname": "ฟ้า",
+    "lastname": "สุดา",
+    "role": "user",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "phoneNumber": "08234567890",
+    "email": "fah.suda@example.com"
+  },
+  {
+    "type": "user",
+    "authentication": {
+      "username": "user_ken",
+      "password": "Ken!ken88",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_pear",
-            "password": "Pear#2024",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "แพร",
-        "lastname": "ทองมี",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "phoneNumber": "06122334455",
-        "email": "pear.thongmee@example.com"
+    "firstname": "เก็น",
+    "lastname": "ประจวบ",
+    "role": "user",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "phoneNumber": "09011223344",
+    "email": "ken.prajuab@example.com"
+  },
+  {
+    "type": "user",
+    "authentication": {
+      "username": "user_pear",
+      "password": "Pear#2024",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_benz",
-            "password": "BenzTest77",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "เบนซ์",
-        "lastname": "วิชัย",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "phoneNumber": "09566778899",
-        "email": "benz.vichai@example.com"
+    "firstname": "แพร",
+    "lastname": "ทองมี",
+    "role": "user",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "phoneNumber": "06122334455",
+    "email": "pear.thongmee@example.com"
+  },
+  {
+    "type": "user",
+    "authentication": {
+      "username": "user_benz",
+      "password": "BenzTest77",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_kai",
-            "password": "Kai_kai12",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "ไก่",
-        "lastname": "สมบัติ",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "phoneNumber": "08699887766",
-        "email": "kai.sombat@example.com"
+    "firstname": "เบนซ์",
+    "lastname": "วิชัย",
+    "role": "user",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "phoneNumber": "09566778899",
+    "email": "benz.vichai@example.com"
+  },
+  {
+    "type": "user",
+    "authentication": {
+      "username": "user_kai",
+      "password": "Kai_kai12",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_nok",
-            "password": "NokBird!5",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "นก",
-        "lastname": "อรุณ",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "phoneNumber": "09355443322",
-        "email": "nok.arun@example.com"
+    "firstname": "ไก่",
+    "lastname": "สมบัติ",
+    "role": "user",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "phoneNumber": "08699887766",
+    "email": "kai.sombat@example.com"
+  },
+  {
+    "type": "user",
+    "authentication": {
+      "username": "user_nok",
+      "password": "NokBird!5",
+      "lastLoginDateTime": "2025-09-21T03:06:31"
     },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "aa",
-            "password": "1234",
-            "lastLoginDateTime": "2025-09-21T21:48:06"
-        },
-        "firstname": "asdsa",
-        "lastname": "asdas",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "file:/Users/at.npt/Documents/Project/project681-git-push-force/target/classes/images/defaultPfp.jpg",
-        "phoneNumber": "0000000000",
-        "email": "nata@gmail.com"
-    }
+    "firstname": "นก",
+    "lastname": "อรุณ",
+    "role": "user",
+    "accountStatus": true,
+    "profilePicturePath": "",
+    "phoneNumber": "09355443322",
+    "email": "nok.arun@example.com"
+  }
 ]
