@@ -60,11 +60,11 @@ public class StaffAddKeyController {
         String typeKey= "";
         String passKey = "";
         if (masterKeyRadio.isSelected()) {
-            typeKey = "เเม่กุญเเจ-ลูกกุญเเจ";
+            typeKey = "Master Key";
             passKey = givePassKeyTextField.getText();
         }
         else if (cableKeyRadio.isSelected()) {
-            typeKey = "สายสลิงล็อก";
+            typeKey = "Cable Key";
             passKey = givePassKeyTextField.getText();
         }
 

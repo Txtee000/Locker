@@ -16,8 +16,8 @@ public class MainStaffManageLockerController {
     @FXML private ChoiceBox<String> zoneListChoiceBox;
     @FXML private ScrollPane lockerListScrollPane;
 
-    private Datasource<StaffList> datasourceStaff;
-    private Datasource<LockerZoneList> datasourceLockerZoneList;
+    private Datasource<StaffList> staffListdatasource;
+    private Datasource<LockerZoneList> lockerZoneListDatasource;
     private StaffList staffList;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
@@ -27,10 +27,10 @@ public class MainStaffManageLockerController {
 
 
         usernameLabel.setText(Authentication.currentUsername);
-        datasourceStaff = new StaffListFileDatasource("staff-list.json");
-        staffList = datasourceStaff.readData();
-        datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
-        lockerZoneList = datasourceLockerZoneList.readData();
+        staffListdatasource = new StaffListFileDatasource("staff-list.json");
+        staffList = staffListdatasource.readData();
+        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
 
         Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
 
@@ -49,7 +49,7 @@ public class MainStaffManageLockerController {
         zoneListChoiceBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
                     staff.setCurrentZone(newVal);
-                    datasourceStaff.writeData(staffList);
+                    staffListdatasource.writeData(staffList);
 
                     lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
                     if(lockerZone != null){
