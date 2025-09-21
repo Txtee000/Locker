@@ -1,9 +1,9 @@
 [
     {
         "zoneName": "C",
-        "lockerIdCount": 2,
-        "totalLocker": 1,
-        "availableLocker": 1,
+        "lockerIdCount": 4,
+        "totalLocker": 3,
+        "availableLocker": 3,
         "unavailableLocker": 0,
         "lockerList": [
             {
@@ -12,6 +12,32 @@
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "2134",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": ""
+            },
+            {
+                "type": "ManualLocker",
+                "id": 2,
+                "status": 0,
+                "size": 1,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "",
+                "typeKey": "Master Key"
+            },
+            {
+                "id": 3,
+                "status": 0,
+                "size": 3,
+                "typeLocker": "Digital",
+                "passKey": "213",
                 "requester": "",
                 "inRequest": false,
                 "startDate": "",

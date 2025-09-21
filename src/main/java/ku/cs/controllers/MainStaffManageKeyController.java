@@ -37,7 +37,6 @@ public class MainStaffManageKeyController {
         Staff staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
-        Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
 
         ArrayList<String> zoneList = staff.getZoneList();
         zoneListChoiceBox.getItems().addAll(zoneList);
@@ -54,7 +53,6 @@ public class MainStaffManageKeyController {
                 .addListener((obs, oldValue, newValue) -> {
                     staff.setCurrentZone(newValue);
                     accountDataSource.writeData(accountList);
-                    staffListDatasource.writeData(staffList);
 
                     lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
                     if(lockerZone != null){
