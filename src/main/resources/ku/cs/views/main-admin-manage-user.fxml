@@ -108,11 +108,15 @@
                         <VBox alignment="BOTTOM_LEFT" prefHeight="82.0" prefWidth="257.0" spacing="5.0">
                             <children>
                                 <Label text="ค้นหาด้วยชื่อ" />
-                                <TextField prefHeight="30.0" prefWidth="212.0" />
+                                <TextField fx:id="nameFilterTextField" prefHeight="30.0" prefWidth="212.0" />
                             </children>
                         </VBox>
-                        <Button mnemonicParsing="false" text="ค้นหา" />
-                        <ChoiceBox prefWidth="150.0" />
+                  <VBox alignment="BOTTOM_LEFT" prefHeight="77.0" prefWidth="128.0" spacing="5.0">
+                     <children>
+                        <Label text="บทบาท" />
+                              <ChoiceBox fx:id="roleChoiceBox" prefWidth="150.0" />
+                     </children>
+                  </VBox>
                     </children>
                 </HBox>
                 <ScrollPane fx:id="accountListScrollPane" prefHeight="603.0" prefWidth="982.0" VBox.vgrow="ALWAYS">
