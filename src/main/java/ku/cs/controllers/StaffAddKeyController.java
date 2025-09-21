@@ -50,11 +50,11 @@ public class StaffAddKeyController {
 
 
         if (!masterKeyRadio.isSelected() && !cableKeyRadio.isSelected()) {
-            errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
+            errorLabel.setText("Please fill in all fields.");
             return;
         }
         if(givePassKeyTextField.getText().equals("")){
-            errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
+            errorLabel.setText("Please fill in all fields.");
             return;
         }
         String typeKey= "";
@@ -69,7 +69,7 @@ public class StaffAddKeyController {
         }
 
         if(lockerZone.isKeyExists(passKey)){
-            errorLabel.setText("มีกุญเเจรหัสนี้อยู่เเล้ว");
+            errorLabel.setText("This key already exists.");
             return;
         }
         try{
