@@ -8,7 +8,7 @@
         "lockerList": [
             {
                 "id": 1,
-                "status": 0,
+                "status": -1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "2134",

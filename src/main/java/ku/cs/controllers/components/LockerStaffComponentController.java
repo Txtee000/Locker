@@ -50,9 +50,18 @@ public class LockerStaffComponentController implements FXComponent.ComponentCont
             if(!locker.getEndDate().isEmpty()) endDateLabel.setText(String.valueOf(locker.getEndDate()));
             else endDateLabel.setText("-");
 
-            if(locker.getStatus() == 0) statusLockerLabel.setText("ว่าง");
-            else if(locker.getStatus() == 1) statusLockerLabel.setText("กำลังใช้งาน");
-            else if(locker.getStatus() == -1) statusLockerLabel.setText("ชำรุด");
+            if(locker.getStatus() == 0) {
+                statusLockerLabel.setStyle("-fx-text-fill: green;");
+                statusLockerLabel.setText("Available");
+            }
+            else if(locker.getStatus() == 1) {
+                statusLockerLabel.setStyle("-fx-text-fill: red;");
+                statusLockerLabel.setText("In Use");
+            }
+            else if(locker.getStatus() == -1) {
+                statusLockerLabel.setStyle("-fx-text-fill: #bf7f04;");
+                statusLockerLabel.setText("Out of Order");
+            }
         }
     }
     @FXML

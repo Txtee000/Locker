@@ -21,7 +21,7 @@ public class ManageLockerInfoController {
     @FXML private Label typeKeyLabel;
     @FXML private Label passKeyLabel;
     @FXML private Label sizeLabel;
-    @FXML private Label statusLabel;
+    @FXML private Label statusLockerLabel;
     @FXML private ImageView itemsView;
     @FXML private Button suspendButton;
 
@@ -100,21 +100,32 @@ public class ManageLockerInfoController {
         else passKeyLabel.setText(locker.getPassKey());
         sizeLabel.setText(String.valueOf(locker.getSize()));
 
-        if (locker.getStatus() == 0) statusLabel.setText("ว่าง");
-        else if(locker.getStatus() == 1) statusLabel.setText("กำลังใช้งาน");
-        else statusLabel.setText("ชำรุด");
+        if(locker.getStatus() == 0) {
+            statusLockerLabel.setStyle("-fx-text-fill: green;");
+            statusLockerLabel.setText("Available");
+        }
+        else if(locker.getStatus() == 1) {
+            statusLockerLabel.setStyle("-fx-text-fill: red;");
+            statusLockerLabel.setText("In Use");
+        }
+        else if(locker.getStatus() == -1) {
+            statusLockerLabel.setStyle("-fx-text-fill: #ffa800;");
+            statusLockerLabel.setText("Out of Order");
+        }
 
         itemsView.setImage(null);
     }
     private void suspend(){
         locker.setStatus(-1);
         suspendButton.setText("Resume");
-        statusLabel.setText("ชำรุด");
+        statusLockerLabel.setStyle("-fx-text-fill: #ffa600;");
+        statusLockerLabel.setText("Out of Order");
     }
     private void resume(){
         locker.setStatus(0);
         suspendButton.setText("Suspend");
-        statusLabel.setText("ว่าง");
+        statusLockerLabel.setStyle("-fx-text-fill: green;");
+        statusLockerLabel.setText("Available");
     }
     @FXML public void onBackButton(){
         try {

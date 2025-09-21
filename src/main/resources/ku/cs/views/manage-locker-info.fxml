@@ -139,7 +139,7 @@
                                     <Insets bottom="10.0" right="20.0" top="10.0" />
                                  </VBox.margin>
                               </Label>
-                              <Label fx:id="statusLabel" prefHeight="45.0" prefWidth="129.0" text="statusLabel">
+                              <Label fx:id="statusLockerLabel" prefHeight="45.0" prefWidth="129.0" text="statusLabel">
                                  <font>
                                     <Font size="24.0" />
                                  </font>

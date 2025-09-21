@@ -43,12 +43,12 @@ public class KeyStaffComponentController implements FXComponent.ComponentControl
         if (key.getLockerId().isEmpty()) useLockerLabel.setText("-");
         else useLockerLabel.setText(key.getLockerId());
         if (key.isAvaliable()){
-            statusLockerLabel.setStyle("-fx-text-fill: red;");
-            statusLockerLabel.setText("ใช้งานได้");
+            statusLockerLabel.setStyle("-fx-text-fill: green;");
+            statusLockerLabel.setText("Available");
         }
         else{
-            statusLockerLabel.setStyle("-fx-text-fill: green;");
-            statusLockerLabel.setText("กำลังใช้งาน");
+            statusLockerLabel.setStyle("-fx-text-fill: red;");
+            statusLockerLabel.setText("In Use");
         }
     }
 }
