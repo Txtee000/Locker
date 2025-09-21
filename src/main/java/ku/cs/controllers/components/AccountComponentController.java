@@ -64,8 +64,10 @@ public class AccountComponentController implements FXComponent.ComponentControll
 
             if (accountDetails.getAccountStatus()) {
                 statusLabel.setText("ปกติ");
+                unBanButton.setDisable(true);
             } else {
                 statusLabel.setText("ถูกระงับ");
+                banButton.setDisable(true);
             }
             usernameLabel.setText(accountDetails.getAuthentication().getUsername());
             lastLogin.setText(accountDetails.getAuthentication().getLastLoginDateTime());
@@ -86,25 +88,25 @@ public class AccountComponentController implements FXComponent.ComponentControll
 
     @FXML
     protected void onBan() {
-        if (accountDetails.getAccountStatus()) {
-            Datasource<AccountList> datasourceAccount = new AccountListDataSource("account-list.json");
-            AccountList accountList = datasourceAccount.readData();
-
+        Datasource<AccountList> datasourceAccount = new AccountListDataSource("account-list.json");
+        AccountList accountList = datasourceAccount.readData();
+        if (accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername()).getAccountStatus()) { // check that account status is true
             Account account = accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername());
             if (account != null) {
                 account.setAccountStatus(false);
                 datasourceAccount.writeData(accountList);
             }
             statusLabel.setText("ถูกระงับ");
+            banButton.setDisable(true);
+            unBanButton.setDisable(false);
         }
     }
 
     @FXML
     protected void onUnban() {
-        if (!accountDetails.getAccountStatus()) {
-            Datasource<AccountList> datasourceAccount = new AccountListDataSource("account-list.json");
-            AccountList accountList = datasourceAccount.readData();
-
+        Datasource<AccountList> datasourceAccount = new AccountListDataSource("account-list.json");
+        AccountList accountList = datasourceAccount.readData();
+        if (!accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername()).getAccountStatus()) { // check that account status is false
             Account account = accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername());
             if (account != null) {
                 account.setAccountStatus(true);
@@ -112,6 +114,8 @@ public class AccountComponentController implements FXComponent.ComponentControll
             }
 
             statusLabel.setText("ปกติ");
+            banButton.setDisable(false);
+            unBanButton.setDisable(true);
         }
     }
 

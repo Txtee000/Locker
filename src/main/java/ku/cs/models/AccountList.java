@@ -27,6 +27,43 @@ public class AccountList {
         return null;
     }
 
+    public ArrayList<Account> filterByName(String name) {
+        ArrayList<Account> filteredList = new ArrayList<>();
+
+        for (Account account : accountList) {
+            String fullName = account.getFirstname() + " " + account.getLastname();
+            if (fullName.toLowerCase().contains(name.toLowerCase())) {
+                filteredList.add(account);
+            }
+        }
+        return filteredList;
+    }
+
+    public ArrayList<Account> filterByNameAndRole(String name, String role) { // filter by role first and then name
+        ArrayList<Account> filteredRole = new ArrayList<>();
+        ArrayList<Account> filteredList = new ArrayList<>();
+
+        if (role.equals("all")) {
+            filteredRole = accountList;
+        } else {
+            for (Account account : accountList) {
+                if (account.getRole().equals(role)) {
+                    filteredRole.add(account);
+                }
+            }
+        }
+
+        if (name.isEmpty()) {return filteredRole;}
+
+        for (Account account : filteredRole) {
+            String fullName = account.getFirstname() + " " + account.getLastname();
+            if (fullName.toLowerCase().contains(name.toLowerCase())) {
+                filteredList.add(account);
+            }
+        }
+
+        return filteredList;
+    }
     public void addAccount(String username, String password, String firstname, String lastname, String role) {
         accountList.add(new Account(username, password, firstname, lastname, role));
     }
