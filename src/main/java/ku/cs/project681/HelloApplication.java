@@ -55,6 +55,7 @@ public class HelloApplication extends Application {
         FXComponent.register("account-component", componentPath + "account-component.fxml");
         FXComponent.register("locker-component", componentPath + "locker-component.fxml");
         FXComponent.register("lockerStaff-component", componentPath + "lockerStaff-component.fxml");
+        FXComponent.register("keyStaff-component", componentPath + "keyStaff-component.fxml");
 
     }
 

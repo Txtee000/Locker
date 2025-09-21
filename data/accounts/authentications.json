@@ -1,0 +1,149 @@
+[
+    {
+        "role": "staff",
+        "username": "staff_natch",
+        "password": "Password123!",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "staff",
+        "username": "staff_mint",
+        "password": "M1ntTest!",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "staff",
+        "username": "staff_keng",
+        "password": "Pass@keng",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "staff",
+        "username": "staff_tin",
+        "password": "SecretTin9",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "staff",
+        "username": "staff_pim",
+        "password": "PimPim2025",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "staff",
+        "username": "staff_joe",
+        "password": "JoeStaff#1",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "staff",
+        "username": "staff_ok",
+        "password": "OkStaff00",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "staff",
+        "username": "staff_beam",
+        "password": "Beam!321",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "user",
+        "username": "user_tom",
+        "password": "TomUser@1",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "user",
+        "username": "user_noi",
+        "password": "NoiPass99!",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "user",
+        "username": "user_fah",
+        "password": "Fah2025*",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "user",
+        "username": "user_ken",
+        "password": "Ken!ken88",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "user",
+        "username": "user_pear",
+        "password": "Pear#2024",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "user",
+        "username": "user_benz",
+        "password": "BenzTest77",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "user",
+        "username": "user_kai",
+        "password": "Kai_kai12",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "user",
+        "username": "user_nok",
+        "password": "NokBird!5",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "admin",
+        "username": "admin_sup",
+        "password": "AdminSup#1",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "admin",
+        "username": "admin_lek",
+        "password": "LekAdmin09",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "admin",
+        "username": "admin_yai",
+        "password": "YaiAdm!23",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "admin",
+        "username": "admin_der",
+        "password": "DerAdmin007",
+        "lastLoginDate": "2025-09-16",
+        "lastLoginTime": "15:47:15"
+    },
+    {
+        "role": "staff",
+        "username": "tee",
+        "password": "1",
+        "lastLoginDate": "2025-09-20",
+        "lastLoginTime": "21:09:02"
+    }
+]
