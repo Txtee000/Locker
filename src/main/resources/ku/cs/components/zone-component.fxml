@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<HBox id="topPane" alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="83.0" prefWidth="891.0" spacing="10.0" stylesheets="@../../../css/components/zone-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.ZoneComponentController">
+   <children>
+      <Label id="zoneLabel" fx:id="zoneNameLabel" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="269.0" text="zoneName" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="22.0" />
+         </font>
+      </Label>
+      <Pane prefHeight="81.0" prefWidth="85.0" HBox.hgrow="ALWAYS" />
+      <Label fx:id="availableLabel" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="Available" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="16.0" />
+         </font>
+         <HBox.margin>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </HBox.margin>
+      </Label>
+      <Label fx:id="unAvailableLabel" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="unAvailable">
+         <font>
+            <Font size="16.0" />
+         </font>
+         <HBox.margin>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </HBox.margin>
+      </Label>
+      <Label fx:id="maintainLabel" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="maintain">
+         <font>
+            <Font size="16.0" />
+         </font>
+         <HBox.margin>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </HBox.margin>
+      </Label>
+      <Label fx:id="totalLabel" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="total">
+         <font>
+            <Font size="16.0" />
+         </font>
+         <HBox.margin>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </HBox.margin>
+      </Label>
+      <Pane prefHeight="81.0" prefWidth="92.0" HBox.hgrow="ALWAYS" />
+      <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="30.0" prefWidth="34.0" />
+      <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="30.0" prefWidth="34.0" />
+   </children>
+   <padding>
+      <Insets left="80.0" right="40.0" />
+   </padding>
+</HBox>

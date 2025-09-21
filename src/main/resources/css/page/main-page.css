@@ -11,6 +11,11 @@ ScrollPane .viewport {
 
 }
 
+ScrollPane:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
 .buttons {
     -fx-background-color: #BEBEBE;
     -fx-background-radius: 10px;

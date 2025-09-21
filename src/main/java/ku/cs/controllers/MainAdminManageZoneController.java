@@ -1,16 +1,58 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import ku.cs.models.Account;
 import ku.cs.models.Authentication;
+import ku.cs.models.LockerZone;
+import ku.cs.models.LockerZoneList;
+import ku.cs.services.Datasource;
+import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
+import ku.cs.services.LockerZoneListFileDatasource;
+
+import java.io.IOException;
+import java.util.ArrayList;
 
 public class MainAdminManageZoneController {
     @FXML private Label usernameLabel;
+    @FXML private ScrollPane zoneScrollPane;
+
+    private Datasource<LockerZoneList> datasourceLockerZoneList;
+    private LockerZoneList lockerZoneList;
 
     @FXML
     public void initialize() {
         usernameLabel.setText(Authentication.currentUsername);
+
+        datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = datasourceLockerZoneList.readData();
+
+        showGrid(lockerZoneList.getZoneList());
+    }
+
+    private void showGrid(ArrayList<LockerZone> zones) {
+        try {
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            vBox.setPadding(new Insets(10,10,10,10));
+
+            for (LockerZone zone : zones) {
+                FXComponent.addTo(vBox, "zone-component", zone);
+            }
+
+            zoneScrollPane.setContent(vBox);
+            zoneScrollPane.setFitToWidth(true);
+            zoneScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            zoneScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
 
     @FXML protected void onBackButton() {
