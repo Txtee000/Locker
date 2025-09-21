@@ -7,12 +7,12 @@ import jakarta.json.bind.annotation.JsonbPropertyOrder;
 @JsonbPropertyOrder({
         "TYPEKEY",
         "passKey",
-        "avaliable"
+        "available"
 })
 
 public class Key implements Comparable<Key> {
     private final String TYPEKEY;
-    private boolean avaliable;
+    private boolean available;
     private String passKey;
     private String lockerId;
     public Key(String typeKey,String passKey){
@@ -22,19 +22,19 @@ public class Key implements Comparable<Key> {
     @JsonbCreator
     public Key(@JsonbProperty("TYPEKEY") String typeKey,
                             @JsonbProperty("passKey") String passKey,
-                            @JsonbProperty("avaliable") boolean avaliable,
+                            @JsonbProperty("available") boolean available,
                             @JsonbProperty("lockerId") String lockerId)
                           {
         this.TYPEKEY = typeKey;
         this.passKey = passKey;
-        this.avaliable = avaliable;
+        this.available = available;
         this.lockerId = lockerId;
     }
     public void setPassKey(String passKey) {
         this.passKey = passKey;
     }
-    public void setAvaliable(boolean avaliable) {
-        this.avaliable = avaliable;
+    public void setAvaliable(boolean available) {
+        this.available = available;
     }
     public void setLockerId(String lockerId) {
         this.lockerId = lockerId;
@@ -44,7 +44,7 @@ public class Key implements Comparable<Key> {
     }
 
     public boolean isAvaliable() {
-        return avaliable;
+        return available;
     }
 
     public String getTYPEKEY() {

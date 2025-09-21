@@ -27,6 +27,7 @@ public class MainStaffManageLockerController {
 
 
         usernameLabel.setText(Authentication.currentUsername);
+
         accountDataSource = new AccountListDataSource("account-list.json");
         accountList = accountDataSource.readData();
         datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
@@ -66,7 +67,7 @@ public class MainStaffManageLockerController {
             lockerList.addAll(lockerZone.getLockerList());
             Collections.sort(lockerList);
             for (Locker locker : lockerList) {
-                FXComponent.addTo(vBox, "lockerStaff-component", locker);
+                FXComponent.addTo(vBox, "staffLocker-component", locker);
             }
 
             lockerListScrollPane.setContent(vBox);

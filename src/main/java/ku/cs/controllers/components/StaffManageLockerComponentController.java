@@ -9,7 +9,7 @@ import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 
-public class LockerStaffComponentController implements FXComponent.ComponentController {
+public class StaffManageLockerComponentController implements FXComponent.ComponentController {
     @FXML private Label idLabel;
     @FXML private Label nameUserLabel;
     @FXML private Label startDateLabel;

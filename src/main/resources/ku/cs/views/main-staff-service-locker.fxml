@@ -3,8 +3,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
@@ -45,16 +44,11 @@
                     </font>
                 </Button>
                 <Button layoutX="30.0" layoutY="651.0" mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
-                <ChoiceBox layoutX="97.0" layoutY="449.0" prefHeight="50.0" prefWidth="150.0" />
+                <ChoiceBox fx:id="zoneListChoiceBox" layoutX="97.0" layoutY="449.0" prefHeight="50.0" prefWidth="150.0" />
             </children>
         </AnchorPane>
-        <TableView layoutX="387.0" layoutY="94.0" prefHeight="627.0" prefWidth="843.0" style="-fx-background-color: lightgray;">
-            <columns>
-                <TableColumn prefWidth="75.0" text="C1" />
-                <TableColumn prefWidth="75.0" text="C2" />
-            </columns>
-        </TableView>
         <Button layoutX="388.0" layoutY="41.0" mnemonicParsing="false" onAction="#onRequestButton" prefHeight="34.0" prefWidth="91.0" style="-fx-background-color: lightGray; -fx-border-color: black;" text="คำร้องขอ" />
       <Button layoutX="494.0" layoutY="41.0" mnemonicParsing="false" onAction="#onHistoryLockerButton" prefHeight="34.0" prefWidth="132.0" style="-fx-background-color: lightGray; -fx-border-color: black;" text="ประวัติการเข้าใช้งาน" />
+      <ScrollPane fx:id="lockerListScrollPane" layoutX="394.0" layoutY="105.0" prefHeight="596.0" prefWidth="855.0" />
     </children>
 </AnchorPane>

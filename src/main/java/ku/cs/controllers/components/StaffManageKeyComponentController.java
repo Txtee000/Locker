@@ -6,11 +6,8 @@ import ku.cs.models.Key;
 import ku.cs.models.Locker;
 import ku.cs.models.ManualLocker;
 import ku.cs.services.FXComponent;
-import ku.cs.services.FXRouter;
 
-import java.io.IOException;
-
-public class KeyStaffComponentController implements FXComponent.ComponentController {
+public class StaffManageKeyComponentController implements FXComponent.ComponentController {
     @FXML private Label typeKeyLabel;
     @FXML private Label passKeyLabel;
     @FXML private Label useLockerLabel;
