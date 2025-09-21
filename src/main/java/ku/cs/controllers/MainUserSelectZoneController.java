@@ -35,7 +35,14 @@ public class MainUserSelectZoneController {
             selectZone.getItems().add(zone.getZoneName());
         }
     }
-
+    @FXML
+    void OnInfoRequestButton() {
+        try {
+            FXRouter.goTo("main-user-view-request");
+        }catch(IOException e){
+            throw new RuntimeException(e);
+        }
+    }
     @FXML
     protected  void onBackButton(){
         try{
@@ -87,14 +94,7 @@ public class MainUserSelectZoneController {
                     e.printStackTrace();
         }
     }
-    @FXML
-    protected  void onLockerRequest(){
-        try {
-            FXRouter.goTo("user-request-locker");
-        }catch(IOException e){
-            throw new RuntimeException(e);
-        }
-    }
+
 
     @FXML
     protected  void onLockerInfoButton(){
