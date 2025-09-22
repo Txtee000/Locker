@@ -81,7 +81,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
         pfp.setPreserveRatio(true);
         pfp.setClip(circle);
         if (!accountDetails.getProfilePicturePath().equals("")) {
-            pfp.setImage(new Image(accountDetails.getProfilePicturePath()));
+            pfp.setImage(accountDetails.getProfileImage());
         }
 
     }

@@ -1,6 +1,7 @@
 package ku.cs.models;
 
 import jakarta.json.bind.annotation.*;
+import javafx.scene.image.Image;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -29,7 +30,7 @@ public class Account implements Comparable<Account> {
                 lastname,
                 role,
                 true,
-                ""
+                "/images/defaultPfp.jpg"
         );
     }
 
@@ -45,11 +46,7 @@ public class Account implements Comparable<Account> {
         this.ROLE = role;
         this.accountStatus = accountStatus;
         this.authentication = authentication;
-        if (!profilePicturePath.isEmpty()) {
-            this.profilePicturePath = profilePicturePath;
-        } else {
-            this.profilePicturePath = getClass().getResource("/images/defaultPfp.jpg").toExternalForm();
-        }
+        this.profilePicturePath = profilePicturePath;
 
     }
 
@@ -76,7 +73,18 @@ public class Account implements Comparable<Account> {
     public String getLastname() {return lastname;}
 
     @JsonbProperty("profilePicturePath")
-    public String getProfilePicturePath() {return profilePicturePath;}
+    public String getProfilePicturePath() {
+        return profilePicturePath;
+    }
+
+    @JsonbTransient
+    public Image getProfileImage() {
+        if (profilePicturePath.startsWith("/images/")) {
+            return new Image(getClass().getResource(profilePicturePath).toExternalForm());
+        } else {
+            return new Image("file:"+profilePicturePath);
+        }
+    }
 
     @JsonbProperty("role")
     public String getRole() {return ROLE;}
