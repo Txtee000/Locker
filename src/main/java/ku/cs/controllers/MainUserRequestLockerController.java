@@ -5,6 +5,7 @@ import javafx.scene.control.*;
 import ku.cs.models.*;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
+import ku.cs.services.LockerZoneListFileDatasource;
 import ku.cs.services.RequestListFileDatasource;
 
 import java.io.IOException;
@@ -81,11 +82,29 @@ public class MainUserRequestLockerController {
         if(checkInputError){
             requestList.addRequest(Integer.parseInt(lockerDetails.get("id")),lockerDetails.get("zone"),Authentication.currentUsername,start,end);
             datasourceRequest.writeData(requestList);
+            updateLocker(start,end);
         }
         System.out.println("startHourValue: " + startHourValue);
         System.out.println("endHourValue: " + endHourValue);
         System.out.println("startMinuteValue: " + startMinuteValue);
         System.out.println("endMinuteValue: " + endMinuteValue);
+    }
+    private  void updateLocker(String startDate,String endDate){
+        LockerZoneListFileDatasource lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        LockerZoneList zoneList = lockerZoneListFileDatasource.readData();
+        LockerZone selectZone = zoneList.findZoneByName(lockerDetails.get("zone"));
+        if(selectZone!=null){
+            for(Locker locker: selectZone.getLockerList()){
+                if(locker.getId() == Integer.parseInt(lockerDetails.get("id"))){
+                    locker.setRequester(Authentication.currentUsername);
+                    locker.setInRequest(true);
+                    locker.setStartDate(startDate);
+                    locker.setEndDate(endDate);
+                    lockerZoneListFileDatasource.writeData(zoneList);
+                }
+            }
+        }
+
     }
     public boolean checkInputTextField(LocalDate startDate, LocalDate endDate,
                                         String startHourValue,String endHourValue,

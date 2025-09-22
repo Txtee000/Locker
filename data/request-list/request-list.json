@@ -1,38 +1,11 @@
 [
     {
-        "endDate": "2025-09-22 08:09",
-        "lockerRequestId": 1,
+        "endDate": "2025-09-30 23:36",
+        "lockerRequestId": 2,
         "lockerRequestZone": "C",
         "requestId": 1,
-        "requester": "a",
-        "startDate": "2025-09-24 04:54",
-        "status": 0
-    },
-    {
-        "endDate": "2025-09-24 08:36",
-        "lockerRequestId": 3,
-        "lockerRequestZone": "C",
-        "requestId": 1,
-        "requester": "b",
-        "startDate": "2025-09-30 04:08",
-        "status": 0
-    },
-    {
-        "endDate": "2025-09-23 09:21",
-        "lockerRequestId": 3,
-        "lockerRequestZone": "C",
-        "requestId": 1,
-        "requester": "a",
-        "startDate": "2025-09-23 04:06",
-        "status": 0
-    },
-    {
-        "endDate": "2025-09-30 09:16",
-        "lockerRequestId": 1,
-        "lockerRequestZone": "C",
-        "requestId": 1,
-        "requester": "aa",
-        "startDate": "2025-09-24 05:08",
+        "requester": "user_kai",
+        "startDate": "2025-09-30 06:09",
         "status": 0
     }
 ]

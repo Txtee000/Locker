@@ -70,17 +70,16 @@ public class MainUserSelectZoneController {
             lockerList.addAll(selectedZone.getLockerList());
             Collections.sort(lockerList);
             for (Locker locker : lockerList) {
+                if(locker.getStatus()!=0)continue;
+                if(locker.isInRequest())continue;
                 HashMap<String,String> lockerDetails = new HashMap<>();
                 lockerDetails.put("zone",selectedZone.getZoneName());
                 lockerDetails.put("id", String.valueOf(locker.getId()));
                 lockerDetails.put("typeLocker",locker.getTypeLocker());
                 lockerDetails.put("sizeLocker", String.valueOf(locker.getSize()));
-                if(locker instanceof ManualLocker ml){
-                    lockerDetails.put("typeKey",ml.getTypeKey());
+                if(locker instanceof ManualLocker ml) {
+                    lockerDetails.put("typeKey", ml.getTypeKey());
                 }
-
-
-
                 FXComponent.addTo(vBox, "locker-component", lockerDetails);
             }
 
