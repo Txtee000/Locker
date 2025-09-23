@@ -7,7 +7,6 @@ import ku.cs.models.AccountList;
 import ku.cs.models.Authentication;
 import ku.cs.models.Staff;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.AccountService;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 
@@ -47,8 +46,7 @@ public class LoginStaffController {
         }
 
         try{
-            AccountService authService = new AccountService(accountList);
-            authService.changePassword(Authentication.currentUsername,currentPassword, newPassword);
+            accountList.changePassword(Authentication.currentUsername,currentPassword, newPassword);
             errorLabel.setText("");
 
 

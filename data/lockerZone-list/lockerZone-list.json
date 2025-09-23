@@ -1,9 +1,9 @@
 [
     {
-        "zoneName": "C",
-        "lockerIdCount": 4,
-        "totalLocker": 3,
-        "availableLocker": 3,
+        "zoneName": "มหาวิทยาลัยเกษตร์ศาตร์1",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
         "unavailableLocker": 0,
         "maintainLocker": 0,
         "lockerList": [
@@ -58,7 +58,7 @@
         ]
     },
     {
-        "zoneName": "D",
+        "zoneName": "จุดนัดพบ",
         "lockerIdCount": 1,
         "totalLocker": 0,
         "availableLocker": 0,

@@ -52,8 +52,7 @@ public class LoginController {
             errorPassword.setText("");
         }
 
-        AccountService authService = new AccountService(accountList);
-        if (authService.loginValidate(username,  password)) {
+        if (accountList.loginValidate(username,  password)) {
             Account account = accountList.findAccountByUsername(username);
 
             String role = accountList.findAccountByUsername(username).getRole();
