@@ -36,6 +36,7 @@ public class ZoneComponentController implements FXComponent.ComponentController 
         availableLabel.setText(String.valueOf(lockerZone.getAvailableLocker()));
         unAvailableLabel.setText(String.valueOf(lockerZone.getUnavailableLocker()));
         totalLabel.setText(String.valueOf(lockerZone.getTotalLocker()));
+        maintainLabel.setText(String.valueOf(lockerZone.getMaintainLocker()));
     }
 
 
