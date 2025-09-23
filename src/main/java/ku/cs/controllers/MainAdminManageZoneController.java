@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import ku.cs.models.Account;
@@ -21,6 +22,8 @@ import java.util.ArrayList;
 public class MainAdminManageZoneController {
     @FXML private Label usernameLabel;
     @FXML private ScrollPane zoneScrollPane;
+    @FXML private Label newZoneErrorLabel;
+    @FXML private TextField newZoneTextField;
 
     private Datasource<LockerZoneList> datasourceLockerZoneList;
     private LockerZoneList lockerZoneList;
@@ -32,6 +35,8 @@ public class MainAdminManageZoneController {
         datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = datasourceLockerZoneList.readData();
 
+
+        newZoneErrorLabel.setText("");
         showGrid(lockerZoneList.getZoneList());
     }
 
@@ -80,10 +85,14 @@ public class MainAdminManageZoneController {
     }
 
     @FXML protected void onAddZone() {
-        try{
-            FXRouter.goTo("admin-add-zone");
-        }catch (Exception e){
-            throw new RuntimeException(e);
+        if (newZoneTextField.getText().equals("")) {
+            newZoneErrorLabel.setText("Please enter the new zone name");
+        } else if (lockerZoneList.findZoneByName(newZoneTextField.getText()) != null) {
+            newZoneErrorLabel.setText("This zone already exists");
+        } else {
+            newZoneErrorLabel.setText("");
+            lockerZoneList.addZone(newZoneTextField.getText());
+            showGrid(lockerZoneList.getZoneList());
         }
     }
 

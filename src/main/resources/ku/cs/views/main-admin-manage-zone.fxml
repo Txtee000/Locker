@@ -8,6 +8,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -107,7 +108,13 @@
                         <Insets bottom="10.0" left="15.0" right="15.0" top="15.0" />
                     </padding>
                     <children>
-                  <TextField fx:id="newZoneTextField" prefHeight="30.0" prefWidth="293.0" promptText="ชื่อจุดให้บริการ" />
+                  <Pane prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                  <VBox alignment="BOTTOM_LEFT" prefHeight="77.0" prefWidth="269.0" spacing="5.0">
+                     <children>
+                        <Label fx:id="newZoneErrorLabel" text="newZoneError" textFill="RED" />
+                        <TextField fx:id="newZoneTextField" prefHeight="30.0" prefWidth="293.0" promptText="ชื่อจุดให้บริการ" />
+                     </children>
+                  </VBox>
                         <Button mnemonicParsing="false" onAction="#onAddZone" text="เพิ่มจุดให้บริการ" />
                     </children>
                 </HBox>
