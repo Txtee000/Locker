@@ -92,7 +92,7 @@ public class MainStaffServiceLockerController   {
             Collections.sort(lockerList);
             for (Locker locker : lockerList) {
                 if(locker.getStatus() == 1){
-                    FXComponent.addTo(vBox, "staffServiceLocker-component", locker);
+                    FXComponent.addTo(vBox, "staff-service-locker-component", locker);
                 }
             }
 

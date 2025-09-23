@@ -12,8 +12,8 @@ import java.io.IOException;
 public class StaffManageLockerComponentController implements FXComponent.ComponentController {
     @FXML private Label idLabel;
     @FXML private Label nameUserLabel;
-    @FXML private Label startDateLabel;
-    @FXML private Label endDateLabel;
+    @FXML private Label typeLockerLabel;
+    @FXML private Label typeKeyLabel;
     @FXML private Label statusLockerLabel;
 
     private Locker locker;
@@ -36,19 +36,20 @@ public class StaffManageLockerComponentController implements FXComponent.Compone
     private void clearLocker(){
         idLabel.setText("");
         nameUserLabel.setText("");
-        startDateLabel.setText("");
-        endDateLabel.setText("");
+        typeLockerLabel.setText("");
+        typeKeyLabel.setText("");
         statusLockerLabel.setText("");
     }
     private void showLocker(){
         if(locker != null){
             idLabel.setText(String.valueOf(locker.getId()));
-            if(!locker.getRequester().isEmpty()) nameUserLabel.setText(String.valueOf(locker.getRequester()));
+            if(!locker.getRequester().isEmpty() && locker.isInRequest() == false) nameUserLabel.setText(String.valueOf(locker.getRequester()));
             else nameUserLabel.setText("-");
-            if(!locker.getStartDate().isEmpty()) startDateLabel.setText(String.valueOf(locker.getStartDate()));
-            else startDateLabel.setText("-");
-            if(!locker.getEndDate().isEmpty()) endDateLabel.setText(String.valueOf(locker.getEndDate()));
-            else endDateLabel.setText("-");
+            typeLockerLabel.setText(locker.getTypeLocker());
+            if(locker instanceof ManualLocker){
+                typeKeyLabel.setText(((ManualLocker) locker).getTypeKey());
+            }
+            else typeKeyLabel.setText("Digital Key");
 
             if(locker.getStatus() == 0) {
                 statusLockerLabel.setStyle("-fx-text-fill: green;");

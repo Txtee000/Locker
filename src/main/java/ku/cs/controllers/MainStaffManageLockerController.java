@@ -66,10 +66,8 @@ public class MainStaffManageLockerController {
             ArrayList<Locker> lockerList = new ArrayList();
             lockerList.addAll(lockerZone.getLockerList());
             Collections.sort(lockerList);
-            for (Locker locker : lockerList) {
+            for (Locker locker : lockerList)
                 FXComponent.addTo(vBox, "staff-locker-component", locker);
-            }
-
             lockerListScrollPane.setContent(vBox);
             lockerListScrollPane.setFitToWidth(true);
             lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);

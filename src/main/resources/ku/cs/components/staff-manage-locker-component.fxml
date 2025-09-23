@@ -15,12 +15,12 @@
          <font>
             <Font size="15.0" />
          </font></Label>
-      <Label fx:id="startDateLabel" layoutX="305.0" layoutY="33.0" text="startDate">
+      <Label fx:id="typeLockerLabel" layoutX="305.0" layoutY="33.0" text="typeLocker">
          <font>
             <Font size="15.0" />
          </font></Label>
       <Button layoutX="701.0" layoutY="30.0" mnemonicParsing="false" onAction="#onSelectLockerButton" prefHeight="26.0" prefWidth="69.0" style="-fx-background-color: Gainsboro; -fx-background-radius: 20;" text="เลือก" />
-      <Label fx:id="endDateLabel" layoutX="436.0" layoutY="33.0" text="endDate">
+      <Label fx:id="typeKeyLabel" layoutX="436.0" layoutY="33.0" text="typeKey">
          <font>
             <Font size="15.0" />
          </font>

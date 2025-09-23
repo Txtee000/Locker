@@ -15,7 +15,8 @@ import java.io.Serializable;
         "endDate"
 })
 @JsonbTypeInfo(key = "type", value ={
-        @JsonbSubtype(alias = "ManualLocker", type= ManualLocker.class)
+        @JsonbSubtype(alias = "ManualLocker", type= ManualLocker.class),
+        @JsonbSubtype(alias = "Locker", type= Locker.class)
 })
 public class Locker implements Comparable<Locker>{
     protected int id;
