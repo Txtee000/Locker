@@ -10,6 +10,7 @@ import ku.cs.services.RequestListFileDatasource;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 
 
@@ -69,9 +70,7 @@ public class MainUserRequestLockerController {
     @FXML
     protected void OnRequestLocker(){
         LocalDate startDate = startLockerDate.getValue();
-        System.out.println("startDate: " + startDate+startHour+startMinute);
         LocalDate endDate = endLockerDate.getValue();
-        System.out.println("endDate: " + endDate+endHour+endMinute);
         String startHourValue = startHour.getValue();
         String endHourValue = endHour.getValue();
         String startMinuteValue = startMinute.getValue();
@@ -84,10 +83,6 @@ public class MainUserRequestLockerController {
             datasourceRequest.writeData(requestList);
             updateLocker(start,end);
         }
-        System.out.println("startHourValue: " + startHourValue);
-        System.out.println("endHourValue: " + endHourValue);
-        System.out.println("startMinuteValue: " + startMinuteValue);
-        System.out.println("endMinuteValue: " + endMinuteValue);
     }
     private  void updateLocker(String startDate,String endDate){
         LockerZoneListFileDatasource lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
@@ -110,14 +105,25 @@ public class MainUserRequestLockerController {
                                         String startHourValue,String endHourValue,
                                         String startMinuteValue,String endMinuteValue){
         boolean checkInput = true;
+        errorStartDate.setText("");
+        errorEndDate.setText("");
+        errorStartTime.setText("");
+        errorEndTime.setText("");
         if(startDate==null){errorStartDate.setText("กรอกวันที่ในการเริ่มใช้บริการ");checkInput = false;}
-        if(startDate!=null){errorStartDate.setText("");}
-        if(startHourValue==null || startMinuteValue==null){errorStartTime.setText("กรอกเวลาในการเริ่มใช้บริการ");checkInput = false;}
-        if(startHourValue!=null || startMinuteValue!=null){errorStartTime.setText("");}
+        else if(startDate.isBefore(LocalDate.now())){errorStartDate.setText("วันที่ในการเริ่มใช้บริการไม่ถูกต้อง");checkInput = false;}
+
         if(endDate==null){errorEndDate.setText("กรอกวันที่สิ้นสุดการใช้บริการ");checkInput = false;}
-        if(endDate!=null){errorEndDate.setText("");}
+        else if(endDate.isBefore(LocalDate.now()) ||endDate.isBefore(startDate) ){errorEndDate.setText("วันที่สิ้นสุดการใช้บริการไม่ถูกต้อง");checkInput = false;}
+
+        if(startDate!=null && endDate !=null){
+            if(startDate.isAfter(endDate)){
+                errorStartDate.setText("วันที่เริ่มต้องไม่เกินวันที่สิ้นสุด");
+                checkInput = false;
+            }
+        }
+        if(startHourValue==null || startMinuteValue==null){errorStartTime.setText("กรอกเวลาในการเริ่มใช้บริการ");checkInput = false;}
         if(endHourValue==null || endMinuteValue==null){errorEndTime.setText("กรอกเวลาในการสิ้นสุดการใช้บริการ");checkInput = false;}
-        if(endHourValue!=null || endMinuteValue!=null){errorEndTime.setText("");}
+
         return checkInput;
     }
 
