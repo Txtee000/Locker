@@ -43,7 +43,7 @@ public class HelloApplication extends Application {
         FXRouter.when("change-password", viewPath + "change-password.fxml");
         FXRouter.when("debug", viewPath + "debug.fxml");
         FXRouter.when("debug-add-zone", viewPath + "debug-add-zone.fxml");
-
+        FXRouter.when("main-user-view-request", viewPath + "main-user-view-request.fxml");
         FXRouter.when("user-request-locker", viewPath + "user-request-locker.fxml");
         FXRouter.when("manage-locker-info", viewPath + "manage-locker-info.fxml");
 

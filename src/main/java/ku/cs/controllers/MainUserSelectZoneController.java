@@ -93,8 +93,6 @@ public class MainUserSelectZoneController {
                     e.printStackTrace();
         }
     }
-
-
     @FXML
     protected  void onLockerInfoButton(){
         try {
