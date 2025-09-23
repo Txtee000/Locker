@@ -18,6 +18,27 @@ public class AccountList {
         this.accountList = accounts;
     }
 
+    public boolean loginValidate(String username, String password) {
+        Account account = findAccountByUsername(username);
+        if (account != null && account.getAccountStatus()) {
+            if (account.getAuthentication().checkPassword(password)) {
+                account.getAuthentication().recordLogin();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean changePassword(String username, String oldPassword, String newPassword) {
+        Account account = findAccountByUsername(username);
+        if (account != null && account.getAuthentication().checkPassword(oldPassword)) {
+            account.getAuthentication().changePassword(newPassword);
+            return true;
+        }
+        return false;
+    }
+
+
     public Account findAccountByUsername(String username) {
         for (Account account : accountList) {
             if (account.getAuthentication().getUsername().equals(username)) {
