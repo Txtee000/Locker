@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import ku.cs.models.Account;
 import ku.cs.models.Authentication;
@@ -24,6 +25,7 @@ public class MainAdminManageZoneController {
     @FXML private ScrollPane zoneScrollPane;
     @FXML private Label newZoneErrorLabel;
     @FXML private TextField newZoneTextField;
+    @FXML private StackPane newZoneDialog;
 
     private Datasource<LockerZoneList> datasourceLockerZoneList;
     private LockerZoneList lockerZoneList;
@@ -85,6 +87,16 @@ public class MainAdminManageZoneController {
     }
 
     @FXML protected void onAddZone() {
+        newZoneDialog.setVisible(true);
+
+    }
+
+    @FXML protected void newZoneCancel() {
+        newZoneErrorLabel.setText("");
+        newZoneDialog.setVisible(false);
+    }
+
+    @FXML protected void newZoneConfirm() {
         if (newZoneTextField.getText().equals("")) {
             newZoneErrorLabel.setText("Please enter the new zone name");
         } else if (lockerZoneList.findZoneByName(newZoneTextField.getText()) != null) {
@@ -94,6 +106,7 @@ public class MainAdminManageZoneController {
             lockerZoneList.addZone(newZoneTextField.getText());
             datasourceLockerZoneList.writeData(lockerZoneList);
             showGrid(lockerZoneList.getZoneList());
+            newZoneDialog.setVisible(false);
         }
     }
 
