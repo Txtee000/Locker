@@ -67,7 +67,7 @@ public class MainStaffManageLockerController {
             lockerList.addAll(lockerZone.getLockerList());
             Collections.sort(lockerList);
             for (Locker locker : lockerList) {
-                FXComponent.addTo(vBox, "staffLocker-component", locker);
+                FXComponent.addTo(vBox, "staff-locker-component", locker);
             }
 
             lockerListScrollPane.setContent(vBox);

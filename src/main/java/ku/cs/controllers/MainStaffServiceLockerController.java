@@ -1,6 +1,7 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
@@ -68,12 +69,10 @@ public class MainStaffServiceLockerController   {
         if(data instanceof Locker l ){
             Locker locker_tmp = l;
             locker = findLocker(locker_tmp);
-            if (locker_tmp.getStatus() == 1 && locker_tmp.getStatus() == locker.getStatus()) {
-                changePassKeyContent.setVisible(true);
-                lockerLabel.setText("Locker " +locker.getId());
-                errorLabel.setText("");
-                locker.setStatus(0);
-            }
+            changePassKeyContent.setVisible(true);
+            lockerLabel.setText("Locker " +locker.getId());
+            errorLabel.setText("");
+            FXRouter.clearData();
         }
 
     }
