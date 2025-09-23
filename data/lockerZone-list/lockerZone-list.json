@@ -59,5 +59,16 @@
                 "lockerId": ""
             }
         ]
+    },
+    {
+        "zoneName": "e",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
     }
 ]

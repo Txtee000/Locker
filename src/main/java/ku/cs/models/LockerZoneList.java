@@ -9,6 +9,10 @@ public class LockerZoneList {
         lockerZoneList = new ArrayList<>();
     }
 
+    public void setNewList(ArrayList<LockerZone> lockerZoneList) {
+        this.lockerZoneList = lockerZoneList;
+    }
+
     public void addZone(String zoneName) {
         LockerZone existing = findZoneByName(zoneName);
         if (existing == null) {
@@ -27,9 +31,14 @@ public class LockerZoneList {
         }
         return false;
     }
-    public void setNewList(ArrayList<LockerZone> lockerZoneList) {
-        this.lockerZoneList = lockerZoneList;
+
+    public void removeZoneByName(String zoneName) {
+        LockerZone existing = findZoneByName(zoneName);
+        if (existing != null) {
+            lockerZoneList.remove(existing);
+        }
     }
+
     public ArrayList<LockerZone> getZoneList() {return lockerZoneList;}
 
     public LockerZone findZoneByName(String zoneName) {

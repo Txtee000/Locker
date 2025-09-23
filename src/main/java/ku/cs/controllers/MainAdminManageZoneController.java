@@ -92,6 +92,7 @@ public class MainAdminManageZoneController {
         } else {
             newZoneErrorLabel.setText("");
             lockerZoneList.addZone(newZoneTextField.getText());
+            datasourceLockerZoneList.writeData(lockerZoneList);
             showGrid(lockerZoneList.getZoneList());
         }
     }

@@ -48,7 +48,7 @@
          </HBox.margin>
       </Label>
       <Pane prefHeight="81.0" prefWidth="92.0" HBox.hgrow="ALWAYS" />
-      <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="30.0" prefWidth="34.0" />
+      <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onRemove" prefHeight="30.0" prefWidth="34.0" />
    </children>
    <padding>
       <Insets left="70.0" right="40.0" />

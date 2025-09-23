@@ -8,6 +8,7 @@ import ku.cs.models.LockerZone;
 import ku.cs.models.LockerZoneList;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
+import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDatasource;
 
 public class ZoneComponentController implements FXComponent.ComponentController {
@@ -72,5 +73,18 @@ public class ZoneComponentController implements FXComponent.ComponentController 
         cancelButton.setVisible(state);
 
         zoneNameTextField.setDisable(!state);
+    }
+
+    @FXML
+    protected void onRemove() {
+        try {
+            Datasource<LockerZoneList> datasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+            LockerZoneList zoneList = datasource.readData();
+            zoneList.removeZoneByName(lockerZone.getZoneName());
+            datasource.writeData(zoneList);
+            FXRouter.goTo("main-admin-manage-zone");
+        } catch (Exception e){
+            throw new RuntimeException(e);
+        }
     }
 }
