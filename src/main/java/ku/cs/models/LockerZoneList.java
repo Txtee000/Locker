@@ -1,7 +1,6 @@
 package ku.cs.models;
 
 import java.util.ArrayList;
-import java.util.concurrent.locks.Lock;
 
 public class LockerZoneList {
     private ArrayList<LockerZone> lockerZoneList;
@@ -13,17 +12,20 @@ public class LockerZoneList {
     public void addZone(String zoneName) {
         LockerZone existing = findZoneByName(zoneName);
         if (existing == null) {
-            lockerZoneList.add(new LockerZone(zoneName));
+            lockerZoneList.add(new LockerZone(zoneName.toLowerCase()));
         }
 
     }
 
-    public void setZoneName(String zoneName, String newZoneName) {
+    public boolean changeZoneName(String zoneName, String newZoneName) {
+        if (findZoneByName(newZoneName) != null) {return false;}
         for (LockerZone lockerZone : lockerZoneList) {
             if (lockerZone.getZoneName().equals(zoneName)) {
                 lockerZone.setZoneName(newZoneName);
+                return true;
             }
         }
+        return false;
     }
     public void setNewList(ArrayList<LockerZone> lockerZoneList) {
         this.lockerZoneList = lockerZoneList;
