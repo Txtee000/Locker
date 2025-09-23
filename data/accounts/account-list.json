@@ -54,9 +54,9 @@
     {
         "type": "staff",
         "authentication": {
-            "username": "staff_natch",
-            "password": "Password123!",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
+            "username": "tee",
+            "password": "1",
+            "lastLoginDateTime": "2025-09-21T14:06:44"
         },
         "firstname": "ณัฐพล",
         "lastname": "นครินทร์",
@@ -64,9 +64,11 @@
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
         "zoneList": [
+            "C",
+            "D"
         ],
-        "currentZone": "",
-        "firstTimeLogin": true
+        "currentZone": "C",
+        "firstTimeLogin": false
     },
     {
         "type": "staff",

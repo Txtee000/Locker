@@ -6,11 +6,8 @@ import ku.cs.models.Key;
 import ku.cs.models.Locker;
 import ku.cs.models.ManualLocker;
 import ku.cs.services.FXComponent;
-import ku.cs.services.FXRouter;
 
-import java.io.IOException;
-
-public class KeyStaffComponentController implements FXComponent.ComponentController {
+public class StaffManageKeyComponentController implements FXComponent.ComponentController {
     @FXML private Label typeKeyLabel;
     @FXML private Label passKeyLabel;
     @FXML private Label useLockerLabel;
@@ -40,9 +37,9 @@ public class KeyStaffComponentController implements FXComponent.ComponentControl
 
         typeKeyLabel.setText(key.getTYPEKEY());
         passKeyLabel.setText(key.getPassKey());
-        if (key.getLockerId().isEmpty()) useLockerLabel.setText("-");
-        else useLockerLabel.setText(key.getLockerId());
-        if (key.isAvaliable()){
+        if (key.getLockerId() == 0) useLockerLabel.setText("-");
+        else useLockerLabel.setText(String.valueOf(key.getLockerId()));
+        if (key.isAvailable()){
             statusLockerLabel.setStyle("-fx-text-fill: green;");
             statusLockerLabel.setText("Available");
         }

@@ -7,50 +7,50 @@ import jakarta.json.bind.annotation.JsonbPropertyOrder;
 @JsonbPropertyOrder({
         "TYPEKEY",
         "passKey",
-        "avaliable"
+        "available"
 })
 
 public class Key implements Comparable<Key> {
     private final String TYPEKEY;
-    private boolean avaliable;
+    private boolean available;
     private String passKey;
-    private String lockerId;
+    private int lockerId;
     public Key(String typeKey,String passKey){
-        this(typeKey,passKey,true,"");
+        this(typeKey,passKey,true,0);
     }
 
     @JsonbCreator
     public Key(@JsonbProperty("TYPEKEY") String typeKey,
                             @JsonbProperty("passKey") String passKey,
-                            @JsonbProperty("avaliable") boolean avaliable,
-                            @JsonbProperty("lockerId") String lockerId)
+                            @JsonbProperty("available") boolean available,
+                            @JsonbProperty("lockerId") int lockerId)
                           {
         this.TYPEKEY = typeKey;
         this.passKey = passKey;
-        this.avaliable = avaliable;
+        this.available = available;
         this.lockerId = lockerId;
     }
     public void setPassKey(String passKey) {
         this.passKey = passKey;
     }
-    public void setAvaliable(boolean avaliable) {
-        this.avaliable = avaliable;
+    public void setAvailable(boolean available) {
+        this.available = available;
     }
-    public void setLockerId(String lockerId) {
+    public void setLockerId(int lockerId) {
         this.lockerId = lockerId;
     }
     public String getPassKey() {
         return passKey;
     }
 
-    public boolean isAvaliable() {
-        return avaliable;
+    public boolean isAvailable() {
+        return available;
     }
 
     public String getTYPEKEY() {
         return TYPEKEY;
     }
-    public String getLockerId() {return lockerId;}
+    public int getLockerId() {return lockerId;}
     @Override
     public int compareTo(Key o) {
         int thisKey = Integer.parseInt(this.passKey);

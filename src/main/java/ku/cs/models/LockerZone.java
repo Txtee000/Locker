@@ -8,13 +8,14 @@ import jakarta.json.bind.annotation.JsonbTypeInfo;
 import java.util.ArrayList;
 
 
-@JsonbPropertyOrder({"zoneName", "lockerIdCount", "totalLocker", "availableLocker", "unavailableLocker","lockerList","keyList"})
+@JsonbPropertyOrder({"zoneName", "lockerIdCount", "totalLocker", "availableLocker", "unavailableLocker","maintainLocker","lockerList","keyList"})
 public class LockerZone {
     private String zoneName;
     private int lockerIdCount;
     private int totalLocker;
     private int availableLocker;
     private int unavailableLocker;
+    private int maintainLocker;
     private ArrayList<Locker> lockerList;
     private ArrayList<Key> keyList;
 
@@ -24,6 +25,7 @@ public class LockerZone {
         this.totalLocker = 0;
         this.availableLocker = 0;
         this.unavailableLocker = 0;
+        this.maintainLocker = 0;
         this.lockerList = new ArrayList<Locker>();
         this.keyList = new ArrayList<Key>();
     }
@@ -84,7 +86,7 @@ public class LockerZone {
     public void setUnavailableLocker(int unavailableLocker) {
         this.unavailableLocker = unavailableLocker;
     }
-
+    public void setMaintainLocker(int maintainLocker) {}
     public void setLockerList(ArrayList<Locker> lockerList) {
         this.lockerList = lockerList;
     }
@@ -99,6 +101,7 @@ public class LockerZone {
     public String getZoneName() {return zoneName;}
     public int getAvailableLocker() {return availableLocker;}
     public int getUnavailableLocker() {return unavailableLocker;}
+    public int getMaintainLocker() {return maintainLocker;}
     public int getTotalLocker() {return totalLocker;}
     public int getLockerIdCount() {return lockerIdCount;}
 

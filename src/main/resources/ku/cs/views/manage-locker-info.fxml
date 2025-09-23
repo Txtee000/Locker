@@ -11,18 +11,18 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/ManageLockerInfo.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.ManageLockerInfoController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/manage-locker-info.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.ManageLockerInfoController">
    <center>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Pane prefHeight="720.0" prefWidth="517.0" styleClass="box1" stylesheets="@../../../css/page/ManageLockerInfo.css">
+            <Pane prefHeight="720.0" prefWidth="517.0" styleClass="box1" stylesheets="@../../../css/page/manage-locker-info.css">
                <children>
                   <ImageView id="img" fx:id="itemsView" fitHeight="412.0" fitWidth="448.0" layoutX="31.0" layoutY="150.0" pickOnBounds="true" preserveRatio="true" styleClass="img">
                      <image>
                         <Image url="@../../../../../../../../Downloads/close-large-line-2.png" />
                      </image>
                   </ImageView>
-                  <Button id="backButton" layoutX="20.0" layoutY="20.0" maxHeight="200.0" maxWidth="200.0" minHeight="0.0" minWidth="0.0" mnemonicParsing="false" onAction="#onBackButton" prefHeight="100.0" prefWidth="100.0" stylesheets="@../../../css/page/ManageLockerInfo.css">
+                  <Button id="backButton" layoutX="20.0" layoutY="20.0" maxHeight="200.0" maxWidth="200.0" minHeight="0.0" minWidth="0.0" mnemonicParsing="false" onAction="#onBackButton" prefHeight="100.0" prefWidth="100.0" stylesheets="@../../../css/page/manage-locker-info.css">
                      <graphic>
                         <ImageView fitHeight="55.0" fitWidth="55.0">
                            <image>

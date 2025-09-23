@@ -1,0 +1,8 @@
+    .backgroundChangePassword{
+    -fx-background-color: rgba(0, 0, 0, 0.6);
+    -fx-alignment: center;
+}
+.content{
+    -fx-background-color: white;
+    -fx-background-radius: 20px;
+}

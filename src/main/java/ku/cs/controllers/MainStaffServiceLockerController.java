@@ -1,18 +1,129 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
-import ku.cs.models.Authentication;
-import ku.cs.services.FXRouter;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
-public class MainStaffServiceLockerController {
+import java.util.ArrayList;
+import java.util.Collections;
+
+public class MainStaffServiceLockerController   {
     @FXML private Label usernameLabel;
+    @FXML private ChoiceBox<String> zoneListChoiceBox;
+    @FXML private ScrollPane lockerListScrollPane;
+    @FXML private StackPane changePassKeyContent;
+    @FXML private Label lockerLabel;
+    @FXML private TextField newPassKeyTextField;
+    @FXML private Label errorLabel;
+
+    private Datasource<AccountList> accountDataSource;
+    private Datasource<LockerZoneList> datasourceLockerZoneList;
+    private AccountList accountList;
+    private LockerZoneList lockerZoneList;
+    private LockerZone lockerZone;
+    private Locker locker;
 
     @FXML
     public void initialize() {
+        changePassKeyContent.setVisible(false);
+
         usernameLabel.setText(Authentication.currentUsername);
+
+        accountDataSource = new AccountListDataSource("account-list.json");
+        accountList = accountDataSource.readData();
+        datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = datasourceLockerZoneList.readData();
+
+        Staff staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+
+        ArrayList<String> zoneList = staff.getZoneList();
+        zoneListChoiceBox.getItems().addAll(zoneList);
+        if(staff.getCurrentZone() != null) {
+            zoneListChoiceBox.setValue(staff.getCurrentZone());
+            lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
+            showGrid(lockerZone);
+        }
+        else{
+            zoneListChoiceBox.setValue(null);
+        }
+        zoneListChoiceBox.getSelectionModel().selectedItemProperty()
+                .addListener((obs, oldVal, newVal) -> {
+                    staff.setCurrentZone(newVal);
+                    accountDataSource.writeData(accountList);
+
+                    lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
+                    if(lockerZone != null){
+                        showGrid(lockerZone);
+                    }
+                });
+
+        Object data = FXRouter.getData();
+        if(data instanceof Locker l ){
+            Locker locker_tmp = l;
+            locker = findLocker(locker_tmp);
+            if (locker_tmp.getStatus() == 1 && locker_tmp.getStatus() == locker.getStatus()) {
+                changePassKeyContent.setVisible(true);
+                lockerLabel.setText("Locker " +locker.getId());
+                errorLabel.setText("");
+                locker.setStatus(0);
+            }
+        }
+
+    }
+    private Locker findLocker(Locker locker_tmp){
+        for (Locker l : lockerZone.getLockerList()) {
+            if (l.getId() == locker_tmp.getId()) return l;
+        }
+        return null;
     }
 
+    @FXML private void showGrid(LockerZone lockerZone){
+        try {
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            ArrayList<Locker> lockerList = new ArrayList();
+            lockerList.addAll(lockerZone.getLockerList());
+            Collections.sort(lockerList);
+            for (Locker locker : lockerList) {
+                if(locker.getStatus() == 1){
+                    FXComponent.addTo(vBox, "staffServiceLocker-component", locker);
+                }
+            }
+
+            lockerListScrollPane.setContent(vBox);
+            lockerListScrollPane.setFitToWidth(true);
+            lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            lockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+    }
+
+    @FXML protected void onConfirmChangePassKeyButton(){
+
+        String newPassKey = newPassKeyTextField.getText();
+        if(newPassKey.isEmpty()){
+            errorLabel.setText("Enter New Password");
+        }
+        else if(newPassKey.equals(locker.getPassKey())){
+            errorLabel.setText("Password cannot be the same as old one.");
+        }
+        else{
+            locker.setPassKey(newPassKey);
+            datasourceLockerZoneList.writeData(lockerZoneList);
+            changePassKeyContent.setVisible(false);
+
+        }
+
+    }
     @FXML protected void onLogoutButton(){
         try{
             FXRouter.goTo("login");

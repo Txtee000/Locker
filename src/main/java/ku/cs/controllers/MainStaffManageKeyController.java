@@ -68,7 +68,7 @@ public class MainStaffManageKeyController {
             keyList.addAll(lockerZone.getKeyList());
             Collections.sort(keyList);
             for (Key key : keyList) {
-                FXComponent.addTo(vBox, "keyStaff-component", key);
+                FXComponent.addTo(vBox, "staffKey-component", key);
             }
 
             keyListScrollPane.setContent(vBox);

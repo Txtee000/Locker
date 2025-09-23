@@ -43,7 +43,7 @@ public class HelloApplication extends Application {
         FXRouter.when("change-password", viewPath + "change-password.fxml");
         FXRouter.when("debug", viewPath + "debug.fxml");
         FXRouter.when("debug-add-zone", viewPath + "debug-add-zone.fxml");
-        FXRouter.when("main-user-view-request", viewPath + "main-user-view-request.fxml");
+
         FXRouter.when("user-request-locker", viewPath + "user-request-locker.fxml");
         FXRouter.when("manage-locker-info", viewPath + "manage-locker-info.fxml");
 
@@ -54,9 +54,11 @@ public class HelloApplication extends Application {
         String componentPath = "ku/cs/components/";
         FXComponent.register("account-component", componentPath + "account-component.fxml");
         FXComponent.register("locker-component", componentPath + "locker-component.fxml");
+        FXComponent.register("staffLocker-component", componentPath + "staffManageLocker-component.fxml");
+        FXComponent.register("staffKey-component", componentPath + "staffManageKey-component.fxml");
+        FXComponent.register("staffServiceLocker-component", componentPath + "staffServiceLocker-component.fxml");
+
         FXComponent.register("request-component", componentPath + "request-component.fxml");
-        FXComponent.register("lockerStaff-component", componentPath + "lockerStaff-component.fxml");
-        FXComponent.register("keyStaff-component", componentPath + "keyStaff-component.fxml");
         FXComponent.register("zone-component", componentPath + "zone-component.fxml");
 
     }
