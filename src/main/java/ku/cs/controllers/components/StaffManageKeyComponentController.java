@@ -37,9 +37,9 @@ public class StaffManageKeyComponentController implements FXComponent.ComponentC
 
         typeKeyLabel.setText(key.getTYPEKEY());
         passKeyLabel.setText(key.getPassKey());
-        if (key.getLockerId().isEmpty()) useLockerLabel.setText("-");
-        else useLockerLabel.setText(key.getLockerId());
-        if (key.isAvaliable()){
+        if (key.getLockerId() == 0) useLockerLabel.setText("-");
+        else useLockerLabel.setText(String.valueOf(key.getLockerId()));
+        if (key.isAvailable()){
             statusLockerLabel.setStyle("-fx-text-fill: green;");
             statusLockerLabel.setText("Available");
         }

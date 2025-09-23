@@ -5,13 +5,14 @@
         "totalLocker": 3,
         "availableLocker": 3,
         "unavailableLocker": 0,
+        "maintainLocker": 0,
         "lockerList": [
             {
                 "id": 1,
-                "status": -1,
+                "status": 0,
                 "size": 2,
                 "typeLocker": "Digital",
-                "passKey": "2134",
+                "passKey": "4123",
                 "requester": "",
                 "inRequest": false,
                 "startDate": "",
@@ -21,20 +22,20 @@
             {
                 "type": "ManualLocker",
                 "id": 2,
-                "status": 1,
+                "status": 0,
                 "size": 1,
                 "typeLocker": "Manual",
                 "passKey": "",
-                "requester": "A",
+                "requester": "",
                 "inRequest": false,
-                "startDate": "2024-09-16 04:05",
-                "endDate": "2024-10-01 08:20",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "",
                 "typeKey": "Master Key"
             },
             {
                 "id": 3,
-                "status": 0,
+                "status": -1,
                 "size": 3,
                 "typeLocker": "Digital",
                 "passKey": "213",
@@ -47,16 +48,10 @@
         ],
         "keyList": [
             {
-                "TYPEKEY": "Cable Key",
-                "passKey": "344",
-                "avaliable": true,
-                "lockerId": ""
-            },
-            {
                 "TYPEKEY": "Master Key",
                 "passKey": "1321",
-                "avaliable": true,
-                "lockerId": ""
+                "available": true,
+                "lockerId": 0
             }
         ]
     },
@@ -66,6 +61,7 @@
         "totalLocker": 0,
         "availableLocker": 0,
         "unavailableLocker": 0,
+        "maintainLocker": 0,
         "lockerList": [
         ],
         "keyList": [
@@ -77,6 +73,7 @@
         "totalLocker": 0,
         "availableLocker": 0,
         "unavailableLocker": 0,
+        "maintainLocker": 0,
         "lockerList": [
         ],
         "keyList": [

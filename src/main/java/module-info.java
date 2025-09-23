@@ -7,6 +7,7 @@ module ku.cs {
     requires jakarta.json;
 
 
+
     opens ku.cs.project681 to javafx.fxml;
     exports ku.cs.project681;
     exports ku.cs.controllers;

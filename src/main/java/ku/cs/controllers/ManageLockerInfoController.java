@@ -26,7 +26,7 @@ public class ManageLockerInfoController {
     @FXML private Button suspendButton;
 
 
-    private Locker locker, locker_tmp;
+    private Locker locker;
     private ManualLocker manualLocker;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private Datasource<AccountList> accountDataSource;
@@ -51,10 +51,10 @@ public class ManageLockerInfoController {
 
         Object data = FXRouter.getData();
         if(data instanceof Locker l){
-            locker_tmp = l;
+            locker = l;
         }
 
-        locker = findLocker(locker_tmp);
+        locker = findLocker(locker);
 
         showLocker();
         if(locker.getStatus() == 1){

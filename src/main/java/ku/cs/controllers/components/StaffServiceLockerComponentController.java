@@ -1,16 +1,15 @@
 package ku.cs.controllers.components;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import ku.cs.models.Locker;
-import ku.cs.models.ManualLocker;
-import ku.cs.services.FXComponent;
-import ku.cs.services.FXRouter;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
-import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 
 public class StaffServiceLockerComponentController implements FXComponent.ComponentController {
     @FXML private Label idLabel;
@@ -18,24 +17,48 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
     @FXML private Label startDateLabel;
     @FXML private Label endDateLabel;
     @FXML private Label durationStatusLabel;
+    @FXML private Button disableButton;
 
     private Locker locker;
     private ManualLocker manualLocker;
+    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private Datasource<AccountList> accountDataSource;
+    private LockerZoneList lockerZoneList;
+    private LockerZone lockerZone;
+    private Staff staff;
+    private AccountList accountList;
+    private Key key;
+
 
     @Override
     public void receiveData(Object data){
         if(data instanceof Locker l){
             locker = l;
-            if(l instanceof ManualLocker){
-                manualLocker = (ManualLocker) l;
-            }else{
-                manualLocker = null;
-            }
-
         }
+
         clearLocker();
         showLocker();
+
+        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
+        accountDataSource = new AccountListDataSource("account-list.json");
+        accountList = accountDataSource.readData();
+
+        staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+        String zone = staff.getCurrentZone();
+        lockerZone = lockerZoneList.findZoneByName(zone);
+
+        locker = findLocker(locker);
+
     }
+
+    private Locker findLocker(Locker locker_tmp){
+        for (Locker l : lockerZone.getLockerList()) {
+            if (l.getId() == locker_tmp.getId()) return l;
+        }
+        return null;
+    }
+
     private void clearLocker(){
         idLabel.setText("");
         nameUserLabel.setText("");
@@ -49,38 +72,73 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
             idLabel.setText(String.valueOf(locker.getId()));
             if(!locker.getRequester().isEmpty()) nameUserLabel.setText(String.valueOf(locker.getRequester()));
             else nameUserLabel.setText("-");
-            if(!locker.getStartDate().isEmpty()) startDateLabel.setText(String.valueOf(locker.getStartDate()));
+
+            if(!locker.getStartDate().isEmpty()) startDateLabel.setText(formatDate(locker.getStartDate()));
             else startDateLabel.setText("-");
-            if(!locker.getEndDate().isEmpty()) endDateLabel.setText(String.valueOf(locker.getEndDate()));
+            if(!locker.getEndDate().isEmpty()) endDateLabel.setText(formatDate(locker.getEndDate()));
             else endDateLabel.setText("-");
 
-            // --- ใช้ DateTimeFormatter ให้ตรงกับรูปแบบวันที่ที่เก็บใน locker ---
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
             LocalDateTime now = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
             LocalDateTime end = LocalDateTime.parse(locker.getEndDate(), formatter);
 
             if(end.isAfter(now) || end.isEqual(now)) {
                 durationStatusLabel.setStyle("-fx-text-fill: green;");
+                disableButton.disableProperty().set(true);
                 durationStatusLabel.setText("In time");
             }
             else {
                 durationStatusLabel.setStyle("-fx-text-fill: red;");
+                disableButton.disableProperty().set(false);
                 durationStatusLabel.setText("Expired");
             }
         }
     }
-    @FXML
-    public void onSelectLockerButton(){
-        try{
-            if(locker.getTypeLocker().equals("Manual")){
-                FXRouter.goTo("manage-locker-info",manualLocker);
-            }
-            else{
-                FXRouter.goTo("manage-locker-info",locker);
-            }
-        }catch(IOException e){
-            throw new RuntimeException(e);
-        }
-    }
+    private String formatDate(String dateString) {
+        if (dateString == null || dateString.isEmpty()) return "-";
 
+        DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\nHH:mm");
+
+        LocalDateTime dateTime = LocalDateTime.parse(dateString, inputFormatter);
+        return dateTime.format(outputFormatter);
+    }
+    @FXML
+    public void onDisableButton(){
+        ArrayList<Key> keyList = lockerZone.getKeyList();
+        for (Key k : keyList) {
+            if (k.getLockerId() == locker.getId()){
+                key = k;
+            }
+        }
+        locker.setRequester("");
+        locker.setStartDate("");
+        locker.setEndDate("");
+
+
+
+        if(locker instanceof ManualLocker ml){
+            locker.setStatus(0);
+            locker.setPassKey("");
+            key.setLockerId(0);
+            key.setAvailable(true);
+            try{
+                lockerZoneListDatasource.writeData(lockerZoneList);
+                FXRouter.goTo("main-staff-service-locker");
+            }catch (Exception e){
+                throw new RuntimeException(e);
+            }
+        }
+        else if(locker instanceof Locker l){
+            try{
+                lockerZoneListDatasource.writeData(lockerZoneList);
+                FXRouter.goTo("main-staff-service-locker", locker);
+            }catch (Exception e){
+                throw new RuntimeException(e);
+            }
+
+        }
+
+
+    }
 }

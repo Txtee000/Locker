@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
@@ -50,5 +55,68 @@
         <Button layoutX="388.0" layoutY="41.0" mnemonicParsing="false" onAction="#onRequestButton" prefHeight="34.0" prefWidth="91.0" style="-fx-background-color: lightGray; -fx-border-color: black;" text="คำร้องขอ" />
       <Button layoutX="494.0" layoutY="41.0" mnemonicParsing="false" onAction="#onHistoryLockerButton" prefHeight="34.0" prefWidth="132.0" style="-fx-background-color: lightGray; -fx-border-color: black;" text="ประวัติการเข้าใช้งาน" />
       <ScrollPane fx:id="lockerListScrollPane" layoutX="394.0" layoutY="105.0" prefHeight="596.0" prefWidth="855.0" />
+      <StackPane fx:id="changePassKeyContent" prefHeight="720.0" prefWidth="1280.0" styleClass="backgroundChangePassword" stylesheets="@../../../css/page/main-staff-service-locker.css">
+         <children>
+            <VBox alignment="TOP_CENTER" maxHeight="400.0" maxWidth="520.0" minHeight="444.0" minWidth="307.0" prefHeight="467.0" prefWidth="623.0" styleClass="content">
+               <children>
+                  <Label text="Change Passkey">
+                     <font>
+                        <Font size="48.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="40.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="lockerLabel" text="lockerLabel">
+                     <font>
+                        <Font size="40.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="40.0" />
+                     </VBox.margin>
+                  </Label>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="New Passkey">
+                           <font>
+                              <Font size="32.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="24.0" />
+                           </HBox.margin>
+                        </Label>
+                        <TextField fx:id="newPassKeyTextField" prefHeight="45.0" prefWidth="250.0">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </TextField>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="12.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <Label fx:id="errorLabel" prefHeight="20.0" prefWidth="264.0" text="errorLabel" textFill="RED">
+                     <VBox.margin>
+                        <Insets bottom="8.0" top="28.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <Button mnemonicParsing="false" onAction="#onConfirmChangePassKeyButton" prefHeight="61.0" prefWidth="269.0" text="Confirm">
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                     <font>
+                        <Font size="26.0" />
+                     </font>
+                  </Button>
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets top="30.0" />
+         </padding>
+      </StackPane>
     </children>
 </AnchorPane>
