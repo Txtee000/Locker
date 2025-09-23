@@ -1,67 +1,17 @@
 [
     {
-        "zoneName": "C",
-        "lockerIdCount": 4,
-        "totalLocker": 3,
-        "availableLocker": 3,
+        "zoneName": "มหาวิทยาลัยเกษตร์ศาตร์1",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
         "unavailableLocker": 0,
         "lockerList": [
-            {
-                "id": 1,
-                "status": -1,
-                "size": 2,
-                "typeLocker": "Digital",
-                "passKey": "2134",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": ""
-            },
-            {
-                "type": "ManualLocker",
-                "id": 2,
-                "status": 0,
-                "size": 1,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "",
-                "typeKey": "Master Key"
-            },
-            {
-                "id": 3,
-                "status": 0,
-                "size": 3,
-                "typeLocker": "Digital",
-                "passKey": "213",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": ""
-            }
         ],
         "keyList": [
-            {
-                "TYPEKEY": "Cable Key",
-                "passKey": "344",
-                "avaliable": true,
-                "lockerId": ""
-            },
-            {
-                "TYPEKEY": "Master Key",
-                "passKey": "1321",
-                "avaliable": true,
-                "lockerId": ""
-            }
         ]
     },
     {
-        "zoneName": "e",
+        "zoneName": "จุดนัดพบ",
         "lockerIdCount": 1,
         "totalLocker": 0,
         "availableLocker": 0,

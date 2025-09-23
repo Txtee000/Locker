@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import ku.cs.models.LockerZone;
 import ku.cs.models.LockerZoneList;
 import ku.cs.services.Datasource;
@@ -16,10 +17,10 @@ public class ZoneComponentController implements FXComponent.ComponentController 
     @FXML Label unAvailableLabel;
     @FXML Label maintainLabel;
     @FXML Label totalLabel;
-    @FXML Button editButton;
+    @FXML Label zoneNameLabel;
     @FXML TextField zoneNameTextField;
-    @FXML Button saveButton;
-    @FXML Button cancelButton;
+    @FXML HBox editZoneDialog;
+    @FXML HBox deleteZoneDialog;
 
     LockerZone lockerZone;
 
@@ -28,12 +29,10 @@ public class ZoneComponentController implements FXComponent.ComponentController 
         lockerZone = (LockerZone) data;
         displayZone();
 
-        zoneNameTextField.setDisable(true);
-        hideEditPanel(false);
     }
 
     private void displayZone() {
-        zoneNameTextField.setText(lockerZone.getZoneName());
+        zoneNameLabel.setText(lockerZone.getZoneName());
         availableLabel.setText(String.valueOf(lockerZone.getAvailableLocker()));
         unAvailableLabel.setText(String.valueOf(lockerZone.getUnavailableLocker()));
         totalLabel.setText(String.valueOf(lockerZone.getTotalLocker()));
@@ -46,37 +45,33 @@ public class ZoneComponentController implements FXComponent.ComponentController 
         LockerZoneList zoneList = datasource.readData();
         if (zoneList.changeZoneName(lockerZone.getZoneName(), zoneNameTextField.getText())) {
             lockerZone.setZoneName(zoneNameTextField.getText());
-            hideEditPanel(false);
+            displayZone();
+            editZoneDialog.setVisible(false);
             datasource.writeData(zoneList);
         }
     }
 
     @FXML
     protected void onCancel() {
-        zoneNameTextField.setText(lockerZone.getZoneName());
-        hideEditPanel(false);
+        editZoneDialog.setVisible(false);
+
     }
 
     @FXML
     protected void renameZone() {
-        hideEditPanel(true);
+        editZoneDialog.setVisible(true);
+        zoneNameTextField.setText(lockerZone.getZoneName());
     }
 
-    private void hideEditPanel(boolean state) {
-        editButton.setManaged(!state);
-        editButton.setVisible(!state);
-
-        saveButton.setManaged(state);
-        saveButton.setVisible(state);
-
-        cancelButton.setManaged(state);
-        cancelButton.setVisible(state);
-
-        zoneNameTextField.setDisable(!state);
-    }
 
     @FXML
     protected void onRemove() {
+        deleteZoneDialog.setVisible(true);
+    }
+
+
+    @FXML
+    protected void onDeleteConfirm() {
         try {
             Datasource<LockerZoneList> datasource = new LockerZoneListFileDatasource("lockerZone-list.json");
             LockerZoneList zoneList = datasource.readData();
@@ -86,5 +81,10 @@ public class ZoneComponentController implements FXComponent.ComponentController 
         } catch (Exception e){
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML
+    protected void onDeleteCancel() {
+        deleteZoneDialog.setVisible(false);
     }
 }

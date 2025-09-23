@@ -4,53 +4,103 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<HBox id="topPane" alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="83.0" prefWidth="891.0" spacing="10.0" stylesheets="@../../../css/components/zone-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.ZoneComponentController">
+<StackPane id="topPane" stylesheets="@../../../css/components/zone-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.ZoneComponentController">
    <children>
-      <TextField fx:id="zoneNameTextField" prefHeight="30.0" prefWidth="229.0" text="ZoneName" />
-      <Button fx:id="editButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#renameZone" prefHeight="30.0" prefWidth="22.0" />
-      <Button fx:id="saveButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onSaveName" prefHeight="30.0" prefWidth="51.0" text="Save" />
-      <Button fx:id="cancelButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onCancel" prefHeight="30.0" prefWidth="61.0" text="Cancel" />
-      <Pane prefHeight="81.0" prefWidth="27.0" HBox.hgrow="ALWAYS" />
-      <Label fx:id="availableLabel" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="Available" HBox.hgrow="ALWAYS">
-         <font>
-            <Font size="16.0" />
-         </font>
-         <HBox.margin>
-            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-         </HBox.margin>
-      </Label>
-      <Label fx:id="unAvailableLabel" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="unAvailable">
-         <font>
-            <Font size="16.0" />
-         </font>
-         <HBox.margin>
-            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-         </HBox.margin>
-      </Label>
-      <Label fx:id="maintainLabel" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="maintain">
-         <font>
-            <Font size="16.0" />
-         </font>
-         <HBox.margin>
-            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-         </HBox.margin>
-      </Label>
-      <Label fx:id="totalLabel" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="total">
-         <font>
-            <Font size="16.0" />
-         </font>
-         <HBox.margin>
-            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-         </HBox.margin>
-      </Label>
-      <Pane prefHeight="81.0" prefWidth="92.0" HBox.hgrow="ALWAYS" />
-      <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onRemove" prefHeight="30.0" prefWidth="34.0" />
+      <HBox alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="83.0" prefWidth="891.0" spacing="5.0">
+         <children>
+            <Label fx:id="zoneNameLabel" maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="212.0" text="ZoneName" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Label fx:id="availableLabel" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="Available" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font size="20.0" />
+               </font>
+               <HBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </HBox.margin>
+            </Label>
+            <Label fx:id="unAvailableLabel" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="unAvailable" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font size="20.0" />
+               </font>
+               <HBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </HBox.margin>
+            </Label>
+            <Label fx:id="maintainLabel" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="maintain" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font size="20.0" />
+               </font>
+               <HBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </HBox.margin>
+            </Label>
+            <Label fx:id="totalLabel" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0" text="total" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font size="20.0" />
+               </font>
+               <HBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </HBox.margin>
+            </Label>
+            <HBox alignment="CENTER_LEFT" prefHeight="81.0" prefWidth="55.0" spacing="10.0">
+               <children>
+                  <Button fx:id="editButton" alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#renameZone" prefHeight="20.0" prefWidth="20.0" styleClass="editButton">
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../images/edit-line.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onRemove" prefHeight="20.0" prefWidth="20.0" styleClass="editButton">
+                     <graphic>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../images/delete-bin-6-line.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets left="60.0" right="40.0" />
+         </padding>
+      </HBox>
+      <HBox fx:id="editZoneDialog" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="dialog" visible="false">
+         <children>
+            <TextField fx:id="zoneNameTextField" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="228.0" text="ZoneName" />
+            <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onCancel" prefHeight="30.0" prefWidth="61.0" text="Cancel" />
+            <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onSaveName" prefHeight="30.0" prefWidth="61.0" text="Save" />
+         </children>
+         <padding>
+            <Insets left="60.0" />
+         </padding>
+      </HBox>
+      <HBox fx:id="deleteZoneDialog" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="dialog" visible="false">
+         <children>
+            <Label text="คุณต้องการลบจุดให้บริการนี้ใช่หรือไม่" textFill="#fffdfd">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Label>
+            <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onDeleteCancel" prefHeight="30.0" prefWidth="72.0" text="Cancel" />
+            <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onDeleteConfirm" prefHeight="30.0" prefWidth="72.0" text="Confirm" />
+         </children>
+         <padding>
+            <Insets right="45.0" />
+         </padding>
+      </HBox>
    </children>
-   <padding>
-      <Insets left="70.0" right="40.0" />
-   </padding>
-</HBox>
+</StackPane>
