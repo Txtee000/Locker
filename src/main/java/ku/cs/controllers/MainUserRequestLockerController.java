@@ -134,7 +134,7 @@ public class MainUserRequestLockerController {
         else if(startDate.isBefore(LocalDate.now())){errorStartDate.setText("วันที่ในการเริ่มใช้บริการไม่ถูกต้อง");checkInput = false;}
 
         if(endDate==null){errorEndDate.setText("กรอกวันที่สิ้นสุดการใช้บริการ");checkInput = false;}
-        else if(endDate.isBefore(LocalDate.now()) ||endDate.isBefore(startDate) ){errorEndDate.setText("วันที่สิ้นสุดการใช้บริการไม่ถูกต้อง");checkInput = false;}
+        else if(endDate.isBefore(LocalDate.now())){errorEndDate.setText("วันที่สิ้นสุดการใช้บริการไม่ถูกต้อง");checkInput = false;}
 
         if(startDate!=null && endDate !=null){
             if(startDate.isAfter(endDate)){
