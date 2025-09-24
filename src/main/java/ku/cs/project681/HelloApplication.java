@@ -60,6 +60,7 @@ public class HelloApplication extends Application {
 
         FXComponent.register("request-component", componentPath + "request-component.fxml");
         FXComponent.register("zone-component", componentPath + "zone-component.fxml");
+        FXComponent.register("zone-mini-component", componentPath + "zone-mini-component.fxml");
 
     }
 
