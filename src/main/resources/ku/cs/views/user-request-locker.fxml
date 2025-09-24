@@ -1,158 +1,435 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainUserRequestLockerController">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-page.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainUserRequestLockerController">
     <children>
-        <AnchorPane layoutX="-2.0" prefHeight="720.0" prefWidth="340.0" style="-fx-background-color: D9D9D9;">
+        <VBox id="leftPanel" prefHeight="200.0" prefWidth="300.0" spacing="10.0">
             <children>
-                <Circle fill="DODGERBLUE" layoutX="59.0" layoutY="61.0" radius="35.0" stroke="BLACK" strokeType="INSIDE" />
-                <Button layoutX="268.0" layoutY="48.0" mnemonicParsing="false" onAction="#onBackButton" text="ออกจากระบบ" />
-                <Label fx:id="usernameLabel" layoutX="109.0" layoutY="34.0" text="ชื่อผู้ใช้">
-                    <font>
-                        <Font size="20.0" />
-                    </font>
-                </Label>
-                <AnchorPane layoutX="109.0" layoutY="66.0" prefHeight="28.0" prefWidth="71.0" style="-fx-background-color: Darkgray; -fx-background-radius: 10;">
+                <HBox alignment="CENTER_LEFT" prefHeight="102.0" prefWidth="250.0" spacing="10.0">
                     <children>
-                        <Label layoutX="9.0" layoutY="6.0" text="ผู้ใช้บริการ">
+                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../../../images/cat.png" />
+                            </image></ImageView>
+                        <VBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="118.0" spacing="5.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label id="usernameLabel" fx:id="usernameLabel" text="username">
+                                    <font>
+                                        <Font size="17.0" />
+                                    </font>
+                                </Label>
+                                <Label id="roleLabel" text="ผู้ใช้บริการ">
+                                    <padding>
+                                        <Insets left="10.0" right="10.0" />
+                                    </padding>
+                                </Label>
+                            </children>
+                            <padding>
+                                <Insets left="5.0" />
+                            </padding>
+                        </VBox>
+                        <Button mnemonicParsing="false" onAction="#onBackButton" prefHeight="30.0" prefWidth="38.0" />
+                    </children>
+                    <padding>
+                        <Insets bottom="10.0" left="25.0" right="10.0" top="10.0" />
+                    </padding>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" onMouseClicked="#onServicePointButton" prefHeight="50.0" prefWidth="250.0" spacing="15.0" styleClass="buttons">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
+                        <Label prefHeight="30.0" prefWidth="205.0" text="จุดให้บริการ">
                             <font>
-                                <Font size="12.0" />
+                                <Font size="20.0" />
                             </font>
                         </Label>
                     </children>
-                </AnchorPane>
-                <Button layoutX="10.0" layoutY="188.0" mnemonicParsing="false" onAction="#onServicePointButton" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: A8A8A8;" text="จุดให้บริการ">
-                    <font>
-                        <Font size="20.0" />
-                    </font>
-                </Button>
-                <Button layoutX="10.0" layoutY="267.0" mnemonicParsing="false" onAction="#onLockerInfoButton" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: white;" text="ข้อมูลตู้ล็อกเกอร์">
-                    <font>
-                        <Font size="20.0" />
-                    </font>
-                </Button>
-                <Button layoutX="29.0" layoutY="681.0" mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
+                    <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </VBox.margin>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" onMouseClicked="#OnInfoRequestButton" prefHeight="50.0" prefWidth="250.0" spacing="15.0" styleClass="buttons">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
+                        <Label onMouseClicked="#OnInfoRequestButton" prefHeight="30.0" prefWidth="205.0" text="ประวัติการยื่นคำร้อง">
+                            <font>
+                                <Font size="20.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" />
+                    </VBox.margin>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" onMouseClicked="#onLockerInfoButton" prefHeight="50.0" prefWidth="250.0" spacing="15.0" styleClass="buttons">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
+                        <Label onMouseClicked="#onLockerInfoButton" prefHeight="30.0" prefWidth="205.0" text="ข้อมูลตู้ล็อกเกอร์">
+                            <font>
+                                <Font size="20.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" />
+                    </VBox.margin>
+                </HBox>
             </children>
-        </AnchorPane>
-        <Label layoutX="405.0" layoutY="50.0" text="ข้อมูลตู้ล็อกเกอร์">
-            <font>
-                <Font size="20.0" />
-            </font>
-        </Label>
-        <AnchorPane layoutX="395.0" layoutY="105.0" prefHeight="604.0" prefWidth="836.0" style="-fx-background-color: EDEDED; -fx-background-radius: 20;">
-         <children>
-            <Label layoutX="52.0" layoutY="21.0">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="24.0" layoutY="14.0" text="หมายเลขตู้ล็อกเกอร์">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="262.0" layoutY="14.0" text="ประเภทตู้ล็อกเกอร์">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="451.0" layoutY="14.0" text="ประเภทกุญแจล็อค">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="645.0" layoutY="15.0" text="ขนาดตู้ล็อกเกอร์">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Button layoutX="25.0" layoutY="54.0" mnemonicParsing="false" prefHeight="87.0" prefWidth="776.0" style="-fx-background-color: #D9D9D9;">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Button>
-            <Label layoutX="34.0" layoutY="149.0" prefHeight="33.0" prefWidth="256.0" style="-fx-opacity: 50%;" text="ระบุวันและเวลาเริ่มต้นใช้บริการ">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="41.0" layoutY="214.0" text="วันเริ่มต้นใช้บริการ">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="47.0" layoutY="410.0" text="วันสิ้นสุดใช้บริการ">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label fx:id="idLabel" layoutX="57.0" layoutY="84.0" text="idLabel">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label fx:id="typeLockerLabel" layoutX="264.0" layoutY="87.0" text="typeLockerLabel">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label fx:id="typekeyLabel" layoutX="457.0" layoutY="88.0" text="typekeyLabel">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label fx:id="sizeLockerLabel" layoutX="629.0" layoutY="87.0" text="sizeLockerLabel">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <DatePicker fx:id="startLockerDate" layoutX="220.0" layoutY="213.0" />
-            <DatePicker fx:id="endLockerDate" layoutX="220.0" layoutY="411.0" />
-            <Label layoutX="43.0" layoutY="278.0" text="เวลาเริ่มต้นใช้บริการ">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="299.0" layoutY="276.0" text=":">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="47.0" layoutY="468.0" text="เวลาสิ้นสุดใช้บริการ">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Label layoutX="299.0" layoutY="468.0" text=":">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Separator layoutX="2.0" layoutY="347.0" prefHeight="2.0" prefWidth="836.0" />
-            <Label layoutX="53.0" layoutY="365.0" prefHeight="37.0" prefWidth="251.0" style="-fx-opacity: 50%;" text="ระบุวันและเวลาสิ้นสุดใช้บริการ">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Label>
-            <Button layoutX="635.0" layoutY="559.0" mnemonicParsing="false" onAction="#OnRequestLocker" text="ยื่นคำร้อง" />
-            <Button layoutX="741.0" layoutY="559.0" mnemonicParsing="false" text="ยกเลิก" />
-            <ComboBox fx:id="startMinute" layoutX="310.0" layoutY="278.0" prefHeight="26.0" prefWidth="70.0" />
-            <ComboBox fx:id="startHour" layoutX="222.0" layoutY="278.0" prefHeight="26.0" prefWidth="70.0" />
-            <ComboBox fx:id="endMinute" layoutX="310.0" layoutY="470.0" prefHeight="26.0" prefWidth="70.0" />
-            <ComboBox fx:id="endHour" layoutX="222.0" layoutY="470.0" prefHeight="26.0" prefWidth="70.0" />
-            <Label fx:id="errorStartDate" layoutX="230.0" layoutY="245.0" text="errorStartDate" textFill="RED" />
-            <Label fx:id="errorStartTime" layoutX="230.0" layoutY="311.0" text="errorStartTime" textFill="RED" />
-            <Label fx:id="errorEndDate" layoutX="230.0" layoutY="442.0" text="errorEndDate" textFill="RED" />
-            <Label fx:id="errorEndTime" layoutX="235.0" layoutY="504.0" text="errorEndTime" textFill="RED" />
-         </children>
-        </AnchorPane>
+        </VBox>
+        <VBox prefHeight="720.0" prefWidth="984.0" HBox.hgrow="ALWAYS">
+            <children>
+                <HBox alignment="BOTTOM_LEFT" prefHeight="117.0" prefWidth="982.0">
+                    <VBox.margin>
+                        <Insets />
+                    </VBox.margin>
+                    <children>
+                        <VBox prefHeight="77.0" prefWidth="402.0">
+                            <children>
+                                <Label prefHeight="167.0" prefWidth="197.0" text="ข้อมูลตู้ล็อกเกอร์" textAlignment="CENTER">
+                                    <font>
+                                        <Font size="20.0" />
+                                    </font>
+                           <VBox.margin>
+                              <Insets left="40.0" top="30.0" />
+                           </VBox.margin>
+                                </Label>
+                            </children>
+                        </VBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                    </padding>
+                </HBox>
+                <VBox prefHeight="375.0" prefWidth="982.0">
+                    <children>
+                        <VBox prefHeight="103.0" prefWidth="975.0">
+                            <children>
+                                <HBox prefHeight="100.0" prefWidth="200.0">
+                                    <children>
+                                        <HBox prefHeight="48.0" prefWidth="151.0">
+                                            <children>
+                                                <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="91.0" prefWidth="234.0" text="รหัสล็อกเกอร์" HBox.hgrow="ALWAYS">
+                                                    <font>
+                                                        <Font size="20.0" />
+                                                    </font>
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                        <HBox prefHeight="100.0" prefWidth="200.0">
+                                            <children>
+                                                <Label alignment="CENTER" prefHeight="111.0" prefWidth="207.0" text="ขนาดล็อกเกอร์">
+                                                    <font>
+                                                        <Font size="20.0" />
+                                                    </font>
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                        <HBox prefHeight="100.0" prefWidth="200.0">
+                                            <children>
+                                                <Label alignment="CENTER" prefHeight="100.0" prefWidth="215.0" text="ประเภทล็อกเกอร์">
+                                                    <font>
+                                                        <Font size="20.0" />
+                                                    </font>
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                        <HBox prefHeight="100.0" prefWidth="200.0">
+                                            <children>
+                                                <Label alignment="CENTER" prefHeight="91.0" prefWidth="339.0" text="ประเภทกุญแจ">
+                                                    <font>
+                                                        <Font size="20.0" />
+                                                    </font>
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                           <VBox.margin>
+                              <Insets left="50.0" right="50.0" />
+                           </VBox.margin>
+                                </HBox>
+                            </children>
+                        </VBox>
+                  <VBox prefHeight="231.0" prefWidth="982.0">
+                     <children>
+                        <VBox prefHeight="78.0" prefWidth="982.0">
+                           <children>
+                              <HBox prefHeight="78.0" prefWidth="948.0">
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0">
+                                       <children>
+                                          <Label fx:id="idLabel" alignment="CENTER" prefHeight="49.0" prefWidth="203.0" text="idLabel">
+                                             <font>
+                                                <Font size="20.0" />
+                                             </font>
+                                             <HBox.margin>
+                                                <Insets left="40.0" />
+                                             </HBox.margin>
+                                          </Label>
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="100.0" prefWidth="200.0">
+                                       <children>
+                                          <Label fx:id="sizeLockerLabel" alignment="CENTER" prefHeight="252.0" prefWidth="390.0" text="sizeLockerLabel">
+                                             <font>
+                                                <Font size="20.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="100.0" prefWidth="200.0">
+                                       <children>
+                                          <Label fx:id="typeLockerLabel" alignment="CENTER" prefHeight="129.0" prefWidth="297.0" text="typeLockerLabel">
+                                             <font>
+                                                <Font size="20.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="100.0" prefWidth="200.0">
+                                       <children>
+                                          <Label fx:id="typekeyLabel" alignment="CENTER" prefHeight="286.0" prefWidth="469.0" text="typekeyLabel">
+                                             <font>
+                                                <Font size="20.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="211.0" prefWidth="982.0">
+                           <children>
+                              <Label opacity="0.5" prefHeight="36.0" prefWidth="218.0" text="ระบุวันเริ่มต้นการใช้บริการ">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets left="60.0" top="15.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0">
+                                       <children>
+                                          <VBox prefHeight="100.0" prefWidth="230.0">
+                                             <children>
+                                                <Label text="วันเริ่มต้นใช้บริการ">
+                                                   <font>
+                                                      <Font size="20.0" />
+                                                   </font>
+                                                </Label>
+                                                <Label text="เวลาเริ่มต้นใช้บริการ">
+                                                   <font>
+                                                      <Font size="20.0" />
+                                                   </font>
+                                                   <VBox.margin>
+                                                      <Insets top="30.0" />
+                                                   </VBox.margin>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                       <HBox.margin>
+                                          <Insets left="70.0" />
+                                       </HBox.margin>
+                                    </HBox>
+                                    <HBox prefHeight="100.0" prefWidth="330.0">
+                                       <children>
+                                          <VBox prefHeight="100.0" prefWidth="372.0">
+                                             <children>
+                                                <DatePicker fx:id="startLockerDate" prefHeight="26.0" prefWidth="213.0" />
+                                                <VBox prefHeight="33.0" prefWidth="330.0">
+                                                   <children>
+                                                      <Label fx:id="errorStartDate" text="errorStartDate" textFill="RED">
+                                                         <VBox.margin>
+                                                            <Insets left="15.0" />
+                                                         </VBox.margin>
+                                                      </Label>
+                                                   </children>
+                                                </VBox>
+                                                <HBox prefHeight="2.0" prefWidth="330.0">
+                                                   <children>
+                                                      <ComboBox fx:id="startHour" prefHeight="26.0" prefWidth="106.0">
+                                                         <HBox.margin>
+                                                            <Insets />
+                                                         </HBox.margin>
+                                                      </ComboBox>
+                                                      <Label alignment="CENTER" prefHeight="26.0" prefWidth="22.0" text=":">
+                                                         <HBox.margin>
+                                                            <Insets left="15.0" right="15.0" />
+                                                         </HBox.margin>
+                                                         <font>
+                                                            <Font size="20.0" />
+                                                         </font>
+                                                      </Label>
+                                                      <ComboBox fx:id="startMinute" prefHeight="26.0" prefWidth="106.0">
+                                                         <HBox.margin>
+                                                            <Insets />
+                                                         </HBox.margin>
+                                                      </ComboBox>
+                                                   </children>
+                                                </HBox>
+                                                <Label fx:id="errorStartTime" text="errorStartTime" textFill="RED">
+                                                   <VBox.margin>
+                                                      <Insets left="15.0" />
+                                                   </VBox.margin>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets top="15.0" />
+                                 </VBox.margin>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+                  <Separator prefWidth="200.0" />
+                    </children>
+                </VBox>
+            <VBox prefHeight="211.0" prefWidth="982.0">
+               <children>
+                  <Label opacity="0.5" prefHeight="36.0" prefWidth="218.0" text="ระบุวันสิ้นสุดการใช้บริการ">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="60.0" top="15.0" />
+                     </VBox.margin>
+                  </Label>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <VBox prefHeight="100.0" prefWidth="230.0">
+                                 <children>
+                                    <Label text="วันสิ้นสุดใช้บริการ">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="เวลาสิ้นสุดใช้บริการ">
+                                       <font>
+                                          <Font size="20.0" />
+                                       </font>
+                                       <VBox.margin>
+                                          <Insets top="30.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <HBox.margin>
+                              <Insets left="70.0" />
+                           </HBox.margin>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="330.0">
+                           <children>
+                              <VBox prefHeight="100.0" prefWidth="372.0">
+                                 <children>
+                                    <DatePicker fx:id="endLockerDate" prefHeight="26.0" prefWidth="213.0" />
+                                    <VBox prefHeight="33.0" prefWidth="330.0">
+                                       <children>
+                                          <Label fx:id="errorEndDate" text="errorEndDate" textFill="RED">
+                                             <VBox.margin>
+                                                <Insets left="15.0" />
+                                             </VBox.margin>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                    <HBox prefHeight="2.0" prefWidth="330.0">
+                                       <children>
+                                          <ComboBox fx:id="endHour" prefHeight="26.0" prefWidth="106.0">
+                                             <HBox.margin>
+                                                <Insets />
+                                             </HBox.margin>
+                                          </ComboBox>
+                                          <Label alignment="CENTER" prefHeight="26.0" prefWidth="22.0" text=":">
+                                             <HBox.margin>
+                                                <Insets left="15.0" right="15.0" />
+                                             </HBox.margin>
+                                             <font>
+                                                <Font size="20.0" />
+                                             </font>
+                                          </Label>
+                                          <ComboBox fx:id="endMinute" prefHeight="26.0" prefWidth="106.0">
+                                             <HBox.margin>
+                                                <Insets />
+                                             </HBox.margin>
+                                          </ComboBox>
+                                       </children>
+                                    </HBox>
+                                    <Label fx:id="errorEndTime" text="errortEndTime" textFill="RED">
+                                       <VBox.margin>
+                                          <Insets left="15.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <HBox prefHeight="100.0" prefWidth="200.0" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" />
+                  <HBox prefHeight="100.0" prefWidth="200.0" />
+                  <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#OnRequestLocker" text="ยื่นคำร้อง">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Button mnemonicParsing="false" text="ยกเลิก">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Button>
+                     </children>
+                     <padding>
+                        <Insets left="30.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </HBox>
+            </children>
+        </VBox>
     </children>
-</AnchorPane>
+</HBox>

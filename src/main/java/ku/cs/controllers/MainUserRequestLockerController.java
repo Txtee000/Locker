@@ -81,10 +81,15 @@ public class MainUserRequestLockerController {
         if(checkInputError){
             requestList.addRequest(Integer.parseInt(lockerDetails.get("id")),lockerDetails.get("zone"),Authentication.currentUsername,start,end);
             datasourceRequest.writeData(requestList);
-            updateLocker(start,end);
+            updateLocker();
+            try{
+                FXRouter.goTo("main-user-view-request");
+            }catch(IOException e){
+                throw new RuntimeException(e);
+            }
         }
     }
-    private  void updateLocker(String startDate,String endDate){
+    private  void updateLocker(){
         LockerZoneListFileDatasource lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         LockerZoneList zoneList = lockerZoneListFileDatasource.readData();
         LockerZone selectZone = zoneList.findZoneByName(lockerDetails.get("zone"));
@@ -93,13 +98,21 @@ public class MainUserRequestLockerController {
                 if(locker.getId() == Integer.parseInt(lockerDetails.get("id"))){
                     locker.setRequester(Authentication.currentUsername);
                     locker.setInRequest(true);
-                    locker.setStartDate(startDate);
-                    locker.setEndDate(endDate);
+                    locker.setStartDate("");
+                    locker.setEndDate("");
                     lockerZoneListFileDatasource.writeData(zoneList);
                 }
             }
         }
 
+    }
+    @FXML
+    void OnInfoRequestButton() {
+        try {
+            FXRouter.goTo("main-user-view-request");
+        }catch(IOException e){
+            throw new RuntimeException(e);
+        }
     }
     public boolean checkInputTextField(LocalDate startDate, LocalDate endDate,
                                         String startHourValue,String endHourValue,
