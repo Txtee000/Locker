@@ -5,9 +5,17 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
+import ku.cs.models.*;
+import ku.cs.services.Datasource;
+import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
+import ku.cs.services.LockerZoneListFileDatasource;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 
 public class MainUserInfoLockerController {
 
@@ -16,6 +24,42 @@ public class MainUserInfoLockerController {
 
     @FXML
     private Label usernameLabel;
+    private Datasource<LockerZoneList>  lockerZoneListDatasource;
+    private LockerZoneList lockerZoneList;
+    public void initialize() {
+        usernameLabel.setText(Authentication.currentUsername);
+        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
+        showGrid();
+    }
+    private void showGrid(){
+        try{
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            for(LockerZone zone: lockerZoneList.getZoneList()){
+              ArrayList<Locker> ownLocker = zone.getOwnLockerList(Authentication.currentUsername);
+              Collections.sort(ownLocker);
+              for(Locker locker : ownLocker){
+                  HashMap<String,String> lockerDetails = new HashMap<>();
+                  lockerDetails.put("zone",zone.getZoneName());
+                  lockerDetails.put("id",String.valueOf(locker.getId()));
+                  lockerDetails.put("typeLocker",locker.getTypeLocker());
+                  lockerDetails.put("sizeLocker",String.valueOf(locker.getSize()));
+                  if(locker instanceof ManualLocker ml) {
+                      lockerDetails.put("typeKey", ml.getTypeKey());
+                  }
+                  FXComponent.addTo(vBox,"locker-component",lockerDetails);
+              }
+            }
+            LockerListScrollPane.setContent(vBox);
+            LockerListScrollPane.setFitToWidth(true);
+            LockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+            LockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+
+    }
 
     @FXML
     void OnInfoRequestButton() {

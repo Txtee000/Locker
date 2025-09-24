@@ -116,7 +116,7 @@ public class LockerZone {
     public ArrayList<Locker> getOwnLockerList(String username) {
         ArrayList<Locker> ownLocker = new ArrayList<>();
         for (Locker locker : lockerList) {
-            if (locker.getRequester().equals(username)) {
+            if (locker.getRequester().equals(username) && locker.getStatus()==1) {
                 ownLocker.add(locker);
             }
         }
