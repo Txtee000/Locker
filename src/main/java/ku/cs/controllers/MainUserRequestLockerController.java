@@ -107,6 +107,14 @@ public class MainUserRequestLockerController {
 
     }
     @FXML
+    void OnCancel(){
+        try {
+            FXRouter.goTo("main-user-zone");
+        }catch(IOException e){
+            throw new RuntimeException(e);
+        }
+    }
+    @FXML
     void OnInfoRequestButton() {
         try {
             FXRouter.goTo("main-user-view-request");

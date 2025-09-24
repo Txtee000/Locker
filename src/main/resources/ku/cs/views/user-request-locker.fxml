@@ -417,7 +417,7 @@
                   </HBox>
                   <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Button mnemonicParsing="false" text="ยกเลิก">
+                        <Button mnemonicParsing="false" onAction="#OnCancel" text="ยกเลิก">
                            <font>
                               <Font size="15.0" />
                            </font>
