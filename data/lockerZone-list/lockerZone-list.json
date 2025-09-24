@@ -1,76 +1,57 @@
 [
     {
         "zoneName": "C",
-        "lockerIdCount": 4,
-        "totalLocker": 3,
-        "availableLocker": 3,
+        "lockerIdCount": 3,
+        "totalLocker": 2,
+        "availableLocker": 2,
         "unavailableLocker": 0,
         "maintainLocker": 0,
         "lockerList": [
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 0,
-                "size": 2,
+                "status": 1,
+                "size": 1,
                 "typeLocker": "Digital",
-                "passKey": "2222",
-                "requester": "",
+                "passKey": "1234",
+                "requester": "user",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
+                "startDate": "2026-11-03 02:04",
+                "endDate": "2026-11-03 06:07",
                 "itemsPicturePath": ""
             },
             {
                 "type": "ManualLocker",
                 "id": 2,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Manual",
                 "passKey": "",
-                "requester": "user_kai",
-                "inRequest": true,
-                "startDate": "2025-09-30 06:09",
-                "endDate": "2025-09-30 23:36",
+                "requester": "user",
+                "inRequest": false,
+                "startDate": "2026-09-05 02:02",
+                "endDate": "2026-09-05 09:09",
                 "itemsPicturePath": "",
                 "typeKey": "Master Key"
-            },
-            {
-                "type": "Locker",
-                "id": 3,
-                "status": -1,
-                "size": 3,
-                "typeLocker": "Digital",
-                "passKey": "213",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": ""
             }
         ],
         "keyList": [
             {
                 "TYPEKEY": "Master Key",
-                "passKey": "1321",
+                "passKey": "1",
                 "available": true,
                 "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "2",
+                "available": false,
+                "lockerId": 2
             }
         ]
     },
     {
         "zoneName": "D",
-        "lockerIdCount": 1,
-        "totalLocker": 0,
-        "availableLocker": 0,
-        "unavailableLocker": 0,
-        "maintainLocker": 0,
-        "lockerList": [
-        ],
-        "keyList": [
-        ]
-    },
-    {
-        "zoneName": "A",
         "lockerIdCount": 1,
         "totalLocker": 0,
         "availableLocker": 0,
