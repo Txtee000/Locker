@@ -56,6 +56,14 @@ public class LockerZone {
         }
         return null;
     }
+    public Key findKeyById(String passKey){
+        for (Key key : keyList){
+            if (key.getPassKey().equals(passKey)){
+                return key;
+            }
+        }
+        return null;
+    }
 
     public boolean isKeyExists(String passKey){
         for (Key key : keyList){

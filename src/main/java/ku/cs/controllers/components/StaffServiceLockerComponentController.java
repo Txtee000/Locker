@@ -98,7 +98,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
         if (dateString == null || dateString.isEmpty()) return "-";
 
         DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\nHH:mm");
+        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n\tHH:mm");
 
         LocalDateTime dateTime = LocalDateTime.parse(dateString, inputFormatter);
         return dateTime.format(outputFormatter);

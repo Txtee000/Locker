@@ -41,7 +41,14 @@ public class RequestList {
         if (target != null) {requestList.remove(target);}
     }
 
-
+    public Request findRequest(int lockerReqestId) {
+        for (Request request : requestList) {
+            if (request.getLockerRequestId() == lockerReqestId) {
+                return request;
+            }
+        }
+        return null;
+    }
 
     public ArrayList<Request> getRequestList() {return requestList;}
 }
