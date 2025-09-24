@@ -56,7 +56,7 @@
         "authentication": {
             "username": "tee",
             "password": "1",
-            "lastLoginDateTime": "2025-09-24T13:29:39"
+            "lastLoginDateTime": "2025-09-24T13:57:42"
         },
         "firstname": "ณัฐพล",
         "lastname": "นครินทร์",
@@ -64,10 +64,10 @@
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
         "zoneList": [
-            "C",
-            "D"
+            "c",
+            "d"
         ],
-        "currentZone": "C",
+        "currentZone": "c",
         "firstTimeLogin": false
     },
     {
@@ -209,7 +209,7 @@
         "authentication": {
             "username": "user",
             "password": "1",
-            "lastLoginDateTime": "2025-09-24T13:25:40"
+            "lastLoginDateTime": "2025-09-24T13:57:21"
         },
         "firstname": "น้อย",
         "lastname": "ใจดี",

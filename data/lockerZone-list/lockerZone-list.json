@@ -1,38 +1,37 @@
 [
     {
-        "zoneName": "มหาวิทยาลัยเกษตร์ศาตร์1",
-        "lockerIdCount": 1,
-        "totalLocker": 0,
-        "availableLocker": 0,
+        "zoneName": "c",
+        "lockerIdCount": 9,
+        "totalLocker": 8,
+        "availableLocker": 8,
         "unavailableLocker": 0,
         "maintainLocker": 0,
         "lockerList": [
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 0,
-                "size": 2,
+                "status": 1,
+                "size": 1,
                 "typeLocker": "Digital",
-                "passKey": "2222",
-                "requester": "user_benz",
-                "inRequest": true,
-                "startDate": "",
-                "endDate": "",
+                "passKey": "1",
+                "requester": "user",
+                "inRequest": false,
+                "startDate": "2026-09-05 02:05",
+                "endDate": "2026-09-14 09:07",
                 "itemsPicturePath": ""
             },
             {
-                "type": "ManualLocker",
+                "type": "Locker",
                 "id": 2,
-                "status": 0,
+                "status": 1,
                 "size": 1,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "user_kai",
-                "inRequest": true,
-                "startDate": "2025-09-30 06:09",
-                "endDate": "2025-09-30 23:36",
-                "itemsPicturePath": "",
-                "typeKey": "Master Key"
+                "typeLocker": "Digital",
+                "passKey": "2",
+                "requester": "user",
+                "inRequest": false,
+                "startDate": "2025-10-04 01:04",
+                "endDate": "2025-10-04 09:07",
+                "itemsPicturePath": ""
             },
             {
                 "type": "Locker",
@@ -40,7 +39,33 @@
                 "status": -1,
                 "size": 3,
                 "typeLocker": "Digital",
-                "passKey": "213",
+                "passKey": "321",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": ""
+            },
+            {
+                "type": "Locker",
+                "id": 4,
+                "status": 0,
+                "size": 3,
+                "typeLocker": "Digital",
+                "passKey": "555",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": ""
+            },
+            {
+                "type": "Locker",
+                "id": 5,
+                "status": 0,
+                "size": 2,
+                "typeLocker": "Digital",
+                "passKey": "3131",
                 "requester": "",
                 "inRequest": false,
                 "startDate": "",
@@ -49,13 +74,163 @@
             },
             {
                 "type": "ManualLocker",
+                "id": 6,
+                "status": 1,
+                "size": 2,
+                "typeLocker": "Manual",
+                "passKey": "333",
+                "requester": "user",
+                "inRequest": false,
+                "startDate": "2026-09-20 01:03",
+                "endDate": "2026-09-20 08:05",
+                "itemsPicturePath": "",
+                "typeKey": "Master Key"
+            },
+            {
+                "type": "ManualLocker",
+                "id": 7,
+                "status": 1,
+                "size": 3,
+                "typeLocker": "Manual",
+                "passKey": "234",
+                "requester": "user",
+                "inRequest": false,
+                "startDate": "2025-10-04 09:08",
+                "endDate": "2025-10-04 14:09",
+                "itemsPicturePath": "",
+                "typeKey": "Cable Key"
+            },
+            {
+                "type": "ManualLocker",
+                "id": 8,
+                "status": 0,
+                "size": 1,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "user",
+                "inRequest": true,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "",
+                "typeKey": "Cable Key"
+            }
+        ],
+        "keyList": [
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "1",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "2",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Cable Key",
+                "passKey": "3",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "4",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Cable Key",
+                "passKey": "5",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Cable Key",
+                "passKey": "13",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Cable Key",
+                "passKey": "131",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "333",
+                "available": false,
+                "lockerId": 6
+            },
+            {
+                "TYPEKEY": "Cable Key",
+                "passKey": "234",
+                "available": false,
+                "lockerId": 7
+            }
+        ]
+    },
+    {
+        "zoneName": "d",
+        "lockerIdCount": 7,
+        "totalLocker": 6,
+        "availableLocker": 6,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
+        "lockerList": [
+            {
+                "type": "ManualLocker",
+                "id": 1,
+                "status": 0,
+                "size": 3,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "user",
+                "inRequest": true,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "",
+                "typeKey": "Cable Key"
+            },
+            {
+                "type": "ManualLocker",
+                "id": 2,
+                "status": 0,
+                "size": 2,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "",
+                "typeKey": "Master Key"
+            },
+            {
+                "type": "ManualLocker",
+                "id": 3,
+                "status": 0,
+                "size": 1,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "",
+                "typeKey": "Cable Key"
+            },
+            {
+                "type": "ManualLocker",
                 "id": 4,
                 "status": 0,
                 "size": 2,
                 "typeLocker": "Manual",
                 "passKey": "",
-                "requester": "user_benz",
-                "inRequest": true,
+                "requester": "",
+                "inRequest": false,
                 "startDate": "",
                 "endDate": "",
                 "itemsPicturePath": "",
@@ -65,9 +240,9 @@
                 "type": "Locker",
                 "id": 5,
                 "status": 0,
-                "size": 1,
+                "size": 2,
                 "typeLocker": "Digital",
-                "passKey": "4455",
+                "passKey": "1111",
                 "requester": "",
                 "inRequest": false,
                 "startDate": "",
@@ -77,132 +252,12 @@
             {
                 "type": "Locker",
                 "id": 6,
-                "status": 1,
-                "size": 3,
-                "typeLocker": "Digital",
-                "passKey": "9988",
-                "requester": "user_mint",
-                "inRequest": true,
-                "startDate": "2025-09-28 09:30",
-                "endDate": "2025-09-29 20:00",
-                "itemsPicturePath": ""
-            },
-            {
-                "type": "ManualLocker",
-                "id": 7,
-                "status": 0,
-                "size": 2,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "",
-                "typeKey": "Master Key"
-            },
-            {
-                "type": "Locker",
-                "id": 8,
-                "status": -1,
-                "size": 1,
-                "typeLocker": "Digital",
-                "passKey": "6721",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "2025-09-27 10:00",
-                "endDate": "2025-09-28 18:00",
-                "itemsPicturePath": ""
-            },
-            {
-                "type": "Locker",
-                "id": 9,
                 "status": 0,
                 "size": 3,
                 "typeLocker": "Digital",
-                "passKey": "1239",
-                "requester": "user_benz",
-                "inRequest": true,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": ""
-            },
-            {
-                "type": "ManualLocker",
-                "id": 10,
-                "status": 0,
-                "size": 2,
-                "typeLocker": "Manual",
-                "passKey": "",
+                "passKey": "3131",
                 "requester": "",
                 "inRequest": false,
-                "startDate": "2025-09-25 08:00",
-                "endDate": "2025-09-30 18:30",
-                "itemsPicturePath": "",
-                "typeKey": "Cable Key"
-            },
-            {
-                "type": "Locker",
-                "id": 11,
-                "status": 0,
-                "size": 1,
-                "typeLocker": "Digital",
-                "passKey": "2020",
-                "requester": "user_nok",
-                "inRequest": true,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": ""
-            },
-            {
-                "type": "Locker",
-                "id": 12,
-                "status": 0,
-                "size": 3,
-                "typeLocker": "Digital",
-                "passKey": "8881",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": ""
-            },
-            {
-                "type": "ManualLocker",
-                "id": 13,
-                "status": 0,
-                "size": 1,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "",
-                "typeKey": "Master Key"
-            },
-            {
-                "type": "Locker",
-                "id": 14,
-                "status": -1,
-                "size": 2,
-                "typeLocker": "Digital",
-                "passKey": "7777",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "2025-09-20 12:00",
-                "endDate": "2025-09-21 14:00",
-                "itemsPicturePath": ""
-            },
-            {
-                "type": "Locker",
-                "id": 15,
-                "status": 0,
-                "size": 3,
-                "typeLocker": "Digital",
-                "passKey": "5555",
-                "requester": "user_benz",
-                "inRequest": true,
                 "startDate": "",
                 "endDate": "",
                 "itemsPicturePath": ""
@@ -211,34 +266,52 @@
         "keyList": [
             {
                 "TYPEKEY": "Master Key",
-                "passKey": "1321",
+                "passKey": "333",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "1",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Cable Key",
+                "passKey": "12",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "2",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Cable Key",
+                "passKey": "33",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Cable Key",
+                "passKey": "3",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Cable Key",
+                "passKey": "4",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Cable Key",
+                "passKey": "5",
                 "available": true,
                 "lockerId": 0
             }
-        ]
-    },
-    {
-        "zoneName": "จุดนัดพบ",
-        "lockerIdCount": 1,
-        "totalLocker": 0,
-        "availableLocker": 0,
-        "unavailableLocker": 0,
-        "maintainLocker": 0,
-        "lockerList": [
-        ],
-        "keyList": [
-        ]
-    },
-    {
-        "zoneName": "A",
-        "lockerIdCount": 1,
-        "totalLocker": 0,
-        "availableLocker": 0,
-        "unavailableLocker": 0,
-        "maintainLocker": 0,
-        "lockerList": [
-        ],
-        "keyList": [
         ]
     }
 ]
