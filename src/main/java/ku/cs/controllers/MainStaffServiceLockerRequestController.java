@@ -131,6 +131,8 @@ public class MainStaffServiceLockerRequestController {
         }
     }
     @FXML protected void onRejectButton(){
+        request = requestList.findRequest(selectedRequest.getLockerRequestId());
+        request.setStatus(-1);
         try{
             FXRouter.goTo("main-staff-service-locker");
         }catch (Exception e){

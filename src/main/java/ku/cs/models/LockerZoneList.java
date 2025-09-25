@@ -40,7 +40,6 @@ public class LockerZoneList {
     }
 
     public ArrayList<LockerZone> getZoneList() {return lockerZoneList;}
-
     public LockerZone findZoneByName(String zoneName) {
         for (LockerZone lockerZone : lockerZoneList) {
             if (lockerZone.getZoneName().trim().equals(zoneName.trim())) {
