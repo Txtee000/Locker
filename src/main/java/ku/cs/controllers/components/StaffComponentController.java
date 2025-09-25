@@ -48,7 +48,9 @@ public class StaffComponentController implements FXComponent.ComponentController
 
     private void displayPfp() {
         Circle circle = new Circle(25, 25, 25);
-        profileImage.setPreserveRatio(true);
+        profileImage.setFitWidth(50);
+        profileImage.setFitHeight(50);
+        profileImage.setPreserveRatio(false);
         profileImage.setClip(circle);
         if (!staff.getProfilePicturePath().isEmpty()) {
             profileImage.setImage(staff.getProfileImage());

@@ -58,13 +58,13 @@
         "authentication": {
             "username": "admin",
             "password": "1",
-            "lastLoginDateTime": "2025-09-25T21:01:43"
+            "lastLoginDateTime": "2025-09-25T22:11:18"
         },
         "firstname": "เดียร์",
         "lastname": "พงศ์พิพัฒน์",
         "role": "admin",
         "accountStatus": true,
-        "profilePicturePath": "data\\profile\\2025-09-25_1758807975537.jpg",
+        "profilePicturePath": "data\\profile\\2025-09-25_1758813206157.jpg",
         "setting": {
             "fontSize": 20,
             "fontStyle": "default",
@@ -89,6 +89,7 @@
             "theme": "default"
         },
         "zoneList": [
+            "c"
         ],
         "currentZone": "c",
         "firstTimeLogin": false
@@ -119,7 +120,7 @@
         "lastname": "ใจดี",
         "role": "user",
         "accountStatus": true,
-        "profilePicturePath": "data/profile/2025-09-25_1758804420521.png",
+        "profilePicturePath": "/images/defaultPfp.jpg",
         "phoneNumber": "08987654321",
         "email": "noi.jaidee@example.com"
     },
