@@ -6,8 +6,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<HBox id="topPane" fx:id="topPane" alignment="CENTER_LEFT" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="55.0" prefWidth="500.0" stylesheets="@../../../css/components/zone-mini-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.ZoneMiniComponent">
+<HBox id="topPane" fx:id="topPane" alignment="CENTER_LEFT" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#onToggle" prefHeight="55.0" prefWidth="500.0" stylesheets="@../../../css/components/zone-mini-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.ZoneMiniComponent">
    <children>
       <Label fx:id="zoneNameLabel" prefHeight="25.0" prefWidth="184.0" text="zone name" HBox.hgrow="ALWAYS">
          <font>

@@ -21,35 +21,24 @@ public class ZoneMiniComponent  implements FXComponent.ComponentController {
 
     @FXML HBox topPane;
 
-
-    HashMap<String, Object> datas;
+    private boolean toggle;
+    private HashMap<String, Object> datas;
+    private LockerZone zone;
+    private ArrayList<String> staffZones;
 
     @Override
     public void receiveData(Object data) {
         datas = (HashMap<String, Object>) data;
-        LockerZone zone = (LockerZone) datas.get("zone");
-        ArrayList<String> staffZones = (ArrayList<String>) datas.get("staffZones");
+        zone = (LockerZone) datas.get("zone");
+        staffZones = (ArrayList<String>) datas.get("staffZones");
 
         displayZone(zone);
 
-
-
-        BooleanProperty toggled = new SimpleBooleanProperty(false);
-        toggled.addListener((obs, wasToggled, isNowToggled) -> {
-            if (isNowToggled) {
-                topPane.setStyle("-fx-opacity: 1;");
-                staffZones.add(zone.getZoneName());
-            } else {
-                topPane.setStyle("-fx-opacity: 0.6;");
-                staffZones.remove(zone.getZoneName());
-            }
-        });
-
+        toggle = false;
         if ((boolean)datas.get("enable")) {
-            toggled.set(!toggled.get());
+            onToggle();
         }
 
-        topPane.setOnMouseClicked(e -> toggled.set(!toggled.get()));
 
     }
 
@@ -59,5 +48,19 @@ public class ZoneMiniComponent  implements FXComponent.ComponentController {
         unavailableLockerLabel.setText(String.valueOf(zone.getUnavailableLocker()));
         maintainLockerLabel.setText(String.valueOf(zone.getMaintainLocker()));
         totalLockerLabel.setText(String.valueOf(zone.getTotalLocker()));
+    }
+
+    @FXML
+    protected void onToggle() {
+        if (!toggle) {
+            topPane.setStyle("-fx-opacity: 1;");
+            staffZones.remove(zone.getZoneName());
+            staffZones.add(zone.getZoneName());
+            toggle = true;
+        } else {
+            topPane.setStyle("-fx-opacity: 0.6;");
+            staffZones.remove(zone.getZoneName());
+            toggle = false;
+        }
     }
 }
