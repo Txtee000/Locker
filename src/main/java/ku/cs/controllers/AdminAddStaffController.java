@@ -4,15 +4,26 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -32,12 +43,15 @@ public class AdminAddStaffController {
 
     @FXML ScrollPane zoneScrollPane;
 
+    @FXML ImageView previewImage;
+
     Datasource<AccountList> datasourceAccount;
     Datasource<LockerZoneList> datasourceLockerZoneList;
     LockerZoneList lockerZoneList;
     AccountList accountList;
     ArrayList<String> staffZones;
-
+    Account account;
+    private File pendingProfilePicture;
     @FXML
     private void initialize() {
 
@@ -127,6 +141,22 @@ public class AdminAddStaffController {
         }
     }
 
+    @FXML protected void onChangeProfile(ActionEvent event){
+        try{
+            FileChooser chooser = new FileChooser();
+            chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
+            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("images PNG JPG", "*.png", "*.jpg", "*.jpeg"));
+            Node source = (Node) event.getSource();
+            File file = chooser.showOpenDialog(source.getScene().getWindow());
+            if(file != null){
+                pendingProfilePicture = file;
+                previewImage.setImage(new Image(file.toURI().toString()));
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
     @FXML protected void onConfirmCreateStaff() {
 
         hideErrors();
@@ -140,6 +170,21 @@ public class AdminAddStaffController {
         );
 
         staff.addZone(staffZones);
+        if(pendingProfilePicture != null){
+            try{
+                File destDir = new File("data/profile/");
+                if (!destDir.exists()) destDir.mkdirs();
+                String[] fileSplit = pendingProfilePicture.getName().split("\\.");
+                String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "."+ fileSplit[fileSplit.length-1];
+                Path target = FileSystems.getDefault().getPath(
+                        destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
+                );
+                Files.copy(pendingProfilePicture.toPath(),target,StandardCopyOption.REPLACE_EXISTING);
+                staff.changeProfilePicture("data"+File.separator+"profile"+File.separator+filename);
+            }catch (IOException e){
+                e.printStackTrace();
+            }
+        }
         accountList.addAccount(staff);
         datasourceAccount.writeData(accountList);
 

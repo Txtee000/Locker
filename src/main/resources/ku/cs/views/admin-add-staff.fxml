@@ -31,12 +31,12 @@
                      <children>
                         <HBox alignment="CENTER_RIGHT" prefHeight="96.0" prefWidth="640.0" spacing="30.0">
                            <children>
-                              <ImageView fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fx:id="previewImage" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
                                     <Image url="@../../../images/defaultPfp.jpg" />
                                  </image>
                               </ImageView>
-                              <Button mnemonicParsing="false" prefHeight="30.0" prefWidth="112.0" text="เลือกรูปโปรไฟล์" />
+                              <Button mnemonicParsing="false" onAction="#onChangeProfile" prefHeight="30.0" prefWidth="112.0" text="เลือกรูปโปรไฟล์" />
                            </children>
                            <VBox.margin>
                               <Insets bottom="10.0" />

@@ -128,7 +128,7 @@
         "authentication": {
             "username": "admin_ploy",
             "password": "PloyAdmin#2025",
-            "lastLoginDateTime": "2025-09-26T09:10:00"
+            "lastLoginDateTime": "2025-09-25T20:59:48"
         },
         "firstname": "พลอย",
         "lastname": "วัฒนสุข",
@@ -179,5 +179,27 @@
         "profilePicturePath": "/images/defaultPfp.jpg",
         "phoneNumber": "0812345678",
         "email": "mike.somchai@example.com"
+    },
+    {
+        "type": "staff",
+        "authentication": {
+            "username": "staff_naja",
+            "password": "1",
+            "lastLoginDateTime": "2025-09-25T21:01:38"
+        },
+        "firstname": "ใคร",
+        "lastname": "เป็น",
+        "role": "staff",
+        "accountStatus": true,
+        "profilePicturePath": "data/profile/2025-09-25_1758808898606.png",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        },
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
     }
 ]
