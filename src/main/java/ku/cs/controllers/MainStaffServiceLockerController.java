@@ -1,10 +1,7 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import ku.cs.models.*;
@@ -15,7 +12,7 @@ import java.util.Collections;
 
 public class MainStaffServiceLockerController   {
     @FXML private Label usernameLabel;
-    @FXML private ChoiceBox<String> zoneListChoiceBox;
+    @FXML private ComboBox<String> zoneListComboBox;
     @FXML private ScrollPane lockerListScrollPane;
     @FXML private StackPane changePassKeyContent;
     @FXML private Label lockerLabel;
@@ -47,16 +44,17 @@ public class MainStaffServiceLockerController   {
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
 
         ArrayList<String> zoneList = staff.getZoneList();
-        zoneListChoiceBox.getItems().addAll(zoneList);
+        zoneListComboBox.getItems().addAll(zoneList);
         if(staff.getCurrentZone() != null) {
-            zoneListChoiceBox.setValue(staff.getCurrentZone());
+            zoneListComboBox.setValue(staff.getCurrentZone());
             lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
             showGrid(lockerZone);
+        } else {
+            zoneListComboBox.setValue(null);
         }
-        else{
-            zoneListChoiceBox.setValue(null);
-        }
-        zoneListChoiceBox.getSelectionModel().selectedItemProperty()
+
+        // ดัก event เวลาเลือกค่า
+        zoneListComboBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
                     staff.setCurrentZone(newVal);
                     accountDataSource.writeData(accountList);

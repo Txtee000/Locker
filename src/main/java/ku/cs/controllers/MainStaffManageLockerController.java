@@ -2,6 +2,7 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
@@ -13,7 +14,7 @@ import java.util.Collections;
 
 public class MainStaffManageLockerController {
     @FXML private Label usernameLabel;
-    @FXML private ChoiceBox<String> zoneListChoiceBox;
+    @FXML private ComboBox<String> zoneListComboBox;
     @FXML private ScrollPane lockerListScrollPane;
 
     private Datasource<AccountList>  accountDataSource;
@@ -39,18 +40,17 @@ public class MainStaffManageLockerController {
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
 
         ArrayList<String> zoneList = staff.getZoneList();
-        zoneListChoiceBox.getItems().addAll(zoneList);
+        zoneListComboBox.getItems().addAll(zoneList);
         if(staff.getCurrentZone() != null) {
-            zoneListChoiceBox.setValue(staff.getCurrentZone());
+            zoneListComboBox.setValue(staff.getCurrentZone());
             lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
             showGrid(lockerZone);
-        }
-        else{
-            zoneListChoiceBox.setValue(null);
+        } else {
+            zoneListComboBox.setValue(null);
         }
 
         // ดัก event เวลาเลือกค่า
-        zoneListChoiceBox.getSelectionModel().selectedItemProperty()
+        zoneListComboBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
                     staff.setCurrentZone(newVal);
                     accountDataSource.writeData(accountList);
@@ -122,11 +122,4 @@ public class MainStaffManageLockerController {
 
     }
 
-    @FXML protected void addZone(){ // must remove on final version
-        try {
-            FXRouter.goTo("debug-add-zone");
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

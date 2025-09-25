@@ -1,6 +1,73 @@
 .container{
     -fx-background-color: #f0f2fa;
 }
+.logo{
+    -fx-padding: 40 0 0 20;
+
+}
+.logoName{
+    -fx-padding: 0 0 0 20;
+}
 .navBar{
     -fx-background-color: white;
+    -fx-background-radius: 0 16 16 0;
 }
+.btn{
+    -fx-background-color: white;
+    -fx-border-color:  white white #bababa white ;
+    -fx-border-image-width: 2 0 2 0;
+    -fx-padding: 32 0 24 20;
+
+}
+.btn:hover{
+    -fx-background-color: #c4bfff;
+    -fx-background-radius: 0 16 16 0;
+    -fx-border-color:  None;
+
+}
+
+#selectedBtn {
+    -fx-padding: 32 0 24 20;
+    -fx-background-color: #6E63E5;
+    -fx-background-radius: 0 16 16 0;
+    -fx-text-fill: white;
+    -fx-border-color:  None;
+}
+#selectZone{
+    -fx-background-color: None;
+    -fx-border-color: #bababa;
+    -fx-border-radius: 10 10 10 10;
+}
+#selectZone:hover{
+    -fx-border-color: #5c5c5c;
+}
+#selectZone:showing{
+    -fx-border-radius: 10 10 0 0;
+}
+#selectZone .list-view{
+    -fx-background-color: white;
+}
+#selectZone .list-view:hover{
+    -fx-background-color: #bababa;
+}
+#selectZone .list-cell{
+    -fx-padding: 10;
+}
+
+
+.addLocker{
+    -fx-background-color: None;
+    -fx-border-color: #bababa;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+}
+.addLocker:hover{
+    -fx-border-color: #5c5c5c;
+}
+.setting{
+    -fx-background-color: None;
+}
+.logout {
+    -fx-background-color: None;
+}
+
