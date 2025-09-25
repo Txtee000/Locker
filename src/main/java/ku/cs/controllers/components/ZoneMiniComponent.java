@@ -33,6 +33,7 @@ public class ZoneMiniComponent  implements FXComponent.ComponentController {
         displayZone(zone);
 
 
+
         BooleanProperty toggled = new SimpleBooleanProperty(false);
         toggled.addListener((obs, wasToggled, isNowToggled) -> {
             if (isNowToggled) {
@@ -43,6 +44,10 @@ public class ZoneMiniComponent  implements FXComponent.ComponentController {
                 staffZones.remove(zone.getZoneName());
             }
         });
+
+        if ((boolean)datas.get("enable")) {
+            toggled.set(!toggled.get());
+        }
 
         topPane.setOnMouseClicked(e -> toggled.set(!toggled.get()));
 

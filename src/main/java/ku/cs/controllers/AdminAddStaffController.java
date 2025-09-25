@@ -63,6 +63,7 @@ public class AdminAddStaffController {
 
             for (LockerZone zone : zones) {
                 data.put("zone", zone);
+                data.put("enable", false);
                 FXComponent.addTo(vBox, "zone-mini-component", data);
             }
 
@@ -133,9 +134,9 @@ public class AdminAddStaffController {
         if (!inputValidation()) {return;} // if input wrong will return
 
         Staff staff = new Staff(usernameTextField.getText(),
+                passwordTextField.getText(),
                 firstnameTextField.getText(),
-                lastnameTextField.getText(),
-                passwordTextField.getText()
+                lastnameTextField.getText()
         );
 
         for (String staffZone : staffZones) {

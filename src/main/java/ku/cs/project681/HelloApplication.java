@@ -28,8 +28,8 @@ public class HelloApplication extends Application {
         FXRouter.when("main-admin-manage-user", viewPath + "main-admin-manage-user.fxml");
         FXRouter.when("main-admin-manage-zone", viewPath + "main-admin-manage-zone.fxml");
         FXRouter.when("main-admin-manage-staff", viewPath + "main-admin-manage-staff.fxml");
-        FXRouter.when("admin-add-zone", viewPath + "admin-add-zone.fxml");
         FXRouter.when("admin-add-staff", viewPath + "admin-add-staff.fxml");
+        FXRouter.when("admin-edit-staff", viewPath + "admin-edit-staff.fxml");
         FXRouter.when("main-staff-manage-locker", viewPath + "main-staff-manage-locker.fxml");
         FXRouter.when("main-staff-manage-key", viewPath + "main-staff-manage-key.fxml");
         FXRouter.when("main-staff-service-locker", viewPath + "main-staff-service-locker.fxml");

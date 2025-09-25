@@ -4,22 +4,19 @@ import jakarta.json.bind.annotation.JsonbCreator;
 import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
 
 @JsonbPropertyOrder({ "username", "password", "lastLoginDateTime"})
 public class Authentication{
     public static String currentUsername;
-    private final String USERNAME;
+    private String username;
     private String password;
     private String lastLoginDateTime;
 
     public Authentication(String username, String password) {
-        this.USERNAME = username;
+        this.username = username;
         this.password = password;
         this.lastLoginDateTime = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString();
     }
@@ -28,11 +25,13 @@ public class Authentication{
     public Authentication(@JsonbProperty("username") String username,
                           @JsonbProperty("password") String password,
                           @JsonbProperty("lastLoginDateTime") String lastLoginDateTime) {
-        this.USERNAME = username;
+        this.username = username;
         this.password = password;
         this.lastLoginDateTime = lastLoginDateTime;
     }
 
+
+    public void changeUsername(String username){this.username =username;}
 
     public boolean checkPassword(String password) {
         return password.equals(this.password);
@@ -48,7 +47,7 @@ public class Authentication{
     }
 
     @JsonbProperty("username")
-    public String getUsername() {return USERNAME;}
+    public String getUsername() {return username;}
 
     @JsonbProperty("password")
     public String getPassword() {return password;}
@@ -59,7 +58,7 @@ public class Authentication{
     @Override
     public String toString() {
         return "Authentication{" +
-                "USERNAME='" + USERNAME + '\'' +
+                "USERNAME='" + username + '\'' +
                 ", password='" + password + '\'' +
                 ", lastLoginDateTime='" + lastLoginDateTime + '\'' +
                 '}';

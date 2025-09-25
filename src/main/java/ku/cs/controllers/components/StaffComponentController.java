@@ -7,6 +7,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 import ku.cs.models.Staff;
 import ku.cs.services.FXComponent;
+import ku.cs.services.FXRouter;
 
 public class StaffComponentController implements FXComponent.ComponentController{
 
@@ -69,6 +70,10 @@ public class StaffComponentController implements FXComponent.ComponentController
 
     @FXML
     protected void onEditInfo() {
-
+        try{
+            FXRouter.goTo("admin-edit-staff", staff);
+        }catch (Exception e){
+            throw new RuntimeException(e);
+        }
     }
 }
