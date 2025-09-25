@@ -32,14 +32,17 @@ public class StaffAddLockerController {
     private LockerZoneList lockerZoneList;
     private AccountList accountList;
 
+    private LoginSession loginSession;
+
     @FXML
     public void initialize(){
+        loginSession = LoginSession.getLoginSession();
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         accountDataSource = new AccountListDataSource("account-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
         accountList = accountDataSource.readData();
 
-        Staff staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+        Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 

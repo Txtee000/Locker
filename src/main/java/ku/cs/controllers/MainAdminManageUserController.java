@@ -26,9 +26,12 @@ public class MainAdminManageUserController {
     private AccountList accountList;
     private String currentNameSearch;
 
+    private LoginSession loginSession;
+
     @FXML
     public void initialize() {
-        usernameLabel.setText(Authentication.currentUsername);
+        loginSession = LoginSession.getLoginSession();
+        usernameLabel.setText(loginSession.getCurrentUsername());
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
 
@@ -87,6 +90,7 @@ public class MainAdminManageUserController {
 
     @FXML protected void onBackButton() {
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch (Exception e){
             throw new RuntimeException(e);

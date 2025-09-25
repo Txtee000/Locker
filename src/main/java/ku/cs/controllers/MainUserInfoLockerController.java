@@ -26,8 +26,12 @@ public class MainUserInfoLockerController {
     private Label usernameLabel;
     private Datasource<LockerZoneList>  lockerZoneListDatasource;
     private LockerZoneList lockerZoneList;
+
+    private LoginSession loginSession;
+
     public void initialize() {
-        usernameLabel.setText(Authentication.currentUsername);
+        loginSession = LoginSession.getLoginSession();
+        usernameLabel.setText(loginSession.getCurrentUsername());
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
         showGrid();
@@ -37,7 +41,7 @@ public class MainUserInfoLockerController {
             VBox vBox = new VBox();
             vBox.setSpacing(10);
             for(LockerZone zone: lockerZoneList.getZoneList()){
-              ArrayList<Locker> ownLocker = zone.getOwnLockerList(Authentication.currentUsername);
+              ArrayList<Locker> ownLocker = zone.getOwnLockerList(loginSession.getCurrentUsername());
               Collections.sort(ownLocker);
               for(Locker locker : ownLocker){
                   HashMap<String,String> lockerDetails = new HashMap<>();
@@ -73,6 +77,7 @@ public class MainUserInfoLockerController {
     @FXML
     void onBackButton() {
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch(IOException e){
             throw new RuntimeException(e);

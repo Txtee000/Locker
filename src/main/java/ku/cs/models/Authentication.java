@@ -10,7 +10,6 @@ import java.time.temporal.ChronoUnit;
 
 @JsonbPropertyOrder({ "username", "password", "lastLoginDateTime"})
 public class Authentication{
-    public static String currentUsername;
     private String username;
     private String password;
     private String lastLoginDateTime;

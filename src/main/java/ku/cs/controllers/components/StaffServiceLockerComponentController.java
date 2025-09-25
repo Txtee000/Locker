@@ -29,9 +29,11 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
     private AccountList accountList;
     private Key key;
 
+    private LoginSession loginSession;
 
     @Override
     public void receiveData(Object data){
+        loginSession = LoginSession.getLoginSession();
         if(data instanceof Locker l){
             locker = l;
         }
@@ -44,7 +46,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
         accountDataSource = new AccountListDataSource("account-list.json");
         accountList = accountDataSource.readData();
 
-        staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+        staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 

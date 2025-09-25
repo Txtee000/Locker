@@ -35,13 +35,17 @@ public class UserRequestLockerController {
     private Locker locker;
     private ManualLocker manualLocker;
     private HashMap<String,String> lockerDetails;
+
+    private LoginSession loginSession;
+
     public void initialize() {
+        loginSession = LoginSession.getLoginSession();
         Object data = FXRouter.getData();
         lockerDetails = (HashMap<String,String>) data;
         datasourceRequest = new RequestListFileDatasource("request-list.json");
         requestList = datasourceRequest.readData();
 
-        usernameLabel.setText(Authentication.currentUsername);
+        usernameLabel.setText(loginSession.getCurrentUsername());
         idLabel.setText(lockerDetails.get("id"));
         typeLockerLabel.setText(lockerDetails.get("typeLocker"));
         sizeLockerLabel.setText(lockerDetails.get("sizeLocker"));
@@ -78,7 +82,7 @@ public class UserRequestLockerController {
         String end = endDate + " " + endHourValue + ":" + endMinuteValue;
         checkInputError = checkInputTextField(startDate, endDate, startHourValue, endHourValue, startMinuteValue, endMinuteValue);
         if(checkInputError){
-            requestList.addRequest(Integer.parseInt(lockerDetails.get("id")),lockerDetails.get("zone"),Authentication.currentUsername,start,end);
+            requestList.addRequest(Integer.parseInt(lockerDetails.get("id")),lockerDetails.get("zone"),loginSession.getCurrentUsername(),start,end);
             datasourceRequest.writeData(requestList);
             updateLocker();
             try{
@@ -95,7 +99,7 @@ public class UserRequestLockerController {
         if(selectZone!=null){
             for(Locker locker: selectZone.getLockerList()){
                 if(locker.getId() == Integer.parseInt(lockerDetails.get("id"))){
-                    locker.setRequester(Authentication.currentUsername);
+                    locker.setRequester(loginSession.getCurrentUsername());
                     locker.setInRequest(true);
                     locker.setStartDate("");
                     locker.setEndDate("");
@@ -150,6 +154,7 @@ public class UserRequestLockerController {
     @FXML
     protected  void onBackButton(){
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch(IOException e){
             throw new RuntimeException(e);

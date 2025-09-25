@@ -28,13 +28,17 @@ public class MainStaffManageKeyController {
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
+
+    private LoginSession loginSession;
+
     @FXML
     public void initialize() {
+        loginSession = LoginSession.getLoginSession();
 
-        usernameLabel.setText(Authentication.currentUsername);
+        usernameLabel.setText(loginSession.getCurrentUsername());
         accountDataSource = new AccountListDataSource("account-list.json");
         accountList = accountDataSource.readData();
-        Staff staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+        Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
 
@@ -83,6 +87,7 @@ public class MainStaffManageKeyController {
 
     @FXML protected void onLogoutButton(){
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch (Exception e){
             throw new RuntimeException(e);

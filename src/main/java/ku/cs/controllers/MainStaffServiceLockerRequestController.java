@@ -31,8 +31,10 @@ public class MainStaffServiceLockerRequestController {
     public static Request selectedRequest;
     public static Key selectedKey;
 
-    @FXML public void initialize(){
+    private LoginSession loginSession;
 
+    @FXML public void initialize(){
+        loginSession = LoginSession.getLoginSession();
 
 
         accountDataSource = new AccountListDataSource("account-list.json");
@@ -42,7 +44,7 @@ public class MainStaffServiceLockerRequestController {
         requestListDatasource = new RequestListFileDatasource("request-list.json");
         requestList = requestListDatasource.readData();
 
-        Staff staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+        Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 

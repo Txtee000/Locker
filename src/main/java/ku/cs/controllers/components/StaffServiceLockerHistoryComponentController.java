@@ -31,16 +31,17 @@
         private AccountList accountList;
 
         private static StaffServiceLockerHistoryComponentController selectedController;
+        private LoginSession loginSession;
 
         @Override
         public void receiveData(Object data){
-
+            loginSession = LoginSession.getLoginSession();
             lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
             lockerZoneList = lockerZoneListDatasource.readData();
             accountDataSource = new AccountListDataSource("account-list.json");
             accountList = accountDataSource.readData();
 
-            staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+            staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
             String zone = staff.getCurrentZone();
             lockerZone = lockerZoneList.findZoneByName(zone);
 

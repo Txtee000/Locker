@@ -18,8 +18,11 @@ public class LoginController {
     private Datasource<AccountList> datasourceAccount;
     private AccountList accountList;
 
+    private LoginSession loginSession;
+
     @FXML
     public void initialize() {
+        loginSession = LoginSession.getLoginSession();
 
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
@@ -54,10 +57,10 @@ public class LoginController {
 
         if (accountList.loginValidate(username,  password)) {
             Account account = accountList.findAccountByUsername(username);
-
+            loginSession.login(account);
             String role = accountList.findAccountByUsername(username).getRole();
             datasourceAccount.writeData(accountList);
-            Authentication.currentUsername = username;
+
 
             if (role.equals("admin")) {
                 try {

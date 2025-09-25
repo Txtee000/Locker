@@ -32,10 +32,11 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
     private Request request;
 
     private static StaffServiceLockerHistoryComponentController selectedController;
+    private LoginSession loginSession;
 
     @Override
     public void receiveData(Object data){
-
+        loginSession = LoginSession.getLoginSession();
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
         accountDataSource = new AccountListDataSource("account-list.json");
@@ -43,7 +44,7 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
         requestListDatasource = new RequestListFileDatasource("request-list.json");
         requestList = requestListDatasource.readData();
 
-        staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+        staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 

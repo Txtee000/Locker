@@ -29,18 +29,22 @@ public class MainStaffServiceLockerController   {
     private LockerZone lockerZone;
     private Locker locker;
 
+    private LoginSession loginSession;
+
     @FXML
     public void initialize() {
+        loginSession = LoginSession.getLoginSession();
+
         changePassKeyContent.setVisible(false);
 
-        usernameLabel.setText(Authentication.currentUsername);
+        usernameLabel.setText(loginSession.getCurrentUsername());
 
         accountDataSource = new AccountListDataSource("account-list.json");
         accountList = accountDataSource.readData();
         datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = datasourceLockerZoneList.readData();
 
-        Staff staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+        Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
 
         ArrayList<String> zoneList = staff.getZoneList();
         zoneListChoiceBox.getItems().addAll(zoneList);
@@ -123,6 +127,7 @@ public class MainStaffServiceLockerController   {
     }
     @FXML protected void onLogoutButton(){
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch (Exception e){
             throw new RuntimeException(e);

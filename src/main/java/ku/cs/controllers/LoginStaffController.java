@@ -5,6 +5,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
 import ku.cs.models.AccountList;
 import ku.cs.models.Authentication;
+import ku.cs.models.LoginSession;
 import ku.cs.models.Staff;
 import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
@@ -20,7 +21,11 @@ public class LoginStaffController {
     private Datasource<AccountList> datasourceAccount;
     private AccountList accountList;
     private String username;
+    private LoginSession loginSession;
+
     @FXML public void initialize(){
+        loginSession = LoginSession.getLoginSession();
+
         errorLabel.setText("");
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
@@ -46,11 +51,11 @@ public class LoginStaffController {
         }
 
         try{
-            accountList.changePassword(Authentication.currentUsername,currentPassword, newPassword);
+            accountList.changePassword(loginSession.getCurrentUsername(),currentPassword, newPassword);
             errorLabel.setText("");
 
 
-            Staff staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+            Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
             staff.setFirstTimeLogin(false);
 
             datasourceAccount.writeData(accountList);

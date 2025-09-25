@@ -11,6 +11,7 @@ import ku.cs.models.Account;
 import ku.cs.models.AccountList;
 import ku.cs.models.Authentication;
 import ku.cs.services.AccountListDataSource;
+import ku.cs.models.LoginSession;
 import ku.cs.services.FXRouter;
 
 import java.io.File;
@@ -24,11 +25,12 @@ import java.time.LocalDate;
 public class SettingsController {
     private String prevPage;
     @FXML private Label usernameLabel;
+
+    private LoginSession loginSession;
     AccountListDataSource  accountListDataSource;
     AccountList accountList;
     @FXML private ImageView profileImage;
     Account account;
-    private LoginSession loginSession;
 
 
     @FXML public void initialize() {

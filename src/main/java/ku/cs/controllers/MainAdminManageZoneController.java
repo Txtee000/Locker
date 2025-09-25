@@ -8,10 +8,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import ku.cs.models.Account;
-import ku.cs.models.Authentication;
-import ku.cs.models.LockerZone;
-import ku.cs.models.LockerZoneList;
+import ku.cs.models.*;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
@@ -30,9 +27,12 @@ public class MainAdminManageZoneController {
     private Datasource<LockerZoneList> datasourceLockerZoneList;
     private LockerZoneList lockerZoneList;
 
+    private LoginSession loginSession;
+
     @FXML
     public void initialize() {
-        usernameLabel.setText(Authentication.currentUsername);
+        loginSession = LoginSession.getLoginSession();
+        usernameLabel.setText(loginSession.getCurrentUsername());
 
         datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = datasourceLockerZoneList.readData();
@@ -64,6 +64,7 @@ public class MainAdminManageZoneController {
 
     @FXML protected void onBackButton() {
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch (Exception e){
             throw new RuntimeException(e);

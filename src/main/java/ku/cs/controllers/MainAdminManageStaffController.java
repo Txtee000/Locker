@@ -5,10 +5,7 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
-import ku.cs.models.Account;
-import ku.cs.models.AccountList;
-import ku.cs.models.Authentication;
-import ku.cs.models.Staff;
+import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
@@ -25,10 +22,12 @@ public class MainAdminManageStaffController {
     Datasource<AccountList> datasourceAccount;
     AccountList accountList;
 
+    private LoginSession loginSession;
+
     @FXML
     public void initialize() {
-
-        usernameLabel.setText(Authentication.currentUsername);
+        loginSession = LoginSession.getLoginSession();
+        usernameLabel.setText(loginSession.getCurrentUsername());
 
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
@@ -62,6 +61,7 @@ public class MainAdminManageStaffController {
 
     @FXML protected void onBackButton() {
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch (Exception e){
             throw new RuntimeException(e);
