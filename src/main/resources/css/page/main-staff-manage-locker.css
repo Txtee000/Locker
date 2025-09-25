@@ -1,3 +1,6 @@
 .container{
     -fx-background-color: #f0f2fa;
 }
+.navBar{
+    -fx-background-color: white;
+}
