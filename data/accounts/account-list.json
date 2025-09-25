@@ -4,7 +4,7 @@
         "authentication": {
             "username": "admin_sup",
             "password": "AdminSup#1",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
+            "lastLoginDateTime": "2025-09-25T21:38:15"
         },
         "firstname": "สุดใจ",
         "lastname": "ประดิษฐ์",
@@ -191,7 +191,29 @@
         "lastname": "เป็น",
         "role": "staff",
         "accountStatus": true,
-        "profilePicturePath": "data/profile/2025-09-25_1758808898606.png",
+        "profilePicturePath": "data/profile/2025-09-25_1758811115311.png",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        },
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
+    },
+    {
+        "type": "staff",
+        "authentication": {
+            "username": "staff_deff",
+            "password": "1",
+            "lastLoginDateTime": "2025-09-25T21:26:45"
+        },
+        "firstname": "น้อย",
+        "lastname": "ใจ",
+        "role": "staff",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
             "fontSize": 20,
             "fontStyle": "default",

@@ -1,14 +1,26 @@
 package ku.cs.controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
+import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -23,9 +35,11 @@ public class AdminEditStaffController {
     @FXML TextField lastnameTextField;
     @FXML TextField passwordTextField;
 
+    @FXML ImageView previewImage;
 
     @FXML ScrollPane zoneScrollPane;
 
+    File pendingProfilePicture;
     Datasource<AccountList> datasourceAccount;
     AccountList accountList;
     Datasource<LockerZoneList> datasourceLockerZoneList;
@@ -79,6 +93,22 @@ public class AdminEditStaffController {
             zoneScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
         } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML void onChangeProfile(ActionEvent event){
+        try{
+            FileChooser chooser = new FileChooser();
+            chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
+            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("images PNG JPG", "*.png", "*.jpg", "*.jpeg"));
+            Node source = (Node) event.getSource();
+            File file = chooser.showOpenDialog(source.getScene().getWindow());
+            if(file != null){
+                pendingProfilePicture = file;
+                previewImage.setImage(new Image(file.toURI().toString()));
+            }
+        }catch (Exception e){
             e.printStackTrace();
         }
     }
@@ -139,7 +169,31 @@ public class AdminEditStaffController {
         account.setFirstName(firstnameTextField.getText());
         account.setLastName(lastnameTextField.getText());
         account.replaceZone(staffZones);
+        if(pendingProfilePicture != null){
+            try{
+                File destDir = new File("data/profile/");
+                if(!destDir.exists())destDir.mkdirs();
+                String[] fileSplit = pendingProfilePicture.getName().split("\\.");
+                String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "."+ fileSplit[fileSplit.length-1];
+                Path target = FileSystems.getDefault().getPath(
+                        destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
+                );
+                String oldPath = account.getProfilePicturePath();
+                Files.copy(pendingProfilePicture.toPath(),target,StandardCopyOption.REPLACE_EXISTING);
 
+                account.changeProfilePicture("data"+File.separator+"profile"+File.separator+filename);
+
+                if(!oldPath.equals("/images/defaultPfp.jpg")){
+                    File oldFile = new File(oldPath);
+                    if(oldFile.exists()){
+                        oldFile.delete();
+                    }
+                }
+
+            }catch (IOException e){
+                e.printStackTrace();
+            }
+        }
         datasourceAccount.writeData(accountList);
 
         try{
