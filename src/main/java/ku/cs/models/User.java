@@ -15,7 +15,7 @@ public class User extends Account {
                 lastname,
                 "user",
                 true,
-                "",
+                "/images/defaultPfp.jpg",
                 email,
                 phoneNumber);
     }

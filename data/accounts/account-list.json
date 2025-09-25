@@ -64,8 +64,6 @@
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
         "zoneList": [
-            "c",
-            "d"
         ],
         "currentZone": "c",
         "firstTimeLogin": false
@@ -308,5 +306,23 @@
         "profilePicturePath": "/images/defaultPfp.jpg",
         "phoneNumber": "09355443322",
         "email": "nok.arun@example.com"
+    },
+    {
+        "type": "staff",
+        "authentication": {
+            "username": "gay1",
+            "password": "1",
+            "lastLoginDateTime": "2025-09-25T14:51:20"
+        },
+        "firstname": "g1",
+        "lastname": "g1",
+        "role": "user",
+        "accountStatus": true,
+        "profilePicturePath": "",
+        "zoneList": [
+            "มหาวิทยาลัยเกษตร์ศาตร์1"
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
     }
 ]
