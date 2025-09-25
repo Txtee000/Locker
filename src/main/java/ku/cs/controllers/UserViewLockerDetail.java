@@ -1,20 +1,24 @@
 package ku.cs.controllers;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+import javafx.stage.FileChooser;
 import ku.cs.models.*;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDatasource;
 
 import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.nio.file.*;
+
 import javafx.scene.image.Image;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Objects;
 
@@ -30,14 +34,17 @@ public class UserViewLockerDetail {
         @FXML private Label usernameLabel;
         @FXML private Label zoneNameLabel;
         HashMap<String,String> lockerDetails;
+        LockerZoneListFileDatasource lockerZoneListFileDatasource;
+        LockerZoneList lockerZoneList;
+        Locker locker;
+        LockerZone zone;
         public void initialize() {
             Object data = FXRouter.getData();
             lockerDetails = (HashMap<String,String>) data;
-            LockerZoneListFileDatasource lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-            LockerZoneList lockerZoneList = lockerZoneListFileDatasource.readData();
-            LockerZone zone = lockerZoneList.findZoneByName(lockerDetails.get("zone"));
-            Locker locker = zone.findLockerById(Integer.parseInt(lockerDetails.get("id")));
-
+            lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+            lockerZoneList = lockerZoneListFileDatasource.readData();
+            zone = lockerZoneList.findZoneByName(lockerDetails.get("zone"));
+            locker = zone.findLockerById(Integer.parseInt(lockerDetails.get("id")));
             showDetail(locker);
         }
         @FXML
@@ -63,5 +70,59 @@ public class UserViewLockerDetail {
             EndDateLabel.setText(locker.getEndDate());
             zoneNameLabel.setText(lockerDetails.get("zone"));
         }
+        void delete(){
+            if(!locker.getItemsPicturePath().equals("")) {
+                String path = locker.getItemsPicturePath();
+                try {
+                    Files.delete(Paths.get(path));
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+                locker.changeItemsPicturePath("");
+                lockerImageView.setImage(null);
+                lockerZoneListFileDatasource.writeData(lockerZoneList);
+            }
+        }
+        private void update(ActionEvent event){
+            try {
+                    FileChooser chooser = new FileChooser();
+                    chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
+                    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("images PNG JPG", "*.png", "*.jpg", "*.jpeg"));
+                    Node source = (Node) event.getSource();
+                    File file = chooser.showOpenDialog(source.getScene().getWindow());
+                    if (file != null) {
+                        try {
+                            File destDir = new File("images");
+                            if (!destDir.exists()) destDir.mkdirs();
+                            String[] fileSplit = file.getName().split("\\.");
+                            String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "."
+                                    + fileSplit[fileSplit.length - 1];
+                            Path target = FileSystems.getDefault().getPath(
+                                    destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
+                            );
+                            Files.copy(file.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
+                            locker.changeItemsPicturePath("images" + File.separator + filename);
+                            lockerImageView.setImage(new Image("file:"+locker.getItemsPicturePath(),true));
+                            lockerZoneListFileDatasource.writeData(lockerZoneList);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                    }
+
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+        }
+        @FXML void onDelete(){delete();}
+        @FXML
+        void onUpload(ActionEvent event){
+            if(locker.getItemsPicturePath().equals("")) {
+                 update(event);
+            }else{
+                delete();
+                update(event);
+            }
+        }
+
 
 }
