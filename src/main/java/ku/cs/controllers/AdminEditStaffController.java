@@ -105,10 +105,12 @@ public class AdminEditStaffController {
             usernameError.setText("Please enter username");
             valid = false;
         } else if (account != null) {
-            if (!account.getAuthentication().getUsername().equals(usernameTextField.getText())) {
+            if (!account.getAuthentication().getUsername().equals(usernameTextField.getText().trim())) {
                 usernameError.setText("username already exists");
+                valid = false;
             }
-            valid = false;
+            valid = true;
+
         }
         if (firstnameTextField.getText().isEmpty()) {
             firstnameError.setText("Please enter firstname");
@@ -128,16 +130,15 @@ public class AdminEditStaffController {
 
 
     @FXML
-    protected void onSubmit() {
+    protected void onSave() {
         hideErrors();
         if (!inputValidation()) {return;}
-
-        System.out.println(staffZones);
-        Account account = accountList.findAccountByUsername(staff.getAuthentication().getUsername());
+        Staff account = (Staff) accountList.findAccountByUsername(staff.getAuthentication().getUsername());
         account.getAuthentication().changeUsername(usernameTextField.getText());
         account.getAuthentication().changePassword(passwordTextField.getText());
         account.setFirstName(firstnameTextField.getText());
         account.setLastName(lastnameTextField.getText());
+        account.replaceZone(staffZones);
 
         datasourceAccount.writeData(accountList);
 
