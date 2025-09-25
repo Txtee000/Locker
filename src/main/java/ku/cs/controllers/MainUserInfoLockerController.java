@@ -1,10 +1,12 @@
 package ku.cs.controllers;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import ku.cs.models.*;
 import ku.cs.services.Datasource;
@@ -18,10 +20,8 @@ import java.util.Collections;
 import java.util.HashMap;
 
 public class MainUserInfoLockerController {
-
     @FXML
     private ScrollPane LockerListScrollPane;
-
     @FXML
     private Label usernameLabel;
     private Datasource<LockerZoneList>  lockerZoneListDatasource;
@@ -45,10 +45,11 @@ public class MainUserInfoLockerController {
                   lockerDetails.put("id",String.valueOf(locker.getId()));
                   lockerDetails.put("typeLocker",locker.getTypeLocker());
                   lockerDetails.put("sizeLocker",String.valueOf(locker.getSize()));
+                  lockerDetails.put("itemsPicturePath",locker.getItemsPicturePath());
                   if(locker instanceof ManualLocker ml) {
                       lockerDetails.put("typeKey", ml.getTypeKey());
                   }
-                  FXComponent.addTo(vBox,"locker-component",lockerDetails);
+                  FXComponent.addTo(vBox,"user-own-locker-component",lockerDetails);
               }
             }
             LockerListScrollPane.setContent(vBox);
@@ -58,7 +59,6 @@ public class MainUserInfoLockerController {
         }catch (Exception e){
             e.printStackTrace();
         }
-
     }
 
     @FXML

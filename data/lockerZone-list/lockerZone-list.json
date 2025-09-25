@@ -18,7 +18,7 @@
                 "inRequest": false,
                 "startDate": "2026-09-05 02:05",
                 "endDate": "2026-09-14 09:07",
-                "itemsPicturePath": ""
+                "itemsPicturePath": "images/2025-09-25_1758771481827.png"
             },
             {
                 "type": "Locker",
@@ -83,7 +83,7 @@
                 "inRequest": false,
                 "startDate": "2026-09-20 01:03",
                 "endDate": "2026-09-20 08:05",
-                "itemsPicturePath": "",
+                "itemsPicturePath": "images/2025-09-25_1758771681561.png",
                 "typeKey": "Master Key"
             },
             {
@@ -97,7 +97,7 @@
                 "inRequest": false,
                 "startDate": "2025-10-04 09:08",
                 "endDate": "2025-10-04 14:09",
-                "itemsPicturePath": "",
+                "itemsPicturePath": "images/2025-09-25_1758771706608.jpg",
                 "typeKey": "Cable Key"
             },
             {

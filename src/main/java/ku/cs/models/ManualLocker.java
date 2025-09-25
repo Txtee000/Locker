@@ -26,7 +26,7 @@ public class ManualLocker extends Locker {
                         @JsonbProperty("typeKey") String typeKey,
                         @JsonbProperty("inRequest") boolean inRequest,
                         @JsonbProperty("itemsPicturePath") String itemsPicturePath) {
-        super(id, size, typeLocker, passKey, inRequest,"");
+        super(id, size, typeLocker, passKey, inRequest,itemsPicturePath);
         this.typeKey = typeKey;
     }
 

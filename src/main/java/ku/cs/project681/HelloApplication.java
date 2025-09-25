@@ -46,7 +46,7 @@ public class HelloApplication extends Application {
         FXRouter.when("main-user-view-request", viewPath + "main-user-view-request.fxml");
         FXRouter.when("user-request-locker", viewPath + "user-request-locker.fxml");
         FXRouter.when("manage-locker-info", viewPath + "manage-locker-info.fxml");
-
+        FXRouter.when("view-locker-detail", viewPath + "view-locker-detail.fxml");
     }
 
 
@@ -63,7 +63,7 @@ public class HelloApplication extends Application {
         FXComponent.register("staff-service-usage-history-component", componentPath + "staff-service-usage-history-component.fxml");
         FXComponent.register("request-component", componentPath + "request-component.fxml");
         FXComponent.register("zone-component", componentPath + "zone-component.fxml");
-
+        FXComponent.register("user-own-locker-component", componentPath + "user-own-locker-component.fxml");
     }
 
     public static void main(String[] args) {
