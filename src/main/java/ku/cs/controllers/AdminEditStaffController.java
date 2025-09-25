@@ -46,7 +46,7 @@ public class AdminEditStaffController {
     LockerZoneList lockerZoneList;
     Staff staff;
     ArrayList<String> staffZones;
-
+    Staff account;
 
     @FXML
     private void initialize() {
@@ -56,7 +56,8 @@ public class AdminEditStaffController {
         accountList = datasourceAccount.readData();
         datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = datasourceLockerZoneList.readData();
-
+        account = (Staff) accountList.findAccountByUsername(staff.getAuthentication().getUsername());
+        previewImage.setImage(account.getProfileImage());
         usernameTextField.setText(staff.getAuthentication().getUsername());
         firstnameTextField.setText(staff.getFirstname());
         lastnameTextField.setText(staff.getLastname());
@@ -163,7 +164,6 @@ public class AdminEditStaffController {
     protected void onSave() {
         hideErrors();
         if (!inputValidation()) {return;}
-        Staff account = (Staff) accountList.findAccountByUsername(staff.getAuthentication().getUsername());
         account.getAuthentication().changeUsername(usernameTextField.getText());
         account.getAuthentication().changePassword(passwordTextField.getText());
         account.setFirstName(firstnameTextField.getText());
