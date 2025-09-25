@@ -106,7 +106,7 @@
                         <Button mnemonicParsing="false" onAction="#onAddStaff" text="เพิ่มเจ้าหน้าที่" />
                     </children>
                 </HBox>
-                <ScrollPane prefHeight="603.0" prefWidth="982.0" VBox.vgrow="ALWAYS">
+                <ScrollPane fx:id="staffListScrollPane" prefHeight="603.0" prefWidth="982.0" VBox.vgrow="ALWAYS">
                     <VBox.margin>
                         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                     </VBox.margin>
