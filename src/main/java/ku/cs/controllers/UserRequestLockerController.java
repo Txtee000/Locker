@@ -10,11 +10,10 @@ import ku.cs.services.RequestListFileDatasource;
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 
 
-public class MainUserRequestLockerController {
+public class UserRequestLockerController {
     @FXML private DatePicker startLockerDate;
     @FXML private DatePicker endLockerDate;
     @FXML private Label usernameLabel;

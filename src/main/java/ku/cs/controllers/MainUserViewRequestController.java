@@ -72,5 +72,13 @@ public class MainUserViewRequestController {
             throw new RuntimeException(e);
         }
     }
+    @FXML protected void onSetting() {
+        try {
+            FXRouter.goTo("settings", "main-user-zone");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
 }

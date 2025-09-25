@@ -102,7 +102,7 @@ public class MainUserSelectZoneController {
         }
     }
 
-    @FXML protected void onSettingButton() {
+    @FXML protected void onSetting() {
         try {
             FXRouter.goTo("settings", "main-user-zone");
         } catch (Exception e) {
