@@ -5,50 +5,70 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainStaffManageLockerController">
+<VBox styleClass="container" stylesheets="@../../../css/page/main-staff-manage-locker.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <AnchorPane layoutX="-2.0" prefHeight="720.0" prefWidth="340.0" style="-fx-background-color: Silver;">
+      <HBox alignment="CENTER_LEFT" prefHeight="109.0" prefWidth="1280.0">
          <children>
-            <Circle fill="DODGERBLUE" layoutX="59.0" layoutY="61.0" radius="35.0" stroke="BLACK" strokeType="INSIDE" />
-            <Button layoutX="268.0" layoutY="48.0" mnemonicParsing="false" onAction="#onLogoutButton" text="ออกจากระบบ" />
-            <Label fx:id="usernameLabel" layoutX="109.0" layoutY="34.0" text="ชื่อผู้ใช้">
+            <Circle fill="DODGERBLUE" radius="35.0" stroke="BLACK" strokeType="INSIDE" />
+            <Label text="Label">
                <font>
-                  <Font size="20.0" />
+                  <Font size="24.0" />
                </font>
             </Label>
-            <AnchorPane layoutX="109.0" layoutY="66.0" prefHeight="28.0" prefWidth="63.0" style="-fx-background-color: Darkgray; -fx-background-radius: 10;">
+            <Button mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
+            <Button mnemonicParsing="false" onAction="#onLogoutButton" text="ออกจากระบบ" />
+            <Circle fill="DODGERBLUE" radius="35.0" stroke="BLACK" strokeType="INSIDE" />
+            <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0">
                <children>
-                  <Label layoutX="9.0" layoutY="6.0" text="เจ้าหน้าที่">
+                  <Label fx:id="usernameLabel" text="ชื่อผู้ใช้">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+                  <Label text="เจ้าหน้าที่">
                      <font>
                         <Font size="12.0" />
                      </font>
                   </Label>
                </children>
-            </AnchorPane>
-            <Button layoutX="10.0" layoutY="188.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: gray;" text="จัดการตู้ล็อกเกอร์">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Button>
-            <Button layoutX="10.0" layoutY="267.0" mnemonicParsing="false" onAction="#onGoToManageKey" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: white;" text=" จัดการกุญแจล็อก manual">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Button>
-            <Button layoutX="10.0" layoutY="342.0" mnemonicParsing="false" onAction="#onGoToServiceLocker" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: white;" text=" การให้บริการตู้ล็อกเกอร์ ">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Button>
-            <Button layoutX="30.0" layoutY="651.0" mnemonicParsing="false" onAction="#onSettingButton" text="ตั้งค่า" />
-            <ChoiceBox fx:id="zoneListChoiceBox" layoutX="97.0" layoutY="449.0" prefHeight="50.0" prefWidth="150.0" />
-            <Button layoutX="108.0" layoutY="548.0" mnemonicParsing="false" onAction="#addZone" text="Debug add zone " />
+            </VBox>
          </children>
-      </AnchorPane>
-      <Button layoutX="388.0" layoutY="41.0" mnemonicParsing="false" onAction="#onAddLockerButton" prefHeight="34.0" prefWidth="118.0" style="-fx-background-color: lightGray; -fx-border-color: black;" text="+ เพิ่มตู้ล็อกเกอร์" />
-      <ScrollPane fx:id="lockerListScrollPane" layoutX="384.0" layoutY="95.0" prefHeight="596.0" prefWidth="855.0" />
+      </HBox>
+      <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-staff-manage-locker.css">
+         <children>
+            <VBox prefHeight="720.0" prefWidth="390.0">
+               <children>
+                  <AnchorPane prefHeight="124.0" prefWidth="293.0" />
+                  <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: gray;" text="จัดการตู้ล็อกเกอร์">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#onGoToManageKey" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: white;" text=" จัดการกุญแจล็อก manual">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#onGoToServiceLocker" prefHeight="48.0" prefWidth="320.0" style="-fx-background-color: white;" text=" การให้บริการตู้ล็อกเกอร์ ">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Button>
+                  <ChoiceBox fx:id="zoneListChoiceBox" prefHeight="61.0" prefWidth="260.0" />
+               </children>
+            </VBox>
+            <VBox prefHeight="720.0" prefWidth="927.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#onAddLockerButton" prefHeight="34.0" prefWidth="118.0" style="-fx-background-color: lightGray; -fx-border-color: black;" text="+ เพิ่มตู้ล็อกเกอร์" />
+                  <ScrollPane fx:id="lockerListScrollPane" prefHeight="596.0" prefWidth="855.0" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
    </children>
-</AnchorPane>
+</VBox>
