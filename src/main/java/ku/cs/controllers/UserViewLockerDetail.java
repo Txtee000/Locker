@@ -70,57 +70,53 @@ public class UserViewLockerDetail {
             EndDateLabel.setText(locker.getEndDate());
             zoneNameLabel.setText(lockerDetails.get("zone"));
         }
-        void delete(){
-            if(!locker.getItemsPicturePath().equals("")) {
-                String path = locker.getItemsPicturePath();
-                try {
-                    Files.delete(Paths.get(path));
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
+
+        @FXML void onDelete(){
+            String oldPath = locker.getItemsPicturePath();
+            if(!oldPath.equals("/images/defaultLocker.png")){
+                File oldFile = new File(oldPath);
+                if(oldFile.exists()){
+                    oldFile.delete();
                 }
-                locker.changeItemsPicturePath("");
-                lockerImageView.setImage(null);
-                lockerZoneListFileDatasource.writeData(lockerZoneList);
             }
+            lockerImageView.setImage(null);
         }
-        private void update(ActionEvent event){
+        @FXML
+        void onUpload(ActionEvent event){
             try {
-                    FileChooser chooser = new FileChooser();
-                    chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
-                    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("images PNG JPG", "*.png", "*.jpg", "*.jpeg"));
-                    Node source = (Node) event.getSource();
-                    File file = chooser.showOpenDialog(source.getScene().getWindow());
-                    if (file != null) {
-                        try {
-                            File destDir = new File("images");
-                            if (!destDir.exists()) destDir.mkdirs();
-                            String[] fileSplit = file.getName().split("\\.");
-                            String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "."
-                                    + fileSplit[fileSplit.length - 1];
-                            Path target = FileSystems.getDefault().getPath(
-                                    destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
-                            );
-                            Files.copy(file.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
-                            locker.changeItemsPicturePath("images" + File.separator + filename);
-                            lockerImageView.setImage(new Image("file:"+locker.getItemsPicturePath(),true));
-                            lockerZoneListFileDatasource.writeData(lockerZoneList);
-                        } catch (IOException e) {
-                            e.printStackTrace();
+                FileChooser chooser = new FileChooser();
+                chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
+                chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("images PNG JPG", "*.png", "*.jpg", "*.jpeg"));
+                Node source = (Node) event.getSource();
+                File file = chooser.showOpenDialog(source.getScene().getWindow());
+                if (file != null) {
+                    try {
+                        File destDir = new File("data/locker/");
+                        if (!destDir.exists()) destDir.mkdirs();
+                        String[] fileSplit = file.getName().split("\\.");
+                        String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "."
+                                + fileSplit[fileSplit.length - 1];
+                        Path target = FileSystems.getDefault().getPath(
+                                destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
+                        );
+                        String oldPath = locker.getItemsPicturePath();
+                        if(!oldPath.equals("/images/defaultLocker.png")){
+                            File oldFile = new File(oldPath);
+                            if(oldFile.exists()){
+                                oldFile.delete();
+                            }
                         }
+                        Files.copy(file.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
+                        locker.changeItemsPicturePath("data" + File.separator + "locker"+File.separator + filename);
+                        lockerImageView.setImage(new Image(new File(locker.getItemsPicturePath()).toURL().toString()));
+                        lockerZoneListFileDatasource.writeData(lockerZoneList);
+                    } catch (IOException e) {
+                        e.printStackTrace();
                     }
+                }
 
             }catch (Exception e){
                 e.printStackTrace();
-            }
-        }
-        @FXML void onDelete(){delete();}
-        @FXML
-        void onUpload(ActionEvent event){
-            if(locker.getItemsPicturePath().equals("")) {
-                 update(event);
-            }else{
-                delete();
-                update(event);
             }
         }
 
