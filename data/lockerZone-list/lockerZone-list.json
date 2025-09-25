@@ -66,8 +66,8 @@
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "3131",
-                "requester": "",
-                "inRequest": false,
+                "requester": "user",
+                "inRequest": true,
                 "startDate": "",
                 "endDate": "",
                 "itemsPicturePath": ""
