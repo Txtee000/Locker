@@ -78,7 +78,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
 
     private void displayPfp() {
         Circle circle = new Circle(33, 33, 33);
-        pfp.setPreserveRatio(true);
+        pfp.setPreserveRatio(false);
         pfp.setClip(circle);
         if (!accountDetails.getProfilePicturePath().equals("")) {
             pfp.setImage(accountDetails.getProfileImage());

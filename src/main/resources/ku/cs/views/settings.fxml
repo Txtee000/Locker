@@ -46,6 +46,6 @@
          </font>
       </Label>
       <Button layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#onBack" text="ย้อนกลับ" />
-      <ImageView fx:id="profileImage" fitHeight="118.0" fitWidth="157.0" layoutX="498.0" layoutY="126.0" pickOnBounds="true" preserveRatio="true" />
+      <ImageView fx:id="profileImage" fitHeight="120.0" fitWidth="120.0" layoutX="498.0" layoutY="126.0" pickOnBounds="true" preserveRatio="true" />
    </children>
 </AnchorPane>

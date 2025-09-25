@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import ku.cs.models.Account;
 import ku.cs.models.AccountList;
@@ -41,7 +42,16 @@ public class SettingsController {
         accountListDataSource = new AccountListDataSource("account-list.json");
         accountList = accountListDataSource.readData();
         account = accountList.findAccountByUsername(loginSession.getCurrentUsername());
-        profileImage.setImage(new Image(new File(account.getProfilePicturePath()).toURI().toString()));
+        displayProfileImage();
+    }
+
+    private void displayProfileImage() {
+        profileImage.setFitHeight(120);
+        profileImage.setFitWidth(120);
+        profileImage.setPreserveRatio(false);
+        Circle circle = new Circle(60, 60, 60);
+        profileImage.setClip(circle);
+        profileImage.setImage(account.getProfileImage());
     }
 
     @FXML protected void onChangePwd() {
