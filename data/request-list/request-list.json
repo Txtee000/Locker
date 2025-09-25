@@ -52,5 +52,15 @@
         "requester": "user",
         "startDate": "2025-10-04 09:08",
         "status": 1
+    },
+    {
+        "endDate": "2025-10-04 08:08",
+        "lockerRequestId": 4,
+        "lockerRequestZone": "c",
+        "passUsed": "555",
+        "requestId": 1,
+        "requester": "user",
+        "startDate": "2025-09-27 02:03",
+        "status": 1
     }
 ]
