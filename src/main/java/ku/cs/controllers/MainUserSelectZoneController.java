@@ -25,9 +25,13 @@ public class MainUserSelectZoneController {
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private LockerZoneList lockerZoneList;
     private ArrayList<Locker> lockerList;
+
+    private LoginSession loginSession;
+
     @FXML
     public void initialize() {
-        usernameLabel.setText(Authentication.currentUsername);
+        loginSession = LoginSession.getLoginSession();
+        usernameLabel.setText(loginSession.getCurrentUsername());
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
 
@@ -46,6 +50,7 @@ public class MainUserSelectZoneController {
     @FXML
     protected  void onBackButton(){
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch(IOException e){
             throw new RuntimeException(e);

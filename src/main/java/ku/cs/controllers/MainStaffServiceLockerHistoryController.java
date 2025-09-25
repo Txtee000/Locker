@@ -22,9 +22,10 @@ public class MainStaffServiceLockerHistoryController {
     private LockerZone lockerZone;
 
     public static MainStaffServiceLockerHistoryController instance;
+    private LoginSession loginSession;
 
     @FXML public void initialize() {
-
+        loginSession = LoginSession.getLoginSession();
 
         accountDataSource = new AccountListDataSource("account-list.json");
         accountList = accountDataSource.readData();
@@ -33,7 +34,7 @@ public class MainStaffServiceLockerHistoryController {
         requestListDatasource = new RequestListFileDatasource("request-list.json");
         requestList = requestListDatasource.readData();
 
-        Staff staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+        Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 

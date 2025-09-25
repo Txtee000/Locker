@@ -31,10 +31,11 @@
         private Key key;
 
         private static StaffServiceRequestKeyComponentController selectedController;
+        private LoginSession loginSession;
 
         @Override
         public void receiveData(Object data){
-
+            loginSession = LoginSession.getLoginSession();
 
 
 
@@ -43,7 +44,7 @@
             accountDataSource = new AccountListDataSource("account-list.json");
             accountList = accountDataSource.readData();
 
-            staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+            staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
             String zone = staff.getCurrentZone();
             lockerZone = lockerZoneList.findZoneByName(zone);
             ArrayList<Key> keys = lockerZone.getKeyList();

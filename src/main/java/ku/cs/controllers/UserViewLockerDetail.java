@@ -38,7 +38,11 @@ public class UserViewLockerDetail {
         LockerZoneList lockerZoneList;
         Locker locker;
         LockerZone zone;
+
+        private LoginSession loginSession;
+
         public void initialize() {
+            loginSession = LoginSession.getLoginSession();
             Object data = FXRouter.getData();
             lockerDetails = (HashMap<String,String>) data;
             lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
@@ -66,7 +70,7 @@ public class UserViewLockerDetail {
             sizeLockerLabel.setText(String.valueOf(locker.getSize()));
             startDateLabel.setText(locker.getStartDate());
             typeLockerLabel.setText(locker.getTypeLocker());
-            usernameLabel.setText(Authentication.currentUsername);
+            usernameLabel.setText(loginSession.getCurrentUsername());
             EndDateLabel.setText(locker.getEndDate());
             zoneNameLabel.setText(lockerDetails.get("zone"));
         }

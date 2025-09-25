@@ -24,14 +24,17 @@ public class StaffAddKeyController {
     private AccountList accountList;
     private Staff staff;
 
+    private LoginSession loginSession;
+
     @FXML
     public void initialize() {
+        loginSession = LoginSession.getLoginSession();
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
         accountDataSource = new AccountListDataSource("account-list.json");
         accountList = accountDataSource.readData();
 
-        staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+        staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 

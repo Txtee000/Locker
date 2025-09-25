@@ -37,11 +37,12 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
     private AccountList accountList;
 
     private static StaffServiceRequesterComponentController selectedController;
-
+    private LoginSession loginSession;
 
 
     @Override
     public void receiveData(Object data){
+        loginSession = LoginSession.getLoginSession();
         if(data instanceof Request r){
             request = r;
         }
@@ -53,7 +54,7 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
         requestListDatasource = new RequestListFileDatasource("request-list.json");
         requestList = requestListDatasource.readData();
 
-        staff = (Staff) accountList.findAccountByUsername(Authentication.currentUsername);
+        staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 

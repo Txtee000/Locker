@@ -7,6 +7,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import ku.cs.models.Authentication;
+import ku.cs.models.LoginSession;
 import ku.cs.models.Request;
 import ku.cs.models.RequestList;
 import ku.cs.services.*;
@@ -20,9 +21,11 @@ public class MainUserViewRequestController {
     private Datasource<RequestList> requestListDatasource;
     private RequestList requestList;
 
+    private LoginSession loginSession;
     @FXML
     public void initialize() {
-        usernameLabel.setText(Authentication.currentUsername);
+        loginSession = LoginSession.getLoginSession();
+        usernameLabel.setText(loginSession.getCurrentUsername());
         requestListDatasource = new RequestListFileDatasource("request-list.json");
         requestList = requestListDatasource.readData();
         showGrid();
@@ -32,7 +35,7 @@ public class MainUserViewRequestController {
             VBox vBox = new VBox();
             vBox.setSpacing(10);
             for(Request request : requestList.getRequestList()){
-                if(request.getRequester().equals(Authentication.currentUsername)){
+                if(request.getRequester().equals(loginSession.getCurrentUsername())){
                     FXComponent.addTo(vBox,"request-component",request);
                 }
 
@@ -49,6 +52,7 @@ public class MainUserViewRequestController {
     @FXML
     void onBackButton(){
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch(IOException e){
             throw new RuntimeException(e);
