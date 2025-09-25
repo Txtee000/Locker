@@ -81,6 +81,7 @@
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
         "zoneList": [
+            "c"
         ],
         "currentZone": "",
         "firstTimeLogin": true
@@ -318,7 +319,7 @@
         "lastname": "g1",
         "role": "user",
         "accountStatus": true,
-        "profilePicturePath": "",
+        "profilePicturePath": "/images/defaultPfp.jpg",
         "zoneList": [
             "มหาวิทยาลัยเกษตร์ศาตร์1"
         ],

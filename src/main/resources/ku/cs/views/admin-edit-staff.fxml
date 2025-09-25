@@ -94,7 +94,7 @@
                               <Insets right="100.0" top="10.0" />
                            </padding>
                            <children>
-                              <Button mnemonicParsing="false" onAction="#onSubmit" prefHeight="30.0" prefWidth="252.0" text="save" />
+                              <Button mnemonicParsing="false" onAction="#onSave" prefHeight="30.0" prefWidth="252.0" text="save" />
                            </children>
                         </HBox>
                             </children>

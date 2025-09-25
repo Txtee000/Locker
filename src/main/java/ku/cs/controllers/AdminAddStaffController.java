@@ -139,9 +139,7 @@ public class AdminAddStaffController {
                 lastnameTextField.getText()
         );
 
-        for (String staffZone : staffZones) {
-            staff.addZone(staffZone);
-        }
+        staff.addZone(staffZones);
         accountList.addAccount(staff);
         datasourceAccount.writeData(accountList);
 
