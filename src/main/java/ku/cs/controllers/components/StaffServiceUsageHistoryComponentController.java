@@ -70,7 +70,7 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
         else startDateLabel.setText("-");
         if(!request.getEndDate().isEmpty()) endDateLabel.setText(formatDate(request.getEndDate()));
         else endDateLabel.setText("-");
-        passKeyLabel.setText("-");
+        passKeyLabel.setText(request.getPassUsed());
     }
 
     private String formatDate(String dateString) {

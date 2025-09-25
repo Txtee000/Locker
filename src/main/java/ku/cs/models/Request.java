@@ -5,14 +5,16 @@ public class Request {
     private int requestId;
     private int lockerRequestId;
     private String lockerRequestZone;
+    private String passUsed;
     private String requester;
     private String startDate;
     private String endDate;
     private int status; //0=รอ 1=อนุมัติ -1= ไม่อนุมัติ
     public Request() {}
-    public Request(int lockerRequestId, String lockerRequestZone, String requester, String startDate, String endDate) {
+    public Request(int lockerRequestId, String lockerRequestZone, String passUsed, String requester, String startDate, String endDate) {
         this.lockerRequestId = lockerRequestId;
         this.lockerRequestZone = lockerRequestZone;
+        this.passUsed = passUsed;
         this.requester = requester;
         this.startDate = startDate;
         this.endDate = endDate;
@@ -31,7 +33,9 @@ public class Request {
     public void setLockerRequestId(int lockerRequestId) {
         this.lockerRequestId = lockerRequestId;
     }
-
+    public void setPassUsed(String passUsed) {
+        this.passUsed = passUsed;
+    }
     public void setLockerRequestZone(String lockerRequestZone) {
         this.lockerRequestZone = lockerRequestZone;
     }
@@ -59,7 +63,9 @@ public class Request {
     public int getStatus() {
         return status;
     }
-
+    public String getPassUsed() {
+        return passUsed;
+    }
     public void setStatus(int status) {
         this.status = status;
     }
