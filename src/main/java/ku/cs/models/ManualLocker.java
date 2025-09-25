@@ -37,11 +37,7 @@ public class ManualLocker extends Locker {
         this.typeKey = typeKey;
     }
 
-    // รับกุญเเจจากตอน request/
-    public void setKey(String typeKey, String passKey){
-        this.typeKey = typeKey;
-        this.passKey = passKey;
-    }
+
     public void setTypeKey(String typeKey) {
         this.typeKey = typeKey;
     }
