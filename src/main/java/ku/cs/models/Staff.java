@@ -23,7 +23,7 @@ public class Staff extends Account{
                 "",
                 true,
                 true,
-                "");
+                "/images/defaultPfp.jpg");
     }
 
     @JsonbCreator
