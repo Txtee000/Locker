@@ -17,7 +17,8 @@ public class User extends Account {
                 true,
                 "/images/defaultPfp.jpg",
                 email,
-                phoneNumber);
+                phoneNumber,
+                new Setting());
     }
 
     @JsonbCreator
@@ -28,8 +29,9 @@ public class User extends Account {
                 @JsonbProperty("accountStatus") boolean accountStatus,
                 @JsonbProperty("profilePicturePath") String profilePicturePath,
                 @JsonbProperty("email") String email,
-                @JsonbProperty("phoneNumber") String phoneNumber) {
-        super(authentication, firstname, lastname, role, accountStatus, profilePicturePath);
+                @JsonbProperty("phoneNumber") String phoneNumber,
+                @JsonbProperty("Setting")Setting setting) {
+        super(authentication, firstname, lastname, role, accountStatus, profilePicturePath,setting);
         this.email=email;
         this.phoneNumber=phoneNumber;
     }

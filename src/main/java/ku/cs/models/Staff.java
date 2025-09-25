@@ -18,12 +18,14 @@ public class Staff extends Account{
         this(new Authentication(username, password),
                 firstname,
                 lastname,
-                "user",
+                "staff",
                 new ArrayList<String>(),
                 "",
                 true,
                 true,
-                "/images/defaultPfp.jpg");
+                "/images/defaultPfp.jpg",
+                new Setting());
+
     }
 
     @JsonbCreator
@@ -35,9 +37,10 @@ public class Staff extends Account{
                  @JsonbProperty("currentZone") String currentZone,
                  @JsonbProperty("firstTimeLogin") boolean firstTimeLogin,
                  @JsonbProperty("accountStatus") boolean accountStatus,
-                 @JsonbProperty("profilePicturePath") String profilePicturePath) {
+                 @JsonbProperty("profilePicturePath") String profilePicturePath,
+                 @JsonbProperty("setting")Setting setting) {
 
-        super(authentication, firstname, lastname, role, accountStatus, profilePicturePath);
+        super(authentication, firstname, lastname, role, accountStatus, profilePicturePath, setting);
         this.firstTimeLogin = firstTimeLogin;
         this.zoneList = zoneList;
         this.currentZone = currentZone;

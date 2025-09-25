@@ -10,7 +10,12 @@
         "lastname": "ประดิษฐ์",
         "role": "admin",
         "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg"
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        }
     },
     {
         "type": "account",
@@ -23,7 +28,12 @@
         "lastname": "ณรงค์",
         "role": "admin",
         "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg"
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        }
     },
     {
         "type": "account",
@@ -36,7 +46,12 @@
         "lastname": "ศรีสุข",
         "role": "admin",
         "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg"
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        }
     },
     {
         "type": "account",
@@ -49,7 +64,12 @@
         "lastname": "พงศ์พิพัฒน์",
         "role": "admin",
         "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg"
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        }
     },
     {
         "type": "staff",
@@ -63,130 +83,15 @@
         "role": "staff",
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        },
         "zoneList": [
         ],
         "currentZone": "c",
         "firstTimeLogin": false
-    },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_mint",
-            "password": "M1ntTest!",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "มินทร์",
-        "lastname": "สร้อยทอง",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "zoneList": [
-            "c"
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
-    },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_keng",
-            "password": "Pass@keng",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "เก่ง",
-        "lastname": "นิคม",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
-    },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_tin",
-            "password": "SecretTin9",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "ทินกร",
-        "lastname": "แสงเดือน",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
-    },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_pim",
-            "password": "PimPim2025",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "พิมพ์ชนก",
-        "lastname": "สุขใจ",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
-    },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_joe",
-            "password": "JoeStaff#1",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "จอห์น",
-        "lastname": "สิงห์โต",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
-    },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_ok",
-            "password": "OkStaff00",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "โอ๊ค",
-        "lastname": "จันทร์ประภา",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
-    },
-    {
-        "type": "staff",
-        "authentication": {
-            "username": "staff_beam",
-            "password": "Beam!321",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "บีม",
-        "lastname": "วัฒนกูล",
-        "role": "staff",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "zoneList": [
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
     },
     {
         "type": "user",
@@ -208,7 +113,7 @@
         "authentication": {
             "username": "user",
             "password": "1",
-            "lastLoginDateTime": "2025-09-25T12:46:31"
+            "lastLoginDateTime": "2025-09-25T18:51:11"
         },
         "firstname": "น้อย",
         "lastname": "ใจดี",
@@ -219,111 +124,60 @@
         "email": "noi.jaidee@example.com"
     },
     {
-        "type": "user",
+        "type": "account",
         "authentication": {
-            "username": "user_fah",
-            "password": "Fah2025*",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
+            "username": "admin_ploy",
+            "password": "PloyAdmin#2025",
+            "lastLoginDateTime": "2025-09-26T09:10:00"
         },
-        "firstname": "ฟ้า",
-        "lastname": "สุดา",
-        "role": "user",
+        "firstname": "พลอย",
+        "lastname": "วัฒนสุข",
+        "role": "admin",
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
-        "phoneNumber": "08234567890",
-        "email": "fah.suda@example.com"
-    },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_ken",
-            "password": "Ken!ken88",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "เก็น",
-        "lastname": "ประจวบ",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "phoneNumber": "09011223344",
-        "email": "ken.prajuab@example.com"
-    },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_pear",
-            "password": "Pear#2024",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
-        },
-        "firstname": "แพร",
-        "lastname": "ทองมี",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "phoneNumber": "06122334455",
-        "email": "pear.thongmee@example.com"
-    },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_benz",
-            "password": "BenzTest77",
-            "lastLoginDateTime": "2025-09-24T13:24:29"
-        },
-        "firstname": "เบนซ์",
-        "lastname": "วิชัย",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "phoneNumber": "09566778899",
-        "email": "benz.vichai@example.com"
-    },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_kai",
-            "password": "Kai_kai12",
-            "lastLoginDateTime": "2025-09-23T12:24:46"
-        },
-        "firstname": "ไก่",
-        "lastname": "สมบัติ",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "phoneNumber": "08699887766",
-        "email": "kai.sombat@example.com"
-    },
-    {
-        "type": "user",
-        "authentication": {
-            "username": "user_nok",
-            "password": "NokBird!5",
-            "lastLoginDateTime": "2025-09-24T13:27:30"
-        },
-        "firstname": "นก",
-        "lastname": "อรุณ",
-        "role": "user",
-        "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
-        "phoneNumber": "09355443322",
-        "email": "nok.arun@example.com"
+        "setting": {
+            "fontSize": 22,
+            "fontStyle": "/fonts/THSarabunNew.ttf",
+            "theme": "/themes/dark.css"
+        }
     },
     {
         "type": "staff",
         "authentication": {
-            "username": "gay1",
-            "password": "1",
-            "lastLoginDateTime": "2025-09-25T14:51:20"
+            "username": "staff_jane",
+            "password": "Jane#2025",
+            "lastLoginDateTime": "2025-09-26T10:20:00"
         },
-        "firstname": "g1",
-        "lastname": "g1",
+        "firstname": "เจน",
+        "lastname": "รัตนา",
+        "role": "staff",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 18,
+            "fontStyle": "/fonts/AngsanaNew.ttf",
+            "theme": "/themes/light.css"
+        },
+        "zoneList": [
+            "A1",
+            "B2"
+        ],
+        "currentZone": "A1",
+        "firstTimeLogin": true
+    },
+    {
+        "type": "user",
+        "authentication": {
+            "username": "user_mike",
+            "password": "MikeUser#55",
+            "lastLoginDateTime": "2025-09-26T11:45:00"
+        },
+        "firstname": "ไมค์",
+        "lastname": "สมชาย",
         "role": "user",
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
-        "zoneList": [
-            "มหาวิทยาลัยเกษตร์ศาตร์1"
-        ],
-        "currentZone": "",
-        "firstTimeLogin": true
+        "phoneNumber": "0812345678",
+        "email": "mike.somchai@example.com"
     }
 ]

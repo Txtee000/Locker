@@ -14,7 +14,7 @@ import java.time.temporal.ChronoUnit;
         @JsonbSubtype(alias = "staff", type = Staff.class),
         @JsonbSubtype(alias = "user", type = User.class),
 })
-@JsonbPropertyOrder({"authentication", "firstname", "lastname", "role","accountStatus", "profilePicturePath"})
+@JsonbPropertyOrder({"authentication", "firstname", "lastname", "role","accountStatus", "profilePicturePath","setting"})
 public class Account implements Comparable<Account> {
     private String firstname;
     private String lastname;
@@ -22,7 +22,7 @@ public class Account implements Comparable<Account> {
     private String profilePicturePath;
     private boolean accountStatus;
     private Authentication authentication;
-
+    private Setting setting;
 
     public Account(String username, String password, String firstname, String lastname, String role) {
         this(new Authentication(username, password),
@@ -30,7 +30,8 @@ public class Account implements Comparable<Account> {
                 lastname,
                 role,
                 true,
-                "/images/defaultPfp.jpg"
+                "/images/defaultPfp.jpg",
+                new Setting()
         );
     }
 
@@ -40,14 +41,15 @@ public class Account implements Comparable<Account> {
                    @JsonbProperty("lastname") String lastname,
                    @JsonbProperty("role") String role,
                    @JsonbProperty("accountStatus") boolean accountStatus,
-                   @JsonbProperty("profilePicturePath") String profilePicturePath) {
+                   @JsonbProperty("profilePicturePath") String profilePicturePath,
+                   @JsonbProperty("setting")Setting setting) {
         this.firstname = firstname;
         this.lastname = lastname;
         this.ROLE = role;
         this.accountStatus = accountStatus;
         this.authentication = authentication;
         this.profilePicturePath = profilePicturePath;
-
+        this.setting = setting;
     }
 
     public void changeProfilePicture(String profilePicturePath) {
@@ -92,6 +94,8 @@ public class Account implements Comparable<Account> {
     @JsonbProperty("authentication")
     public Authentication getAuthentication() {return authentication;}
 
+    @JsonbProperty("setting")
+    public Setting getSetting() {return setting;}
     @Override
     public String toString() {
         return "Account{" +
