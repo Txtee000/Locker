@@ -64,9 +64,10 @@ public class Staff extends Account{
     public ArrayList<String> getZoneList(){
         return this.zoneList;
     }
-    public void addZone(String zone){
-        this.zoneList.add(zone);
+    public void addZone(ArrayList<String> zones){
+        this.zoneList.addAll(zones);
     }
+
     @JsonbProperty("currentZone")
     public String getCurrentZone(){
         return this.currentZone;

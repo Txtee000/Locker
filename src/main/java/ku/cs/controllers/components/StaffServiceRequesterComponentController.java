@@ -42,11 +42,9 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
 
     @Override
     public void receiveData(Object data){
-
-        request = (Request) data ;
-
-
-
+        if(data instanceof Request r){
+            request = r;
+        }
 
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
