@@ -1,5 +1,51 @@
 # Project CS211
 
+> ## Release 3.0.0
+> ระบบปฏิบัติการที่ใช้สร้าง `.jar` file : Windows 11
+>
+> youtube video : https://youtu.be/YO4AuzoZrRU
+
+### ชลสิทธิ์ เสถียรฤทัย (ตี้) 6710450678 `ทำระบบ เจ้าหน้าที่`
+- ปรับการจัดเรียงข้อมูลในไฟล์ .json ของ Locker และ ManualLocker model
+- เพิ่ม method ของ LockerZone เพื่อครอบคลุมการทำงานมากขึ้น
+- เพิ่ม CSS และตกแต่งหน้า UI ของ MainStaffManageLocker และเปลี่ยนจาก ChoiceBox เป็น ComboBox
+- สร้าง MainStaffManageLockerController สำหรับแสดงข้อมูล Locker ที่มี และปุ่มสำหรับเพิ่ม Locker
+- สร้าง StaffAddLocker สำหรับสร้าง Locker และบันทึกข้อมูลลงไฟล์ .json
+- สร้าง MainStaffManageKeyController สำหรับแสดงข้อมูลกุญแจที่มี และปุ่มเพิ่มกุญแจ
+- สร้าง StaffAddKeyController สำหรับสร้าง Key และบันทึกข้อมูลลงไฟล์ .json
+- สร้าง MainStaffServiceLockerController สำหรับแสดง Locker ที่กำลังใช้งานอยู่ และปุ่มหยุดการให้บริการตู้ที่มีระยะเวลาเกิน
+- สร้าง MainStaffServiceLockerRequestController สำหรับแสดงคำขออนุญาตการใช้ Locker จากผู้ใช้ และ สามารถเลือกกุญแจให้ได้
+- สร้าง MainStaffServiceLockerHistoryController สำหรับตรวจสอบประวัติการใช้งานของแต่ละตู้
+- สร้าง component สำหรับใช้ในการแสดงรายการต่าง ๆ ในส่วนของ Staff
+
+### ณฐพล นาคประสงค์ (เก่ง) 6710450724 `ทำระบบ ผู้ใช้บริการ`
+- เพิ่ม locker-component สำหรับหน้า User Select Zone (การ์ดแสดงตู้ในแต่ละโซน)
+- เพิ่ม userOwnLocker-component สำหรับแสดง ตู้ที่ได้รับอนุมัติแล้ว (แบบย่อ)
+- เพิ่ม request-component สำหรับหน้า ViewRequest (รายการคำร้อง)
+- เพิ่มหน้า MainUserViewRequest ให้ผู้ใช้ติดตามสถานะคำร้อง: อนุมัติ / อยู่ระหว่างพิจารณา / ไม่อนุมัติ
+- ปรับหน้า MainUserInfoLocker ให้แสดง ตู้ที่ได้รับอนุมัติแล้ว
+- เพิ่มหน้า UserViewLockerDetail แสดงรายละเอียดตู้แบบอ่านง่าย และ รองรับการอัปโหลดรูปภาพ และ ลบรูปภาพ
+- ปรับหน้า AdminAddStaff และ AdminEditStaff ให้ อัปโหลดรูปโปรไฟล์ ได้
+- ปรับหน้า Settings ให้ อัปโหลดรูปโปรไฟล์ ได้
+- ปรับหน้า UserRequestLocker เพิ่มการจัดการข้อผิดพลาดในการจัดการวันที่เริ่มต้นและสิ้นสุด
+- ปรับ Account ให้มี Setting แบบ composition และเขียนไฟล์เป็น json ได้
+
+### ณัชพล ทำนุ (ก้อง) 6710450767 `ทำระบบ ผู้ดูแลระบบ`
+- เพิ่ม CSS ให้กับ account-component ในหน้าจัดการผู้ใช้งาน (ผู้ดูแลระบบ)
+- เพิ่มปุ่มสำหรับระงับ/ยกเลิกการระงับการใช้งานใน account-component (ใช้งานได้)
+- เพิ่มกล่องค้นหาด้วยชื่อ และตัวเลือกกรองตามบทบาทในหน้าจัดการผู้ใช้งาน
+- หน้าตั้งค่า (Settings) แสดงรูปโปรไฟล์ผู้ใช้งาน
+- ปรับการจัดเรียงข้อมูลในไฟล์ .json ของ Account model
+- เพิ่ม attribute และ getter สำหรับเก็บ/เข้าถึงรูปโปรไฟล์ใน Account
+- ทำให้ Class Account มี Authentication เป็น composition
+- รวม Staff และ User เข้ากับ AccountList (แทนการใช้ StaffList และ UserList แยกกัน)
+- เพิ่ม Class LoginSession สำหรับเก็บบัญชีผู้ใช้ที่เข้าสู่ระบบปัจจุบัน
+- หน้าจัดการผู้ใช้งาน: ค้นหาด้วยชื่อและกรองผู้ใช้ตามบทบาท
+- หน้าจัดการจุดให้บริการ: แสดงรายการด้วย component และสามารถแก้ไข/ลบจุดให้บริการได้
+- เพิ่มปุ่ม "สร้างจุดให้บริการใหม่" (มี dialog แสดงเมื่อกดปุ่ม)
+- เพิ่มหน้าสำหรับสร้างบัญชีเจ้าหน้าที่ใหม่
+- หน้าจัดการเจ้าหน้าที่: แสดงรายชื่อด้วย component และสามารถแก้ไขข้อมูลได้
+---
 > ## Release 2.0.1
 > ระบบปฏิบัติการที่ใช้สร้าง .jar file : Windows 11
 >
