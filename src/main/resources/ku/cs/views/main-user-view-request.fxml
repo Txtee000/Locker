@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-page.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainUserViewRequestController">
+    <children>
+        <VBox id="leftPanel" prefHeight="200.0" prefWidth="300.0" spacing="10.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" prefHeight="102.0" prefWidth="250.0" spacing="10.0">
+                    <children>
+                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../../../images/cat.png" />
+                            </image></ImageView>
+                        <VBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="118.0" spacing="5.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label id="usernameLabel" fx:id="usernameLabel" text="username">
+                                    <font>
+                                        <Font size="17.0" />
+                                    </font>
+                                </Label>
+                                <Label id="roleLabel" text="ผู้ใช้บริการ">
+                                    <padding>
+                                        <Insets left="10.0" right="10.0" />
+                                    </padding>
+                                </Label>
+                            </children>
+                            <padding>
+                                <Insets left="5.0" />
+                            </padding>
+                        </VBox>
+                        <Button mnemonicParsing="false" onAction="#onBackButton" prefHeight="30.0" prefWidth="38.0" />
+                    </children>
+                    <padding>
+                        <Insets bottom="10.0" left="25.0" right="10.0" top="10.0" />
+                    </padding>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" onMouseClicked="#onServicePointButton" prefHeight="50.0" prefWidth="250.0" spacing="15.0" styleClass="buttons">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
+                        <Label prefHeight="30.0" prefWidth="205.0" text="จุดให้บริการ">
+                            <font>
+                                <Font size="20.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </VBox.margin>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="250.0" spacing="15.0" style="-fx-background-color: A8A8A8;" styleClass="buttons">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
+                        <Label prefHeight="30.0" prefWidth="205.0" text="ประวัติการยื่นคำร้อง">
+                            <font>
+                                <Font size="20.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" />
+                    </VBox.margin>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" onMouseClicked="#onLockerInfoButton" prefHeight="50.0" prefWidth="250.0" spacing="15.0" styleClass="buttons">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
+                        <Label prefHeight="30.0" prefWidth="205.0" text="ข้อมูลตู้ล็อกเกอร์">
+                            <font>
+                                <Font size="20.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" />
+                    </VBox.margin>
+                </HBox>
+            <VBox alignment="BOTTOM_LEFT" prefHeight="636.0" prefWidth="298.0">
+               <children>
+                  <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#onSetting" text="ตั้งค่า">
+                     <VBox.margin>
+                        <Insets bottom="20.0" left="20.0" />
+                     </VBox.margin>
+                  </Button>
+               </children>
+            </VBox>
+            </children>
+        </VBox>
+        <VBox prefHeight="720.0" prefWidth="984.0" HBox.hgrow="ALWAYS">
+            <children>
+                <HBox alignment="BOTTOM_LEFT" prefHeight="117.0" prefWidth="982.0" spacing="5.0">
+                    <VBox.margin>
+                        <Insets />
+                    </VBox.margin>
+                    <padding>
+                        <Insets bottom="10.0" left="15.0" right="15.0" top="15.0" />
+                    </padding>
+               <children>
+                  <Label text="ประวัติยื่นคำร้อง">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets bottom="25.0" left="20.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+                </HBox>
+                <ScrollPane fx:id="RequestListScrollPane" prefHeight="603.0" prefWidth="982.0" VBox.vgrow="ALWAYS">
+                    <VBox.margin>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                    </VBox.margin>
+                </ScrollPane>
+            </children>
+        </VBox>
+    </children>
+</HBox>

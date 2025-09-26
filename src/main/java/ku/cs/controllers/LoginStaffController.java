@@ -3,14 +3,14 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
+import ku.cs.models.AccountList;
 import ku.cs.models.Authentication;
-import ku.cs.models.AuthenticationList;
+import ku.cs.models.LoginSession;
 import ku.cs.models.Staff;
-import ku.cs.models.StaffList;
-import ku.cs.services.AuthenticationListFileDatasource;
+import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.StaffListFileDatasource;
+
 
 public class LoginStaffController {
     @FXML private TextField giveCurrentPasswordTextField;
@@ -18,18 +18,17 @@ public class LoginStaffController {
     @FXML private TextField giveConfirmPasswordTextField;
     @FXML private Label errorLabel;
 
-    private Datasource<StaffList> datasourceStaff;
-    private Datasource<AuthenticationList> datasourceAuthentication;
-    private StaffList staffList;
-    private AuthenticationList authenticationList;
+    private Datasource<AccountList> datasourceAccount;
+    private AccountList accountList;
     private String username;
-    @FXML public void initialize(){
-        errorLabel.setText("");
-        datasourceAuthentication = new AuthenticationListFileDatasource("authentications.json");
-        datasourceStaff = new StaffListFileDatasource("staff-list.json");
-        staffList = datasourceStaff.readData();
-        authenticationList = datasourceAuthentication.readData();
+    private LoginSession loginSession;
 
+    @FXML public void initialize(){
+        loginSession = LoginSession.getLoginSession();
+
+        errorLabel.setText("");
+        datasourceAccount = new AccountListDataSource("account-list.json");
+        accountList = datasourceAccount.readData();
 
     }
 
@@ -52,14 +51,14 @@ public class LoginStaffController {
         }
 
         try{
-            authenticationList.changePassword(Authentication.currentUsername, newPassword);
+            accountList.changePassword(loginSession.getCurrentUsername(),currentPassword, newPassword);
             errorLabel.setText("");
 
-            staffList.changeFirstTimeLogin(Authentication.currentUsername); // change true -> false
-            Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
 
-            datasourceAuthentication.writeData(authenticationList);
-            datasourceStaff.writeData(staffList);
+            Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
+            staff.setFirstTimeLogin(false);
+
+            datasourceAccount.writeData(accountList);
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);

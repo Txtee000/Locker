@@ -4,14 +4,13 @@
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.SettingsController">
    <children>
-      <Circle fill="DODGERBLUE" layoutX="562.0" layoutY="181.0" radius="67.0" stroke="BLACK" strokeType="INSIDE" />
-      <Button layoutX="678.0" layoutY="172.0" mnemonicParsing="false" text="เปลี่ยนรูปโปรไฟล์" />
+      <Button layoutX="678.0" layoutY="172.0" mnemonicParsing="false" onAction="#onChangeProfile" text="เปลี่ยนรูปโปรไฟล์" />
       <Label layoutX="529.0" layoutY="307.0" text="ชื่อบัญชี">
          <font>
             <Font size="24.0" />
@@ -47,5 +46,6 @@
          </font>
       </Label>
       <Button layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#onBack" text="ย้อนกลับ" />
+      <ImageView fx:id="profileImage" fitHeight="120.0" fitWidth="120.0" layoutX="498.0" layoutY="126.0" pickOnBounds="true" preserveRatio="true" />
    </children>
 </AnchorPane>

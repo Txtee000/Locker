@@ -1,8 +1,13 @@
 package ku.cs.controllers;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import ku.cs.models.*;
 import ku.cs.services.*;
@@ -10,74 +15,57 @@ import ku.cs.services.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 
 public class MainAdminManageUserController {
     @FXML private Label usernameLabel;
     @FXML private ScrollPane accountListScrollPane;
+    @FXML private TextField nameFilterTextField;
+    @FXML private ChoiceBox<String> roleChoiceBox;
 
-    private Datasource<AuthenticationList> authenticationDatasource;
-    private AuthenticationList  authenticationList;
+    private Datasource<AccountList> datasourceAccount;
+    private AccountList accountList;
+    private String currentNameSearch;
 
-    private Datasource<UserList> userDatasource;
-    private Datasource<StaffList>  staffDatasource;
-    private Datasource<AccountList> adminDatasource;
-
-
+    private LoginSession loginSession;
 
     @FXML
     public void initialize() {
-        usernameLabel.setText(Authentication.currentUsername);
-        authenticationDatasource = new AuthenticationListFileDatasource("authentications.json");
-        authenticationList = authenticationDatasource.readData();
+        loginSession = LoginSession.getLoginSession();
+        usernameLabel.setText(loginSession.getCurrentUsername());
+        datasourceAccount = new AccountListDataSource("account-list.json");
+        accountList = datasourceAccount.readData();
 
-        userDatasource = new UserListFileDatasource("data/accounts","user-list.json");
-        adminDatasource = new AdminListFileDatasource("admin-list.json");
-        staffDatasource = new StaffListFileDatasource("staff-list.json");
-        UserList users = userDatasource.readData();
-        AccountList admins = adminDatasource.readData();
-        StaffList staffs = staffDatasource.readData();
+        showGrid(accountList.getAccountList());
 
-        ArrayList<Account> accounts = new ArrayList<>();
+        currentNameSearch = nameFilterTextField.getText();
+        setupRoleChoiceBox();
+        roleChoiceBox.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, newVal) -> {
+                    if (nameFilterTextField.getText().isEmpty()) {
+                        showGrid(accountList.filterByNameAndRole("", newVal));
+                    } else {
+                        showGrid(accountList.filterByNameAndRole(currentNameSearch, newVal));
+                    }
 
-        accounts.addAll(users.getUserList());
-        accounts.addAll(staffs.getStaffList());
-        accounts.addAll(admins.getAccountList());
+                });
 
-        AccountList  accountList = new AccountList();
-        accountList.setNewList(accounts);
+        nameFilterTextField.textProperty().addListener((obs, oldText, newText) -> {
+            currentNameSearch = newText;
+            showGrid(accountList.filterByNameAndRole(newText, roleChoiceBox.getValue()));
+        });
 
-        showGrid(accountList);
     }
 
-    private void showGrid(AccountList accountList) {
+    private void showGrid(ArrayList<Account> accounts) {
         try {
             VBox vBox = new VBox();
             vBox.setSpacing(10);
+            vBox.setPadding(new Insets(10,10,10,10));
 
-            ArrayList<Authentication> authentications = authenticationList.getAuthenticationList();
-            Collections.sort(authentications);
+            Collections.sort(accounts);
 
-            HashMap<String, String> accountDetailes = new HashMap<>();
-
-
-
-            for (Authentication authentication : authentications.reversed()) {
-                accountDetailes.put("username", authentication.getUsername());
-                accountDetailes.put("role", authentication.getRole());
-                accountDetailes.put("lastLoginDate", authentication.getLastLoginDate());
-                accountDetailes.put("lastLoginTime", authentication.getLastLoginTime());
-                Account account = accountList.findAccountByUsername(authentication.getUsername());
-                if (account != null) {
-                    accountDetailes.put("firstName", account.getFirstName());
-                    accountDetailes.put("lastName", account.getLastName());
-                } else {
-                    accountDetailes.put("firstName", "");
-                    accountDetailes.put("lastName", "");
-                }
-
-
-                FXComponent.addTo(vBox, "account-component", accountDetailes);
+            for (Account account : accounts.reversed()) {
+                FXComponent.addTo(vBox, "account-component", account);
             }
 
             accountListScrollPane.setContent(vBox);
@@ -90,9 +78,19 @@ public class MainAdminManageUserController {
         }
     }
 
+    private void setupRoleChoiceBox() {
+        ObservableList<String> roles = FXCollections.observableArrayList(
+                "all","admin","staff","user"
+        );
+        roleChoiceBox.setItems(roles);
+        roleChoiceBox.setValue(roles.get(0));
+
+    }
+
 
     @FXML protected void onBackButton() {
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch (Exception e){
             throw new RuntimeException(e);

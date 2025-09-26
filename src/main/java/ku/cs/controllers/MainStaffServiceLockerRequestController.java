@@ -2,10 +2,104 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import ku.cs.models.Authentication;
-import ku.cs.services.FXRouter;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
+import ku.cs.controllers.components.StaffServiceRequesterComponentController;
+import ku.cs.models.*;
+import ku.cs.services.*;
+
+import java.util.ArrayList;
 
 public class MainStaffServiceLockerRequestController {
+    public static MainStaffServiceLockerRequestController instance;
+
+
+    @FXML private ScrollPane requestListScrollPane;
+    @FXML private ScrollPane keyListScrollPane;
+
+    private Datasource<AccountList> accountDataSource;
+    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private Datasource<RequestList> requestListDatasource;
+    private AccountList accountList;
+    private RequestList requestList;
+    private LockerZoneList lockerZoneList;
+    private LockerZone lockerZone;
+    private Locker locker;
+    private Request request;
+    private ArrayList<Key> keyList;
+    private Key key;
+    public static Request selectedRequest;
+    public static Key selectedKey;
+
+    private LoginSession loginSession;
+
+    @FXML public void initialize(){
+        loginSession = LoginSession.getLoginSession();
+
+
+        accountDataSource = new AccountListDataSource("account-list.json");
+        accountList = accountDataSource.readData();
+        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
+        requestListDatasource = new RequestListFileDatasource("request-list.json");
+        requestList = requestListDatasource.readData();
+
+        Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
+        String zone = staff.getCurrentZone();
+        lockerZone = lockerZoneList.findZoneByName(zone);
+
+        showGridRequest(requestList);
+        instance = this;
+
+    }
+    @FXML private void showGridRequest(RequestList requestList){
+        try {
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            ArrayList<Request> requests = new ArrayList();
+            requests.addAll(requestList.getRequestList());
+            for (Request request : requests) {
+                if(request.getStatus() == 0 && request.getLockerRequestZone().equals(lockerZone.getZoneName())){
+                    FXComponent.addTo(vBox, "staff-service-requester-component", request);
+                }
+
+            }
+
+            requestListScrollPane.setContent(vBox);
+            requestListScrollPane.setFitToWidth(true);
+            requestListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            requestListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+    }
+    @FXML public void showGridKey(Request selectedRequest){
+        try {
+
+            Locker lockerSelect = lockerZone.findLockerById(selectedRequest.getLockerRequestId());
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            ArrayList<Key> keyList = lockerZone.getKeyList();
+            if (lockerSelect instanceof ManualLocker ml) {
+                for (Key key : keyList) {
+                    if(key.getTYPEKEY().equals(ml.getTypeKey())){
+                        FXComponent.addTo(vBox, "staff-service-request-key-component", key);
+                    }
+                }
+            }
+            else if(lockerSelect instanceof Locker l){
+                FXComponent.addTo(vBox, "staff-service-request-key-component", l);
+            }
+            keyListScrollPane.setContent(vBox);
+            keyListScrollPane.setFitToWidth(true);
+            keyListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            keyListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+    }
     @FXML protected void onBackButton(){
         try{
             FXRouter.goTo("main-staff-service-locker");
@@ -14,15 +108,35 @@ public class MainStaffServiceLockerRequestController {
         }
     }
     @FXML protected void onConfirmButton(){
+
+        locker = lockerZone.findLockerById(selectedRequest.getLockerRequestId());
+        request = requestList.findRequest(selectedRequest.getLockerRequestId());
+        request.setStatus(1);
+        locker.setStartDate(request.getStartDate());
+        locker.setEndDate(request.getEndDate());
+        locker.setInRequest(false);
+        locker.setStatus(1);
+        if(locker.getTypeLocker().equals("Manual")){
+            key = lockerZone.findKeyById(selectedKey.getPassKey());
+            key.setLockerId(locker.getId());
+            key.setAvailable(false);
+            locker.setPassKey(key.getPassKey());
+        }
+        request.setPassUsed(locker.getPassKey());
+        requestListDatasource.writeData(requestList);
+        lockerZoneListDatasource.writeData(lockerZoneList);
+
         try{
-            FXRouter.goTo("-");
+            FXRouter.goTo("main-staff-service-locker");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
     }
     @FXML protected void onRejectButton(){
+        request = requestList.findRequest(selectedRequest.getLockerRequestId());
+        request.setStatus(-1);
         try{
-            FXRouter.goTo("-");
+            FXRouter.goTo("main-staff-service-locker");
         }catch (Exception e){
             throw new RuntimeException(e);
         }

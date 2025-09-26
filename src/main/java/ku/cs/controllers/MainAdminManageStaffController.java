@@ -1,20 +1,67 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.Label;
-import ku.cs.models.Authentication;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
+import ku.cs.models.*;
+import ku.cs.services.AccountListDataSource;
+import ku.cs.services.Datasource;
+import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class MainAdminManageStaffController {
     @FXML private Label usernameLabel;
+    @FXML private ScrollPane staffListScrollPane;
+
+    Datasource<AccountList> datasourceAccount;
+    AccountList accountList;
+
+    private LoginSession loginSession;
 
     @FXML
     public void initialize() {
-        usernameLabel.setText(Authentication.currentUsername);
+        loginSession = LoginSession.getLoginSession();
+        usernameLabel.setText(loginSession.getCurrentUsername());
+
+        datasourceAccount = new AccountListDataSource("account-list.json");
+        accountList = datasourceAccount.readData();
+
+        showGrid(accountList.getStaffList());
     }
+
+    private void showGrid(ArrayList<Staff> staffs) {
+        try {
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            vBox.setPadding(new Insets(10,10,10,10));
+
+
+            for (Staff staff : staffs) {
+                FXComponent.addTo(vBox, "staff-component", staff);
+            }
+
+            staffListScrollPane.setContent(vBox);
+            staffListScrollPane.setFitToWidth(true);
+            staffListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            staffListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
 
     @FXML protected void onBackButton() {
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch (Exception e){
             throw new RuntimeException(e);

@@ -1,0 +1,228 @@
+[
+    {
+        "type": "account",
+        "authentication": {
+            "username": "admin_sup",
+            "password": "AdminSup#1",
+            "lastLoginDateTime": "2025-09-25T21:53:33"
+        },
+        "firstname": "สุดใจ",
+        "lastname": "ประดิษฐ์",
+        "role": "admin",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        }
+    },
+    {
+        "type": "account",
+        "authentication": {
+            "username": "admin_lek",
+            "password": "LekAdmin09",
+            "lastLoginDateTime": "2025-09-25T19:28:45"
+        },
+        "firstname": "เล็ก",
+        "lastname": "ณรงค์",
+        "role": "admin",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        }
+    },
+    {
+        "type": "account",
+        "authentication": {
+            "username": "admin_yai",
+            "password": "YaiAdm!23",
+            "lastLoginDateTime": "2025-09-25T19:37:28"
+        },
+        "firstname": "ใหญ่",
+        "lastname": "ศรีสุข",
+        "role": "admin",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        }
+    },
+    {
+        "type": "account",
+        "authentication": {
+            "username": "admin",
+            "password": "1",
+            "lastLoginDateTime": "2025-09-25T23:30:59"
+        },
+        "firstname": "เดียร์",
+        "lastname": "พงศ์พิพัฒน์",
+        "role": "admin",
+        "accountStatus": true,
+        "profilePicturePath": "data\\profile\\2025-09-25_1758813206157.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        }
+    },
+    {
+        "type": "staff",
+        "authentication": {
+            "username": "tee",
+            "password": "1",
+            "lastLoginDateTime": "2025-09-25T23:03:56"
+        },
+        "firstname": "ณัฐพล",
+        "lastname": "นครินทร์",
+        "role": "staff",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        },
+        "zoneList": [
+            "c"
+        ],
+        "currentZone": "c",
+        "firstTimeLogin": false
+    },
+    {
+        "type": "user",
+        "authentication": {
+            "username": "user_tom",
+            "password": "TomUser@1",
+            "lastLoginDateTime": "2025-09-21T03:06:31"
+        },
+        "firstname": "ต้น",
+        "lastname": "ฤทธิ์",
+        "role": "user",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "phoneNumber": "09123456789",
+        "email": "tom.rujit@example.com"
+    },
+    {
+        "type": "user",
+        "authentication": {
+            "username": "user",
+            "password": "1",
+            "lastLoginDateTime": "2025-09-25T21:01:32"
+        },
+        "firstname": "น้อย",
+        "lastname": "ใจดี",
+        "role": "user",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "phoneNumber": "08987654321",
+        "email": "noi.jaidee@example.com"
+    },
+    {
+        "type": "account",
+        "authentication": {
+            "username": "admin_ploy",
+            "password": "PloyAdmin#2025",
+            "lastLoginDateTime": "2025-09-25T20:59:48"
+        },
+        "firstname": "พลอย",
+        "lastname": "วัฒนสุข",
+        "role": "admin",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 22,
+            "fontStyle": "/fonts/THSarabunNew.ttf",
+            "theme": "/themes/dark.css"
+        }
+    },
+    {
+        "type": "staff",
+        "authentication": {
+            "username": "staff_jane",
+            "password": "Jane#2025",
+            "lastLoginDateTime": "2025-09-26T10:20:00"
+        },
+        "firstname": "เจน",
+        "lastname": "รัตนา",
+        "role": "staff",
+        "accountStatus": true,
+        "profilePicturePath": "data/profile/2025-09-25_1758812075890.jpg",
+        "setting": {
+            "fontSize": 18,
+            "fontStyle": "/fonts/AngsanaNew.ttf",
+            "theme": "/themes/light.css"
+        },
+        "zoneList": [
+            "A1",
+            "B2"
+        ],
+        "currentZone": "A1",
+        "firstTimeLogin": true
+    },
+    {
+        "type": "user",
+        "authentication": {
+            "username": "user_mike",
+            "password": "MikeUser#55",
+            "lastLoginDateTime": "2025-09-26T11:45:00"
+        },
+        "firstname": "ไมค์",
+        "lastname": "สมชาย",
+        "role": "user",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "phoneNumber": "0812345678",
+        "email": "mike.somchai@example.com"
+    },
+    {
+        "type": "staff",
+        "authentication": {
+            "username": "staff_naja",
+            "password": "1",
+            "lastLoginDateTime": "2025-09-25T21:01:38"
+        },
+        "firstname": "ใคร",
+        "lastname": "เป็น",
+        "role": "staff",
+        "accountStatus": true,
+        "profilePicturePath": "data/profile/2025-09-25_1758812037133.png",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        },
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
+    },
+    {
+        "type": "staff",
+        "authentication": {
+            "username": "staff_deff",
+            "password": "1",
+            "lastLoginDateTime": "2025-09-25T21:26:45"
+        },
+        "firstname": "น้อย",
+        "lastname": "ใจ",
+        "role": "staff",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        },
+        "zoneList": [
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
+    }
+]

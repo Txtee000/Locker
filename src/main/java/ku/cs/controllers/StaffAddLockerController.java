@@ -3,10 +3,10 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import ku.cs.models.*;
+import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDatasource;
-import ku.cs.services.StaffListFileDatasource;
 
 
 public class StaffAddLockerController {
@@ -28,27 +28,31 @@ public class StaffAddLockerController {
     private LockerZone lockerZone;
     private Locker locker;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<StaffList> staffListDatasource;
+    private Datasource<AccountList>  accountDataSource;
     private LockerZoneList lockerZoneList;
-    private StaffList staffList;
+    private AccountList accountList;
+
+    private LoginSession loginSession;
 
     @FXML
     public void initialize(){
+        loginSession = LoginSession.getLoginSession();
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        accountDataSource = new AccountListDataSource("account-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
-        staffListDatasource = new StaffListFileDatasource("staff-list.json");
-        staffList = staffListDatasource.readData();
+        accountList = accountDataSource.readData();
 
-        Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+        Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
+
+        idLabel.setText(Integer.toString(lockerZone.getLockerIdCount()));
 
         errorLabel.setText("");
         digitalRadio.setSelected(true);
         showDigitalField();
         manualRadio.setOnAction(actionEvent -> showManualField());
         digitalRadio.setOnAction(actionEvent -> showDigitalField());
-
     }
 
     private void showManualField(){
@@ -80,19 +84,20 @@ public class StaffAddLockerController {
             errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
             return;
         }
-        else if(digitalRadio.isSelected()){
+        if(digitalRadio.isSelected()){
             if(givePassKeyTextField.getText().equals("")){
                 errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
                 return;
             }
         }
-        else if(manualRadio.isSelected()){
+        if(manualRadio.isSelected()){
             if(!masterKeyRadio.isSelected() && !cableKeyRadio.isSelected()){
                 errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
                 return;
             }
         }
-        else if(!smallSizeRadio.isSelected() && !mediumSizeRadio.isSelected() && !largeSizeRadio.isSelected()){
+        if(!smallSizeRadio.isSelected() && !mediumSizeRadio.isSelected() && !largeSizeRadio.isSelected()){
+
             errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
             return;
         }
@@ -121,17 +126,21 @@ public class StaffAddLockerController {
         }
         else if (manualRadio.isSelected()) {
             if(masterKeyRadio.isSelected()) {
-                typeKey = "ลูกกุญแจ";
+                typeKey = "Master Key";
             }
             else if(cableKeyRadio.isSelected()) {
-                typeKey = "สายสลิง";
+                typeKey = "Cable Key";
             }
         }
         try{
-            lockerZone.addLocker(1,lockerSize,lockerType);
-            lockerZoneList.updateZone(lockerZone);
+            if(lockerType.equals("Digital")){
+                lockerZone.addLocker(lockerSize,lockerType,passKey);
+            }
+            else if(lockerType.equals("Manual")){
+                lockerZone.addLocker(lockerSize,lockerType,typeKey);
+            }
             lockerZoneListDatasource.writeData(lockerZoneList);
-            System.out.println(lockerType + "," + passKey +"," + typeKey + "," + lockerSize);
+
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);

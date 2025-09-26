@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox id="topPane" alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="81.0" prefWidth="891.0" spacing="5.0" stylesheets="@../../../css/components/account-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.RequestComponentController">
+    <children>
+        <Label id="-" fx:id="zoneNameLabel" prefHeight="21.0" prefWidth="118.0" text="zoneName" HBox.hgrow="ALWAYS">
+            <font>
+                <Font size="15.0" />
+            </font>
+            <HBox.margin>
+                <Insets left="40.0" right="40.0" top="5.0" />
+            </HBox.margin>
+        </Label>
+        <Label fx:id="lockerIdLabel" prefHeight="20.0" prefWidth="65.0" text="LockerId" HBox.hgrow="ALWAYS">
+         <HBox.margin>
+            <Insets left="40.0" right="40.0" top="5.0" />
+         </HBox.margin></Label>
+      <Label id="-" fx:id="startDateLabel" prefHeight="21.0" prefWidth="150.0" text="startDate">
+         <font>
+            <Font size="15.0" />
+         </font>
+         <HBox.margin>
+            <Insets left="40.0" right="40.0" top="5.0" />
+         </HBox.margin>
+      </Label>
+      <Label id="-" fx:id="EndDateLabel" prefHeight="21.0" prefWidth="150.0" text="EndDate">
+         <font>
+            <Font size="15.0" />
+         </font>
+         <HBox.margin>
+            <Insets left="40.0" right="40.0" top="5.0" />
+         </HBox.margin>
+      </Label>
+      <Label id="-" fx:id="statusLabel" prefHeight="21.0" prefWidth="106.0" text="status">
+         <font>
+            <Font size="15.0" />
+         </font>
+         <HBox.margin>
+            <Insets left="40.0" right="40.0" top="5.0" />
+         </HBox.margin>
+      </Label>
+    </children>
+</HBox>

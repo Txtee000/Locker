@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane id="topPane" alignment="TOP_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/add-staff.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.AdminEditStaffController">
+    <children>
+        <VBox>
+            <children>
+                <HBox alignment="CENTER" prefHeight="203.0" prefWidth="1280.0">
+                    <children>
+                        <Label text="แก้ไขข้อมูลเจ้าหน้าที่">
+                            <font>
+                                <Font size="48.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+                <HBox alignment="TOP_CENTER" fillHeight="false" prefHeight="660.0" prefWidth="1280.0">
+                    <children>
+                        <VBox alignment="CENTER_RIGHT" prefHeight="529.0" prefWidth="519.0" styleClass="textFieldPane">
+                            <children>
+                                <HBox alignment="CENTER_RIGHT" prefHeight="96.0" prefWidth="640.0" spacing="30.0">
+                                    <children>
+                              <ImageView fx:id="previewImage" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../../images/defaultPfp.jpg" />
+                                 </image>
+                              </ImageView>
+                                        <Button mnemonicParsing="false" onAction="#onChangeProfile" prefHeight="30.0" prefWidth="112.0" text="เปลี่ยนรูปโปรไฟล์" />
+                                    </children>
+                                    <VBox.margin>
+                                        <Insets bottom="10.0" />
+                                    </VBox.margin>
+                                    <padding>
+                                        <Insets bottom="5.0" left="5.0" right="110.0" top="5.0" />
+                                    </padding>
+                                </HBox>
+                                <Label fx:id="usernameError" prefHeight="20.0" prefWidth="350.0" text="usernameError" textFill="RED">
+                                    <VBox.margin>
+                                        <Insets />
+                                    </VBox.margin>
+                                </Label>
+                                <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="640.0" spacing="20.0">
+                                    <children>
+                                        <Label text="ชื่อบัญชี" />
+                                        <TextField fx:id="usernameTextField" prefHeight="30.0" prefWidth="251.0" />
+                                    </children>
+                           <padding>
+                              <Insets right="100.0" />
+                           </padding>
+                                </HBox>
+                                <Label fx:id="firstnameError" prefHeight="20.0" prefWidth="351.0" text="nameError" textFill="RED" />
+                                <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="601.0" spacing="20.0">
+                                    <children>
+                                        <Label text="ชื่อ" />
+                                        <TextField fx:id="firstnameTextField" prefHeight="30.0" prefWidth="251.0" />
+                                    </children>
+                           <padding>
+                              <Insets right="100.0" />
+                           </padding>
+                                </HBox>
+                                <Label fx:id="lastnameError" prefHeight="20.0" prefWidth="351.0" text="lastnameError" textFill="RED" />
+                                <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="640.0" spacing="20.0">
+                                    <children>
+                                        <Label text="นามสกุล" />
+                                        <TextField fx:id="lastnameTextField" prefHeight="30.0" prefWidth="251.0" />
+                                    </children>
+                           <padding>
+                              <Insets right="100.0" />
+                           </padding>
+                                </HBox>
+                                <Label fx:id="pwError" prefHeight="20.0" prefWidth="352.0" text="passwordError" textFill="RED" />
+                                <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="640.0" spacing="20.0">
+                                    <children>
+                                        <Label text="รหัสผ่าน" />
+                                        <TextField fx:id="passwordTextField" prefHeight="30.0" prefWidth="251.0" />
+                                    </children>
+                           <padding>
+                              <Insets right="100.0" />
+                           </padding>
+                                </HBox>
+                        <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="640.0" spacing="20.0">
+                           <padding>
+                              <Insets right="100.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#onSave" prefHeight="30.0" prefWidth="252.0" text="save" />
+                           </children>
+                        </HBox>
+                            </children>
+                            <padding>
+                                <Insets top="20.0" />
+                            </padding>
+                        </VBox>
+                        <VBox alignment="CENTER_LEFT" prefHeight="529.0" prefWidth="639.0" spacing="10.0" styleClass="textFieldPane">
+                            <children>
+                                <Label alignment="CENTER" prefHeight="39.0" prefWidth="605.0" text="เลือกจุดให้บริการที่ดูแล">
+                                    <font>
+                                        <Font size="27.0" />
+                                    </font>
+                                </Label>
+                                <ScrollPane fx:id="zoneScrollPane" prefHeight="326.0" prefWidth="521.0" />
+                            </children>
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+        <Button mnemonicParsing="false" onAction="#onCancel" text="back">
+            <StackPane.margin>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </StackPane.margin>
+        </Button>
+    </children>
+</StackPane>

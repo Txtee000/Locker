@@ -1,20 +1,94 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import ku.cs.models.AccountList;
 import ku.cs.models.Authentication;
+import ku.cs.models.LockerZoneList;
+import ku.cs.models.Staff;
+import ku.cs.services.AccountListDataSource;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
+import ku.cs.models.*;
+import ku.cs.services.*;
+
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class MainStaffManageKeyController {
     @FXML private Label usernameLabel;
+    @FXML private ComboBox<String> zoneListComboBox;
+    @FXML private ScrollPane keyListScrollPane;
+
+    private Datasource<AccountList>  accountDataSource;
+    private AccountList accountList;
+    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private LockerZoneList lockerZoneList;
+    private LockerZone lockerZone;
+
+    private LoginSession loginSession;
 
     @FXML
     public void initialize() {
-        usernameLabel.setText(Authentication.currentUsername);
+        loginSession = LoginSession.getLoginSession();
+
+        usernameLabel.setText(loginSession.getCurrentUsername());
+        accountDataSource = new AccountListDataSource("account-list.json");
+        accountList = accountDataSource.readData();
+        Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
+        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
+
+        ArrayList<String> zoneList = staff.getZoneList();
+        zoneListComboBox.getItems().addAll(zoneList);
+        if(staff.getCurrentZone() != null) {
+            zoneListComboBox.setValue(staff.getCurrentZone());
+            lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
+            showGrid(lockerZone);
+        } else {
+            zoneListComboBox.setValue(null);
+        }
+
+        // ดัก event เวลาเลือกค่า
+        zoneListComboBox.getSelectionModel().selectedItemProperty()
+                .addListener((obs, oldVal, newVal) -> {
+                    staff.setCurrentZone(newVal);
+                    accountDataSource.writeData(accountList);
+
+                    lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
+                    if(lockerZone != null){
+                        showGrid(lockerZone);
+                    }
+                });
+    }
+    @FXML private void showGrid(LockerZone lockerZone){
+        try {
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            ArrayList<Key> keyList = new ArrayList();
+            keyList.addAll(lockerZone.getKeyList());
+            Collections.sort(keyList);
+            for (Key key : keyList) {
+                FXComponent.addTo(vBox, "staff-key-component", key);
+            }
+
+            keyListScrollPane.setContent(vBox);
+            keyListScrollPane.setFitToWidth(true);
+            keyListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            keyListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
     }
 
     @FXML protected void onLogoutButton(){
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch (Exception e){
             throw new RuntimeException(e);

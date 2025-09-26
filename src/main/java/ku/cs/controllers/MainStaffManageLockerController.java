@@ -2,48 +2,87 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import ku.cs.models.Authentication;
-import ku.cs.models.Staff;
-import ku.cs.models.StaffList;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.StaffListFileDatasource;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class MainStaffManageLockerController {
     @FXML private Label usernameLabel;
-    @FXML private ChoiceBox<String> zoneListChoiceBox;
-    private Datasource<StaffList> datasourceStaff;
-    private StaffList staffList;
+    @FXML private ComboBox<String> zoneListComboBox;
+    @FXML private ScrollPane lockerListScrollPane;
+
+    private Datasource<AccountList>  accountDataSource;
+    private Datasource<LockerZoneList> datasourceLockerZoneList;
+    private AccountList accountList;
+    private LockerZoneList lockerZoneList;
+    private LockerZone lockerZone;
+
+    private LoginSession loginSession;
 
     @FXML
     public void initialize() {
+        loginSession = LoginSession.getLoginSession();
 
 
-        usernameLabel.setText(Authentication.currentUsername);
-        datasourceStaff = new StaffListFileDatasource("staff-list.json");
-        staffList = datasourceStaff.readData();
-        Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+        usernameLabel.setText(loginSession.getCurrentUsername());
+
+        accountDataSource = new AccountListDataSource("account-list.json");
+        accountList = accountDataSource.readData();
+        datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = datasourceLockerZoneList.readData();
+
+        Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
 
         ArrayList<String> zoneList = staff.getZoneList();
-
-        zoneListChoiceBox.getItems().addAll(zoneList);
-        zoneListChoiceBox.setValue(zoneList.get(0));
-
+        zoneListComboBox.getItems().addAll(zoneList);
+        if(staff.getCurrentZone() != null) {
+            zoneListComboBox.setValue(staff.getCurrentZone());
+            lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
+            showGrid(lockerZone);
+        } else {
+            zoneListComboBox.setValue(null);
+        }
 
         // ดัก event เวลาเลือกค่า
-        zoneListChoiceBox.getSelectionModel().selectedItemProperty()
+        zoneListComboBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
-                    System.out.println("เลือกโซน: " + newVal);
                     staff.setCurrentZone(newVal);
-                    datasourceStaff.writeData(staffList);
+                    accountDataSource.writeData(accountList);
+
+                    lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
+                    if(lockerZone != null){
+                        showGrid(lockerZone);
+                    }
                 });
     }
 
+    @FXML private void showGrid(LockerZone lockerZone){
+        try {
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            ArrayList<Locker> lockerList = new ArrayList();
+            lockerList.addAll(lockerZone.getLockerList());
+            Collections.sort(lockerList);
+            for (Locker locker : lockerList)
+                FXComponent.addTo(vBox, "staff-locker-component", locker);
+            lockerListScrollPane.setContent(vBox);
+            lockerListScrollPane.setFitToWidth(true);
+            lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            lockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+    }
     @FXML protected void onLogoutButton() {
         try {
+            loginSession.logout();
             FXRouter.goTo("login");
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -83,11 +122,4 @@ public class MainStaffManageLockerController {
 
     }
 
-    @FXML protected void addZone(){ // must remove on final version
-        try {
-            FXRouter.goTo("debug-add-zone");
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

@@ -16,11 +16,16 @@ public class DebugAddZoneController {
 
     private Datasource<LockerZoneList> datasource;
     private LockerZoneList lockerZoneList;
-
+    // staff set ไว้ใช้เเค่ c and z ถ้าเเอดอันอื่นมาจะยังไม่ขึ้น
     public void initialize(){
         datasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = datasource.readData();
         showLockerZoneList(lockerZoneList);
+        System.out.println("Zones loaded:");
+        for (LockerZone z : lockerZoneList.getZoneList()) {
+            System.out.println(" - " + z.getZoneName());
+        }
+
     }
     public void showLockerZoneList(LockerZoneList lockerZoneList){
         zoneListView.getItems().clear();
@@ -39,4 +44,5 @@ public class DebugAddZoneController {
             throw new RuntimeException(e);
         }
     }
+
 }

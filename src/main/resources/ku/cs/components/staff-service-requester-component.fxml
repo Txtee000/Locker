@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox fx:id="requesterBox" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#onSelectRequest" prefHeight="90.0" prefWidth="680.0" style="-fx-border-radius: 20; -fx-border-color: Gainsboro;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffServiceRequesterComponentController">
+   <children>
+      <Label fx:id="idLabel" alignment="CENTER" maxHeight="90.0" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="90.0" text="idLabel" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+         <HBox.margin>
+            <Insets left="48.0" />
+         </HBox.margin>
+      </Label>
+      <Label fx:id="nameUserLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="90.0" text="nameUser" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+         <HBox.margin>
+            <Insets />
+         </HBox.margin>
+      </Label>
+      <Label fx:id="startDateLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" text="startDate" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+         <HBox.margin>
+            <Insets />
+         </HBox.margin>
+      </Label>
+      <Label fx:id="endDateLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" text="endDate" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+         <HBox.margin>
+            <Insets />
+         </HBox.margin>
+      </Label>
+      <Label fx:id="lockerSizeLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" text="sizeLocker" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+         <HBox.margin>
+            <Insets right="48.0" />
+         </HBox.margin>
+      </Label>
+   </children>
+</HBox>

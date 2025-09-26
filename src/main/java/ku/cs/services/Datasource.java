@@ -1,6 +1,5 @@
 package ku.cs.services;
 
-import ku.cs.models.AuthenticationList;
 
 public interface Datasource<T> {
     void checkFileExist();

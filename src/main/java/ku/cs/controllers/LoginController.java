@@ -3,14 +3,8 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import ku.cs.models.Authentication;
-import ku.cs.models.AuthenticationList;
-import ku.cs.models.Staff;
-import ku.cs.models.StaffList;
-import ku.cs.services.AuthenticationListFileDatasource;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXRouter;
-import ku.cs.services.StaffListFileDatasource;
+import ku.cs.models.*;
+import ku.cs.services.*;
 
 import java.io.IOException;
 
@@ -19,20 +13,23 @@ public class LoginController {
     @FXML private TextField passwordField;
     @FXML private Label errorUsername;
     @FXML private Label errorPassword;
+    @FXML private Label error;
 
-    private AuthenticationList authentications;
-    private Datasource<AuthenticationList> datasource;
-    private Datasource<StaffList> datasourceStaff;
-    private StaffList staffList;
+    private Datasource<AccountList> datasourceAccount;
+    private AccountList accountList;
+
+    private LoginSession loginSession;
 
     @FXML
     public void initialize() {
-        datasource = new AuthenticationListFileDatasource("authentications.json");
-        authentications = datasource.readData();
-        datasourceStaff = new StaffListFileDatasource("staff-list.json");
-        staffList = datasourceStaff.readData();
+        loginSession = LoginSession.getLoginSession();
+
+        datasourceAccount = new AccountListDataSource("account-list.json");
+        accountList = datasourceAccount.readData();
+
         errorUsername.setText("");
         errorPassword.setText("");
+        error.setText("");
     }
 
     @FXML
@@ -40,22 +37,30 @@ public class LoginController {
         String username = usernameField.getText();
         String password = passwordField.getText();
 
-        if (username.equals("") || authentications.loginAuthentication(username, password) != -1){
+        errorUsername.setText("");
+        errorPassword.setText("");
+        error.setText("");
+
+        if (username.equals("") || accountList.findAccountByUsername(username) == null) {
             errorUsername.setText("ชื่อบัญชีผู้ใช้ไม่ถูกต้อง");
+            return;
         } else {
             errorUsername.setText("");
         }
 
-        if (password.equals("") || authentications.loginAuthentication(username, password) != 1) {
+        if (password.equals("") || !accountList.findAccountByUsername(username).getAuthentication().checkPassword(password)) {
             errorPassword.setText("รหัสผ่านไม่ถูกต้อง");
+            return;
         } else {
             errorPassword.setText("");
         }
 
-        if (authentications.loginAuthentication(username, password) == 1) {
-            String role = authentications.login(username, password);
-            datasource.writeData(authentications);
-            Authentication.currentUsername = username;
+        if (accountList.loginValidate(username,  password)) {
+            Account account = accountList.findAccountByUsername(username);
+            loginSession.login(account);
+            String role = accountList.findAccountByUsername(username).getRole();
+            datasourceAccount.writeData(accountList);
+
 
             if (role.equals("admin")) {
                 try {
@@ -64,7 +69,7 @@ public class LoginController {
                     throw new RuntimeException();
                 }
             } else if (role.equals("staff")) {
-                Staff staff = staffList.findStaffListByUsername(Authentication.currentUsername);
+                Staff staff = (Staff) account;
                 try {
                     if (!staff.getFirstTimeLogin()){
                         FXRouter.goTo("main-staff-manage-locker");
@@ -83,8 +88,9 @@ public class LoginController {
                     throw new RuntimeException();
                 }
             }
-        }
-
+        } else {
+                error.setText("บัญชีของคุณถูกระงับการใช้งาน");
+            }
     }
 
     @FXML protected void onDebug() {
@@ -135,4 +141,6 @@ public class LoginController {
             throw new RuntimeException();
         }
     }
+
 }
+

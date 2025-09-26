@@ -1,0 +1,131 @@
+package ku.cs.controllers.components;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import ku.cs.controllers.MainStaffServiceLockerController;
+import ku.cs.controllers.MainStaffServiceLockerRequestController;
+import ku.cs.models.*;
+import ku.cs.services.*;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+
+public class StaffServiceRequesterComponentController implements FXComponent.ComponentController {
+    @FXML private Label idLabel;
+    @FXML private Label nameUserLabel;
+    @FXML private Label startDateLabel;
+    @FXML private Label endDateLabel;
+    @FXML private Label lockerSizeLabel;
+    @FXML private HBox requesterBox;
+
+
+    private Locker locker;
+    private ManualLocker manualLocker;
+    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private Datasource<AccountList> accountDataSource;
+    private Datasource<RequestList> requestListDatasource;
+    private LockerZoneList lockerZoneList;
+    private RequestList requestList;
+    private LockerZone lockerZone;
+    private Request request;
+    private Staff staff;
+    private AccountList accountList;
+
+    private static StaffServiceRequesterComponentController selectedController;
+    private LoginSession loginSession;
+
+
+    @Override
+    public void receiveData(Object data){
+        loginSession = LoginSession.getLoginSession();
+        if(data instanceof Request r){
+            request = r;
+        }
+
+        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
+        accountDataSource = new AccountListDataSource("account-list.json");
+        accountList = accountDataSource.readData();
+        requestListDatasource = new RequestListFileDatasource("request-list.json");
+        requestList = requestListDatasource.readData();
+
+        staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
+        String zone = staff.getCurrentZone();
+        lockerZone = lockerZoneList.findZoneByName(zone);
+
+        request = findRequest(request);
+        locker = findLocker(request);
+
+        clearLocker();
+        showLocker();
+    }
+
+    private Request findRequest(Request request_tmp){
+        for (Request r : requestList.getRequestList()) {
+            if (r.getLockerRequestId() == request_tmp.getLockerRequestId()) return r;
+        }
+        return null;
+    }
+    private Locker findLocker(Request request_tmp){
+        for (Locker l : lockerZone.getLockerList()) {
+            if (l.getId() == request_tmp.getLockerRequestId()) return l;
+        }
+        return null;
+    }
+
+    private void clearLocker(){
+        idLabel.setText("");
+        nameUserLabel.setText("");
+        startDateLabel.setText("");
+        endDateLabel.setText("");
+        lockerSizeLabel.setText("");
+    }
+
+    private void showLocker(){
+        if(request != null){
+            idLabel.setText(String.valueOf(request.getLockerRequestId()));
+            if(!request.getRequester().isEmpty()) nameUserLabel.setText(String.valueOf(request.getRequester()));
+            else nameUserLabel.setText("-");
+
+            if(!request.getStartDate().isEmpty()) startDateLabel.setText(formatDate(request.getStartDate()));
+            else startDateLabel.setText("-");
+            if(!request.getEndDate().isEmpty()) endDateLabel.setText(formatDate(request.getEndDate()));
+            else endDateLabel.setText("-");
+
+            lockerSizeLabel.setText(String.valueOf(locker.getSize()));
+
+
+        }
+    }
+    private String formatDate(String dateString) {
+        if (dateString == null || dateString.isEmpty()) return "-";
+
+        DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n\tHH:mm");
+
+        LocalDateTime dateTime = LocalDateTime.parse(dateString, inputFormatter);
+        return dateTime.format(outputFormatter);
+    }
+
+    @FXML
+    public void onSelectRequest(MouseEvent event){
+        if (selectedController != null) {
+            selectedController.resetColor();
+        }
+        requesterBox.setStyle("-fx-background-color: #808080; -fx-background-radius: 20px;");
+        selectedController = this;
+        MainStaffServiceLockerRequestController.selectedRequest = request;
+        MainStaffServiceLockerRequestController.instance.showGridKey(request);
+
+    }
+    private void resetColor() {
+        requesterBox.setStyle("-fx-background-color: white;");
+    }
+
+
+}

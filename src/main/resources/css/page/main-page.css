@@ -1,0 +1,36 @@
+ScrollPane {
+    -fx-background-radius: 20;
+    -fx-border-width: 1px;
+    -fx-border-color: black;
+    -fx-border-radius: 20px;
+}
+
+ScrollPane .viewport {
+    -fx-background-radius: 20;
+    -fx-background-color: #EDEDED;
+
+}
+
+ScrollPane:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.buttons {
+    -fx-background-color: #BEBEBE;
+    -fx-background-radius: 10px;
+}
+
+#roleLabel {
+    -fx-background-color: #BEBEBE;
+    -fx-background-radius: 10px;
+}
+
+#userLabel {
+    -fx-font-weight: bold;
+}
+
+#leftPanel {
+    -fx-background-color: #D9D9D9;
+}
+

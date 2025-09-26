@@ -1,9 +1,87 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
-import ku.cs.services.FXRouter;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
+import ku.cs.models.*;
+import ku.cs.services.*;
+
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class MainStaffServiceLockerHistoryController {
+    @FXML private ScrollPane selectLockerScrollPane;
+    @FXML private ScrollPane historyScrollPane;
+
+    private Datasource<AccountList> accountDataSource;
+    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private Datasource<RequestList> requestListDatasource;
+    private RequestList requestList;
+    private AccountList accountList;
+    private LockerZoneList lockerZoneList;
+    private LockerZone lockerZone;
+
+    public static MainStaffServiceLockerHistoryController instance;
+    private LoginSession loginSession;
+
+    @FXML public void initialize() {
+        loginSession = LoginSession.getLoginSession();
+
+        accountDataSource = new AccountListDataSource("account-list.json");
+        accountList = accountDataSource.readData();
+        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
+        requestListDatasource = new RequestListFileDatasource("request-list.json");
+        requestList = requestListDatasource.readData();
+
+        Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
+        String zone = staff.getCurrentZone();
+        lockerZone = lockerZoneList.findZoneByName(zone);
+
+        showGridLocker(lockerZone);
+        instance = this;
+    }
+
+    @FXML public void showGridHistory(Locker locker){
+        try {
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            ArrayList<Request> requests = new ArrayList();
+            requests.addAll(requestList.getRequestList());
+            Collections.reverse(requests);
+            for (Request r : requests) {
+                if (r.getLockerRequestId() == locker.getId() && r.getLockerRequestZone().equals(lockerZone.getZoneName()))
+                    FXComponent.addTo(vBox, "staff-service-usage-history-component", r);
+            }
+
+            historyScrollPane.setContent(vBox);
+            historyScrollPane.setFitToWidth(true);
+            historyScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            historyScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+    }
+    @FXML private void showGridLocker(LockerZone lockerZone){
+        try {
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            ArrayList<Locker> lockerList = new ArrayList();
+            lockerList.addAll(lockerZone.getLockerList());
+            for (Locker locker : lockerList) {
+                FXComponent.addTo(vBox, "staff-service-locker-history-component", locker);
+            }
+
+            selectLockerScrollPane.setContent(vBox);
+            selectLockerScrollPane.setFitToWidth(true);
+            selectLockerScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            selectLockerScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+    }
     @FXML protected void onBackButton(){
         try{
             FXRouter.goTo("main-staff-service-locker");

@@ -3,53 +3,57 @@ package ku.cs.controllers.components;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import ku.cs.models.Locker;
+import ku.cs.models.LockerZone;
+import ku.cs.models.LockerZoneList;
 import ku.cs.models.ManualLocker;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
+import ku.cs.services.LockerZoneListFileDatasource;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.HashSet;
 
 public class LockerComponentController implements FXComponent.ComponentController {
     @FXML private Label idLabel;
     @FXML private Label typeLockerLabel;
-    @FXML private Label typeKeyLabel;
+    @FXML private Label typekeyLabel;
     @FXML private Label sizeLockerLabel;
     private Locker locker;
     private ManualLocker manualLocker;
+    private HashMap<String, String> lockerDetails;
 
     @Override
     public void receiveData(Object data){
-        locker = (Locker) data;
-        if(locker.getTypeLocker().equals("Manual")){
-            manualLocker =  (ManualLocker) data;
-        }
+        lockerDetails = (HashMap<String, String>) data;
+        clearLocker();
         showLocker();
     }
+
+    private void clearLocker(){
+        idLabel.setText("");
+        typeLockerLabel.setText("");
+        typekeyLabel.setText("");
+        sizeLockerLabel.setText("");
+    }
     private void showLocker(){
-        if(locker != null){
-            if(locker.getTypeLocker().equals("Manual")){
-                idLabel.setText(String.valueOf(manualLocker.getId()));
-                typeLockerLabel.setText(String.valueOf(manualLocker.getTypeLocker()));
-                sizeLockerLabel.setText(String.valueOf(manualLocker.getSize()));
-                typeKeyLabel.setText(manualLocker.getKey());
+        if(lockerDetails != null){
+            idLabel.setText(lockerDetails.get("id"));
+            typeLockerLabel.setText(lockerDetails.get("typeLocker"));
+            sizeLockerLabel.setText(lockerDetails.get("sizeLocker"));
+            if (lockerDetails.get("typeLocker").equals("Manual")) {
+                typekeyLabel.setText(lockerDetails.get("typeKey"));
             }
             else{
-                idLabel.setText(String.valueOf(locker.getId()));
-                typeLockerLabel.setText(String.valueOf(locker.getTypeLocker()));
-                sizeLockerLabel.setText(String.valueOf(locker.getSize()));
-                typeLockerLabel.setText(locker.getPassKey());
+                typekeyLabel.setText("Digital key");
             }
         }
     }
     @FXML
     public void onSelectLockerButton(){
         try{
-            if(locker.getTypeLocker().equals("Manual")){
-                FXRouter.goTo("user-request-locker",manualLocker.getId());
-            }
-            else{
-                FXRouter.goTo("user-request-locker",locker.getId());
-            }
+                FXRouter.goTo("user-request-locker",lockerDetails );
         }catch(IOException e){
             throw new RuntimeException(e);
         }

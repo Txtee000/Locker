@@ -1,40 +1,103 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import ku.cs.models.Authentication;
-import ku.cs.models.LockerZone;
+import javafx.scene.layout.VBox;
+import ku.cs.models.*;
+import ku.cs.services.Datasource;
+import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
+import ku.cs.services.LockerZoneListFileDatasource;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
 
 public class MainUserSelectZoneController {
     @FXML private Label usernameLabel;
-    @FXML private ScrollPane lockerListScollPane;
+    @FXML private ScrollPane lockerListScrollPane;
+    @FXML private ComboBox<String> selectZone;
+    private HashMap<String,String> SelectedLocker = new HashMap<>();
+    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private LockerZoneList lockerZoneList;
+    private ArrayList<Locker> lockerList;
+
+    private LoginSession loginSession;
 
     @FXML
     public void initialize() {
-        usernameLabel.setText(Authentication.currentUsername);
+        loginSession = LoginSession.getLoginSession();
+        usernameLabel.setText(loginSession.getCurrentUsername());
+        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneList = lockerZoneListDatasource.readData();
+
+        for(LockerZone zone:lockerZoneList.getZoneList()){
+            selectZone.getItems().add(zone.getZoneName());
+        }
+    }
+    @FXML
+    void OnInfoRequestButton() {
+        try {
+            FXRouter.goTo("main-user-view-request");
+        }catch(IOException e){
+            throw new RuntimeException(e);
+        }
     }
     @FXML
     protected  void onBackButton(){
         try{
+            loginSession.logout();
             FXRouter.goTo("login");
         }catch(IOException e){
             throw new RuntimeException(e);
         }
     }
-
     @FXML
-    protected  void onLockerRequest(){
-        try {
-            FXRouter.goTo("user-request-locker");
-        }catch(IOException e){
-            throw new RuntimeException(e);
+    protected void OnSearchZone(){
+        String selectedName = selectZone.getValue();
+        if(selectedName==null){
+            return;
+        }
+        LockerZone selectedZone = lockerZoneList.findZoneByName(selectedName);
+        if(selectedZone!=null){
+            showGrid(selectedZone);
         }
     }
+    private void showGrid(LockerZone selectedZone){
+        try {
+            VBox vBox = new VBox();
+            vBox.setSpacing(10);
+            lockerList = new ArrayList<>();
+            lockerList.addAll(selectedZone.getLockerList());
+            Collections.sort(lockerList);
+            for (Locker locker : lockerList) {
+                if(locker.getStatus()!=0)continue;
+                if(locker.isInRequest())continue;
+                HashMap<String,String> lockerDetails = new HashMap<>();
+                lockerDetails.put("zone",selectedZone.getZoneName());
+                lockerDetails.put("id", String.valueOf(locker.getId()));
+                lockerDetails.put("typeLocker",locker.getTypeLocker());
+                lockerDetails.put("sizeLocker", String.valueOf(locker.getSize()));
+                if(locker instanceof ManualLocker ml) {
+                    lockerDetails.put("typeKey", ml.getTypeKey());
+                }
+                FXComponent.addTo(vBox, "locker-component", lockerDetails);
+            }
 
+            lockerListScrollPane.setContent(vBox);
+            lockerListScrollPane.setFitToWidth(true);
+            lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            lockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        }
+
+        catch(Exception e){
+                    e.printStackTrace();
+        }
+    }
     @FXML
     protected  void onLockerInfoButton(){
         try {
@@ -44,7 +107,7 @@ public class MainUserSelectZoneController {
         }
     }
 
-    @FXML protected void onSettingButton() {
+    @FXML protected void onSetting() {
         try {
             FXRouter.goTo("settings", "main-user-zone");
         } catch (Exception e) {
