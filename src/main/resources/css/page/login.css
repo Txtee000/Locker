@@ -5,7 +5,6 @@
 #loginForm {
     -fx-background-color: #fafafa;
 }
-
 #backgroundImageFrame {
     -fx-background-image: url("../../images/login-background.png");
     -fx-background-size: cover;
@@ -26,7 +25,7 @@
 
 #usernameTextField:focused {
     -fx-background-color: transparent;
-    -fx-border-color: #e568a0;
+    -fx-border-color: #563393;
 }
 
 .passwordTextField {
@@ -38,12 +37,12 @@
 
 .passwordTextField:focused {
     -fx-background-color: transparent;
-    -fx-border-color: #e568a0;
+    -fx-border-color: #563393;
 }
 
 #loginButton {
     -fx-background-radius: 10px;
-    -fx-background-color: linear-gradient(from 0px 0px to 100px 100px, #e568a0 0%, #f28bbd 100%);
+    -fx-background-color: linear-gradient(from 0px 0px to 100px 100px, #7A4CC2 0%, #e568a0 100%);
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 6, 0, 0, 4);
     -fx-border-radius: 10px;
     -fx-text-fill: white;
@@ -52,7 +51,7 @@
 }
 
 #loginButton:hover {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #f28bbd 0%, #e568a0 100%);
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%);
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 12, 0, 0, 6);
     -fx-translate-y: -2;
 }
@@ -62,11 +61,11 @@
 }
 
 #registerButton {
-    -fx-text-fill: #e568a0;
+    -fx-text-fill: #7A4CC2;
 }
 
 #registerButton:hover {
-    -fx-text-fill: #eea4c8;
+    -fx-text-fill: #A37BEA;
 }
 
 #togglePw {
@@ -86,4 +85,9 @@
 
 #infoButton:pressed {
     -fx-translate-y: 1;
+}
+
+.separator .line {
+    -fx-border-color: #e8e6ef;
+    -fx-border-width: 0.7px;
 }
