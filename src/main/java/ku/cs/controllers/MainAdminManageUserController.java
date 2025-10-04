@@ -90,7 +90,7 @@ public class MainAdminManageUserController {
 
     @FXML protected void onBackButton() {
         try{
-            loginSession.logout();
+            loginSession.removeLoginSession();
             FXRouter.goTo("login");
         }catch (Exception e){
             throw new RuntimeException(e);

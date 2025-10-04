@@ -99,7 +99,7 @@ public class MainStaffManageLockerController {
     }
     @FXML protected void onLogoutButton() {
         try {
-            loginSession.logout();
+            loginSession.removeLoginSession();
             FXRouter.goTo("login");
         } catch (Exception e) {
             throw new RuntimeException(e);
