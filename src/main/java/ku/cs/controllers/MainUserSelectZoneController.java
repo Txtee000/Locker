@@ -50,7 +50,7 @@ public class MainUserSelectZoneController {
     @FXML
     protected  void onBackButton(){
         try{
-            loginSession.logout();
+            loginSession.removeLoginSession();
             FXRouter.goTo("login");
         }catch(IOException e){
             throw new RuntimeException(e);

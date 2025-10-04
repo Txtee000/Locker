@@ -16,11 +16,11 @@ public class LoginSession {
 
     public Account getCurrentAccount() {return currentAccount;}
 
-    public void login(Account account) {
+    public void setLoginSession(Account account) {
         currentAccount = account;
     }
 
-    public void logout() {
+    public void removeLoginSession() {
         currentAccount = null;
     }
 
