@@ -30,10 +30,11 @@
         "endDate": "2025-09-25 09:08",
         "lockerRequestId": 8,
         "lockerRequestZone": "c",
+        "passUsed": "5",
         "requestId": 4,
         "requester": "user",
         "startDate": "2025-09-25 02:05",
-        "status": 0
+        "status": 1
     },
     {
         "endDate": "2025-10-04 09:07",
@@ -70,6 +71,16 @@
         "requestId": 1,
         "requester": "user",
         "startDate": "2025-09-26 08:30",
+        "status": 0
+    },
+    {
+        "endDate": "2025-10-04 08:09",
+        "lockerRequestId": 2,
+        "lockerRequestZone": "d",
+        "passUsed": "",
+        "requestId": 1,
+        "requester": "user",
+        "startDate": "2025-10-03 05:08",
         "status": 0
     }
 ]

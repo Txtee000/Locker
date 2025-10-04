@@ -2,6 +2,7 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import ku.cs.models.AccountList;
@@ -12,6 +13,10 @@ import ku.cs.services.FXRouter;
 
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
 import java.util.regex.Pattern;
 
 
@@ -23,11 +28,13 @@ public class RegisterController {
     @FXML private Label errorPasswordConfirmLabel;
     @FXML private Label errorEmailLabel;
     @FXML private Label errorPhoneLabel;
+    @FXML private Label hashPasswo;
     @FXML private TextField usernameTextField;
-    @FXML private TextField passwordTextField;
-    @FXML private TextField passwordConfirmTextField;
+    @FXML private PasswordField passwordPasswordField;
+    @FXML private PasswordField passwordConfirmPasswordField;
     @FXML private TextField firstNameTextField;
     @FXML private TextField lastNameTextField;
+    @FXML private TextField teas;
     @FXML private TextField emailTextField;
     @FXML private TextField phoneNumberTextField;
     private boolean checkInputError;
@@ -37,13 +44,30 @@ public class RegisterController {
     @FXML
     public void initialize() {
         datasourceAccount = new AccountListDataSource("account-list.json");
+        clearErrorLabel();
         accountList = datasourceAccount.readData();
+    }
+    private String hashPassword(String password) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] encodedhash = digest.digest(password.getBytes(StandardCharsets.UTF_8));
+            String hashedPassword = Base64.getEncoder().encodeToString(encodedhash);
+            password = hashedPassword;
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+        }
+        return  password;
+    }
+    @FXML
+    private void testHash(){
+        System.out.println(hashPassword(teas.getText()));
+        hashPasswo.setText(hashPassword(teas.getText()));
     }
     @FXML
     public void RegisterButton(){
         String usernameString = usernameTextField.getText();
-        String passwordString = passwordTextField.getText();
-        String passwordConfirmString = passwordConfirmTextField.getText();
+        String passwordString = passwordPasswordField.getText();
+        String passwordConfirmString = passwordConfirmPasswordField.getText();
         String firstNameString = firstNameTextField.getText();
         String lastNameString = lastNameTextField.getText();
         String emailString = emailTextField.getText();
@@ -62,81 +86,118 @@ public class RegisterController {
             }
         }
     }
+    private boolean checkEmailFormat(String emailString){
+        if(emailString.isEmpty()){
+            errorEmailLabel.setText("Please enter a valid email address");
+            return false;
+        }
+        if(!Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}$").matcher(emailString).matches()){
+            errorEmailLabel.setText("Invalid Email");
+            return false;
+        }
+        return true;
+    }
+    private boolean checkPhoneFormat(String phoneNumberString){
+        if(phoneNumberString.isEmpty()){
+            errorPhoneLabel.setText("Please enter a valid phone number");
+            return false;
+        }
+        if(!Pattern.compile("^0[0-9]{9}$").matcher(phoneNumberString).matches()){
+            errorPhoneLabel.setText("Invalid Phone");
+            return false;
+        }
+        return true;
+    }
+    private boolean checkPasswordFormat(String passwordString){
+        if(passwordString.isEmpty()){
+            errorPasswordLabel.setText("Please enter a valid password");
+            return false;
+        }
+        if(!(passwordString.length() >= 8 && passwordString.length() <= 25)){
+            errorPasswordLabel.setText("Invalid Password");
+            return false;
+        }
+        return true;
+    }
+    private boolean checkUsernameFormat(String usernameString){
+        if(usernameString.isEmpty()){
+            errorUsernameLabel.setText("Please enter a valid username");
+        }
+        if(accountList.findAccountByUsername(usernameString) != null){
+            errorUsernameLabel.setText("Username already exists");
+            return false;
+        }
+        return true;
+    }
+    private boolean checkPasswordConfirmFormat(String passwordConfirmString,String passwordString){
+        if(passwordConfirmString.isEmpty()){
+            errorPasswordConfirmLabel.setText("Please enter a valid password");
+        }
+        if(!passwordConfirmString.equals(passwordString)){
+            errorPasswordConfirmLabel.setText("Passwords do not match");
+            return false;
+        }
+        return true;
+    }
+    private boolean checkFirstNameFormat(String firstNameString){
+        if(firstNameString.isEmpty()){
+            errorFirstNameLabel.setText("Please enter a valid first name");
+            return false;
+        }
+        if(Pattern.compile("[0-9]").matcher(firstNameString).find()){
+            errorFirstNameLabel.setText("Invalid firstname");
+            return false;
+        }
+        return true;
+    }
+    private boolean checkLastNameFormat(String lastNameString){
+        if(lastNameString.isEmpty()){
+            errorLastNameLabel.setText("Please enter a valid last name");
+            return false;
+        }
+        if(Pattern.compile("[0-9]").matcher(lastNameString).find()){
+            errorLastNameLabel.setText("Invalid lastname");
+            return false;
+        }
+        return true;
+    }
     public boolean checkInputTextField(String usernameString,String passwordString ,String passwordConfirmString,
                                        String firstNameString,String lastNameString,String emailString,
                                        String phoneNumberString) {
-        boolean checkInput = true;
-
-        if(!usernameString.trim().equals("")){
-            errorUsernameLabel.setText("");
-        }
-        if(!passwordString.trim().equals("")){
-            errorPasswordLabel.setText("");
-        }
-        if(!passwordConfirmString.trim().equals("")){
-            errorPasswordConfirmLabel.setText("");
-        }
-        if(!firstNameString.trim().equals("")){
-            errorFirstNameLabel.setText("");
-        }
-        if(!lastNameString.trim().equals("")){
-            errorLastNameLabel.setText("");
-        }
-        if (!emailString.trim().equals("")){
-            errorEmailLabel.setText("");
-        }
-        if (!phoneNumberString.trim().equals("")){
-            errorPhoneLabel.setText("");
-        }
-        if(usernameString.trim().equals("")){
-            errorUsernameLabel.setTextFill(Color.web("#FF0000"));
-            errorUsernameLabel.setText("ชื่อบัญชีผู้ใช้ไม่ถูกต้อง");
-            checkInput = false;
-        }
-        if(passwordString.trim().equals("")){
-            errorPasswordLabel.setTextFill(Color.web("#FF0000"));
-            errorPasswordLabel.setText("รหัสผ่านไม่ถูกต้อง");
-            checkInput = false;
-        }
-        if(passwordConfirmString.trim().equals("") || !passwordConfirmString.trim().equals(passwordString)){
-            errorPasswordConfirmLabel.setTextFill(Color.web("#FF0000"));
-            errorPasswordConfirmLabel.setText("ยืนยันรหัสผ่านไม่ถูกต้อง");
-            checkInput = false;
-        }
-        if(firstNameString.trim().equals("")){
-            errorFirstNameLabel.setTextFill(Color.web("#FF0000"));
-            errorFirstNameLabel.setText("ชื่อไม่ถูกต้อง");
-            checkInput = false;
-        }
-        if(lastNameString.trim().equals("")){
-            errorLastNameLabel.setTextFill(Color.web("#FF0000"));
-            errorLastNameLabel.setText("นามสกุลไม่ถูกต้อง");
-            checkInput = false;
-        }
-        if(emailString.trim().equals("")){
-            errorEmailLabel.setTextFill(Color.web("#FF0000"));
-            errorEmailLabel.setText("อีเมลไม่ถูกต้อง");
-            checkInput = false;
-        }
-        else if(emailString.indexOf("@")==-1){
-            errorEmailLabel.setTextFill(Color.web("#FF0000"));
-            errorEmailLabel.setText("รูปแบบอีเมลไม่ถูกต้อง");
-            checkInput = false;
-        }
-        if(phoneNumberString.trim().equals("") || phoneNumberString.length()!=10 || !Pattern.compile("^\\d+$").matcher(phoneNumberString).matches()){
-            errorPhoneLabel.setTextFill(Color.web("#FF0000"));
-            errorPhoneLabel.setText("หมายเลขโทรศัพท์ไม่ถูกต้อง");
-            checkInput = false;
-        }
-
-        if(accountList.findAccountByUsername(usernameString) != null){
-            errorUsernameLabel.setTextFill(Color.web("#FF0000"));
-            errorUsernameLabel.setText("ชื่อบัญชีนี้ถูกใช้ไปแล้ว");
-            checkInput = false;
-        }
-        return checkInput;
+        clearErrorLabel();
+       boolean checkFormat = true;
+       if(!checkUsernameFormat(usernameString)){
+           checkFormat = false;
+       }
+       if(!checkPasswordFormat(passwordString)){
+           checkFormat = false;
+       }
+       if(!checkPasswordConfirmFormat(passwordConfirmString,passwordString)){
+           checkFormat = false;
+       }
+       if(!checkFirstNameFormat(firstNameString)){
+           checkFormat = false;
+       }
+       if(!checkLastNameFormat(lastNameString)){
+           checkFormat = false;
+       }
+       if(!checkEmailFormat(emailString)){
+           checkFormat = false;
+       }
+       if(!checkPhoneFormat(phoneNumberString)){
+           checkFormat = false;
+       }
+       return checkFormat;
     }
-
+    private void clearErrorLabel(){
+        errorUsernameLabel.setText("");
+        errorPasswordLabel.setText("");
+        errorPasswordConfirmLabel.setText("");
+        errorFirstNameLabel.setText("");
+        errorLastNameLabel.setText("");
+        errorPhoneLabel.setText("");
+        errorEmailLabel.setText("");
+    }
 
     @FXML
     protected  void CancelButton(){

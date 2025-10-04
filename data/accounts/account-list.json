@@ -3,7 +3,7 @@
         "type": "account",
         "authentication": {
             "username": "admin_sup",
-            "password": "AdminSup#1",
+            "password": "h8CLf1deBIPWWFGH9eJDazZJDDRc0wEPRiY9l3oOASI=",
             "lastLoginDateTime": "2025-09-25T21:53:33"
         },
         "firstname": "สุดใจ",
@@ -21,7 +21,7 @@
         "type": "account",
         "authentication": {
             "username": "admin_lek",
-            "password": "LekAdmin09",
+            "password": "iMiYs7F0EEfXpx2xNYlkYoDoMZ/L+jMJA4OyhmHs+qM=",
             "lastLoginDateTime": "2025-09-25T19:28:45"
         },
         "firstname": "เล็ก",
@@ -39,7 +39,7 @@
         "type": "account",
         "authentication": {
             "username": "admin_yai",
-            "password": "YaiAdm!23",
+            "password": "6rYCgtbixr4EwpUU5rGIzbmVlZ8TDd4qvw2UXLmqm4c=",
             "lastLoginDateTime": "2025-09-25T19:37:28"
         },
         "firstname": "ใหญ่",
@@ -57,8 +57,8 @@
         "type": "account",
         "authentication": {
             "username": "admin",
-            "password": "1",
-            "lastLoginDateTime": "2025-10-04T19:26:13"
+            "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
+            "lastLoginDateTime": "2025-09-30T14:22:08"
         },
         "firstname": "เดียร์",
         "lastname": "พงศ์พิพัฒน์",
@@ -75,8 +75,8 @@
         "type": "staff",
         "authentication": {
             "username": "tee",
-            "password": "1",
-            "lastLoginDateTime": "2025-10-04T15:42:56"
+            "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
+            "lastLoginDateTime": "2025-10-04T16:33:13"
         },
         "firstname": "ณัฐพล",
         "lastname": "นครินทร์",
@@ -98,7 +98,7 @@
         "type": "user",
         "authentication": {
             "username": "user_tom",
-            "password": "TomUser@1",
+            "password": "h9hRoVQ6u7CYjOr6QhInKS1W9OPs9WMyir4QFiYQwMY=",
             "lastLoginDateTime": "2025-09-21T03:06:31"
         },
         "firstname": "ต้น",
@@ -113,14 +113,14 @@
         "type": "user",
         "authentication": {
             "username": "user",
-            "password": "1",
-            "lastLoginDateTime": "2025-09-25T21:01:32"
+            "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
+            "lastLoginDateTime": "2025-10-04T17:03:37"
         },
         "firstname": "น้อย",
         "lastname": "ใจดี",
         "role": "user",
         "accountStatus": true,
-        "profilePicturePath": "/images/defaultPfp.jpg",
+        "profilePicturePath": "data/profile/2025-10-04_1759572237024.png",
         "phoneNumber": "08987654321",
         "email": "noi.jaidee@example.com"
     },
@@ -128,7 +128,7 @@
         "type": "account",
         "authentication": {
             "username": "admin_ploy",
-            "password": "PloyAdmin#2025",
+            "password": "FwLPRyuYoqBfA62mCP6oaT0dYXInoIyA4c/PH/0405o=",
             "lastLoginDateTime": "2025-09-25T20:59:48"
         },
         "firstname": "พลอย",
@@ -146,7 +146,7 @@
         "type": "staff",
         "authentication": {
             "username": "staff_jane",
-            "password": "Jane#2025",
+            "password": "H+6tNEw7Jcizl0sXdovf3GAzrYmkG1thjBHQQ21O49c=",
             "lastLoginDateTime": "2025-09-26T10:20:00"
         },
         "firstname": "เจน",
@@ -170,7 +170,7 @@
         "type": "user",
         "authentication": {
             "username": "user_mike",
-            "password": "MikeUser#55",
+            "password": "Dbg5HIKM64sQS5E7gLchS95d0FbRHXcif1Quqn85h48=",
             "lastLoginDateTime": "2025-09-26T11:45:00"
         },
         "firstname": "ไมค์",
@@ -185,7 +185,7 @@
         "type": "staff",
         "authentication": {
             "username": "staff_naja",
-            "password": "1",
+            "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
             "lastLoginDateTime": "2025-09-25T21:01:38"
         },
         "firstname": "ใคร",
@@ -207,7 +207,7 @@
         "type": "staff",
         "authentication": {
             "username": "staff_deff",
-            "password": "1",
+            "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
             "lastLoginDateTime": "2025-09-25T21:26:45"
         },
         "firstname": "น้อย",
@@ -224,5 +224,20 @@
         ],
         "currentZone": "",
         "firstTimeLogin": true
+    },
+    {
+        "type": "user",
+        "authentication": {
+            "username": "user1",
+            "password": "73l8gRjwLftklgfdXT+MdiMEjJwGPVMsyVxe16iYpk8=",
+            "lastLoginDateTime": "2025-10-04T18:23:22"
+        },
+        "firstname": "นาตาชา",
+        "lastname": "ขนมเปียกปูน",
+        "role": "user",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "phoneNumber": "0000000000",
+        "email": "natapo@gmail.com"
     }
 ]

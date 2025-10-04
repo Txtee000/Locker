@@ -62,39 +62,35 @@ public class SettingsController {
         }
     }
     @FXML protected void onChangeProfile(ActionEvent event) {
-        try{
-            FileChooser chooser = new FileChooser();
-            chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
-            chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("images PNG JPG", "*.png", "*.jpg", "*.jpeg"));
-            Node source = (Node) event.getSource();
-            File file = chooser.showOpenDialog(source.getScene().getWindow());
-            if (file != null) {
-                try {
-                    File destDir = new File("data/profile/");
-                    if (!destDir.exists()) destDir.mkdirs();
-                    String[] fileSplit = file.getName().split("\\.");
-                    String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "."
-                            + fileSplit[fileSplit.length - 1];
-                    Path target = FileSystems.getDefault().getPath(
-                            destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
-                    );
-                    String oldPath = account.getProfilePicturePath();
-                    if(!oldPath.equals("/images/defaultPfp.jpg")){
-                        File oldFile = new File(oldPath);
-                        if(oldFile.exists()){
-                            oldFile.delete();
-                        }
+        FileChooser chooser = new FileChooser();
+        chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("images PNG JPG", "*.png", "*.jpg", "*.jpeg"));
+        Node source = (Node) event.getSource();
+        File file = chooser.showOpenDialog(source.getScene().getWindow());
+        if (file != null){
+            try {
+                File destDir = new File("data","profile");
+                if (!destDir.exists()) destDir.mkdirs();
+                String[] fileSplit = file.getName().split("\\.");
+                String filename = LocalDate.now() + "_"+System.currentTimeMillis() + "."
+                        + fileSplit[fileSplit.length - 1];
+                Path target = FileSystems.getDefault().getPath(
+                        destDir.getAbsolutePath()+System.getProperty("file.separator")+filename
+                );
+                String oldPath = account.getProfilePicturePath();
+                if(!oldPath.equals("/images/defaultPfp.jpg")){
+                    File oldFile = new File(oldPath);
+                    if(oldFile.exists()){
+                        oldFile.delete();
                     }
-                    Files.copy(file.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
-                    account.changeProfilePicture("data" + File.separator + "profile" + File.separator + filename);
-                    profileImage.setImage(new Image(new File(account.getProfilePicturePath()).toURI().toString()));
-                    accountListDataSource.writeData(accountList);
-                } catch (IOException e) {
-                    e.printStackTrace();
                 }
+                Files.copy(file.toPath(), target, StandardCopyOption.REPLACE_EXISTING );
+                profileImage.setImage(new Image(target.toUri().toString()));
+                account.changeProfilePicture(destDir + "/" + filename);
+                accountListDataSource.writeData(accountList);
+            } catch (IOException e) {
+                e.printStackTrace();
             }
-        }catch (Exception e) {
-            e.printStackTrace();
         }
     }
 

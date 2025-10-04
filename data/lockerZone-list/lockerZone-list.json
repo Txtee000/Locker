@@ -103,14 +103,14 @@
             {
                 "type": "ManualLocker",
                 "id": 8,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Manual",
-                "passKey": "",
+                "passKey": "5",
                 "requester": "user",
-                "inRequest": true,
-                "startDate": "",
-                "endDate": "",
+                "inRequest": false,
+                "startDate": "2025-09-25 02:05",
+                "endDate": "2025-09-25 09:08",
                 "itemsPicturePath": "",
                 "typeKey": "Cable Key"
             },
@@ -132,8 +132,8 @@
             {
                 "TYPEKEY": "Cable Key",
                 "passKey": "5",
-                "available": true,
-                "lockerId": 0
+                "available": false,
+                "lockerId": 8
             },
             {
                 "TYPEKEY": "Cable Key",
@@ -190,8 +190,8 @@
                 "size": 2,
                 "typeLocker": "Manual",
                 "passKey": "",
-                "requester": "",
-                "inRequest": false,
+                "requester": "user",
+                "inRequest": true,
                 "startDate": "",
                 "endDate": "",
                 "itemsPicturePath": "",
