@@ -2,6 +2,8 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import ku.cs.models.*;
@@ -18,6 +20,14 @@ public class MainStaffServiceLockerController   {
     @FXML private Label lockerLabel;
     @FXML private TextField newPassKeyTextField;
     @FXML private Label errorLabel;
+    @FXML private ImageView settingImg;
+    @FXML private ImageView logoutImg;
+    @FXML private ImageView page1;
+    private Image normalImg;
+    private Image hoverImg;
+    private Image normalImg2;
+    private Image hoverImg2;
+
 
     private Datasource<AccountList> accountDataSource;
     private Datasource<LockerZoneList> datasourceLockerZoneList;
@@ -74,6 +84,13 @@ public class MainStaffServiceLockerController   {
             errorLabel.setText("");
             FXRouter.clearData();
         }
+        normalImg = new Image(getClass().getResource("/images/settingOff.png").toExternalForm());
+        hoverImg  = new Image(getClass().getResource("/images/settingOn.png").toExternalForm());
+        settingImg.setImage(normalImg);
+
+        normalImg2 = new Image(getClass().getResource("/images/logoutOff.png").toExternalForm());
+        hoverImg2 = new Image(getClass().getResource("/images/logoutOn.png").toExternalForm());
+        logoutImg.setImage(normalImg2);
 
     }
     private Locker findLocker(Locker locker_tmp){
@@ -165,5 +182,21 @@ public class MainStaffServiceLockerController   {
         }catch (Exception e){
             throw new RuntimeException(e);
         }
+    }
+    @FXML protected void onSettingEntered(){
+        settingImg.setImage(hoverImg);
+
+    }
+    @FXML protected void onSettingExited(){
+        settingImg.setImage(normalImg);
+
+    }
+    @FXML protected void onLogoutEntered(){
+        logoutImg.setImage(hoverImg2);
+
+    }
+    @FXML protected void onLogoutExited(){
+        logoutImg.setImage(normalImg2);
+
     }
 }

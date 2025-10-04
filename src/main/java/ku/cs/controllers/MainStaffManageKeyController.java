@@ -1,11 +1,11 @@
 package ku.cs.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import ku.cs.models.AccountList;
-import ku.cs.models.Authentication;
 import ku.cs.models.LockerZoneList;
 import ku.cs.models.Staff;
 import ku.cs.services.AccountListDataSource;
@@ -23,6 +23,13 @@ public class MainStaffManageKeyController {
     @FXML private Label usernameLabel;
     @FXML private ComboBox<String> zoneListComboBox;
     @FXML private ScrollPane keyListScrollPane;
+    @FXML private ImageView settingImg;
+    @FXML private ImageView logoutImg;
+    @FXML private ImageView page1;
+    private Image normalImg;
+    private Image hoverImg;
+    private Image normalImg2;
+    private Image hoverImg2;
 
     private Datasource<AccountList>  accountDataSource;
     private AccountList accountList;
@@ -64,6 +71,13 @@ public class MainStaffManageKeyController {
                         showGrid(lockerZone);
                     }
                 });
+        normalImg = new Image(getClass().getResource("/images/settingOff.png").toExternalForm());
+        hoverImg  = new Image(getClass().getResource("/images/settingOn.png").toExternalForm());
+        settingImg.setImage(normalImg);
+
+        normalImg2 = new Image(getClass().getResource("/images/logoutOff.png").toExternalForm());
+        hoverImg2 = new Image(getClass().getResource("/images/logoutOn.png").toExternalForm());
+        logoutImg.setImage(normalImg2);
     }
     @FXML private void showGrid(LockerZone lockerZone){
         try {
@@ -128,5 +142,21 @@ public class MainStaffManageKeyController {
         }catch (Exception e){
             throw new RuntimeException(e);
         }
+    }
+    @FXML protected void onSettingEntered(){
+        settingImg.setImage(hoverImg);
+
+    }
+    @FXML protected void onSettingExited(){
+        settingImg.setImage(normalImg);
+
+    }
+    @FXML protected void onLogoutEntered(){
+        logoutImg.setImage(hoverImg2);
+
+    }
+    @FXML protected void onLogoutExited(){
+        logoutImg.setImage(normalImg2);
+
     }
 }
