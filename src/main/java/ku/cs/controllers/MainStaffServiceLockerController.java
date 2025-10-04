@@ -82,7 +82,11 @@ public class MainStaffServiceLockerController   {
             changePassKeyContent.setVisible(true);
             lockerLabel.setText("Locker " +locker.getId());
             errorLabel.setText("");
-            FXRouter.clearData();
+            try{
+                FXRouter.goTo("main-staff-service-locker",null);
+            }catch (Exception e){
+                throw new RuntimeException(e);
+            }
         }
         normalImg = new Image(getClass().getResource("/images/settingOff.png").toExternalForm());
         hoverImg  = new Image(getClass().getResource("/images/settingOn.png").toExternalForm());

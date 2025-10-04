@@ -97,12 +97,6 @@ public final class FXRouter {
         route.data = data;
         loadNewRoute(route);
     }
-    public static void clearData() {
-        if (currentRoute != null) {
-            currentRoute.data = null;
-        }
-    }
-
     private static void loadNewRoute(RouteScene route) throws IOException {
         currentRoute = route;
         String scenePath = "/" + route.scenePath;
@@ -193,9 +187,6 @@ public final class FXRouter {
         private static double getWindowHeight() {
             return FXRouter.windowHeight != null ? FXRouter.windowHeight : FXRouter.WINDOW_HEIGHT;
         }
-
-
-
     }
 }
 
