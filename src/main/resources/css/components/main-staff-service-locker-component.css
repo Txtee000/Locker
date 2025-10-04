@@ -1,0 +1,9 @@
+#disableBtn{
+    -fx-background-color:  Gainsboro;
+    -fx-background-radius: 20;
+}
+#disableBtn:hover{
+    -fx-background-color:  #6E63E5;
+    -fx-text-fill: white;
+
+}

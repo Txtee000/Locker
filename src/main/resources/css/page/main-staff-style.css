@@ -1,12 +1,8 @@
 .container{
     -fx-background-color: #f0f2fa;
 }
-.logo{
-    -fx-padding: 40 0 0 20;
-
-}
 .logoName{
-    -fx-padding: 0 0 0 20;
+    -fx-padding: 0 0 0 40;
 }
 .navBar{
     -fx-background-color: white;
@@ -16,18 +12,18 @@
     -fx-background-color: white;
     -fx-border-color:  white white #bababa white ;
     -fx-border-image-width: 2 0 2 0;
-    -fx-padding: 32 0 24 20;
+    -fx-padding: 16 0 16 20;
 
 }
 .btn:hover{
-    -fx-background-color: #c4bfff;
+    -fx-background-color: #dcdcdc;
     -fx-background-radius: 0 16 16 0;
     -fx-border-color:  None;
 
 }
 
 #selectedBtn {
-    -fx-padding: 32 0 24 20;
+    -fx-padding: 16 0 16 20;
     -fx-background-color: #6E63E5;
     -fx-background-radius: 0 16 16 0;
     -fx-text-fill: white;
@@ -55,13 +51,13 @@
 }
 
 
-.addLocker{
+.addObj{
     -fx-background-color: None;
     -fx-border-color: #bababa;
     -fx-border-radius: 10;
     -fx-padding: 12;
 }
-.addLocker:hover{
+.addObj:hover{
     -fx-border-color: #5c5c5c;
 }
 .setting{
@@ -70,4 +66,6 @@
 .logout {
     -fx-background-color: None;
 }
-
+.btn2:hover .label {
+    -fx-text-fill: #6E63E5;
+}

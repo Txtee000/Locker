@@ -1,34 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="799.0" style="-fx-border-color: Gainsboro; -fx-border-radius: 20;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffManageLockerComponentController">
+<HBox alignment="CENTER_LEFT" prefHeight="90.0" prefWidth="840.0" style="-fx-border-color: Gainsboro; -fx-border-radius: 20;" stylesheets="@../../../css/components/main-staff-manage-locker-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffManageLockerComponentController">
    <children>
-      <Label fx:id="idLabel" layoutX="36.0" layoutY="33.0" text="idLabel">
+      <Label fx:id="idLabel" alignment="CENTER" contentDisplay="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" prefWidth="80.0" text="idLabel" HBox.hgrow="ALWAYS">
          <font>
             <Font size="15.0" />
-         </font></Label>
-      <Label fx:id="nameUserLabel" layoutX="162.0" layoutY="33.0" text="nameUser">
-         <font>
-            <Font size="15.0" />
-         </font></Label>
-      <Label fx:id="typeLockerLabel" layoutX="305.0" layoutY="33.0" text="typeLocker">
-         <font>
-            <Font size="15.0" />
-         </font></Label>
-      <Button layoutX="701.0" layoutY="30.0" mnemonicParsing="false" onAction="#onSelectLockerButton" prefHeight="26.0" prefWidth="69.0" style="-fx-background-color: Gainsboro; -fx-background-radius: 20;" text="เลือก" />
-      <Label fx:id="typeKeyLabel" layoutX="436.0" layoutY="33.0" text="typeKey">
+         </font>
+         <HBox.margin>
+            <Insets left="20.0" />
+         </HBox.margin>
+      </Label>
+      <Label fx:id="nameUserLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" prefWidth="80.0" text="nameUser" HBox.hgrow="ALWAYS">
          <font>
             <Font size="15.0" />
          </font>
       </Label>
-      <Label fx:id="statusLockerLabel" layoutX="564.0" layoutY="33.0" text="statusLocker">
+      <Label fx:id="typeLockerLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" prefWidth="100.0" text="typeLocker" HBox.hgrow="ALWAYS">
          <font>
             <Font size="15.0" />
          </font>
       </Label>
+      <Label fx:id="typeKeyLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="183.0" prefWidth="80.0" text="typeKey" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+      <Label fx:id="statusLockerLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="145.0" prefWidth="100.0" text="statusLocker" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+      <Button alignment="CENTER" mnemonicParsing="false" onAction="#onSelectLockerButton" prefHeight="26.0" prefWidth="69.0" styleClass="btnSelect" text="Select" HBox.hgrow="ALWAYS">
+         <HBox.margin>
+            <Insets right="48.0" />
+         </HBox.margin>
+      </Button>
    </children>
-</AnchorPane>
+</HBox>
