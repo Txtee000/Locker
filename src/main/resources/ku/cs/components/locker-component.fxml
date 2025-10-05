@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox id="topPane" alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="81.0" prefWidth="891.0" spacing="5.0" stylesheets="@../../../css/components/account-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.LockerComponentController">
+<HBox id="locker" alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="81.0" prefWidth="891.0" spacing="5.0" stylesheets="@../../../css/components/locker-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.LockerComponentController">
    <children>
       <Label id="-" fx:id="idLabel" prefHeight="21.0" prefWidth="118.0" text="idLabel" HBox.hgrow="ALWAYS">
          <font>
@@ -36,7 +36,7 @@
             <Insets left="15.0" right="40.0" top="5.0" />
          </HBox.margin>
       </Label>
-      <Button mnemonicParsing="false" onAction="#onSelectLockerButton" prefHeight="26.0" prefWidth="105.0" text="เลือก">
+      <Button id="btn" mnemonicParsing="false" onAction="#onSelectLockerButton" prefHeight="26.0" prefWidth="105.0" stylesheets="@../../../css/components/locker-component.css" text="เลือก">
          <HBox.margin>
             <Insets left="40.0" right="40.0" top="5.0" />
          </HBox.margin>
