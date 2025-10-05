@@ -18,7 +18,7 @@
                 "inRequest": false,
                 "startDate": "2026-09-05 02:05",
                 "endDate": "2026-09-14 09:07",
-                "itemsPicturePath": "data/locker/2025-09-25_1758805631000.jpg"
+                "itemsPicturePath": "data/locker/2025-10-05_1759676416315.png"
             },
             {
                 "type": "Locker",
@@ -57,7 +57,7 @@
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": ""
+                "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
                 "type": "Locker",
@@ -125,7 +125,7 @@
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": ""
+                "itemsPicturePath": "/images/defaultImageLocker.png"
             }
         ],
         "keyList": [

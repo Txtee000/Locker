@@ -3,6 +3,7 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
@@ -22,12 +23,11 @@ public class ManageLockerInfoController {
     @FXML private Label passKeyLabel;
     @FXML private Label sizeLabel;
     @FXML private Label statusLockerLabel;
-    @FXML private ImageView itemsView;
+    @FXML private ImageView lockerImageView;
     @FXML private Button suspendButton;
 
 
     private Locker locker;
-    private ManualLocker manualLocker;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private Datasource<AccountList> accountDataSource;
     private LockerZoneList lockerZoneList;
@@ -115,7 +115,11 @@ public class ManageLockerInfoController {
             statusLockerLabel.setText("Out of Order");
         }
 
-        itemsView.setImage(null);
+        if(locker.getItemsPicturePath().startsWith("/images/")){
+            lockerImageView.setImage(new Image(getClass().getResource(locker.getItemsPicturePath()).toExternalForm()));
+        }else{
+            lockerImageView.setImage(new Image("file:"+locker.getItemsPicturePath(),true));
+        }
     }
     private void suspend(){
         locker.setStatus(-1);

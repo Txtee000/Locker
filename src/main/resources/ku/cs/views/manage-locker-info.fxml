@@ -17,7 +17,7 @@
          <children>
             <Pane prefHeight="720.0" prefWidth="517.0" styleClass="box1" stylesheets="@../../../css/page/manage-locker-info.css">
                <children>
-                  <ImageView id="img" fx:id="itemsView" fitHeight="412.0" fitWidth="448.0" layoutX="31.0" layoutY="150.0" pickOnBounds="true" preserveRatio="true" styleClass="img">
+                  <ImageView id="img" fx:id="lockerImageView" fitHeight="412.0" fitWidth="448.0" layoutX="31.0" layoutY="150.0" pickOnBounds="true" preserveRatio="true" styleClass="img">
                      <image>
                         <Image url="@../../../../../../../../Downloads/close-large-line-2.png" />
                      </image>
