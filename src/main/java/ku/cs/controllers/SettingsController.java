@@ -79,14 +79,14 @@ public class SettingsController {
                 );
                 String oldPath = account.getProfilePicturePath();
                 if(!oldPath.equals("/images/defaultPfp.jpg")){
-                    File oldFile = new File(oldPath);
+                    File oldFile = new File(oldPath.replace("\\","/"));
                     if(oldFile.exists()){
                         oldFile.delete();
                     }
                 }
                 Files.copy(file.toPath(), target, StandardCopyOption.REPLACE_EXISTING );
                 profileImage.setImage(new Image(target.toUri().toString()));
-                account.changeProfilePicture(destDir + "/" + filename);
+                account.changeProfilePicture("data/profile/" + filename);
                 accountListDataSource.writeData(accountList);
             } catch (IOException e) {
                 e.printStackTrace();

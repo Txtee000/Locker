@@ -172,7 +172,7 @@ public class AdminAddStaffController {
         staff.addZone(staffZones);
         if(pendingProfilePicture != null){
             try{
-                File destDir = new File("data/profile/");
+                File destDir = new File("data","profile");
                 if (!destDir.exists()) destDir.mkdirs();
                 String[] fileSplit = pendingProfilePicture.getName().split("\\.");
                 String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "."+ fileSplit[fileSplit.length-1];
@@ -180,7 +180,7 @@ public class AdminAddStaffController {
                         destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
                 );
                 Files.copy(pendingProfilePicture.toPath(),target,StandardCopyOption.REPLACE_EXISTING);
-                staff.changeProfilePicture("data"+File.separator+"profile"+File.separator+filename);
+                staff.changeProfilePicture("data/profile/"+filename);
             }catch (IOException e){
                 e.printStackTrace();
             }
