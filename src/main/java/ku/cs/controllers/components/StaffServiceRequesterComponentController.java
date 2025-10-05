@@ -1,19 +1,15 @@
 package ku.cs.controllers.components;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
-import ku.cs.controllers.MainStaffServiceLockerController;
 import ku.cs.controllers.MainStaffServiceLockerRequestController;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 
 public class StaffServiceRequesterComponentController implements FXComponent.ComponentController {
     @FXML private Label idLabel;
@@ -36,15 +32,18 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
     private Staff staff;
     private AccountList accountList;
 
-    private static StaffServiceRequesterComponentController selectedController;
     private LoginSession loginSession;
+
+    private MainStaffServiceLockerRequestController mainController;
 
 
     @Override
-    public void receiveData(Object data){
+    public void receiveData(Object data) {
         loginSession = LoginSession.getLoginSession();
-        if(data instanceof Request r){
-            request = r;
+
+        if (data instanceof Object[] arr) {
+            mainController = (MainStaffServiceLockerRequestController) arr[0];
+            request = (Request) arr[1];
         }
 
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
@@ -61,7 +60,6 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
         request = findRequest(request);
         locker = findLocker(request);
 
-        clearLocker();
         showLocker();
     }
 
@@ -76,14 +74,6 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
             if (l.getId() == request_tmp.getLockerRequestId()) return l;
         }
         return null;
-    }
-
-    private void clearLocker(){
-        idLabel.setText("");
-        nameUserLabel.setText("");
-        startDateLabel.setText("");
-        endDateLabel.setText("");
-        lockerSizeLabel.setText("");
     }
 
     private void showLocker(){
@@ -114,17 +104,29 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
 
     @FXML
     public void onSelectRequest(MouseEvent event){
-        if (selectedController != null) {
-            selectedController.resetColor();
+        if (mainController != null) {
+            mainController.highlightSelectedRequester(this);
+            mainController.loadKeyForSelectedRequest(request);
         }
-        requesterBox.setStyle("-fx-background-color: #808080; -fx-background-radius: 20px;");
-        selectedController = this;
-        MainStaffServiceLockerRequestController.selectedRequest = request;
-        MainStaffServiceLockerRequestController.instance.showGridKey(request);
+        requesterBox.setStyle(
+                "-fx-background-color: #6E63E5;" +
+                        "-fx-background-radius: 20;" +
+                        "-fx-background-insets: 0;" );
+        lockerSizeLabel.setStyle("-fx-text-fill: white;");
+        idLabel.setStyle("-fx-text-fill: white;");
+        nameUserLabel.setStyle("-fx-text-fill: white;");
+        endDateLabel.setStyle("-fx-text-fill: white;");
+        startDateLabel.setStyle("-fx-text-fill: white;");
 
     }
-    private void resetColor() {
+    public void resetColor() {
         requesterBox.setStyle("-fx-background-color: white;");
+        requesterBox.setStyle("-fx-border-color:  Gainsboro;");
+        requesterBox.setStyle("-fx-background-radius: 20px;");
+        idLabel.setStyle("-fx-text-fill: black;");
+        endDateLabel.setStyle("-fx-text-fill: black;");
+        startDateLabel.setStyle("-fx-text-fill: black;");
+        nameUserLabel.setStyle("-fx-text-fill: white;");
     }
 
 

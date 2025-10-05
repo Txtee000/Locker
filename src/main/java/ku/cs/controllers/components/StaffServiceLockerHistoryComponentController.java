@@ -5,7 +5,6 @@
     import javafx.scene.input.MouseEvent;
     import javafx.scene.layout.HBox;
     import ku.cs.controllers.MainStaffServiceLockerHistoryController;
-    import ku.cs.controllers.MainStaffServiceLockerRequestController;
     import ku.cs.models.*;
     import ku.cs.services.AccountListDataSource;
     import ku.cs.services.Datasource;
@@ -30,8 +29,9 @@
         private Staff staff;
         private AccountList accountList;
 
-        private static StaffServiceLockerHistoryComponentController selectedController;
         private LoginSession loginSession;
+        private MainStaffServiceLockerHistoryController mainController;
+
 
         @Override
         public void receiveData(Object data){
@@ -45,12 +45,10 @@
             String zone = staff.getCurrentZone();
             lockerZone = lockerZoneList.findZoneByName(zone);
 
-            if(data instanceof Locker l){
-                locker = l;
-                locker = lockerZone.findLockerById(locker.getId());
+            if (data instanceof Object[] arr) {
+                mainController = (MainStaffServiceLockerHistoryController) arr[0];
+                locker = (Locker) arr[1];
             }
-
-
             clearLocker();
             showLocker();
         }
@@ -77,17 +75,30 @@
         }
         @FXML
         public void onSelectRequest(MouseEvent event){
-            if (selectedController != null) {
-                selectedController.resetColor();
+            if (mainController != null) {
+                mainController.highlightSelectedRequester(this);
+                mainController.loadKeyForSelectedRequest(locker);
             }
-            lockerBox.setStyle("-fx-background-color: #808080; -fx-background-radius: 20px;");
-            selectedController = this;
+            lockerBox.setStyle(
+                    "-fx-background-color: #6E63E5;" +
+                            "-fx-background-radius: 20;" +
+                            "-fx-background-insets: 0;" );
+            idLockerLabel.setStyle("-fx-text-fill: white;");
+            typeLockerLabel.setStyle("-fx-text-fill: white;");
+            typeKeyLabel.setStyle("-fx-text-fill: white;");
+            sizeLockerLabel.setStyle("-fx-text-fill: white;");
 
-            MainStaffServiceLockerHistoryController.instance.showGridHistory(locker);
+
 
         }
-        private void resetColor() {
+        public void resetColor() {
             lockerBox.setStyle("-fx-background-color: white;");
+            lockerBox.setStyle("-fx-border-color:  Gainsboro;");
+            lockerBox.setStyle("-fx-background-radius: 20px;");
+            idLockerLabel.setStyle("-fx-text-fill: black;");
+            typeLockerLabel.setStyle("-fx-text-fill: black;");
+            typeKeyLabel.setStyle("-fx-text-fill: black;");
+            sizeLockerLabel.setStyle("-fx-text-fill: black;");
         }
 
 

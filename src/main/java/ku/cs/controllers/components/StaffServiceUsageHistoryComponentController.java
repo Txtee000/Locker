@@ -31,7 +31,6 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
     private AccountList accountList;
     private Request request;
 
-    private static StaffServiceLockerHistoryComponentController selectedController;
     private LoginSession loginSession;
 
     @Override
@@ -52,17 +51,7 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
             request = r;
             request = requestList.findRequest(r.getLockerRequestId());
         }
-
-        clearLocker();
         showLocker();
-    }
-
-
-    private void clearLocker(){
-        nameUserLabel.setText("");
-        startDateLabel.setText("");
-        endDateLabel.setText("");
-        passKeyLabel.setText("");
     }
 
     private void showLocker(){
