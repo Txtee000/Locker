@@ -82,5 +82,25 @@
         "requester": "user",
         "startDate": "2025-10-03 05:08",
         "status": 0
+    },
+    {
+        "endDate": "2025-10-30 08:12",
+        "lockerRequestId": 9,
+        "lockerRequestZone": "c",
+        "passUsed": "21312",
+        "requestId": 1,
+        "requester": "user",
+        "startDate": "2025-10-29 08:08",
+        "status": 1
+    },
+    {
+        "endDate": "2025-10-07 09:11",
+        "lockerRequestId": 4,
+        "lockerRequestZone": "d",
+        "passUsed": "",
+        "requestId": 1,
+        "requester": "user",
+        "startDate": "2025-10-06 06:07",
+        "status": 0
     }
 ]

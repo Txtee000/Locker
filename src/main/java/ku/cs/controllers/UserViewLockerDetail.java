@@ -60,7 +60,11 @@ public class UserViewLockerDetail {
             }
         }
         private void showDetail(Locker locker) {
-            lockerImageView.setImage(new Image("file:"+locker.getItemsPicturePath(),true));
+            if(locker.getItemsPicturePath().startsWith("/images/")){
+                lockerImageView.setImage(new Image(getClass().getResource(locker.getItemsPicturePath()).toExternalForm()));
+            }else{
+                lockerImageView.setImage(new Image("file:"+locker.getItemsPicturePath(),true));
+            }
             idLabel.setText(String.valueOf(locker.getId()));
             if(locker instanceof ManualLocker manualLocker){
                 passLockerLabel.setText(manualLocker.getTypeKey());
@@ -77,13 +81,15 @@ public class UserViewLockerDetail {
 
         @FXML void onDelete(){
             String oldPath = locker.getItemsPicturePath();
-            if(!oldPath.equals("/images/defaultLocker.png")){
+            if(!oldPath.equals("/images/defaultImageLocker.png")){
                 File oldFile = new File(oldPath);
                 if(oldFile.exists()){
                     oldFile.delete();
                 }
             }
-            lockerImageView.setImage(null);
+            locker.changeItemsPicturePath("/images/defaultImageLocker.png");
+            lockerZoneListFileDatasource.writeData(lockerZoneList);
+            lockerImageView.setImage(new Image(getClass().getResource("/images/defaultImageLocker.png").toExternalForm()));
         }
         @FXML
         void onUpload(ActionEvent event){
@@ -95,7 +101,7 @@ public class UserViewLockerDetail {
                 File file = chooser.showOpenDialog(source.getScene().getWindow());
                 if (file != null) {
                     try {
-                        File destDir = new File("data/locker/");
+                        File destDir = new File("data","locker");
                         if (!destDir.exists()) destDir.mkdirs();
                         String[] fileSplit = file.getName().split("\\.");
                         String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "."
@@ -104,14 +110,14 @@ public class UserViewLockerDetail {
                                 destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
                         );
                         String oldPath = locker.getItemsPicturePath();
-                        if(!oldPath.equals("/images/defaultLocker.png")){
-                            File oldFile = new File(oldPath);
+                        if(!oldPath.equals("/images/defaultImageLocker.png")){
+                            File oldFile = new File(oldPath.replace("\\","/"));
                             if(oldFile.exists()){
                                 oldFile.delete();
                             }
                         }
                         Files.copy(file.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
-                        locker.changeItemsPicturePath("data" + File.separator + "locker"+File.separator + filename);
+                        locker.changeItemsPicturePath("data/locker/" + filename);
                         lockerImageView.setImage(new Image(new File(locker.getItemsPicturePath()).toURL().toString()));
                         lockerZoneListFileDatasource.writeData(lockerZoneList);
                     } catch (IOException e) {

@@ -44,7 +44,7 @@
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": ""
+                "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
                 "type": "Locker",
@@ -70,7 +70,7 @@
                 "inRequest": true,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": ""
+                "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
                 "type": "ManualLocker",
@@ -83,7 +83,7 @@
                 "inRequest": false,
                 "startDate": "2026-09-20 01:03",
                 "endDate": "2026-09-20 08:05",
-                "itemsPicturePath": "",
+                "itemsPicturePath": "data/locker/2025-10-05_1759654804013.png",
                 "typeKey": "Master Key"
             },
             {
@@ -97,7 +97,7 @@
                 "inRequest": false,
                 "startDate": "2025-10-04 09:08",
                 "endDate": "2025-10-04 14:09",
-                "itemsPicturePath": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Cable Key"
             },
             {
@@ -111,7 +111,7 @@
                 "inRequest": false,
                 "startDate": "2025-09-25 02:05",
                 "endDate": "2025-09-25 09:08",
-                "itemsPicturePath": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Cable Key"
             },
             {
@@ -180,7 +180,7 @@
                 "inRequest": true,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Cable Key"
             },
             {
@@ -194,7 +194,7 @@
                 "inRequest": true,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Master Key"
             },
             {
@@ -208,7 +208,7 @@
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Cable Key"
             },
             {
@@ -218,11 +218,11 @@
                 "size": 2,
                 "typeLocker": "Manual",
                 "passKey": "",
-                "requester": "",
-                "inRequest": false,
+                "requester": "user",
+                "inRequest": true,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Cable Key"
             },
             {
@@ -236,7 +236,7 @@
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": ""
+                "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
                 "type": "Locker",
@@ -249,7 +249,7 @@
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": ""
+                "itemsPicturePath": "/images/defaultImageLocker.png"
             }
         ],
         "keyList": [

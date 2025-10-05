@@ -47,7 +47,11 @@ public class Locker implements Comparable<Locker>{
         this.requester = "";
         this.passKey = passKey;
         this.inRequest = inRequest;
-        this.itemsPicturePath = itemsPicturePath;
+        if(itemsPicturePath == null || itemsPicturePath.isEmpty()){
+            this.itemsPicturePath = "/images/defaultImageLocker.png";
+        }else{
+            this.itemsPicturePath = itemsPicturePath;
+        }
 
     }
     public Locker(int id, int size, String typeLocker, String passKey) {
