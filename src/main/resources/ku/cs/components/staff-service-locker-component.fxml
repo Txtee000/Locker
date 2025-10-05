@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox fx:id="lockerBox" minHeight="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="799.0" stylesheets="@../../../css/components/main-staff-service-locker-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffServiceLockerComponentController">
+<HBox fx:id="lockerBox" minHeight="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="799.0" style="-fx-border-color: Gainsboro; -fx-border-radius: 20;" stylesheets="@../../../css/components/main-staff-select-locker-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffServiceLockerComponentController">
    <children>
       <Label fx:id="idLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" text="idLabel" HBox.hgrow="ALWAYS">
          <font>
@@ -48,7 +48,7 @@
             <Insets right="52.0" />
          </HBox.margin>
       </Label>
-      <Button id="disableBtn" fx:id="disableButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onDisableButton" prefHeight="26.0" prefWidth="74.0" text="Disable" HBox.hgrow="ALWAYS">
+      <Button fx:id="disableButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onDisableButton" prefHeight="26.0" prefWidth="74.0" styleClass="btnSelect" text="Disable" HBox.hgrow="ALWAYS">
          <HBox.margin>
             <Insets right="40.0" top="30.0" />
          </HBox.margin>

@@ -63,8 +63,14 @@
 .setting{
     -fx-background-color: None;
 }
+.setting:hover{
+    -fx-text-fill: #6E63E5;
+}
 .logout {
     -fx-background-color: None;
+}
+.logout:hover {
+    -fx-text-fill: #6E63E5;
 }
 .btn2:hover .label {
     -fx-text-fill: #6E63E5;
