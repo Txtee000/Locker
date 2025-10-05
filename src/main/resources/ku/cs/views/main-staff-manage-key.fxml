@@ -77,54 +77,39 @@
                   <Insets left="20.0" top="10.0" />
                </VBox.margin>
             </Label>
-            <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" onMouseEntered="#onSettingEntered" onMouseExited="#onSettingExited" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
-               <children>
-                  <Button fx:id="settingBtn1" ellipsisString="" mnemonicParsing="false" onAction="#onSettingButton" prefHeight="26.0" prefWidth="25.0" styleClass="setting">
-                     <HBox.margin>
-                        <Insets />
-                     </HBox.margin>
-                     <graphic>
-                        <ImageView fx:id="settingImg" fitHeight="32.0" fitWidth="32.0" opacity="0.7">
-                           <image>
-                              <Image url="@../../../images/settingOff.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-                  <Label text="Setting">
-                     <font>
-                        <Font name="Arial Rounded MT Bold" size="13.0" />
-                     </font>
-                  </Label>
-               </children>
+            <Button fx:id="settingBtn" alignment="BOTTOM_LEFT" ellipsisString="" mnemonicParsing="false" onAction="#onSettingButton" prefHeight="26.0" prefWidth="133.0" styleClass="setting" text="Setting">
+               <graphic>
+                  <ImageView fx:id="settingImg" fitHeight="32.0" fitWidth="32.0" opacity="0.7">
+                     <image>
+                        <Image url="@../../../images/settingOff.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="13.0" />
+               </font>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
                <VBox.margin>
-                  <Insets bottom="4.0" left="10.0" top="10.0" />
+                  <Insets left="8.0" />
                </VBox.margin>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" onMouseEntered="#onLogoutEntered" onMouseExited="#onLogoutExited" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
-               <children>
-                  <Button mnemonicParsing="false" onAction="#onLogoutButton" prefWidth="25.0" styleClass="logout">
-                     <HBox.margin>
-                        <Insets />
-                     </HBox.margin>
-                     <graphic>
-                        <ImageView fx:id="logoutImg" fitHeight="32.0" fitWidth="32.0" opacity="0.7" pickOnBounds="true" preserveRatio="true" styleClass="img">
-                           <image>
-                              <Image url="@../../../images/logoutOff.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                  </Button>
-                  <Label text="Logout">
-                     <font>
-                        <Font name="Arial Rounded MT Bold" size="13.0" />
-                     </font>
-                  </Label>
-               </children>
+            </Button>
+            <Button alignment="BOTTOM_LEFT" mnemonicParsing="false" onAction="#onLogoutButton" prefHeight="41.0" prefWidth="138.0" styleClass="logout" text="Logout">
+               <graphic>
+                  <ImageView fx:id="logoutImg" fitHeight="32.0" fitWidth="32.0" opacity="0.7" pickOnBounds="true" preserveRatio="true" styleClass="img">
+                     <image>
+                        <Image url="@../../../images/logoutOff.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="13.0" />
+               </font>
                <VBox.margin>
-                  <Insets left="10.0" />
+                  <Insets left="8.0" />
                </VBox.margin>
-            </HBox>
+            </Button>
             <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="320.0">
                <children>
                   <Circle fill="DODGERBLUE" radius="35.0" stroke="BLACK" strokeType="INSIDE">
@@ -157,6 +142,7 @@
                   <Insets bottom="32.0" left="20.0" top="20.0" />
                </VBox.margin>
             </HBox>
+            <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" onMouseEntered="#onSettingEntered" onMouseExited="#onSettingExited" prefHeight="41.0" prefWidth="128.0" styleClass="btn2" />
          </children>
       </VBox>
       <VBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="943.0" styleClass="container" HBox.hgrow="ALWAYS">
