@@ -18,11 +18,28 @@ public class Authentication{
     private String password;
     private String lastLoginDateTime;
 
+
     public Authentication(String username, String password) {
-        this.username = username;
+        this(username,
+                "",
+                LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString()
+        );
         this.password = hashPassword(password);
-        this.lastLoginDateTime = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString();
     }
+
+    public Authentication(String username, String password, boolean defaultPassword) {
+        this(username,
+                "",
+                LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString()
+        );
+
+        if (defaultPassword) {
+            this.password = password;
+        } else {
+            this.password = hashPassword(password);
+        }
+    }
+
 
     @JsonbCreator
     public Authentication(@JsonbProperty("username") String username,
@@ -44,13 +61,12 @@ public class Authentication{
         }
         return  password;
     }
-    public void changeUsername(String username){this.username =username;}
+    public void changeUsername(String username){this.username = username;}
 
     public boolean checkPassword(String password) {
         return hashPassword(password).equals(this.password);
     }
 
-    // if new password same as old return false otherwise true and change password
     public void changePassword(String newPassword) {
         this.password = hashPassword(newPassword);
     }

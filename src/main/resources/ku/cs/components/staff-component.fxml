@@ -21,10 +21,9 @@
       <Label fx:id="usernameLabel" prefHeight="20.0" prefWidth="155.0" text="username" />
       <Pane prefHeight="50.0" prefWidth="18.0" HBox.hgrow="ALWAYS" />
       <Label fx:id="statusLabel" prefHeight="20.0" prefWidth="76.0" text="status" />
-      <Pane prefHeight="50.0" prefWidth="23.0" />
-      <Label fx:id="defaultPwLabel" prefHeight="20.0" prefWidth="166.0" text="•••••••••••••••" />
-      <Button fx:id="defaultPwToggle" mnemonicParsing="false" onAction="#onTogglePw" prefHeight="30.0" prefWidth="26.0" />
-      <Pane prefHeight="50.0" prefWidth="24.0" />
+      <Pane prefHeight="48.0" prefWidth="10.0" />
+      <Label fx:id="defaultPwLabel" prefHeight="20.0" prefWidth="208.0" />
+      <Pane prefHeight="48.0" prefWidth="9.0" />
       <Button mnemonicParsing="false" onAction="#onEditInfo" prefHeight="30.0" prefWidth="26.0" />
    </children>
    <padding>
