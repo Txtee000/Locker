@@ -15,7 +15,7 @@ public class Staff extends Account{
 
 
     public Staff(String username, String password, String firstname, String lastname) {
-        this(new Authentication(username, password),
+        this(new Authentication(username, password, true),
                 firstname,
                 lastname,
                 "staff",

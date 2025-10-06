@@ -16,17 +16,13 @@ public class StaffComponentController implements FXComponent.ComponentController
     @FXML private Label statusLabel;
     @FXML private Label defaultPwLabel;
 
-    @FXML private ImageView profileImage;
-    @FXML private Button defaultPwToggle;
+    @FXML private ImageView profileImage;;
 
     Staff staff;
-    boolean togglePw;
 
     @Override
     public void receiveData(Object data) {
         staff = (Staff) data;
-        togglePw = false;
-        if (!staff.getFirstTimeLogin()) {defaultPwToggle.setDisable(true);}
         displayStaff();
         displayPfp();
     }
@@ -39,11 +35,11 @@ public class StaffComponentController implements FXComponent.ComponentController
         } else {
             statusLabel.setText("ถูกระงับ");
         }
-        if (togglePw) {
+
+        if (staff.getFirstTimeLogin()) {
             defaultPwLabel.setText(staff.getAuthentication().getPassword());
-        } else {
-            defaultPwLabel.setText("•••••••••••••••");
         }
+
     }
 
     private void displayPfp() {
@@ -55,18 +51,6 @@ public class StaffComponentController implements FXComponent.ComponentController
         if (!staff.getProfilePicturePath().isEmpty()) {
             profileImage.setImage(staff.getProfileImage());
         }
-
-    }
-
-    @FXML
-    protected void onTogglePw() {
-
-        if (togglePw) {
-            togglePw = false;
-        } else {
-            togglePw = true;
-        }
-        displayStaff();
 
     }
 

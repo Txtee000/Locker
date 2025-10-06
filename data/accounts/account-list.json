@@ -58,7 +58,7 @@
         "authentication": {
             "username": "admin",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-09-30T14:22:08"
+            "lastLoginDateTime": "2025-10-05T22:55:09"
         },
         "firstname": "เดียร์",
         "lastname": "พงศ์พิพัฒน์",
@@ -164,7 +164,7 @@
             "B2"
         ],
         "currentZone": "A1",
-        "firstTimeLogin": true
+        "firstTimeLogin": false
     },
     {
         "type": "user",
@@ -201,7 +201,7 @@
         "zoneList": [
         ],
         "currentZone": "",
-        "firstTimeLogin": true
+        "firstTimeLogin": false
     },
     {
         "type": "staff",
@@ -223,7 +223,7 @@
         "zoneList": [
         ],
         "currentZone": "",
-        "firstTimeLogin": true
+        "firstTimeLogin": false
     },
     {
         "type": "user",
@@ -239,5 +239,28 @@
         "profilePicturePath": "/images/defaultPfp.jpg",
         "phoneNumber": "0000000000",
         "email": "natapo@gmail.com"
+    },
+    {
+        "type": "staff",
+        "authentication": {
+            "username": "staff_test1",
+            "password": "1",
+            "lastLoginDateTime": "2025-10-05T22:57:23"
+        },
+        "firstname": "staff",
+        "lastname": "1",
+        "role": "staff",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": 20,
+            "fontStyle": "default",
+            "theme": "default"
+        },
+        "zoneList": [
+            "c"
+        ],
+        "currentZone": "",
+        "firstTimeLogin": true
     }
 ]
