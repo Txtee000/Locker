@@ -14,13 +14,13 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<HBox prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-staff-style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainStaffManageLockerController">
+<HBox prefHeight="720.0" prefWidth="1280.0" styleClass="body" stylesheets="@../../../css/page/main-staff-style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainStaffManageLockerController">
    <children>
       <VBox prefHeight="720.0" prefWidth="339.0" styleClass="navBar">
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" styleClass="logo">
                <children>
-                  <Label prefHeight="78.0" prefWidth="376.0" style="-fx-managed: 20;" styleClass="logoName" text="Locker LockJai">
+                  <Label prefHeight="100.0" prefWidth="339.0" styleClass="logoName" text="Locker LockJai">
                      <font>
                         <Font name="DIN Alternate Bold" size="32.0" />
                      </font>
@@ -30,12 +30,12 @@
                   <Insets top="32.0" />
                </VBox.margin>
             </HBox>
-            <Button id="selectedBtn" alignment="BASELINE_LEFT" contentDisplay="CENTER" graphicTextGap="10.0" lineSpacing="5.0" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="48.0" prefWidth="379.0" text="Manage Locker" textAlignment="CENTER">
+            <Button id="selectedBtn" alignment="BASELINE_LEFT" contentDisplay="CENTER" graphicTextGap="10.0" lineSpacing="5.0" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="57.0" prefWidth="379.0" text="Manage Locker" textAlignment="CENTER">
                <font>
                   <Font name="Arial Rounded MT Bold" size="20.0" />
                </font>
                <VBox.margin>
-                  <Insets top="32.0" />
+                  <Insets top="20.0" />
                </VBox.margin>
             </Button>
             <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onGoToManageKey" prefHeight="16.0" prefWidth="410.0" styleClass="btn" text="Manage Key">
@@ -56,25 +56,17 @@
             </Button>
             <ComboBox id="selectZone" fx:id="zoneListComboBox" prefHeight="48.0" prefWidth="240.0">
                <VBox.margin>
-                  <Insets bottom="22.0" left="49.0" top="48.0" />
+                  <Insets bottom="32.0" left="49.0" top="32.0" />
                </VBox.margin>
             </ComboBox>
-            <Pane prefHeight="6.0" prefWidth="339.0" VBox.vgrow="ALWAYS">
-               <VBox.margin>
-                  <Insets bottom="20.0" />
-               </VBox.margin>
-            </Pane>
-            <VBox alignment="CENTER" prefHeight="30.0">
-               <children>
-                  <Line endX="202.2467803955078" endY="0.37867969274520874" startX="-134.54608154296875" startY="0.08578646183013916" stroke="#bababa" />
-               </children>
-            </VBox>
+            <Pane prefHeight="0.0" prefWidth="339.0" VBox.vgrow="ALWAYS" />
+            <Line endX="202.2467803955078" endY="0.37867969274520874" startX="-134.54608154296875" startY="0.08578646183013916" stroke="#bababa" />
             <Label prefHeight="20.0" prefWidth="91.0" text="SETTINGS" textFill="#979696">
                <font>
                   <Font name="Arial Unicode MS" size="16.0" />
                </font>
                <VBox.margin>
-                  <Insets left="20.0" top="10.0" />
+                  <Insets bottom="8.0" left="20.0" top="20.0" />
                </VBox.margin>
             </Label>
             <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" onMouseEntered="#onSettingEntered" onMouseExited="#onSettingExited" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
@@ -96,7 +88,7 @@
                   </Button>
                </children>
                <VBox.margin>
-                  <Insets bottom="4.0" left="10.0" top="10.0" />
+                  <Insets left="10.0" />
                </VBox.margin>
             </HBox>
             <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" onMouseEntered="#onLogoutEntered" onMouseExited="#onLogoutExited" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
@@ -121,7 +113,7 @@
                   <Insets left="10.0" />
                </VBox.margin>
             </HBox>
-            <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="320.0">
+            <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="320.0">
                <children>
                   <Circle fill="DODGERBLUE" radius="35.0" stroke="BLACK" strokeType="INSIDE">
                      <HBox.margin>
@@ -150,7 +142,7 @@
                   </VBox>
                </children>
                <VBox.margin>
-                  <Insets bottom="32.0" left="20.0" top="20.0" />
+                  <Insets bottom="40.0" left="20.0" top="8.0" />
                </VBox.margin>
             </HBox>
          </children>
@@ -159,11 +151,71 @@
          <children>
             <HBox alignment="CENTER_LEFT" minHeight="72.0" prefHeight="72.0" prefWidth="942.0">
                <children>
-                  <Button mnemonicParsing="false" onAction="#onAddLockerButton" prefHeight="34.0" prefWidth="193.0" styleClass="addObj" text="+ เพิ่มตู้ล็อกเกอร์">
+                  <Button mnemonicParsing="false" onAction="#onAddLockerButton" prefHeight="45.0" prefWidth="164.0" styleClass="addObj" text="+ Add Locker">
                      <HBox.margin>
-                        <Insets left="40.0" right="300.0" />
+                        <Insets left="40.0" right="20.0" />
                      </HBox.margin>
+                     <font>
+                        <Font name="Arial Rounded MT Bold" size="13.0" />
+                     </font>
                   </Button>
+                  <HBox id="total" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="215.0" styleClass="stats">
+                     <children>
+                        <Label prefHeight="20.0" prefWidth="103.0" text="Total Locker:">
+                           <font>
+                              <Font name="Arial Rounded MT Bold" size="16.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="8.0" />
+                           </HBox.margin>
+                        </Label>
+                        <Label fx:id="totalLabel" text="Label">
+                           <font>
+                              <Font name="Arial Rounded MT Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <HBox.margin>
+                        <Insets right="8.0" />
+                     </HBox.margin>
+                  </HBox>
+                  <HBox id="available" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="166.0" styleClass="stats">
+                     <children>
+                        <Label prefHeight="20.0" prefWidth="77.0" text="Available:">
+                           <font>
+                              <Font name="Arial Rounded MT Bold" size="16.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="8.0" />
+                           </HBox.margin>
+                        </Label>
+                        <Label fx:id="availableLabel" text="Label">
+                           <font>
+                              <Font name="Arial Rounded MT Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <HBox.margin>
+                        <Insets right="8.0" />
+                     </HBox.margin>
+                  </HBox>
+                  <HBox id="unavailable" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="178.0" styleClass="stats">
+                     <children>
+                        <Label prefHeight="20.0" prefWidth="98.0" text="Unavailable:">
+                           <font>
+                              <Font name="Arial Rounded MT Bold" size="16.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="8.0" />
+                           </HBox.margin>
+                        </Label>
+                        <Label fx:id="unavailableLabel" text="Label">
+                           <font>
+                              <Font name="Arial Rounded MT Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
                </children>
                <VBox.margin>
                   <Insets />
@@ -173,9 +225,9 @@
                <children>
                   <VBox prefHeight="425.0" prefWidth="942.0" styleClass="img" HBox.hgrow="ALWAYS">
                      <children>
-                        <ScrollPane fx:id="lockerListScrollPane" prefHeight="589.0" prefWidth="862.0" styleClass="scrollView1" VBox.vgrow="ALWAYS">
+                        <ScrollPane fx:id="lockerListScrollPane" fitToWidth="true" prefHeight="1014.0" prefWidth="863.0" styleClass="scrollView" VBox.vgrow="ALWAYS">
                            <VBox.margin>
-                              <Insets left="40.0" right="40.0" />
+                              <Insets bottom="20.0" left="40.0" right="40.0" />
                            </VBox.margin>
                         </ScrollPane>
                      </children>

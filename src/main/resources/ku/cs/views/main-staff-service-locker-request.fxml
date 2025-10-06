@@ -8,11 +8,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-staff-service-locker-request.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainStaffServiceLockerRequestController">
+<VBox prefHeight="720.0" prefWidth="1280.0" styleClass="body" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainStaffServiceLockerRequestController">
    <children>
-      <Label id="title" text="รายการคำร้องขอ">
+      <Label id="title" text="Request List">
          <font>
-            <Font size="20.0" />
+            <Font name="Arial Rounded MT Bold" size="32.0" />
          </font>
          <VBox.margin>
             <Insets left="40.0" top="40.0" />
@@ -32,25 +32,25 @@
       </HBox>
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Button mnemonicParsing="false" onAction="#onBackButton" prefHeight="36.0" prefWidth="92.0" text="กลับ">
+            <Button mnemonicParsing="false" onAction="#onBackButton" prefHeight="36.0" prefWidth="114.0" styleClass="btn" text="Back">
                <font>
-                  <Font size="10.0" />
+                  <Font name="Arial Rounded MT Bold" size="16.0" />
                </font>
                <HBox.margin>
                   <Insets right="20.0" />
                </HBox.margin>
             </Button>
-            <Button mnemonicParsing="false" onAction="#onConfirmButton" prefHeight="36.0" prefWidth="92.0" text="ตกลง">
+            <Button mnemonicParsing="false" onAction="#onConfirmButton" prefHeight="36.0" prefWidth="123.0" styleClass="btn" text="Confirm">
                <font>
-                  <Font size="10.0" />
+                  <Font name="Arial Rounded MT Bold" size="16.0" />
                </font>
                <HBox.margin>
                   <Insets right="20.0" />
                </HBox.margin>
             </Button>
-            <Button mnemonicParsing="false" onAction="#onRejectButton" prefHeight="36.0" prefWidth="92.0" text="ปฎิเสธ">
+            <Button mnemonicParsing="false" onAction="#onRejectButton" prefHeight="36.0" prefWidth="117.0" styleClass="btn" text="Reject">
                <font>
-                  <Font size="10.0" />
+                  <Font name="Arial Rounded MT Bold" size="16.0" />
                </font>
             </Button>
          </children>

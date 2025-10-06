@@ -68,10 +68,11 @@
         "endDate": "2025-09-30 09:13",
         "lockerRequestId": 5,
         "lockerRequestZone": "c",
+        "passUsed": "3131",
         "requestId": 1,
         "requester": "user",
         "startDate": "2025-09-26 08:30",
-        "status": 0
+        "status": 1
     },
     {
         "endDate": "2025-10-04 08:09",

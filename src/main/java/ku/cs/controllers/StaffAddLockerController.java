@@ -70,7 +70,7 @@ public class StaffAddLockerController {
         typeKeyLabel.setVisible(false);
 
     }
-    @FXML protected void onCloseButton(){
+    @FXML protected void onBackButton(){
 
         try{
             FXRouter.goTo("main-staff-manage-locker");
@@ -81,24 +81,24 @@ public class StaffAddLockerController {
     @FXML protected void onConfirmButton(){
         // check error
         if (!digitalRadio.isSelected() && !manualRadio.isSelected()){
-            errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
+            errorLabel.setText("Please fill in all the required information.");
             return;
         }
         if(digitalRadio.isSelected()){
             if(givePassKeyTextField.getText().equals("")){
-                errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
+                errorLabel.setText("Please fill in all the required information.\n");
                 return;
             }
         }
         if(manualRadio.isSelected()){
             if(!masterKeyRadio.isSelected() && !cableKeyRadio.isSelected()){
-                errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
+                errorLabel.setText("Please fill in all the required information.\n");
                 return;
             }
         }
         if(!smallSizeRadio.isSelected() && !mediumSizeRadio.isSelected() && !largeSizeRadio.isSelected()){
 
-            errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
+            errorLabel.setText("Please fill in all the required information.\n");
             return;
         }
 
