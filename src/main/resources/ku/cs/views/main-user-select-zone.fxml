@@ -14,7 +14,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<HBox prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-staff-style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainUserSelectZoneController">
+<HBox prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-user-select-zone.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainUserSelectZoneController">
     <children>
         <VBox prefHeight="720.0" prefWidth="339.0" styleClass="navBar">
             <children>
@@ -30,7 +30,7 @@
                         <Insets top="32.0" />
                     </VBox.margin>
                 </HBox>
-                <Button id="selectedBtn" alignment="BASELINE_LEFT" contentDisplay="CENTER" graphicTextGap="10.0" lineSpacing="5.0" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="48.0" prefWidth="379.0" text="Select Locker" textAlignment="CENTER">
+                <Button id="selectedBtn" alignment="BASELINE_LEFT" contentDisplay="CENTER" graphicTextGap="10.0" lineSpacing="5.0" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="48.0" prefWidth="379.0" text="Locker Selection" textAlignment="CENTER">
                     <font>
                         <Font name="Arial Rounded MT Bold" size="20.0" />
                     </font>
@@ -38,7 +38,7 @@
                         <Insets top="32.0" />
                     </VBox.margin>
                 </Button>
-                <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#OnInfoRequestButton" prefHeight="16.0" prefWidth="410.0" styleClass="btn" text="My Requests">
+                <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#OnInfoRequestButton" prefHeight="16.0" prefWidth="410.0" styleClass="btn" text="Request History">
                     <font>
                         <Font name="Arial Rounded MT Bold" size="20.0" />
                     </font>
@@ -46,7 +46,7 @@
                         <Insets />
                     </VBox.margin>
                 </Button>
-                <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onLockerInfoButton" prefHeight="48.0" prefWidth="338.0" styleClass="btn" text="My  Locker">
+                <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onLockerInfoButton" prefHeight="48.0" prefWidth="338.0" styleClass="btn" text="My  Lockers">
                     <font>
                         <Font name="Arial Rounded MT Bold" size="20.0" />
                     </font>
@@ -165,7 +165,7 @@
                      <children>
                         <VBox prefHeight="14.0" prefWidth="622.0">
                            <children>
-                              <Label text="Select Zone">
+                              <Label text="Locker Zone Selection">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -178,7 +178,7 @@
                               <Insets bottom="10.0" />
                            </padding>
                         </VBox>
-                        <ComboBox fx:id="selectZone" onAction="#OnSearchZone" prefHeight="25.0" prefWidth="294.0">
+                        <ComboBox fx:id="selectZone" onAction="#OnSearchZone" prefHeight="25.0" prefWidth="294.0" promptText="Select a Zone" styleClass="selectZone">
                            <VBox.margin>
                               <Insets left="10.0" />
                            </VBox.margin>
@@ -197,7 +197,10 @@
                <children>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Label text="Locker ID" />
+                        <Label text="Locker ID">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding></Label>
                      </children>
                      <padding>
                         <Insets right="15.0" />
@@ -205,7 +208,10 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Label text="Locker Size" />
+                        <Label text="Locker Size">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding></Label>
                      </children>
                      <padding>
                         <Insets right="15.0" />
@@ -213,7 +219,10 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Label text="Locker Type" />
+                        <Label text="Locker Type">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding></Label>
                      </children>
                      <padding>
                         <Insets right="15.0" />
@@ -221,7 +230,10 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Label text="Key Type" />
+                        <Label text="Key Type">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding></Label>
                      </children>
                      <padding>
                         <Insets right="15.0" />
@@ -229,7 +241,10 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <Label text="Select Locker" />
+                        <Label text="Select Locker">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding></Label>
                      </children>
                      <padding>
                         <Insets right="15.0" />
@@ -239,9 +254,9 @@
             </HBox>
                 <HBox prefHeight="568.0" prefWidth="942.0" VBox.vgrow="ALWAYS">
                     <children>
-                        <VBox prefHeight="510.0" prefWidth="909.0" styleClass="img" HBox.hgrow="ALWAYS">
+                        <VBox prefHeight="510.0" prefWidth="875.0" styleClass="img" HBox.hgrow="ALWAYS">
                             <children>
-                                <ScrollPane fx:id="lockerListScrollPane" prefHeight="599.0" prefWidth="861.0" styleClass="scrollView1" VBox.vgrow="ALWAYS">
+                                <ScrollPane fx:id="lockerListScrollPane" prefHeight="570.0" prefWidth="825.0" styleClass="lockerScrollPanel" VBox.vgrow="ALWAYS">
                                     <VBox.margin>
                                         <Insets left="40.0" right="40.0" />
                                     </VBox.margin>

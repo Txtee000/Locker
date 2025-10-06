@@ -1,17 +1,18 @@
 #locker{
     -fx-background-color: white;
-    -fx-border-radius: 12;
-    -fx-background-radius: 12;
-    -fx-border-width: 1;
-    -fx-border-coler: transparent;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-border-width: 1.5;
+    -fx-border-color: transparent;
     -fx-border-insets: 0;
+    -fx-padding: 15;
 }
 #locker:hover {
-    -fx-background-color: #ddd8ff;
-    -fx-scale-x: 1.05;
-    -fx-scale-y: 1.05;
+    -fx-border-insets: 0;
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #F3EEFF 0%, #FDEBFB 100%);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
     -fx-cursor: hand;
-    -fx-border-color:  #6E63E5;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.5, 0, 3);
 }
 #btn{

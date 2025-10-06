@@ -29,7 +29,7 @@
                         <Insets top="32.0" />
                     </VBox.margin>
                 </HBox>
-                <Button alignment="BASELINE_LEFT" contentDisplay="CENTER" graphicTextGap="10.0" lineSpacing="5.0" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" onAction="#onServicePointButton" prefHeight="48.0" prefWidth="379.0" styleClass="btn" text="Select Locker" textAlignment="CENTER">
+                <Button alignment="BASELINE_LEFT" contentDisplay="CENTER" graphicTextGap="10.0" lineSpacing="5.0" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" onAction="#onServicePointButton" prefHeight="48.0" prefWidth="379.0" styleClass="btn" text="Locker Selection" textAlignment="CENTER">
                     <font>
                         <Font name="Arial Rounded MT Bold" size="20.0" />
                     </font>
@@ -37,7 +37,7 @@
                         <Insets top="32.0" />
                     </VBox.margin>
                 </Button>
-                <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#OnInfoRequestButton" prefHeight="16.0" prefWidth="410.0" styleClass="btn" text="My Requests">
+                <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#OnInfoRequestButton" prefHeight="16.0" prefWidth="410.0" styleClass="btn" text="Request History">
                     <font>
                         <Font name="Arial Rounded MT Bold" size="20.0" />
                     </font>
@@ -45,7 +45,7 @@
                         <Insets />
                     </VBox.margin>
                 </Button>
-                <Button id="selectedBtn" alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="48.0" prefWidth="338.0" styleClass="btn" text="My  Locker">
+                <Button id="selectedBtn" alignment="BASELINE_LEFT" mnemonicParsing="false" prefHeight="48.0" prefWidth="338.0" styleClass="btn" text="My  Lockers">
                     <font>
                         <Font name="Arial Rounded MT Bold" size="20.0" />
                     </font>
