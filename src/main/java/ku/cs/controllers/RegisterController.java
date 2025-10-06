@@ -88,75 +88,75 @@ public class RegisterController {
     }
     private boolean checkEmailFormat(String emailString){
         if(emailString.isEmpty()){
-            errorEmailLabel.setText("Please enter a valid email address");
+            errorEmailLabel.setText("Please enter your email address.");
             return false;
         }
         if(!Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}$").matcher(emailString).matches()){
-            errorEmailLabel.setText("Invalid Email");
+            errorEmailLabel.setText("Enter a valid email address.");
             return false;
         }
         return true;
     }
     private boolean checkPhoneFormat(String phoneNumberString){
         if(phoneNumberString.isEmpty()){
-            errorPhoneLabel.setText("Please enter a valid phone number");
+            errorPhoneLabel.setText("Please enter your phone number.");
             return false;
         }
         if(!Pattern.compile("^0[0-9]{9}$").matcher(phoneNumberString).matches()){
-            errorPhoneLabel.setText("Invalid Phone");
+            errorPhoneLabel.setText("Enter a valid 10-digit number.");
             return false;
         }
         return true;
     }
     private boolean checkPasswordFormat(String passwordString){
         if(passwordString.isEmpty()){
-            errorPasswordLabel.setText("Please enter a valid password");
+            errorPasswordLabel.setText("Please enter a password.");
             return false;
         }
         if(!(passwordString.length() >= 8 && passwordString.length() <= 25)){
-            errorPasswordLabel.setText("Invalid Password");
+            errorPasswordLabel.setText("Password must be 8–25 characters.");
             return false;
         }
         return true;
     }
     private boolean checkUsernameFormat(String usernameString){
         if(usernameString.isEmpty()){
-            errorUsernameLabel.setText("Please enter a valid username");
+            errorUsernameLabel.setText("Please enter a username.");
         }
         if(accountList.findAccountByUsername(usernameString) != null){
-            errorUsernameLabel.setText("Username already exists");
+            errorUsernameLabel.setText("Username is already taken.");
             return false;
         }
         return true;
     }
     private boolean checkPasswordConfirmFormat(String passwordConfirmString,String passwordString){
         if(passwordConfirmString.isEmpty()){
-            errorPasswordConfirmLabel.setText("Please enter a valid password");
+            errorPasswordConfirmLabel.setText("Please confirm your password.");
         }
         if(!passwordConfirmString.equals(passwordString)){
-            errorPasswordConfirmLabel.setText("Passwords do not match");
+            errorPasswordConfirmLabel.setText("Passwords do not match.");
             return false;
         }
         return true;
     }
     private boolean checkFirstNameFormat(String firstNameString){
         if(firstNameString.isEmpty()){
-            errorFirstNameLabel.setText("Please enter a valid first name");
+            errorFirstNameLabel.setText("Please enter your first name.");
             return false;
         }
         if(Pattern.compile("[0-9]").matcher(firstNameString).find()){
-            errorFirstNameLabel.setText("Invalid firstname");
+            errorFirstNameLabel.setText("First name cannot contain numbers.");
             return false;
         }
         return true;
     }
     private boolean checkLastNameFormat(String lastNameString){
         if(lastNameString.isEmpty()){
-            errorLastNameLabel.setText("Please enter a valid last name");
+            errorLastNameLabel.setText("Please enter your last name.");
             return false;
         }
         if(Pattern.compile("[0-9]").matcher(lastNameString).find()){
-            errorLastNameLabel.setText("Invalid lastname");
+            errorLastNameLabel.setText("Last name cannot contain numbers.");
             return false;
         }
         return true;
