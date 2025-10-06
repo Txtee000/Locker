@@ -53,11 +53,11 @@ public class StaffAddKeyController {
 
 
         if (!masterKeyRadio.isSelected() && !cableKeyRadio.isSelected()) {
-            errorLabel.setText("Please fill in all fields.");
+            errorLabel.setText("Please fill in all the required information.");
             return;
         }
         if(givePassKeyTextField.getText().equals("")){
-            errorLabel.setText("Please fill in all fields.");
+            errorLabel.setText("Please fill in all the required information.\n");
             return;
         }
         String typeKey= "";

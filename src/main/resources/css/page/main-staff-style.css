@@ -1,12 +1,12 @@
-.container{
-    -fx-background-color: #f0f2fa;
+.body{
+    -fx-background-color: linear-gradient(to left, rgba(110, 99, 229, 0.32), rgba(255, 40, 126, 0.23), rgba(253, 32, 117, 0.3));
 }
 .logoName{
     -fx-padding: 0 0 0 40;
 }
 .navBar{
     -fx-background-color: white;
-    -fx-background-radius: 0 16 16 0;
+    -fx-background-radius: 0 20 20 0;
 }
 .btn{
     -fx-background-color: white;
@@ -24,7 +24,7 @@
 
 #selectedBtn {
     -fx-padding: 16 0 16 20;
-    -fx-background-color: #6E63E5;
+    -fx-background-color: linear-gradient(to right, rgba(70, 60, 177, 0.94), rgba(46, 29, 236, 0.6));
     -fx-background-radius: 0 16 16 0;
     -fx-text-fill: white;
     -fx-border-color:  None;
@@ -33,9 +33,10 @@
     -fx-background-color: None;
     -fx-border-color: #bababa;
     -fx-border-radius: 10 10 10 10;
+    -fx-border-width: 2;
 }
 #selectZone:hover{
-    -fx-border-color: #5c5c5c;
+    -fx-border-color: #6E63E5D1;
 }
 #selectZone:showing{
     -fx-border-radius: 10 10 0 0;
@@ -53,12 +54,18 @@
 
 .addObj{
     -fx-background-color: None;
-    -fx-border-color: #bababa;
+    -fx-border-color: linear-gradient(to left, rgba(110, 99, 229, 0.82), rgba(255, 40, 126, 0.81), rgba(205, 41, 167, 0.76));
+    -fx-background-radius: 12;
+    -fx-text-fill: linear-gradient(to left, rgba(70, 60, 177, 0.94), rgba(237, 30, 93, 0.96));
     -fx-border-radius: 10;
+    -fx-border-width: 2;
     -fx-padding: 12;
 }
 .addObj:hover{
-    -fx-border-color: #5c5c5c;
+    -fx-border-color: none;
+    -fx-text-fill: white;
+    -fx-background-color: linear-gradient(to right, rgba(110, 99, 229, 0.58), rgba(255, 40, 130, 0.47), rgba(220, 19, 96, 0.68));
+
 }
 .setting{
     -fx-background-color: None;
@@ -74,4 +81,21 @@
 }
 .btn2:hover .label {
     -fx-text-fill: #6E63E5;
+}
+.stats{
+    -fx-padding: 10;
+    -fx-background-radius: 10;
+
+}
+.stats > .label{
+    -fx-text-fill: white;
+}
+#total{
+    -fx-background-color: linear-gradient(to right, rgb(194, 74, 132), rgb(242, 139, 190));
+}
+#available {
+    -fx-background-color: linear-gradient(to left, rgb(142, 134, 240), rgb(242, 139, 190));
+}
+#unavailable{
+    -fx-background-color: linear-gradient(to right, rgb(142, 134, 240), rgb(74, 63, 194));
 }

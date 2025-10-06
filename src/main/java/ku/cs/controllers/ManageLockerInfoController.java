@@ -112,7 +112,7 @@ public class ManageLockerInfoController {
         }
         else if(locker.getStatus() == -1) {
             statusLockerLabel.setStyle("-fx-text-fill: #ffa800;");
-            statusLockerLabel.setText("Out of Order");
+            statusLockerLabel.setText("Maintenance");
         }
 
         if(locker.getItemsPicturePath().startsWith("/images/")){
@@ -125,7 +125,7 @@ public class ManageLockerInfoController {
         locker.setStatus(-1);
         suspendButton.setText("Resume");
         statusLockerLabel.setStyle("-fx-text-fill: #ffa600;");
-        statusLockerLabel.setText("Out of Order");
+        statusLockerLabel.setText("Maintenance");
     }
     private void resume(){
         locker.setStatus(0);

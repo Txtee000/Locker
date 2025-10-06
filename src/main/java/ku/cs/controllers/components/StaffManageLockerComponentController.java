@@ -61,7 +61,7 @@ public class StaffManageLockerComponentController implements FXComponent.Compone
             }
             else if(locker.getStatus() == -1) {
                 statusLockerLabel.setStyle("-fx-text-fill: #bf7f04;");
-                statusLockerLabel.setText("Out of Order");
+                statusLockerLabel.setText("Maintenance");
             }
         }
     }

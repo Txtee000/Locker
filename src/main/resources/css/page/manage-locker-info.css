@@ -1,6 +1,24 @@
-
-.box1 #backButton{
-    -fx-background-color: None;
-    -fx-padding: 200px;
+.body{
+    -fx-background-color: linear-gradient(to right, rgba(110, 99, 229, 0.41), rgba(253, 32, 117, 0.43));
+}
+.container{
+    -fx-background-color: rgba(255, 255, 255, 0.7);
+    -fx-background-radius: 20;
 }
 
+#backBtn{
+    -fx-background-color: #9c92f4;
+    -fx-background-radius: 50;
+}
+#backBtn:hover{
+    -fx-background-color: rgb(97, 84, 255);
+}
+#suspendBtn{
+    -fx-background-color: linear-gradient(to right, rgba(110, 99, 229, 0.84), rgba(253, 32, 117, 0.76));
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+}
+#suspendBtn:hover{
+    -fx-text-fill: linear-gradient(to right, rgba(110, 99, 229, 0.84), rgba(253, 32, 117, 0.76));
+    -fx-background-color: linear-gradient(to right, rgba(110, 99, 229, 0.28), rgba(253, 32, 117, 0.3));
+}
