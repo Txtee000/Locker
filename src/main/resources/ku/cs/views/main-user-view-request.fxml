@@ -73,7 +73,7 @@
                 </Label>
                 <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" onMouseClicked="#onSetting" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
                     <children>
-                        <Button ellipsisString="" mnemonicParsing="false" prefHeight="26.0" prefWidth="25.0" styleClass="setting">
+                        <Button ellipsisString="" mnemonicParsing="false" onAction="#onSetting" prefHeight="26.0" prefWidth="25.0" styleClass="setting">
                             <HBox.margin>
                                 <Insets />
                             </HBox.margin>
@@ -97,7 +97,7 @@
                 </HBox>
                 <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" onMouseClicked="#onBackButton" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
                     <children>
-                        <Button mnemonicParsing="false" prefWidth="25.0" styleClass="logout">
+                        <Button mnemonicParsing="false" onAction="#onBackButton" prefWidth="25.0" styleClass="logout">
                             <HBox.margin>
                                 <Insets />
                             </HBox.margin>

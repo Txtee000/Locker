@@ -9,6 +9,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.Datasource;
@@ -27,11 +28,10 @@ import java.util.HashMap;
 public class MainUserInfoLockerController {
     @FXML
     private ScrollPane LockerListScrollPane;
-    @FXML
-    private Label usernameLabel;
+    @FXML private Label usernameLabel;
     private Datasource<LockerZoneList>  lockerZoneListDatasource;
     private LockerZoneList lockerZoneList;
-    @FXML private ImageView profileImageView;
+    @FXML private Circle profileCircle;
     private LoginSession loginSession;
 
     public void initialize() {
@@ -43,7 +43,7 @@ public class MainUserInfoLockerController {
         showGrid();
     }
     private void displayProfileImage() {
-        profileImageView.setImage(loginSession.getCurrentAccount().getProfileImage());
+        profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
     }
     private void showGrid(){
         try{
@@ -103,15 +103,6 @@ public class MainUserInfoLockerController {
         try{
             loginSession.removeLoginSession();
             FXRouter.goTo("login");
-        }catch(IOException e){
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    void onLockerInfoButton() {
-        try {
-            FXRouter.goTo("main-user-info-locker");
         }catch(IOException e){
             throw new RuntimeException(e);
         }
