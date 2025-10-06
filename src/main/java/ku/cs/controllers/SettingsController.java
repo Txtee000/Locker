@@ -86,6 +86,7 @@ public class SettingsController {
                 }
                 Files.copy(file.toPath(), target, StandardCopyOption.REPLACE_EXISTING );
                 profileImage.setImage(new Image(target.toUri().toString()));
+                loginSession.getCurrentAccount().changeProfilePicture("data/profile/"+filename);
                 account.changeProfilePicture("data/profile/" + filename);
                 accountListDataSource.writeData(accountList);
             } catch (IOException e) {

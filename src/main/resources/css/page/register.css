@@ -1,0 +1,116 @@
+#usernameTextField{
+    -fx-border-color: #e0e0e0;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-background-color: transparent;
+}
+#usernameTextField:focused{
+    -fx-background-color: transparent;
+    -fx-border-color: #563393;
+}
+#passwordPasswordField{
+    -fx-border-color: #e0e0e0;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-background-color: transparent;
+}
+#passwordPasswordField:focused{
+    -fx-background-color: transparent;
+    -fx-border-color: #563393;
+}
+#passwordConfirmPasswordField{
+    -fx-border-color: #e0e0e0;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-background-color: transparent;
+}
+#passwordConfirmPasswordField:focused{
+    -fx-background-color: transparent;
+    -fx-border-color: #563393;
+}
+#firstNameTextField{
+    -fx-border-color: #e0e0e0;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-background-color: transparent;
+}
+#firstNameTextField:focused{
+    -fx-background-color: transparent;
+    -fx-border-color: #563393;
+}
+#lastNameTextField{
+    -fx-border-color: #e0e0e0;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-background-color: transparent;
+}
+#lastNameTextField:focused{
+    -fx-background-color: transparent;
+    -fx-border-color: #563393;
+}
+#emailTextField{
+    -fx-border-color: #e0e0e0;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-background-color: transparent;
+}
+#emailTextField:focused{
+    -fx-background-color: transparent;
+    -fx-border-color: #563393;
+}
+#phoneNumberTextField{
+    -fx-border-color: #e0e0e0;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-background-color: transparent;
+}
+#phoneNumberTextField:focused{
+    -fx-background-color: transparent;
+    -fx-border-color: #563393;
+}
+#RegisterBtn{
+    -fx-background-radius: 10px;
+    -fx-background-color: linear-gradient(from 0px 0px to 100px 100px, #7A4CC2 0%, #e568a0 100%);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 6, 0, 0, 4);
+    -fx-border-radius: 10px;
+    -fx-text-fill: white;
+    -fx-transition: -fx-background-color 0.3s;
+}
+#RegisterBtn:hover{
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 12, 0, 0, 6);
+    -fx-translate-y: -2;
+}
+#RegisterBtn:pressed{
+    -fx-translate-y: 0;
+}
+#LoginBtn{
+    -fx-background-radius: 10px;
+    -fx-background-color: linear-gradient(from 0px 0px to 100px 100px, #7A4CC2 0%, #e568a0 100%);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 6, 0, 0, 4);
+    -fx-border-radius: 10px;
+    -fx-text-fill: white;
+    -fx-transition: -fx-background-color 0.3s;
+}
+#LoginBtn:hover{
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 12, 0, 0, 6);
+    -fx-translate-y: -2;
+}
+#LoginBtn:pressed{
+    -fx-translate-y: 0;
+}
+#registerFrame:hover{
+    -fx-border-color: linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%);
+    -fx-border-width: 3px;
+    -fx-border-radius: 20px;
+}
+#backgroundImageFrame{
+    -fx-background-image: url("../../images/register-background.png");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-border-color: white;
+    -fx-border-radius: 20px;
+    -fx-border-insets: -8px;
+    -fx-border-width: 20px;
+}

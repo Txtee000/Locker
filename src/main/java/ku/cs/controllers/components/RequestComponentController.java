@@ -27,7 +27,7 @@ public class RequestComponentController implements FXComponent.ComponentControll
     public void receiveData(Object data) {
         if(data instanceof Request request){
             zoneNameLabel.setText(request.getLockerRequestZone());
-            lockerIdLabel.setText(String.valueOf(request.getLockerRequestId()));
+            lockerIdLabel.setText(String.valueOf(request.getRequestId()));
             startDateLabel.setText(request.getStartDate());
             EndDateLabel.setText(request.getEndDate());
             if(request.getStatus()==1){

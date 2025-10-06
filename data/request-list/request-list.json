@@ -40,6 +40,7 @@
         "endDate": "2025-10-04 09:07",
         "lockerRequestId": 2,
         "lockerRequestZone": "c",
+        "passUsed": "2",
         "requestId": 5,
         "requester": "user",
         "startDate": "2025-10-04 01:04",
@@ -103,5 +104,45 @@
         "requester": "user",
         "startDate": "2025-10-06 06:07",
         "status": 0
+    },
+    {
+        "endDate": "2025-10-06 00:00",
+        "lockerRequestId": 2,
+        "lockerRequestZone": "c",
+        "passUsed": "",
+        "requestId": 1,
+        "requester": "user",
+        "startDate": "2025-10-05 00:00",
+        "status": 0
+    },
+    {
+        "endDate": "2025-10-06 07:18",
+        "lockerRequestId": 4,
+        "lockerRequestZone": "c",
+        "passUsed": "",
+        "requestId": 2,
+        "requester": "user1",
+        "startDate": "2025-10-05 09:09",
+        "status": 0
+    },
+    {
+        "endDate": "2025-10-06 09:09",
+        "lockerRequestId": 9,
+        "lockerRequestZone": "c",
+        "passUsed": "",
+        "requestId": 3,
+        "requester": "user",
+        "startDate": "2025-10-05 21:35",
+        "status": 0
+    },
+    {
+        "endDate": "2025-10-13 09:09",
+        "lockerRequestId": 10,
+        "lockerRequestZone": "c",
+        "passUsed": "112312",
+        "requestId": 4,
+        "requester": "user1",
+        "startDate": "2025-10-05 21:43",
+        "status": 1
     }
 ]
