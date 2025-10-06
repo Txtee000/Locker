@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.Datasource;
@@ -21,7 +22,7 @@ import java.util.HashMap;
 public class MainUserSelectZoneController {
     @FXML private Label usernameLabel;
     @FXML private ScrollPane lockerListScrollPane;
-    @FXML private ImageView profileImageView;
+    @FXML private Circle profileCircle;
     @FXML private ComboBox<String> selectZone;
     private HashMap<String,String> SelectedLocker = new HashMap<>();
     private Datasource<LockerZoneList> lockerZoneListDatasource;
@@ -42,7 +43,7 @@ public class MainUserSelectZoneController {
         }
     }
     private void displayProfileImage() {
-        profileImageView.setImage(loginSession.getCurrentAccount().getProfileImage());
+        profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
     }
 
     @FXML
