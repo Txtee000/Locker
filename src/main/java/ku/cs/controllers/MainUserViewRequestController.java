@@ -7,6 +7,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.Authentication;
 import ku.cs.models.LoginSession;
@@ -24,7 +25,7 @@ public class MainUserViewRequestController {
     @FXML private Label usernameLabel;
     private Datasource<RequestList> requestListDatasource;
     private RequestList requestList;
-    @FXML private ImageView profileImageView;
+    @FXML private Circle profileCircle;
     private LoginSession loginSession;
     @FXML
     public void initialize() {
@@ -36,9 +37,9 @@ public class MainUserViewRequestController {
         showGrid();
     }
     private void displayProfileImage() {
-        profileImageView.setImage(loginSession.getCurrentAccount().getProfileImage());
-        }
-        private void showGrid(){
+        profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
+    }
+    private void showGrid(){
         try{
             VBox vBox = new VBox();
             vBox.setSpacing(10);
