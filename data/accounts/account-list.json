@@ -12,9 +12,9 @@
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
-            "fontSize": 20,
-            "fontStyle": "default",
-            "theme": "default"
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
         }
     },
     {
@@ -30,9 +30,9 @@
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
-            "fontSize": 20,
-            "fontStyle": "default",
-            "theme": "default"
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
         }
     },
     {
@@ -48,17 +48,17 @@
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
-            "fontSize": 20,
-            "fontStyle": "default",
-            "theme": "default"
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
         }
     },
     {
         "type": "account",
         "authentication": {
             "username": "admin",
-            "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-07T21:55:58"
+            "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
+            "lastLoginDateTime": "2025-10-08T00:18:40"
         },
         "firstname": "เดียร์",
         "lastname": "พงศ์พิพัฒน์",
@@ -66,9 +66,9 @@
         "accountStatus": true,
         "profilePicturePath": "data/profile/2025-10-05_1759671716183.png",
         "setting": {
-            "fontSize": 20,
-            "fontStyle": "default",
-            "theme": "default"
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "dark"
         }
     },
     {
@@ -76,7 +76,7 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-07T21:59:39"
+            "lastLoginDateTime": "2025-10-06T23:30:18"
         },
         "firstname": "ณัฐพล",
         "lastname": "นครินทร์",
@@ -84,9 +84,9 @@
         "accountStatus": true,
         "profilePicturePath": "data/profile/2025-10-05_1759653771203.png",
         "setting": {
-            "fontSize": 20,
-            "fontStyle": "default",
-            "theme": "default"
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
         },
         "zoneList": [
             "c",
@@ -138,9 +138,9 @@
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
-            "fontSize": 22,
-            "fontStyle": "/fonts/THSarabunNew.ttf",
-            "theme": "/themes/dark.css"
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
         }
     },
     {
@@ -156,9 +156,9 @@
         "accountStatus": true,
         "profilePicturePath": "data/profile/2025-09-25_1758812075890.jpg",
         "setting": {
-            "fontSize": 18,
-            "fontStyle": "/fonts/AngsanaNew.ttf",
-            "theme": "/themes/light.css"
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
         },
         "zoneList": [
             "A1",
@@ -195,9 +195,9 @@
         "accountStatus": true,
         "profilePicturePath": "data/profile/2025-09-25_1758812037133.png",
         "setting": {
-            "fontSize": 20,
-            "fontStyle": "default",
-            "theme": "default"
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
         },
         "zoneList": [
         ],
@@ -217,9 +217,9 @@
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
-            "fontSize": 20,
-            "fontStyle": "default",
-            "theme": "default"
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
         },
         "zoneList": [
         ],
@@ -254,9 +254,9 @@
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
-            "fontSize": 20,
-            "fontStyle": "default",
-            "theme": "default"
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
         },
         "zoneList": [
             "c"

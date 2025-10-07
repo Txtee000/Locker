@@ -1,0 +1,19 @@
+.root {
+    -fx-color-primary: #6E63E5;
+    -fx-color-primary-light: #8E86F0;
+    -fx-color-primary-dark: #4A3FC2;
+
+    -fx-color-secondary: #E568A0;
+    -fx-color-secondary-light: #F28BBE;
+    -fx-color-secondary-dark: #C24A84;
+
+    -fx-color-background: #f0f2fa;
+    -fx-color-surface: #ffffff;
+    -fx-color-surface2: #F3F2FD;
+    /*border or divider*/
+    -fx-color-border: #E1E1F3;
+
+    -fx-color-text-primary: #1C1C1E;
+    -fx-color-text-secondary: #5A5A60;
+    -fx-color-text-disable: #A0A0A5;
+}

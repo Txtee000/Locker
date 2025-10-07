@@ -1,0 +1,161 @@
+.separator .line {
+    -fx-border-width: 1px;
+    -fx-border-color: -fx-color-border;
+}
+
+.tab-pane .tab-content-area {
+    -fx-background-color: -fx-color-background;
+}
+
+.tab-pane .tab-header-background {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 5px;
+}
+
+.tab {
+    -fx-background-color: -fx-color-primary-light;
+    -fx-background-radius: 5px;
+}
+
+.tab .tab-label {
+    -fx-text-fill: white;
+}
+
+.tab:selected {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-opacity: 0.8;
+}
+
+
+.topPane {
+    -fx-background-color: -fx-color-background;
+}
+
+#top {
+    -fx-background-color: -fx-color-primary;
+    -fx-background-radius: 10px;
+}
+
+.primaryBtn {
+    -fx-background-color: -fx-color-primary;
+    -fx-background-radius: 5px;
+    -fx-text-fill: white;
+}
+
+.primaryBtn:hover {
+    -fx-background-color: -fx-color-primary-light;
+}
+
+.secondBtn {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 5px;
+    -fx-border-width: 1px;
+    -fx-border-color: -fx-color-border;
+    -fx-border-radius: 5px;
+}
+
+.secondBtn:hover {
+    -fx-background-color: -fx-color-primary-light;
+}
+
+
+#backBtn {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 5px;
+    -fx-border-width: 1px;
+    -fx-border-color: -fx-color-border;
+    -fx-border-radius: 5px;
+}
+
+#backBtn:hover {
+    -fx-background-color: -fx-color-primary-light;
+}
+
+.accountInfoLabel {
+    -fx-text-fill: -fx-color-text-secondary;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.topicLabel {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.display-name {
+    -fx-font-size: 32px;
+}
+
+.password-field {
+    -fx-background-color: -fx-color-surface;
+    -fx-border-color: -fx-color-border;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-width: 2px;
+}
+
+.password-field:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-border-color: -fx-color-primary;
+}
+
+.button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.combo-box {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 10px;
+    -fx-border-width: 2px;
+    -fx-border-color: -fx-color-border;
+    -fx-border-radius: 10px;
+}
+
+.combo-box:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-border-color: -fx-color-primary;
+}
+
+.combo-box .list-view {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 10px;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-radius: 10px;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: -fx-color-primary;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: -fx-color-primary-light;
+}
+
+.fontSizePane {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-insets: 8px;
+    -fx-background-radius: 10px;
+}
+
+.radio-button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+#small {
+    -fx-font-size: 12px;
+}
+
+#medium {
+    -fx-font-size: 15px;
+}
+
+#large {
+    -fx-font-size: 19px;
+}
