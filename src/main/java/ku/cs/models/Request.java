@@ -9,6 +9,7 @@ public class Request {
     private String startDate;
     private String endDate;
     private int status; //0=รอ 1=อนุมัติ -1= ไม่อนุมัติ
+    private boolean expired;
     public Request() {}
     public Request(int requestId, int lockerRequestId, String lockerRequestZone, String passUsed, String requester, String startDate, String endDate) {
         this.lockerRequestId = lockerRequestId;
@@ -19,6 +20,7 @@ public class Request {
         this.endDate = endDate;
         this.requestId = requestId;
         this.status = 0;
+        this.expired =  false;
     }
 
 
@@ -63,7 +65,12 @@ public class Request {
     public void setStatus(int status) {
         this.status = status;
     }
-
+    public boolean isExpired() {
+        return expired;
+    }
+    public void setExpired(boolean expired) {
+        this.expired = expired;
+    }
     public int getRequestId() {return requestId;}
     public int getLockerRequestId() {return lockerRequestId;}
     public String getRequester() {return requester;}

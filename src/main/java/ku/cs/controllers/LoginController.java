@@ -11,6 +11,8 @@ import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class LoginController {
     @FXML private TextField usernameTextField;
@@ -23,16 +25,18 @@ public class LoginController {
 
     private Datasource<AccountList> datasourceAccount;
     private AccountList accountList;
-
+    private Datasource<RequestList> datasourceRequest;
+    private RequestList requestList;
     private LoginSession loginSession;
 
     @FXML
     public void initialize() {
         loginSession = LoginSession.getLoginSession();
-
+        datasourceRequest = new RequestListFileDatasource("request-list.json");
+        requestList = datasourceRequest.readData();
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
-
+        expireRequest();
         passwordTextField.textProperty().bindBidirectional(passwordPwField.textProperty());
         passwordTextField.setVisible(false);
         passwordTextField.setManaged(false);
@@ -64,7 +68,23 @@ public class LoginController {
         passwordError.setText("");
         error.setText("");
     }
-
+    private void expireRequest(){
+        boolean check=false;
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        for(Request request : requestList.getRequestList()){
+            if(request.isExpired())continue;
+            String endDate = request.getEndDate();
+            LocalDateTime endDateTime = LocalDateTime.parse(endDate, formatter);
+            if(now.isAfter(endDateTime)){
+                request.setExpired(true);
+                check=true;
+            }
+        }
+        if(check) {
+            datasourceRequest.writeData(requestList);
+        }
+    }
     @FXML
     protected void onLogin() {
         String username = usernameTextField.getText();
