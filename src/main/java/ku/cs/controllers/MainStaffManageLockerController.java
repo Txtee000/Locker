@@ -58,6 +58,7 @@ public class MainStaffManageLockerController {
             zoneListComboBox.setValue(staff.getCurrentZone());
             lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
             showGrid(lockerZone);
+            showStats();
         } else {
             zoneListComboBox.setValue(null);
         }
@@ -69,6 +70,7 @@ public class MainStaffManageLockerController {
                     lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
                     if(lockerZone != null){
                         showGrid(lockerZone);
+                        showStats();
                     }
                 });
         displayProfileImage();
@@ -80,11 +82,8 @@ public class MainStaffManageLockerController {
         hoverImg2 = new Image(getClass().getResource("/images/logoutOn.png").toExternalForm());
         logoutImg.setImage(normalImg2);
 
-        lockerZone.updateCountLockerList();
-        totalLabel.setText(String.valueOf(lockerZone.getTotalLocker()));
-        availableLabel.setText(String.valueOf(lockerZone.getAvailableLocker()));
-        unavailableLabel.setText(String.valueOf(lockerZone.getUnavailableLocker()));
-        maintainLabel.setText(String.valueOf(lockerZone.getMaintainLocker()));
+
+
 
 
 
@@ -92,6 +91,13 @@ public class MainStaffManageLockerController {
     }
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
+    }
+    private void showStats(){
+        lockerZone.updateCountLockerList();
+        totalLabel.setText(String.valueOf(lockerZone.getTotalLocker()));
+        availableLabel.setText(String.valueOf(lockerZone.getAvailableLocker()));
+        unavailableLabel.setText(String.valueOf(lockerZone.getUnavailableLocker()));
+        maintainLabel.setText(String.valueOf(lockerZone.getMaintainLocker()));
     }
     @FXML private void showGrid(LockerZone lockerZone){
         try {

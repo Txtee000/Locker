@@ -1,11 +1,11 @@
 [
     {
         "zoneName": "c",
-        "lockerIdCount": 10,
-        "totalLocker": 9,
-        "availableLocker": 2,
-        "unavailableLocker": 5,
-        "maintainLocker": 2,
+        "lockerIdCount": 4,
+        "totalLocker": 3,
+        "availableLocker": 3,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
         "lockerList": [
             {
                 "type": "Locker",
@@ -16,124 +16,44 @@
                 "passKey": "1",
                 "requester": "user",
                 "inRequest": false,
-                "startDate": "2026-09-05 02:05",
-                "endDate": "2026-09-14 09:07",
-                "itemsPicturePath": "data/locker/2025-10-05_1759676416315.png"
+                "startDate": "2025-10-11 02:04",
+                "endDate": "2025-10-18 07:07",
+                "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
                 "type": "Locker",
                 "id": 2,
-                "status": -1,
-                "size": 1,
+                "status": 1,
+                "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "2",
-                "requester": "",
+                "requester": "user",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "data/locker/2025-09-25_1758805653955.jpg"
+                "startDate": "2025-10-09 03:03",
+                "endDate": "2025-10-28 08:08",
+                "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
-                "type": "Locker",
+                "type": "ManualLocker",
                 "id": 3,
                 "status": 0,
                 "size": 3,
-                "typeLocker": "Digital",
-                "passKey": "321",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
-            },
-            {
-                "type": "Locker",
-                "id": 4,
-                "status": -1,
-                "size": 3,
-                "typeLocker": "Digital",
-                "passKey": "99999",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
-            },
-            {
-                "type": "Locker",
-                "id": 5,
-                "status": 1,
-                "size": 2,
-                "typeLocker": "Digital",
-                "passKey": "3131",
-                "requester": "user",
-                "inRequest": false,
-                "startDate": "2025-09-26 08:30",
-                "endDate": "2025-09-30 09:13",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
-            },
-            {
-                "type": "ManualLocker",
-                "id": 6,
-                "status": 1,
-                "size": 2,
                 "typeLocker": "Manual",
-                "passKey": "333",
+                "passKey": "",
                 "requester": "user",
-                "inRequest": false,
-                "startDate": "2026-09-20 01:03",
-                "endDate": "2026-09-20 08:05",
-                "itemsPicturePath": "data/locker/2025-10-05_1759654804013.png",
+                "inRequest": true,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Master Key"
-            },
-            {
-                "type": "ManualLocker",
-                "id": 7,
-                "status": 1,
-                "size": 3,
-                "typeLocker": "Manual",
-                "passKey": "234",
-                "requester": "user",
-                "inRequest": false,
-                "startDate": "2025-10-04 09:08",
-                "endDate": "2025-10-04 14:09",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
-                "typeKey": "Cable Key"
-            },
-            {
-                "type": "ManualLocker",
-                "id": 8,
-                "status": 1,
-                "size": 1,
-                "typeLocker": "Manual",
-                "passKey": "5",
-                "requester": "user",
-                "inRequest": false,
-                "startDate": "2025-09-25 02:05",
-                "endDate": "2025-09-25 09:08",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
-                "typeKey": "Cable Key"
-            },
-            {
-                "type": "Locker",
-                "id": 9,
-                "status": 0,
-                "size": 3,
-                "typeLocker": "Digital",
-                "passKey": "13444",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
             }
         ],
         "keyList": [
             {
                 "TYPEKEY": "Cable Key",
                 "passKey": "5",
-                "available": false,
-                "lockerId": 8
+                "available": true,
+                "lockerId": 0
             },
             {
                 "TYPEKEY": "Cable Key",
@@ -156,8 +76,8 @@
             {
                 "TYPEKEY": "Cable Key",
                 "passKey": "234",
-                "available": false,
-                "lockerId": 7
+                "available": true,
+                "lockerId": 0
             }
         ]
     },
@@ -165,14 +85,14 @@
         "zoneName": "d",
         "lockerIdCount": 7,
         "totalLocker": 6,
-        "availableLocker": 6,
+        "availableLocker": 5,
         "unavailableLocker": 0,
-        "maintainLocker": 0,
+        "maintainLocker": 1,
         "lockerList": [
             {
                 "type": "ManualLocker",
                 "id": 1,
-                "status": 0,
+                "status": -1,
                 "size": 3,
                 "typeLocker": "Manual",
                 "passKey": "",

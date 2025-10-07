@@ -4,6 +4,8 @@ import java.util.ArrayList;
 
 public class RequestList {
     private ArrayList<Request> requestList;
+    private int requestIdCount = 0;
+
 
     public RequestList() {
         requestList = new ArrayList<>();
@@ -11,11 +13,31 @@ public class RequestList {
     public void setNewList(ArrayList<Request> requestList ) {
         this.requestList = requestList;
     }
-    public void addRequest(int lockerRequestId, String lockerRequestZone, String requester, String startDate, String endDate) {
-        requestList.add(new Request(lockerRequestId, lockerRequestZone, "", requester, startDate, endDate));
+    public void resyncIdCounterFromData() {
+        int max = 0;
+        for (Request r : requestList) {
+            if (max < r.getRequestId()) {
+                max = r.getRequestId();
+            }
+        }
+        this.requestIdCount = max;
     }
 
-    public Request findRequest(int lockerReqestId) {
+    public void addRequest(int lockerRequestId, String lockerRequestZone, String requester, String startDate, String endDate) {
+        resyncIdCounterFromData();
+        requestIdCount++;
+        requestList.add(new Request(requestIdCount, lockerRequestId, lockerRequestZone, "", requester, startDate, endDate));
+    }
+
+    public Request findRequestByRequestId(int requestId) {
+        for (Request request : requestList) {
+            if (request.getRequestId() == requestId) {
+                return request;
+            }
+        }
+        return null;
+    }
+    public Request findRequestByLockerId(int lockerReqestId) {
         for (Request request : requestList) {
             if (request.getLockerRequestId() == lockerReqestId) {
                 return request;

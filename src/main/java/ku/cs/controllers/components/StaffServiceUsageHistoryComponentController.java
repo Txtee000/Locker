@@ -49,7 +49,7 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
 
         if(data instanceof Request r){
             request = r;
-            request = requestList.findRequest(r.getLockerRequestId());
+            request = requestList.findRequestByLockerId(r.getRequestId());
         }
         showLocker();
     }

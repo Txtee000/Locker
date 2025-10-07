@@ -58,7 +58,7 @@
         "authentication": {
             "username": "admin",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-07T14:07:05"
+            "lastLoginDateTime": "2025-10-07T21:55:58"
         },
         "firstname": "เดียร์",
         "lastname": "พงศ์พิพัฒน์",
@@ -76,7 +76,7 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-07T17:03:41"
+            "lastLoginDateTime": "2025-10-07T21:59:39"
         },
         "firstname": "ณัฐพล",
         "lastname": "นครินทร์",
@@ -89,9 +89,10 @@
             "theme": "default"
         },
         "zoneList": [
-            "c"
+            "c",
+            "d"
         ],
-        "currentZone": "c",
+        "currentZone": "d",
         "firstTimeLogin": false
     },
     {
@@ -114,7 +115,7 @@
         "authentication": {
             "username": "user",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-07T15:39:21"
+            "lastLoginDateTime": "2025-10-07T21:50:21"
         },
         "firstname": "น้อย",
         "lastname": "ใจดี",

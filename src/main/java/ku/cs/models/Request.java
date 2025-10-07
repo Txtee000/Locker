@@ -1,7 +1,6 @@
 package ku.cs.models;
 
 public class Request {
-    private static int requestIdCount = 0;
     private int requestId;
     private int lockerRequestId;
     private String lockerRequestZone;
@@ -11,20 +10,18 @@ public class Request {
     private String endDate;
     private int status; //0=รอ 1=อนุมัติ -1= ไม่อนุมัติ
     public Request() {}
-    public Request(int lockerRequestId, String lockerRequestZone, String passUsed, String requester, String startDate, String endDate) {
+    public Request(int requestId, int lockerRequestId, String lockerRequestZone, String passUsed, String requester, String startDate, String endDate) {
         this.lockerRequestId = lockerRequestId;
         this.lockerRequestZone = lockerRequestZone;
         this.passUsed = passUsed;
         this.requester = requester;
         this.startDate = startDate;
         this.endDate = endDate;
-        this.requestId = ++requestIdCount;
+        this.requestId = requestId;
         this.status = 0;
     }
 
-    public static void setRequestIdCount(int requestIdCount) {
-        Request.requestIdCount = requestIdCount;
-    }
+
 
     public void setRequestId(int requestId) {
         this.requestId = requestId;
@@ -52,9 +49,6 @@ public class Request {
         this.endDate = endDate;
     }
 
-    public static int getRequestIdCount() {
-        return requestIdCount;
-    }
 
     public String getLockerRequestZone() {
         return lockerRequestZone;

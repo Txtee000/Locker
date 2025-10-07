@@ -59,6 +59,7 @@ public class MainStaffManageKeyController {
             zoneListComboBox.setValue(staff.getCurrentZone());
             lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
             showGrid(lockerZone);
+            totalLabel.setText(String.valueOf(lockerZone.getKeyList().size()));
         } else {
             zoneListComboBox.setValue(null);
         }
@@ -72,6 +73,7 @@ public class MainStaffManageKeyController {
                     lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
                     if(lockerZone != null){
                         showGrid(lockerZone);
+                        totalLabel.setText(String.valueOf(lockerZone.getKeyList().size()));
                     }
                 });
         normalImg = new Image(getClass().getResource("/images/settingOff.png").toExternalForm());
@@ -82,7 +84,7 @@ public class MainStaffManageKeyController {
         hoverImg2 = new Image(getClass().getResource("/images/logoutOn.png").toExternalForm());
         logoutImg.setImage(normalImg2);
 
-        totalLabel.setText(String.valueOf(lockerZone.getKeyList().size()));
+
     }
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
