@@ -82,12 +82,4 @@ public class Staff extends Account{
     public void removeZone(String zone){
         this.zoneList.remove(zone);
     }
-
-    public void changeProfile(){
-
-
-    }
-
-
-
 }

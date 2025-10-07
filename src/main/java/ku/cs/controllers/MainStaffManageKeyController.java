@@ -55,7 +55,7 @@ public class MainStaffManageKeyController {
 
         ArrayList<String> zoneList = staff.getZoneList();
         zoneListComboBox.getItems().addAll(zoneList);
-        if(staff.getCurrentZone() != null) {
+        if(!staff.getCurrentZone().isEmpty()) {
             zoneListComboBox.setValue(staff.getCurrentZone());
             lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
             showGrid(lockerZone);
