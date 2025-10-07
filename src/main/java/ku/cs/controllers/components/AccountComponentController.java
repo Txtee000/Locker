@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
@@ -22,7 +23,7 @@ import java.util.Objects;
 
 public class AccountComponentController implements FXComponent.ComponentController {
 
-    @FXML private ImageView pfp;
+    @FXML private Circle pfp;
     @FXML private Label roleLabel;
     @FXML private Label usernameLabel;
     @FXML private Label nameLabel;
@@ -77,13 +78,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
     }
 
     private void displayPfp() {
-        Circle circle = new Circle(33, 33, 33);
-        pfp.setPreserveRatio(false);
-        pfp.setClip(circle);
-        if (!accountDetails.getProfilePicturePath().equals("")) {
-            pfp.setImage(accountDetails.getProfileImage());
-        }
-
+        pfp.setFill(new ImagePattern(accountDetails.getProfileImage()));
     }
 
     @FXML

@@ -12,17 +12,18 @@ import java.time.temporal.ChronoUnit;
 import java.util.Base64;
 
 
-@JsonbPropertyOrder({ "username", "password", "lastLoginDateTime"})
+@JsonbPropertyOrder({ "username", "password", "lastLoginDateTime", "defaultPassword"})
 public class Authentication{
     private String username;
     private String password;
     private String lastLoginDateTime;
-
+    private boolean isDefaultPassword;
 
     public Authentication(String username, String password) {
         this(username,
                 "",
-                LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString()
+                LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString(),
+                false
         );
         this.password = hashPassword(password);
     }
@@ -30,7 +31,8 @@ public class Authentication{
     public Authentication(String username, String password, boolean defaultPassword) {
         this(username,
                 "",
-                LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString()
+                LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString(),
+                defaultPassword
         );
 
         if (defaultPassword) {
@@ -44,10 +46,12 @@ public class Authentication{
     @JsonbCreator
     public Authentication(@JsonbProperty("username") String username,
                           @JsonbProperty("password") String password,
-                          @JsonbProperty("lastLoginDateTime") String lastLoginDateTime) {
+                          @JsonbProperty("lastLoginDateTime") String lastLoginDateTime,
+                          @JsonbProperty("isDefaultPassword") boolean isDefaultPassword) {
         this.username = username;
         this.password = password;
         this.lastLoginDateTime = lastLoginDateTime;
+        this.isDefaultPassword = isDefaultPassword;
     }
 
     private String hashPassword(String password) {
@@ -64,7 +68,11 @@ public class Authentication{
     public void changeUsername(String username){this.username = username;}
 
     public boolean checkPassword(String password) {
-        return hashPassword(password).equals(this.password);
+        if (isDefaultPassword) {
+            return this.password.equals(password);
+        } else {
+            return hashPassword(password).equals(this.password);
+        }
     }
 
     public void changePassword(String newPassword) {
@@ -75,14 +83,19 @@ public class Authentication{
         lastLoginDateTime = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).toString();
     }
 
+    public void setIsDefaultPassword(boolean isDefaultPassword) {this.isDefaultPassword = isDefaultPassword;}
+
     @JsonbProperty("username")
     public String getUsername() {return username;}
 
     @JsonbProperty("password")
     public String getPassword() {return password;}
 
-        @JsonbProperty("lastLoginDateTime")
+    @JsonbProperty("lastLoginDateTime")
     public String getLastLoginDateTime() {return lastLoginDateTime;}
+
+    @JsonbProperty("isDefaultPassword")
+    public boolean getIsDefaultPassword() {return isDefaultPassword;}
 
     @Override
     public String toString() {

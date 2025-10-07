@@ -1,0 +1,97 @@
+.body{
+    -fx-background-color: -fx-color-background;
+}
+
+.navBar{
+    -fx-background-color: white;
+    -fx-background-radius: 0 20 20 0;
+}
+
+.btn{
+    -fx-background-color: -fx-color-surface;
+    -fx-border-color:  -fx-color-surface -fx-color-surface -fx-color-border -fx-color-surface ;
+    -fx-border-image-width: 2 0 2 0;
+    /*-fx-padding: 16 0 16 20;*/
+    -fx-font-size: 17px;
+
+}
+
+.btn:hover{
+    -fx-background-color: -fx-color-surface2;
+    -fx-background-radius: 0 16 16 0;
+    -fx-border-color:  transparent;
+
+}
+
+#selectedBtn {
+    /*-fx-padding: 16 0 16 20;*/
+    -fx-background-color: linear-gradient(to right, -fx-color-primary-dark, -fx-color-primary-light);
+    -fx-background-radius: 0 16 16 0;
+    -fx-text-fill: white;
+    -fx-border-color:  None;
+}
+
+.setting{
+    -fx-background-color: None;
+    -fx-font-size: 13px;
+}
+.setting:hover{
+    -fx-text-fill: #6E63E5;
+}
+.logout {
+    -fx-background-color: None;
+    -fx-font-size: 13px;
+}
+.logout:hover {
+    -fx-text-fill: #6E63E5;
+}
+
+.table-head {
+    -fx-font-size: 14px;
+}
+
+.scroll-pane, .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+#table {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 20px 20px 0px 0px;
+    -fx-border-width: 2px 2px 0 2px;
+    -fx-border-color: -fx-color-border;
+    -fx-border-radius: 20px 20px 0px 0px;
+}
+
+#table-head-tab{
+    -fx-border-color: transparent transparent -fx-color-border transparent;
+}
+
+
+.combo-box {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 20px;
+    -fx-border-width: 2px;
+    -fx-border-radius: 20px;
+    -fx-border-color: -fx-color-border;
+}
+
+.combo-box:focused {
+    -fx-border-color: -fx-color-primary;
+}
+
+.combo-box .list-view {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 5px;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-radius: 20px;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: -fx-color-primary;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: -fx-color-primary-light;
+}
