@@ -151,7 +151,7 @@
          <children>
             <HBox alignment="CENTER_LEFT" minHeight="72.0" prefHeight="72.0" prefWidth="942.0">
                <children>
-                  <Button mnemonicParsing="false" onAction="#onAddLockerButton" prefHeight="45.0" prefWidth="164.0" styleClass="addObj" text="+ Add Locker">
+                  <Button mnemonicParsing="false" onAction="#onAddLockerButton" prefHeight="45.0" prefWidth="134.0" styleClass="addObj" text="+ Add Locker">
                      <HBox.margin>
                         <Insets left="40.0" right="20.0" />
                      </HBox.margin>
@@ -159,7 +159,7 @@
                         <Font name="Arial Rounded MT Bold" size="13.0" />
                      </font>
                   </Button>
-                  <HBox id="total" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="215.0" styleClass="stats">
+                  <HBox id="total" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="176.0" styleClass="stats">
                      <children>
                         <Label prefHeight="20.0" prefWidth="103.0" text="Total Locker:">
                            <font>
@@ -179,7 +179,7 @@
                         <Insets right="8.0" />
                      </HBox.margin>
                   </HBox>
-                  <HBox id="available" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="166.0" styleClass="stats">
+                  <HBox id="available" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="159.0" styleClass="stats">
                      <children>
                         <Label prefHeight="20.0" prefWidth="77.0" text="Available:">
                            <font>
@@ -199,7 +199,7 @@
                         <Insets right="8.0" />
                      </HBox.margin>
                   </HBox>
-                  <HBox id="unavailable" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="178.0" styleClass="stats">
+                  <HBox id="unavailable" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="170.0" styleClass="stats">
                      <children>
                         <Label prefHeight="20.0" prefWidth="98.0" text="Unavailable:">
                            <font>
@@ -210,6 +210,26 @@
                            </HBox.margin>
                         </Label>
                         <Label fx:id="unavailableLabel" text="Label">
+                           <font>
+                              <Font name="Arial Rounded MT Bold" size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <HBox.margin>
+                        <Insets right="8.0" />
+                     </HBox.margin>
+                  </HBox>
+                  <HBox id="maintain" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="44.0" prefWidth="154.0" styleClass="stats">
+                     <children>
+                        <Label prefHeight="20.0" prefWidth="73.0" text="Maintain:">
+                           <font>
+                              <Font name="Arial Rounded MT Bold" size="16.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="8.0" />
+                           </HBox.margin>
+                        </Label>
+                        <Label fx:id="maintainLabel" text="Label">
                            <font>
                               <Font name="Arial Rounded MT Bold" size="16.0" />
                            </font>

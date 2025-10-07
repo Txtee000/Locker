@@ -3,9 +3,9 @@
         "zoneName": "c",
         "lockerIdCount": 10,
         "totalLocker": 9,
-        "availableLocker": 9,
-        "unavailableLocker": 0,
-        "maintainLocker": 0,
+        "availableLocker": 2,
+        "unavailableLocker": 5,
+        "maintainLocker": 2,
         "lockerList": [
             {
                 "type": "Locker",
@@ -23,7 +23,7 @@
             {
                 "type": "Locker",
                 "id": 2,
-                "status": 0,
+                "status": -1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "2",
@@ -36,7 +36,7 @@
             {
                 "type": "Locker",
                 "id": 3,
-                "status": -1,
+                "status": 0,
                 "size": 3,
                 "typeLocker": "Digital",
                 "passKey": "321",

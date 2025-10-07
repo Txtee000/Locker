@@ -147,6 +147,7 @@ public class ManageLockerInfoController {
         else if(locker.getStatus() == -1){
             resume();
         }
+        lockerZone.updateCountLockerList();
         lockerZoneListDatasource.writeData(lockerZoneList);
     }
 }

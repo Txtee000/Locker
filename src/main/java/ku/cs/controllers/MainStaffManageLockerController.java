@@ -17,7 +17,10 @@ public class MainStaffManageLockerController {
     @FXML private ScrollPane lockerListScrollPane;
     @FXML private ImageView settingImg;
     @FXML private ImageView logoutImg;
-    @FXML private ImageView page1;
+    @FXML private Label totalLabel;
+    @FXML private Label availableLabel;
+    @FXML private Label unavailableLabel;
+    @FXML private Label maintainLabel;
     private Image normalImg;
     private Image hoverImg;
     private Image normalImg2;
@@ -54,8 +57,6 @@ public class MainStaffManageLockerController {
         } else {
             zoneListComboBox.setValue(null);
         }
-
-        // ดัก event เวลาเลือกค่า
         zoneListComboBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
                     staff.setCurrentZone(newVal);
@@ -74,6 +75,13 @@ public class MainStaffManageLockerController {
         normalImg2 = new Image(getClass().getResource("/images/logoutOff.png").toExternalForm());
         hoverImg2 = new Image(getClass().getResource("/images/logoutOn.png").toExternalForm());
         logoutImg.setImage(normalImg2);
+
+        lockerZone.updateCountLockerList();
+        totalLabel.setText(String.valueOf(lockerZone.getTotalLocker()));
+        availableLabel.setText(String.valueOf(lockerZone.getAvailableLocker()));
+        unavailableLabel.setText(String.valueOf(lockerZone.getUnavailableLocker()));
+        maintainLabel.setText(String.valueOf(lockerZone.getMaintainLocker()));
+
 
 
 

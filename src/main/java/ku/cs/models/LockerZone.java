@@ -73,6 +73,23 @@ public class LockerZone {
         }
         return false;
     }
+    public void updateCountLockerList(){
+        availableLocker = 0;
+        unavailableLocker = 0;
+        maintainLocker = 0;
+        for (Locker l : lockerList) {
+            int s = l.getStatus();
+            if (s == 0) {
+                availableLocker++;
+            }
+            else if (s == 1) {
+                unavailableLocker++;
+            }
+            else if (s == -1) {
+                maintainLocker++;
+            }
+        }
+    }
 
 
     public void setZoneName(String zoneName) {

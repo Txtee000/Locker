@@ -25,7 +25,7 @@ public class MainStaffManageKeyController {
     @FXML private ScrollPane keyListScrollPane;
     @FXML private ImageView settingImg;
     @FXML private ImageView logoutImg;
-    @FXML private ImageView page1;
+    @FXML private Label totalLabel;
     private Image normalImg;
     private Image hoverImg;
     private Image normalImg2;
@@ -78,6 +78,8 @@ public class MainStaffManageKeyController {
         normalImg2 = new Image(getClass().getResource("/images/logoutOff.png").toExternalForm());
         hoverImg2 = new Image(getClass().getResource("/images/logoutOn.png").toExternalForm());
         logoutImg.setImage(normalImg2);
+
+        totalLabel.setText(String.valueOf(lockerZone.getKeyList().size()));
     }
     @FXML private void showGrid(LockerZone lockerZone){
         try {

@@ -139,6 +139,7 @@ public class StaffAddLockerController {
             else if(lockerType.equals("Manual")){
                 lockerZone.addLocker(lockerSize,lockerType,typeKey);
             }
+            lockerZone.updateCountLockerList();
             lockerZoneListDatasource.writeData(lockerZoneList);
 
             FXRouter.goTo("main-staff-manage-locker");

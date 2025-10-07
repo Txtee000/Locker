@@ -54,7 +54,7 @@
 
 .addObj{
     -fx-background-color: None;
-    -fx-border-color: linear-gradient(to left, rgba(110, 99, 229, 0.82), rgba(255, 40, 126, 0.81), rgba(205, 41, 167, 0.76));
+    -fx-border-color: linear-gradient(to left, rgba(110, 99, 229, 0.82), rgba(255, 40, 126, 0.81), rgb(194, 74, 132));
     -fx-background-radius: 12;
     -fx-text-fill: linear-gradient(to left, rgba(70, 60, 177, 0.94), rgba(237, 30, 93, 0.96));
     -fx-border-radius: 10;
@@ -64,7 +64,7 @@
 .addObj:hover{
     -fx-border-color: none;
     -fx-text-fill: white;
-    -fx-background-color: linear-gradient(to right, rgba(110, 99, 229, 0.58), rgba(255, 40, 130, 0.47), rgba(220, 19, 96, 0.68));
+    -fx-background-color: linear-gradient(to right, rgba(79, 70, 179, 0.6), rgba(255, 40, 130, 0.47), rgba(220, 19, 96, 0.65));
 
 }
 .setting{
@@ -91,11 +91,14 @@
     -fx-text-fill: white;
 }
 #total{
-    -fx-background-color: linear-gradient(to right, rgb(194, 74, 132), rgb(242, 139, 190));
+    -fx-background-color: linear-gradient(to right, rgb(194, 74, 132), rgb(229, 104, 160));
 }
 #available {
-    -fx-background-color: linear-gradient(to left, rgb(142, 134, 240), rgb(242, 139, 190));
+    -fx-background-color: linear-gradient(to right, rgb(229, 104, 160), rgb(242, 139, 190));
 }
 #unavailable{
-    -fx-background-color: linear-gradient(to right, rgb(142, 134, 240), rgb(74, 63, 194));
+    -fx-background-color: linear-gradient(to right, rgb(142, 134, 240), rgb(110, 99, 229));
+}
+#maintain{
+    -fx-background-color: linear-gradient(to right, rgb(110, 99, 229), rgb(74, 63, 194));
 }
