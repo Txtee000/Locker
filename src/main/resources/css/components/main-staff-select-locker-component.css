@@ -1,4 +1,19 @@
-
+.container{
+    -fx-background-color: white;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-border-width: 1.5;
+    -fx-border-color: transparent;
+    -fx-border-insets: 0;
+}
+.container:hover {
+    -fx-border-insets: 0;
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #F3EEFF 0%, #FDEBFB 100%);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.5, 0, 3);
+}
 .btnSelect{
     -fx-background-color:  Gainsboro;
     -fx-background-radius: 20;
@@ -6,4 +21,5 @@
 .btnSelect:hover{
     -fx-background-color:  #6E63E5;
     -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.5, 0, 3);
 }

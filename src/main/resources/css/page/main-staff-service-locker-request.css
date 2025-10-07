@@ -1,0 +1,9 @@
+.btn{
+    -fx-background-color: #f28bbe;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+}
+.btn:hover{
+    -fx-background-color: #c24a84;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 12, 0.15, 0, 2);
+}

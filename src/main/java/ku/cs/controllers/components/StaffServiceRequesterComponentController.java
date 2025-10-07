@@ -109,8 +109,9 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
             mainController.loadKeyForSelectedRequest(request);
         }
         requesterBox.setStyle(
-                "-fx-background-color: #6E63E5;" +
+                "-fx-background-color: linear-gradient(to right, rgb(74,63,194), rgb(142,134,240));" +
                         "-fx-background-radius: 20;" +
+                        "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 12, 0.15, 0, 2);"+
                         "-fx-background-insets: 0;" );
         lockerSizeLabel.setStyle("-fx-text-fill: white;");
         idLabel.setStyle("-fx-text-fill: white;");
@@ -120,13 +121,16 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
 
     }
     public void resetColor() {
-        requesterBox.setStyle("-fx-background-color: white;");
-        requesterBox.setStyle("-fx-border-color:  Gainsboro;");
-        requesterBox.setStyle("-fx-background-radius: 20px;");
+        requesterBox.setStyle(
+                "-fx-background-radius: 20;" +
+                        "-fx-background-insets: 0;" +
+                        "-fx-background-color: white;"
+        );
+        lockerSizeLabel.setStyle("-fx-text-fill: black;");
         idLabel.setStyle("-fx-text-fill: black;");
         endDateLabel.setStyle("-fx-text-fill: black;");
         startDateLabel.setStyle("-fx-text-fill: black;");
-        nameUserLabel.setStyle("-fx-text-fill: white;");
+        nameUserLabel.setStyle("-fx-text-fill: black;");
     }
 
 

@@ -100,16 +100,21 @@
             }
 
             requesterBox.setStyle(
-                    "-fx-background-color: #6E63E5;" +
+                    "-fx-background-color: linear-gradient(to left, rgb(74,63,194), rgb(142,134,240));" +
                             "-fx-background-radius: 20;" +
-                            "-fx-background-insets: 0;");
+                            "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 12, 0.15, 0, 2);"+
+                    "-fx-background-insets: 0;");
             passKeyLabel.setStyle("-fx-text-fill: white;");
             typeKeyLabel.setStyle("-fx-text-fill: white;");
+
         }
 
         public void resetColor() {
-            requesterBox.setStyle("-fx-background-color: white;");
-            requesterBox.setStyle("-fx-border-color:  Gainsboro;");
+            requesterBox.setStyle(
+                    "-fx-background-radius: 20;" +
+                            "-fx-background-insets: 0;" +
+                            "-fx-background-color: white;"
+            );
             passKeyLabel.setStyle("-fx-text-fill: black;");
             typeKeyLabel.setStyle("-fx-text-fill: black;");
         }
