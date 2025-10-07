@@ -5,6 +5,8 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
@@ -21,6 +23,8 @@ public class MainStaffManageLockerController {
     @FXML private Label availableLabel;
     @FXML private Label unavailableLabel;
     @FXML private Label maintainLabel;
+    @FXML private Circle profileCircle;
+
     private Image normalImg;
     private Image hoverImg;
     private Image normalImg2;
@@ -67,7 +71,7 @@ public class MainStaffManageLockerController {
                         showGrid(lockerZone);
                     }
                 });
-
+        displayProfileImage();
         normalImg = new Image(getClass().getResource("/images/settingOff.png").toExternalForm());
         hoverImg  = new Image(getClass().getResource("/images/settingOn.png").toExternalForm());
         settingImg.setImage(normalImg);
@@ -86,7 +90,9 @@ public class MainStaffManageLockerController {
 
 
     }
-
+    private void displayProfileImage() {
+        profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
+    }
     @FXML private void showGrid(LockerZone lockerZone){
         try {
             VBox vBox = new VBox();

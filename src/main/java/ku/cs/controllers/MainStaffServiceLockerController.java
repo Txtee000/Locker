@@ -6,6 +6,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
@@ -22,7 +24,7 @@ public class MainStaffServiceLockerController   {
     @FXML private Label errorLabel;
     @FXML private ImageView settingImg;
     @FXML private ImageView logoutImg;
-    @FXML private ImageView page1;
+    @FXML private Circle profileCircle;
     private Image normalImg;
     private Image hoverImg;
     private Image normalImg2;
@@ -74,7 +76,7 @@ public class MainStaffServiceLockerController   {
                         showGrid(lockerZone);
                     }
                 });
-
+        displayProfileImage();
         Object data = FXRouter.getData();
         if(data instanceof Locker l ){
             Locker locker_tmp = l;
@@ -96,6 +98,9 @@ public class MainStaffServiceLockerController   {
         hoverImg2 = new Image(getClass().getResource("/images/logoutOn.png").toExternalForm());
         logoutImg.setImage(normalImg2);
 
+    }
+    private void displayProfileImage() {
+        profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
     }
     private Locker findLocker(Locker locker_tmp){
         for (Locker l : lockerZone.getLockerList()) {

@@ -5,6 +5,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 import ku.cs.models.AccountList;
 import ku.cs.models.LockerZoneList;
 import ku.cs.models.Staff;
@@ -26,6 +28,7 @@ public class MainStaffManageKeyController {
     @FXML private ImageView settingImg;
     @FXML private ImageView logoutImg;
     @FXML private Label totalLabel;
+    @FXML private Circle profileCircle;
     private Image normalImg;
     private Image hoverImg;
     private Image normalImg2;
@@ -60,7 +63,7 @@ public class MainStaffManageKeyController {
             zoneListComboBox.setValue(null);
         }
 
-        // ดัก event เวลาเลือกค่า
+        displayProfileImage();
         zoneListComboBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
                     staff.setCurrentZone(newVal);
@@ -80,6 +83,9 @@ public class MainStaffManageKeyController {
         logoutImg.setImage(normalImg2);
 
         totalLabel.setText(String.valueOf(lockerZone.getKeyList().size()));
+    }
+    private void displayProfileImage() {
+        profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
     }
     @FXML private void showGrid(LockerZone lockerZone){
         try {
