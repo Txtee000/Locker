@@ -99,6 +99,7 @@ public class SettingsController {
                 setting.setFontStyle("Sarabun");
             }
             accountListDataSource.writeData(accountList);
+            loginSession.setLoginSession(account);
             loadPersonalSetting();
         });
 
@@ -124,6 +125,7 @@ public class SettingsController {
                     setting.setFontSize("large");
                 }
                 accountListDataSource.writeData(accountList);
+                loginSession.setLoginSession(account);
                 loadPersonalSetting();
         });
 

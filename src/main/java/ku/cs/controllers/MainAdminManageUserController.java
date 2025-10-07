@@ -1,14 +1,12 @@
 package ku.cs.controllers;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
@@ -20,7 +18,9 @@ public class MainAdminManageUserController {
     @FXML private Label usernameLabel;
     @FXML private ScrollPane accountListScrollPane;
     @FXML private TextField nameFilterTextField;
-    @FXML private ChoiceBox<String> roleChoiceBox;
+    @FXML private ComboBox<String> roleComboBox;
+    @FXML private Circle profileCircle;
+    @FXML private StackPane rootPane;
 
     private Datasource<AccountList> datasourceAccount;
     private AccountList accountList;
@@ -32,34 +32,32 @@ public class MainAdminManageUserController {
     public void initialize() {
         loginSession = LoginSession.getLoginSession();
         usernameLabel.setText(loginSession.getCurrentUsername());
+
+        displayProfileImage();
+        loadPersonalSetting();
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
 
         showGrid(accountList.getAccountList());
 
         currentNameSearch = nameFilterTextField.getText();
-        setupRoleChoiceBox();
-        roleChoiceBox.getSelectionModel().selectedItemProperty().addListener(
-                (obs, oldVal, newVal) -> {
-                    if (nameFilterTextField.getText().isEmpty()) {
-                        showGrid(accountList.filterByNameAndRole("", newVal));
-                    } else {
-                        showGrid(accountList.filterByNameAndRole(currentNameSearch, newVal));
-                    }
-
-                });
+        setupRoleComboBox();
 
         nameFilterTextField.textProperty().addListener((obs, oldText, newText) -> {
             currentNameSearch = newText;
-            showGrid(accountList.filterByNameAndRole(newText, roleChoiceBox.getValue()));
+            showGrid(accountList.filterByNameAndRole(newText, roleComboBox.getValue()));
         });
 
+    }
+
+    private void displayProfileImage() {
+        profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
     }
 
     private void showGrid(ArrayList<Account> accounts) {
         try {
             VBox vBox = new VBox();
-            vBox.setSpacing(10);
+            vBox.setSpacing(5);
             vBox.setPadding(new Insets(10,10,10,10));
 
             Collections.sort(accounts);
@@ -78,17 +76,39 @@ public class MainAdminManageUserController {
         }
     }
 
-    private void setupRoleChoiceBox() {
-        ObservableList<String> roles = FXCollections.observableArrayList(
-                "all","admin","staff","user"
-        );
-        roleChoiceBox.setItems(roles);
-        roleChoiceBox.setValue(roles.get(0));
+    private void setupRoleComboBox() {
+        roleComboBox.getItems().addAll("all","admin","staff","user");
+        roleComboBox.setValue("all");
+        roleComboBox.getSelectionModel().selectedItemProperty().addListener(
+                (obs, oldVal, newVal) -> {
+                    if (nameFilterTextField.getText().isEmpty()) {
+                        showGrid(accountList.filterByNameAndRole("", newVal));
+                    } else {
+                        showGrid(accountList.filterByNameAndRole(currentNameSearch, newVal));
+                    }
 
+        });
     }
 
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
 
-    @FXML protected void onBackButton() {
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize"));
+        switch (setting.getFontSize()) {
+            case "small" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/small.css").toExternalForm());
+            case "medium" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/medium.css").toExternalForm());
+            case "large" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/large.css").toExternalForm());
+        }
+
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle"));
+        switch(setting.getFontStyle()) {
+            case "Prompt" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/prompt.css").toExternalForm());
+            case "Sarabun" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/sarabun.css").toExternalForm());
+        }
+    }
+
+    @FXML protected void onLogoutButton() {
         try{
             loginSession.removeLoginSession();
             FXRouter.goTo("login");
