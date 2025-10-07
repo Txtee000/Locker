@@ -57,7 +57,7 @@ public class MainStaffServiceLockerController   {
 
         ArrayList<String> zoneList = staff.getZoneList();
         zoneListComboBox.getItems().addAll(zoneList);
-        if(staff.getCurrentZone() != null) {
+        if(!staff.getCurrentZone().isEmpty()) {
             zoneListComboBox.setValue(staff.getCurrentZone());
             lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
             showGrid(lockerZone);
@@ -65,7 +65,6 @@ public class MainStaffServiceLockerController   {
             zoneListComboBox.setValue(null);
         }
 
-        // ดัก event เวลาเลือกค่า
         zoneListComboBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
                     staff.setCurrentZone(newVal);

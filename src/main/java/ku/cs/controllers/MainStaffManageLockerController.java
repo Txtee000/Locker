@@ -54,13 +54,13 @@ public class MainStaffManageLockerController {
 
         ArrayList<String> zoneList = staff.getZoneList();
         zoneListComboBox.getItems().addAll(zoneList);
-        if(staff.getCurrentZone() != null) {
+        if(!staff.getCurrentZone().isEmpty()) {
             zoneListComboBox.setValue(staff.getCurrentZone());
             lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
             showGrid(lockerZone);
             showStats();
         } else {
-            zoneListComboBox.setValue(null);
+            zoneListComboBox.setValue("");
         }
         zoneListComboBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
@@ -73,6 +73,7 @@ public class MainStaffManageLockerController {
                         showStats();
                     }
                 });
+
         displayProfileImage();
         normalImg = new Image(getClass().getResource("/images/settingOff.png").toExternalForm());
         hoverImg  = new Image(getClass().getResource("/images/settingOn.png").toExternalForm());
