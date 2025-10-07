@@ -1,0 +1,44 @@
+[
+    {
+        "type": "ManualLocker",
+        "id": 7,
+        "status": 1,
+        "size": 3,
+        "typeLocker": "Manual",
+        "passKey": "234",
+        "requester": "user",
+        "inRequest": false,
+        "startDate": "2025-10-04 09:08",
+        "endDate": "2025-10-04 14:09",
+        "itemsPicturePath": "/images/defaultImageLocker.png",
+        "typeKey": "Cable Key"
+    },
+    {
+        "type": "ManualLocker",
+        "id": 7,
+        "status": 1,
+        "size": 3,
+        "typeLocker": "Manual",
+        "passKey": "234",
+        "requester": "user",
+        "inRequest": false,
+        "startDate": "2025-10-04 09:08",
+        "endDate": "2025-10-04 14:09",
+        "itemsPicturePath": "/images/defaultImageLocker.png",
+        "typeKey": "Cable Key"
+    },
+    {
+        "type": "ManualLocker",
+        "id": 7,
+        "status": 1,
+        "size": 3,
+        "typeLocker": "Manual",
+        "passKey": "234",
+        "requester": "user",
+        "inRequest": false,
+        "startDate": "2025-10-04 09:08",
+        "endDate": "2025-10-04 14:09",
+        "itemsPicturePath": "/images/defaultImageLocker.png",
+        "typeKey": "Cable Key"
+    }
+]

@@ -1,0 +1,41 @@
+[
+    {
+        "type": "Locker",
+        "id": 2,
+        "status": 1,
+        "size": 1,
+        "typeLocker": "Digital",
+        "passKey": "2",
+        "requester": "user",
+        "inRequest": false,
+        "startDate": "2025-10-04 01:04",
+        "endDate": "2025-10-04 09:07",
+        "itemsPicturePath": "data/locker/2025-09-25_1758805653955.jpg"
+    },
+    {
+        "type": "Locker",
+        "id": 2,
+        "status": 1,
+        "size": 1,
+        "typeLocker": "Digital",
+        "passKey": "2",
+        "requester": "user",
+        "inRequest": false,
+        "startDate": "2025-10-04 01:04",
+        "endDate": "2025-10-04 09:07",
+        "itemsPicturePath": "data/locker/2025-09-25_1758805653955.jpg"
+    },
+    {
+        "type": "Locker",
+        "id": 2,
+        "status": 1,
+        "size": 1,
+        "typeLocker": "Digital",
+        "passKey": "2",
+        "requester": "user",
+        "inRequest": false,
+        "startDate": "2025-10-04 01:04",
+        "endDate": "2025-10-04 09:07",
+        "itemsPicturePath": "data/locker/2025-09-25_1758805653955.jpg"
+    }
+]
