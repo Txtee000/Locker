@@ -3,16 +3,16 @@ package ku.cs.controllers;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
-import ku.cs.models.Account;
-import ku.cs.models.AccountList;
-import ku.cs.models.Authentication;
+import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.models.LoginSession;
+import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 
 import java.io.File;
@@ -24,11 +24,31 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 
 public class SettingsController {
+
+    @FXML private StackPane rootPane;
+
     private String prevPage;
     @FXML private Label usernameLabel;
+    @FXML private Label firstnameLabel;
+    @FXML private Label lastnameLabel;
+    @FXML private Label changePwErrorLabel;
+
+    @FXML private HBox notChangePwPane;
+    @FXML private HBox changePwPane;
+
+    @FXML private PasswordField currentPwField;
+    @FXML private PasswordField newPwField;
+    @FXML private PasswordField confirmNewPwField;
+
+    @FXML private ComboBox<String> themeComboBox;
+    @FXML private ComboBox<String> fontStyleComboBox;
+
+    @FXML private RadioButton smallFontRadioBtn;
+    @FXML private RadioButton mediumFontRadioBtn;
+    @FXML private RadioButton largeFontRadioBtn;
 
     private LoginSession loginSession;
-    AccountListDataSource  accountListDataSource;
+    Datasource<AccountList>  accountListDataSource;
     AccountList accountList;
     @FXML private ImageView profileImage;
     Account account;
@@ -38,11 +58,93 @@ public class SettingsController {
 
         prevPage = (String) FXRouter.getData();
         loginSession = LoginSession.getLoginSession();
-        usernameLabel.setText(loginSession.getCurrentUsername());
         accountListDataSource = new AccountListDataSource("account-list.json");
         accountList = accountListDataSource.readData();
         account = accountList.findAccountByUsername(loginSession.getCurrentUsername());
         displayProfileImage();
+
+
+        usernameLabel.setText(loginSession.getCurrentUsername());
+        firstnameLabel.setText(loginSession.getCurrentAccount().getFirstname());
+        lastnameLabel.setText(loginSession.getCurrentAccount().getLastname());
+
+        changePwPane.setVisible(false);
+        changePwPane.setManaged(false);
+
+        setUpAppearance();
+        loadPersonalSetting();
+    }
+
+    private void setUpAppearance() {
+
+        Setting setting = account.getSetting();
+
+        themeComboBox.getItems().addAll("light", "dark");
+        themeComboBox.setValue(setting.getTheme());
+        themeComboBox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue.equals("light")) {
+                setting.setTheme("light");
+            } else if (newValue.equals("dark")) {
+                setting.setTheme("dark");
+            }
+           accountListDataSource.writeData(accountList);
+        });
+
+        fontStyleComboBox.getItems().addAll("Prompt", "Sarabun");
+        fontStyleComboBox.setValue(setting.getFontStyle());
+        fontStyleComboBox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue.equals("Prompt")) {
+                setting.setFontStyle("Prompt");
+            } else if (newValue.equals("Sarabun")) {
+                setting.setFontStyle("Sarabun");
+            }
+            accountListDataSource.writeData(accountList);
+            loadPersonalSetting();
+        });
+
+        ToggleGroup sizeGroup = new ToggleGroup();
+        smallFontRadioBtn.setToggleGroup(sizeGroup);
+        mediumFontRadioBtn.setToggleGroup(sizeGroup);
+        largeFontRadioBtn.setToggleGroup(sizeGroup);
+
+
+        switch (setting.getFontSize()) {
+            case "small" -> smallFontRadioBtn.setSelected(true);
+            case "medium" -> mediumFontRadioBtn.setSelected(true);
+            case "large" -> largeFontRadioBtn.setSelected(true);
+        }
+
+        sizeGroup.selectedToggleProperty().addListener(e -> {
+                RadioButton radioButton = (RadioButton) sizeGroup.getSelectedToggle();
+                if (radioButton == smallFontRadioBtn) {
+                    setting.setFontSize("small");
+                } else if (radioButton == mediumFontRadioBtn) {
+                    setting.setFontSize("medium");
+                } else if (radioButton == largeFontRadioBtn) {
+                    setting.setFontSize("large");
+                }
+                accountListDataSource.writeData(accountList);
+                loadPersonalSetting();
+        });
+
+    }
+
+    private void loadPersonalSetting() {
+        Setting setting = account.getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize"));
+        switch (setting.getFontSize()) {
+            case "small" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/small.css").toExternalForm());
+            case "medium" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/medium.css").toExternalForm());
+            case "large" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/large.css").toExternalForm());
+        }
+
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle"));
+        switch(setting.getFontStyle()) {
+            case "Prompt" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/prompt.css").toExternalForm());
+            case "Sarabun" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/sarabun.css").toExternalForm());
+        }
     }
 
     private void displayProfileImage() {
@@ -54,13 +156,60 @@ public class SettingsController {
         profileImage.setImage(account.getProfileImage());
     }
 
-    @FXML protected void onChangePwd() {
-        try{
-            FXRouter.goTo("change-password", prevPage);
-        }catch (Exception e) {
-            throw new RuntimeException(e);
+    @FXML protected void onChangePw() {
+        notChangePwPane.setVisible(false);
+        notChangePwPane.setManaged(false);
+
+        changePwPane.setVisible(true);
+        changePwPane.setManaged(true);
+
+        changePwErrorLabel.setText("");
+    }
+
+    @FXML protected void onChangePwCancel() {
+        notChangePwPane.setVisible(true);
+        notChangePwPane.setManaged(true);
+
+        changePwPane.setVisible(false);
+        changePwPane.setManaged(false);
+
+        changePwErrorLabel.setText("");
+        currentPwField.setText("");
+        newPwField.setText("");
+        confirmNewPwField.setText("");
+    }
+
+    @FXML protected void onChangePwConfirm() {
+        if (!account.getAuthentication().checkPassword(currentPwField.getText())) {
+            changePwErrorLabel.setText("Wrong password!");
+            return;
+        } else if (!newPwField.getText().equals(confirmNewPwField.getText())) {
+            changePwErrorLabel.setText("Passwords don't match!");
+            return;
+        } else if (newPwField.getText().isEmpty() ||  confirmNewPwField.getText().isEmpty()) {
+            changePwErrorLabel.setText("Please fill all the fields!");
+            return;
+        }
+
+        if (account.getAuthentication().checkPassword(currentPwField.getText())) {
+            account.getAuthentication().changePassword(newPwField.getText());
+            accountListDataSource.writeData(accountList);
+
+            notChangePwPane.setVisible(true);
+            notChangePwPane.setManaged(true);
+
+            changePwPane.setVisible(false);
+            changePwPane.setManaged(false);
+
+            changePwErrorLabel.setText("");
+            currentPwField.setText("");
+            newPwField.setText("");
+            confirmNewPwField.setText("");
+
+            loginSession.setLoginSession(account);
         }
     }
+
     @FXML protected void onChangeProfile(ActionEvent event) {
         FileChooser chooser = new FileChooser();
         chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
@@ -88,6 +237,7 @@ public class SettingsController {
                 profileImage.setImage(new Image(target.toUri().toString()));
                 account.changeProfilePicture("data/profile/" + filename);
                 accountListDataSource.writeData(accountList);
+                loginSession.setLoginSession(account);
             } catch (IOException e) {
                 e.printStackTrace();
             }

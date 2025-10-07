@@ -1,0 +1,12 @@
+@font-face {
+    font-family: "Sarabun";
+    src: url("../../fonts/Sarabun-Regular.ttf");
+}
+
+
+
+
+* {
+    -fx-font-family: "Sarabun";
+    -fx-font-smoothing-type: lcd;
+}
