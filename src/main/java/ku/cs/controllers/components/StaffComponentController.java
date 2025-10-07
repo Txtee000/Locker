@@ -36,7 +36,7 @@ public class StaffComponentController implements FXComponent.ComponentController
             statusLabel.setText("ถูกระงับ");
         }
 
-        if (staff.getFirstTimeLogin()) {
+        if (staff.getAuthentication().getIsDefaultPassword()) {
             defaultPwLabel.setText(staff.getAuthentication().getPassword());
         }
 

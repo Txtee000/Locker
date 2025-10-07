@@ -103,11 +103,10 @@ public class LoginController {
             } else if (role.equals("staff")) {
                 Staff staff = (Staff) account;
                 try {
-                    if (!staff.getFirstTimeLogin()){
+                    if (!staff.getAuthentication().getIsDefaultPassword()){
                         FXRouter.goTo("main-staff-manage-locker");
                     }
                     else{
-                        System.out.println(staff.getFirstTimeLogin());
                         FXRouter.goTo("login-staff");
                     }
                 } catch (IOException e) {

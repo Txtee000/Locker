@@ -4,7 +4,8 @@
         "authentication": {
             "username": "admin_sup",
             "password": "h8CLf1deBIPWWFGH9eJDazZJDDRc0wEPRiY9l3oOASI=",
-            "lastLoginDateTime": "2025-10-05T15:41:51"
+            "lastLoginDateTime": "2025-10-05T15:41:51",
+            "isDefaultPassword": false
         },
         "firstname": "สุดใจ",
         "lastname": "ประดิษฐ์",
@@ -22,7 +23,8 @@
         "authentication": {
             "username": "admin_lek",
             "password": "iMiYs7F0EEfXpx2xNYlkYoDoMZ/L+jMJA4OyhmHs+qM=",
-            "lastLoginDateTime": "2025-09-25T19:28:45"
+            "lastLoginDateTime": "2025-09-25T19:28:45",
+            "isDefaultPassword": false
         },
         "firstname": "เล็ก",
         "lastname": "ณรงค์",
@@ -40,7 +42,8 @@
         "authentication": {
             "username": "admin_yai",
             "password": "6rYCgtbixr4EwpUU5rGIzbmVlZ8TDd4qvw2UXLmqm4c=",
-            "lastLoginDateTime": "2025-09-25T19:37:28"
+            "lastLoginDateTime": "2025-09-25T19:37:28",
+            "isDefaultPassword": false
         },
         "firstname": "ใหญ่",
         "lastname": "ศรีสุข",
@@ -58,7 +61,8 @@
         "authentication": {
             "username": "admin",
             "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
-            "lastLoginDateTime": "2025-10-08T00:18:40"
+            "lastLoginDateTime": "2025-10-08T02:09:53",
+            "isDefaultPassword": false
         },
         "firstname": "เดียร์",
         "lastname": "พงศ์พิพัฒน์",
@@ -76,7 +80,8 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-06T23:30:18"
+            "lastLoginDateTime": "2025-10-08T00:45:15",
+            "isDefaultPassword": false
         },
         "firstname": "ณัฐพล",
         "lastname": "นครินทร์",
@@ -92,15 +97,15 @@
             "c",
             "d"
         ],
-        "currentZone": "d",
-        "firstTimeLogin": false
+        "currentZone": "c"
     },
     {
         "type": "user",
         "authentication": {
             "username": "user_tom",
             "password": "h9hRoVQ6u7CYjOr6QhInKS1W9OPs9WMyir4QFiYQwMY=",
-            "lastLoginDateTime": "2025-09-21T03:06:31"
+            "lastLoginDateTime": "2025-09-21T03:06:31",
+            "isDefaultPassword": false
         },
         "firstname": "ต้น",
         "lastname": "ฤทธิ์",
@@ -115,7 +120,8 @@
         "authentication": {
             "username": "user",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-07T21:50:21"
+            "lastLoginDateTime": "2025-10-07T21:50:21",
+            "isDefaultPassword": false
         },
         "firstname": "น้อย",
         "lastname": "ใจดี",
@@ -130,7 +136,8 @@
         "authentication": {
             "username": "admin_ploy",
             "password": "FwLPRyuYoqBfA62mCP6oaT0dYXInoIyA4c/PH/0405o=",
-            "lastLoginDateTime": "2025-09-25T20:59:48"
+            "lastLoginDateTime": "2025-09-25T20:59:48",
+            "isDefaultPassword": false
         },
         "firstname": "พลอย",
         "lastname": "วัฒนสุข",
@@ -148,7 +155,8 @@
         "authentication": {
             "username": "staff_jane",
             "password": "H+6tNEw7Jcizl0sXdovf3GAzrYmkG1thjBHQQ21O49c=",
-            "lastLoginDateTime": "2025-09-26T10:20:00"
+            "lastLoginDateTime": "2025-09-26T10:20:00",
+            "isDefaultPassword": false
         },
         "firstname": "เจน",
         "lastname": "รัตนา",
@@ -164,15 +172,15 @@
             "A1",
             "B2"
         ],
-        "currentZone": "A1",
-        "firstTimeLogin": false
+        "currentZone": "A1"
     },
     {
         "type": "user",
         "authentication": {
             "username": "user_mike",
             "password": "Dbg5HIKM64sQS5E7gLchS95d0FbRHXcif1Quqn85h48=",
-            "lastLoginDateTime": "2025-09-26T11:45:00"
+            "lastLoginDateTime": "2025-09-26T11:45:00",
+            "isDefaultPassword": false
         },
         "firstname": "ไมค์",
         "lastname": "สมชาย",
@@ -187,7 +195,8 @@
         "authentication": {
             "username": "staff_naja",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-09-25T21:01:38"
+            "lastLoginDateTime": "2025-09-25T21:01:38",
+            "isDefaultPassword": false
         },
         "firstname": "ใคร",
         "lastname": "เป็น",
@@ -201,15 +210,15 @@
         },
         "zoneList": [
         ],
-        "currentZone": "",
-        "firstTimeLogin": false
+        "currentZone": ""
     },
     {
         "type": "staff",
         "authentication": {
             "username": "staff_deff",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-09-25T21:26:45"
+            "lastLoginDateTime": "2025-09-25T21:26:45",
+            "isDefaultPassword": false
         },
         "firstname": "น้อย",
         "lastname": "ใจ",
@@ -223,15 +232,15 @@
         },
         "zoneList": [
         ],
-        "currentZone": "",
-        "firstTimeLogin": false
+        "currentZone": ""
     },
     {
         "type": "user",
         "authentication": {
             "username": "user1",
             "password": "73l8gRjwLftklgfdXT+MdiMEjJwGPVMsyVxe16iYpk8=",
-            "lastLoginDateTime": "2025-10-05T22:18:38"
+            "lastLoginDateTime": "2025-10-05T22:18:38",
+            "isDefaultPassword": false
         },
         "firstname": "นาตาชา",
         "lastname": "ขนมเปียกปูน",
@@ -245,8 +254,9 @@
         "type": "staff",
         "authentication": {
             "username": "staff_test1",
-            "password": "1",
-            "lastLoginDateTime": "2025-10-05T22:57:23"
+            "password": "SdGA7PVhMoGVcb852bezQlIqKsbSPBQY0zOCUb/kacg=",
+            "lastLoginDateTime": "2025-10-08T02:04:27",
+            "isDefaultPassword": false
         },
         "firstname": "staff",
         "lastname": "1",
@@ -261,7 +271,6 @@
         "zoneList": [
             "c"
         ],
-        "currentZone": "",
-        "firstTimeLogin": true
+        "currentZone": ""
     }
 ]

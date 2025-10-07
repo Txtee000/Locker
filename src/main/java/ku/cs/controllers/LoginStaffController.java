@@ -56,7 +56,7 @@ public class LoginStaffController {
 
 
             Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
-            staff.setFirstTimeLogin(false);
+            staff.getAuthentication().setIsDefaultPassword(false);
 
             datasourceAccount.writeData(accountList);
             FXRouter.goTo("main-staff-manage-locker");
