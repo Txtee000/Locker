@@ -16,3 +16,11 @@
     -fx-color-text-secondary: #C2C2CC;
     -fx-color-text-disable: #7A7A85;
 }
+
+.setting {
+    -fx-graphic: url("../../images/settingOff-dark.png");
+}
+
+.logout {
+    -fx-graphic: url("../../images/logoutOff-dark.png");
+}

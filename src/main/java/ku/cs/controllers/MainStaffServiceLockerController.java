@@ -22,13 +22,9 @@ public class MainStaffServiceLockerController   {
     @FXML private Label lockerLabel;
     @FXML private TextField newPassKeyTextField;
     @FXML private Label errorLabel;
-    @FXML private ImageView settingImg;
-    @FXML private ImageView logoutImg;
     @FXML private Circle profileCircle;
-    private Image normalImg;
-    private Image hoverImg;
-    private Image normalImg2;
-    private Image hoverImg2;
+
+    @FXML private StackPane rootPane;
 
 
     private Datasource<AccountList> accountDataSource;
@@ -45,7 +41,7 @@ public class MainStaffServiceLockerController   {
         loginSession = LoginSession.getLoginSession();
 
         changePassKeyContent.setVisible(false);
-
+        loadPersonalSetting();
         usernameLabel.setText(loginSession.getCurrentUsername());
 
         accountDataSource = new AccountListDataSource("account-list.json");
@@ -89,13 +85,6 @@ public class MainStaffServiceLockerController   {
                 throw new RuntimeException(e);
             }
         }
-        normalImg = new Image(getClass().getResource("/images/settingOff.png").toExternalForm());
-        hoverImg  = new Image(getClass().getResource("/images/settingOn.png").toExternalForm());
-        settingImg.setImage(normalImg);
-
-        normalImg2 = new Image(getClass().getResource("/images/logoutOff.png").toExternalForm());
-        hoverImg2 = new Image(getClass().getResource("/images/logoutOn.png").toExternalForm());
-        logoutImg.setImage(normalImg2);
 
     }
     private void displayProfileImage() {
@@ -106,6 +95,20 @@ public class MainStaffServiceLockerController   {
             if (l.getId() == locker_tmp.getId()) return l;
         }
         return null;
+    }
+
+
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
     }
 
     @FXML private void showGrid(LockerZone lockerZone){
@@ -190,21 +193,5 @@ public class MainStaffServiceLockerController   {
         }catch (Exception e){
             throw new RuntimeException(e);
         }
-    }
-    @FXML protected void onSettingEntered(){
-        settingImg.setImage(hoverImg);
-
-    }
-    @FXML protected void onSettingExited(){
-        settingImg.setImage(normalImg);
-
-    }
-    @FXML protected void onLogoutEntered(){
-        logoutImg.setImage(hoverImg2);
-
-    }
-    @FXML protected void onLogoutExited(){
-        logoutImg.setImage(normalImg2);
-
     }
 }

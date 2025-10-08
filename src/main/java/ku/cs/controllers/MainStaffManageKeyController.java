@@ -5,6 +5,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.AccountList;
@@ -25,14 +26,9 @@ public class MainStaffManageKeyController {
     @FXML private Label usernameLabel;
     @FXML private ComboBox<String> zoneListComboBox;
     @FXML private ScrollPane keyListScrollPane;
-    @FXML private ImageView settingImg;
-    @FXML private ImageView logoutImg;
     @FXML private Label totalLabel;
     @FXML private Circle profileCircle;
-    private Image normalImg;
-    private Image hoverImg;
-    private Image normalImg2;
-    private Image hoverImg2;
+    @FXML private HBox rootPane;
 
     private Datasource<AccountList>  accountDataSource;
     private AccountList accountList;
@@ -45,6 +41,7 @@ public class MainStaffManageKeyController {
     @FXML
     public void initialize() {
         loginSession = LoginSession.getLoginSession();
+        loadPersonalSetting();
 
         usernameLabel.setText(loginSession.getCurrentUsername());
         accountDataSource = new AccountListDataSource("account-list.json");
@@ -75,20 +72,29 @@ public class MainStaffManageKeyController {
                         showGrid(lockerZone);
                         totalLabel.setText(String.valueOf(lockerZone.getKeyList().size()));
                     }
-                });
-        normalImg = new Image(getClass().getResource("/images/settingOff.png").toExternalForm());
-        hoverImg  = new Image(getClass().getResource("/images/settingOn.png").toExternalForm());
-        settingImg.setImage(normalImg);
+        });
 
-        normalImg2 = new Image(getClass().getResource("/images/logoutOff.png").toExternalForm());
-        hoverImg2 = new Image(getClass().getResource("/images/logoutOn.png").toExternalForm());
-        logoutImg.setImage(normalImg2);
 
 
     }
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
     }
+
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
+    }
+
+
     @FXML private void showGrid(LockerZone lockerZone){
         try {
             VBox vBox = new VBox();
@@ -153,20 +159,5 @@ public class MainStaffManageKeyController {
             throw new RuntimeException(e);
         }
     }
-    @FXML protected void onSettingEntered(){
-        settingImg.setImage(hoverImg);
 
-    }
-    @FXML protected void onSettingExited(){
-        settingImg.setImage(normalImg);
-
-    }
-    @FXML protected void onLogoutEntered(){
-        logoutImg.setImage(hoverImg2);
-
-    }
-    @FXML protected void onLogoutExited(){
-        logoutImg.setImage(normalImg2);
-
-    }
 }

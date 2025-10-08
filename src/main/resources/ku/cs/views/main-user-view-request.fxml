@@ -80,7 +80,7 @@
                             <graphic>
                                 <ImageView fx:id="settingImg" fitHeight="32.0" fitWidth="32.0" opacity="0.7">
                                     <image>
-                                        <Image url="@../../../images/settingOff.png" />
+                                        <Image url="@../../../images/settingOff-dark.png" />
                                     </image>
                                 </ImageView>
                             </graphic>

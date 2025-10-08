@@ -36,9 +36,11 @@
 .setting{
     -fx-background-color: None;
     -fx-font-size: 13px;
+
 }
 .setting:hover{
     -fx-text-fill: -fx-color-primary-light;
+    -fx-graphic: url("../../images/settingOn.png");
 }
 .logout {
     -fx-background-color: None;
@@ -46,6 +48,7 @@
 }
 .logout:hover {
     -fx-text-fill: -fx-color-primary-light;
+    -fx-graphic: url("../../images/logoutOn.png");
 }
 
 .table-head {
