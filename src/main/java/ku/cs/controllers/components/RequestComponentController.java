@@ -8,10 +8,10 @@ import ku.cs.services.FXComponent;
 
 public class RequestComponentController implements FXComponent.ComponentController {
         @FXML
-        private Label EndDateLabel;
+        private Label endDateLabel;
 
         @FXML
-        private Label lockerIdLabel;
+        private Label lockerIDLabel;
 
         @FXML
         private Label startDateLabel;
@@ -27,20 +27,25 @@ public class RequestComponentController implements FXComponent.ComponentControll
     public void receiveData(Object data) {
         if(data instanceof Request request){
             zoneNameLabel.setText(request.getLockerRequestZone());
-            lockerIdLabel.setText(String.valueOf(request.getRequestId()));
+            lockerIDLabel.setText(String.valueOf(request.getRequestId()));
             startDateLabel.setText(request.getStartDate());
-            EndDateLabel.setText(request.getEndDate());
-            if(request.getStatus()==1){
-                statusLabel.setText("อนุมัติ");
-                statusLabel.setStyle("-fx-text-fill: green;");
-            }else if(request.getStatus()==0){
-                statusLabel.setText("กำลังรออนุมัติ");
-                statusLabel.setStyle("-fx-text-fill: blue;");
-            }else{
-                statusLabel.setText("ไม่อนุมัติ");
-                statusLabel.setStyle("-fx-text-fill: red;");
+            endDateLabel.setText(request.getEndDate());
+            if(!request.isExpired()) {
+                if (request.getStatus() == 1) {
+                    statusLabel.setText("Approved");
+                    statusLabel.setStyle("-fx-text-fill: green;");
+                } else if (request.getStatus() == 0) {
+                    statusLabel.setText("Pending");
+                    statusLabel.setStyle("-fx-text-fill: blue;");
+                } else {
+                    statusLabel.setText("Rejected");
+                    statusLabel.setStyle("-fx-text-fill: red;");
+                }
             }
-
+            else{
+               statusLabel.setText("Expired");
+               statusLabel.setStyle("-fx-text-fill: grey;");
+            }
         }
     }
 }

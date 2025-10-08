@@ -232,7 +232,7 @@
                             <children>
                                 <ScrollPane fx:id="LockerListScrollPane" prefHeight="599.0" prefWidth="861.0" styleClass="scrollView1" VBox.vgrow="ALWAYS">
                                     <VBox.margin>
-                                        <Insets left="40.0" right="40.0" />
+                                        <Insets bottom="15.0" left="40.0" right="40.0" />
                                     </VBox.margin>
                                 </ScrollPane>
                             </children>

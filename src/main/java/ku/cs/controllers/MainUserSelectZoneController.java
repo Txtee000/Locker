@@ -118,7 +118,7 @@ public class MainUserSelectZoneController {
 
             lockerListScrollPane.setContent(vBox);
             lockerListScrollPane.setFitToWidth(true);
-            lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
             lockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         }
 

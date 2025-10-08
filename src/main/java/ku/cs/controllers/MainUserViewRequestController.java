@@ -65,7 +65,7 @@ public class MainUserViewRequestController {
             }
             RequestListScrollPane.setContent(vBox);
             RequestListScrollPane.setFitToWidth(true);
-            RequestListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+            RequestListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
             RequestListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         }
         catch(Exception e){

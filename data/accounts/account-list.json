@@ -194,11 +194,6 @@
         "role": "user",
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
-        "setting": {
-            "fontSize": "medium",
-            "fontStyle": "prompt",
-            "theme": "light"
-        },
         "phoneNumber": "0812345678",
         "email": "mike.somchai@example.com"
     },

@@ -222,9 +222,9 @@
                     <children>
                         <VBox prefHeight="510.0" prefWidth="909.0" styleClass="img" HBox.hgrow="ALWAYS">
                             <children>
-                                <ScrollPane fx:id="RequestListScrollPane" prefHeight="599.0" prefWidth="861.0" styleClass="scrollView1" VBox.vgrow="ALWAYS">
+                                <ScrollPane fx:id="RequestListScrollPane" prefHeight="599.0" prefWidth="861.0" stylesheets="@../../../css/page/user-view-request.css" VBox.vgrow="ALWAYS">
                                     <VBox.margin>
-                                        <Insets left="40.0" right="40.0" />
+                                        <Insets bottom="15.0" left="40.0" right="40.0" />
                                     </VBox.margin>
                                 </ScrollPane>
                             </children>
