@@ -61,7 +61,7 @@
         "authentication": {
             "username": "admin",
             "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
-            "lastLoginDateTime": "2025-10-08T22:00:56",
+            "lastLoginDateTime": "2025-10-09T00:01:43",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
@@ -80,7 +80,7 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-08T22:22:13",
+            "lastLoginDateTime": "2025-10-09T00:23:26",
             "isDefaultPassword": false
         },
         "firstname": "ณัฐพล",
@@ -112,6 +112,11 @@
         "role": "user",
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": "medium",
+            "fontStyle": "prompt",
+            "theme": "light"
+        },
         "phoneNumber": "09123456789",
         "email": "tom.rujit@example.com"
     },
@@ -120,7 +125,7 @@
         "authentication": {
             "username": "user",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-08T22:22:56",
+            "lastLoginDateTime": "2025-10-09T00:28:29",
             "isDefaultPassword": false
         },
         "firstname": "น้อย",
@@ -128,6 +133,11 @@
         "role": "user",
         "accountStatus": true,
         "profilePicturePath": "data/profile/2025-10-07_1759770894482.png",
+        "setting": {
+            "fontSize": "medium",
+            "fontStyle": "prompt",
+            "theme": "light"
+        },
         "phoneNumber": "08987654321",
         "email": "noi.jaidee@example.com"
     },
@@ -187,6 +197,11 @@
         "role": "user",
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": "medium",
+            "fontStyle": "prompt",
+            "theme": "light"
+        },
         "phoneNumber": "0812345678",
         "email": "mike.somchai@example.com"
     },
@@ -247,6 +262,11 @@
         "role": "user",
         "accountStatus": true,
         "profilePicturePath": "data/profile/2025-10-05_1759677533132.png",
+        "setting": {
+            "fontSize": "medium",
+            "fontStyle": "prompt",
+            "theme": "light"
+        },
         "phoneNumber": "0000000000",
         "email": "natapo@gmail.com"
     },

@@ -30,7 +30,7 @@ public class User extends Account {
                 @JsonbProperty("profilePicturePath") String profilePicturePath,
                 @JsonbProperty("email") String email,
                 @JsonbProperty("phoneNumber") String phoneNumber,
-                @JsonbProperty("Setting")Setting setting) {
+                @JsonbProperty("setting")Setting setting) {
         super(authentication, firstname, lastname, role, accountStatus, profilePicturePath,setting);
         this.email=email;
         this.phoneNumber=phoneNumber;

@@ -44,7 +44,7 @@
                                 <Insets top="20.0" />
                             </VBox.margin>
                      <padding>
-                        <Insets bottom="5.0" left="10.0" top="5.0" />
+                        <Insets bottom="5.0" left="20.0" top="5.0" />
                      </padding>
                         </Button>
                         <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onManageZone" prefHeight="48.0" prefWidth="296.0" styleClass="btn" text="Manage Zones">
@@ -55,7 +55,7 @@
                                 <Insets />
                             </VBox.margin>
                      <padding>
-                        <Insets bottom="5.0" left="10.0" top="5.0" />
+                        <Insets bottom="5.0" left="20.0" top="5.0" />
                      </padding>
                         </Button>
                         <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onManageStaff" prefHeight="48.0" prefWidth="345.0" styleClass="btn" text="Manage Staff">
@@ -66,7 +66,7 @@
                                 <Insets />
                             </VBox.margin>
                      <padding>
-                        <Insets bottom="5.0" left="10.0" top="5.0" />
+                        <Insets bottom="5.0" left="20.0" top="5.0" />
                      </padding>
                         </Button>
                         <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="129.0" prefWidth="256.0" VBox.vgrow="ALWAYS" />

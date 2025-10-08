@@ -1,33 +1,39 @@
+* {
+    -fx-text-fill: -fx-color-text-primary;
+}
+
 .container{
-    -fx-background-color: #f0f2fa;
+    -fx-background-color: -fx-color-background;
 }
 .logoName{
     -fx-padding: 0 0 0 40;
 }
 .navBar{
-    -fx-background-color: white;
+    -fx-background-color: -fx-color-surface;
     -fx-background-radius: 0 16 16 0;
 }
 .btn{
-    -fx-background-color: white;
-    -fx-border-color:  white white #bababa white ;
+    -fx-background-color: -fx-color-surface;
+    -fx-border-color:  -fx-color-surface -fx-color-surface -fx-color-border -fx-color-surface ;
     -fx-border-image-width: 2 0 2 0;
-    -fx-padding: 16 0 16 20;
+    -fx-padding: 5 0 5 20;
+    -fx-font-size: 17px;
 
 }
 .btn:hover{
-    -fx-background-color: #dcdcdc;
+    -fx-background-color: -fx-color-surface2;
     -fx-background-radius: 0 16 16 0;
-    -fx-border-color:  None;
+    -fx-border-color:  transparent;
 
 }
 
 #selectedBtn {
-    -fx-padding: 16 0 16 20;
-    -fx-background-color: #6E63E5;
+    -fx-padding: 5 0 5 20;
+    -fx-background-color: linear-gradient(to right, -fx-color-primary-dark, -fx-color-primary-light);
     -fx-background-radius: 0 16 16 0;
     -fx-text-fill: white;
     -fx-border-color:  None;
+    -fx-font-size: 17px;
 }
 .selectZone{
     -fx-background-color: None;
@@ -73,9 +79,19 @@
 }
 .setting{
     -fx-background-color: None;
+    -fx-font-size: 13px;
+}
+.setting:hover{
+    -fx-text-fill: -fx-color-primary;
+    -fx-graphic: url("../../images/settingOn.png");
 }
 .logout {
     -fx-background-color: None;
+    -fx-font-size: 13px;
+}
+.logout:hover {
+    -fx-text-fill: -fx-color-primary;
+    -fx-graphic: url("../../images/logoutOn.png");
 }
 .btn2:hover .label {
     -fx-text-fill: #6E63E5;
