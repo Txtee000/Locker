@@ -35,6 +35,7 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
     private LoginSession loginSession;
 
     private MainStaffServiceLockerRequestController mainController;
+    private SelectedRequest selectedRequest;
 
 
     @Override
@@ -57,25 +58,10 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 
-        request = findRequest(request);
-        locker = findLocker(request);
+        locker = lockerZone.findLockerById(request.getLockerRequestId());
 
         showLocker();
     }
-
-    private Request findRequest(Request request_tmp){
-        for (Request r : requestList.getRequestList()) {
-            if (r.getLockerRequestId() == request_tmp.getLockerRequestId()) return r;
-        }
-        return null;
-    }
-    private Locker findLocker(Request request_tmp){
-        for (Locker l : lockerZone.getLockerList()) {
-            if (l.getId() == request_tmp.getLockerRequestId()) return l;
-        }
-        return null;
-    }
-
     private void showLocker(){
         if(request != null){
             idLabel.setText(String.valueOf(request.getLockerRequestId()));

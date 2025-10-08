@@ -61,8 +61,10 @@ public class MainStaffServiceLockerHistoryController {
             requests.addAll(requestList.getRequestList());
             Collections.reverse(requests);
             for (Request r : requests) {
-                if (r.getLockerRequestId() == locker.getId() && r.getLockerRequestZone().equals(lockerZone.getZoneName()) && r.getStatus() == 1)
+                if (r.getLockerRequestId() == locker.getId() && r.getLockerRequestZone().equals(lockerZone.getZoneName()) && r.getStatus() == 1){
                     FXComponent.addTo(vBox, "staff-service-usage-history-component", r);
+
+                }
             }
 
             historyScrollPane.setContent(vBox);

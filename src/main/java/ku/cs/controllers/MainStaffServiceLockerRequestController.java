@@ -99,16 +99,16 @@ public class MainStaffServiceLockerRequestController {
             e.printStackTrace();
         }
     }
-    @FXML private void showGridKey(Request selectedRequest) {
+    @FXML private void showGridKey(Request request) {
         try {
-            Locker lockerSelect = lockerZone.findLockerById(selectedRequest.getLockerRequestId());
+            Locker lockerSelect = lockerZone.findLockerById(request.getLockerRequestId());
             VBox vBox = new VBox();
             vBox.setSpacing(10);
             ArrayList<Key> keyList = lockerZone.getKeyList();
 
             if (lockerSelect instanceof ManualLocker ml) {
                 for (Key key : keyList) {
-                    if (key.getTYPEKEY().equals(ml.getTypeKey())) {
+                    if (key.getTYPEKEY().equals(ml.getTypeKey()) && key.isAvailable()) {
                         FXComponent.addTo(vBox, "staff-service-request-key-component",
                                 new Object[]{ this, key });
                     }
@@ -163,17 +163,22 @@ public class MainStaffServiceLockerRequestController {
         lockerZoneListDatasource.writeData(lockerZoneList);
 
         try{
-            FXRouter.goTo("main-staff-service-locker");
+            FXRouter.goTo("main-staff-service-locker-request");
         }catch (Exception e){
             throw new RuntimeException(e);
         }
     }
     @FXML protected void onRejectButton(){
-        if (selectedRequest == null || selectedRequest.getRequest() == null) {
+        if (selectedRequest == null ) {
             errorLabel.setText("Please select a request.");
             return;
         }
-        request = requestList.findRequestByLockerId(selectedRequest.getRequest().getLockerRequestId());
+        if(selectedRequest.getRequest() == null){
+            errorLabel.setText("Please select a request.");
+            return;
+        }
+
+        request = requestList.findRequestByRequestId(selectedRequest.getRequest().getRequestId());
         request.setStatus(-1);
         locker = lockerZone.findLockerById(selectedRequest.getRequest().getLockerRequestId());
         locker.setInRequest(false);
