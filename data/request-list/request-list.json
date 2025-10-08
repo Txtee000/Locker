@@ -173,5 +173,16 @@
         "requester": "user1",
         "startDate": "2025-10-09 05:06",
         "status": 0
+    },
+    {
+        "endDate": "2025-10-08 07:00",
+        "expired": true,
+        "lockerRequestId": 3,
+        "lockerRequestZone": "d",
+        "passUsed": "",
+        "requestId": 1,
+        "requester": "user",
+        "startDate": "2025-10-08 06:06",
+        "status": 0
     }
 ]

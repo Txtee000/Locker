@@ -91,7 +91,6 @@ public class LoginController {
             for(Locker locker : zone.getLockerList()) {
                 if (locker.getEndDate()!=null   && !locker.getEndDate().isEmpty()) {
                     if (now.isAfter(LocalDateTime.parse(locker.getEndDate(), formatter))) {
-                        writeLockerHistory(zone, locker);
                         resetLockerToDefault(zone, locker);
                         check = true;
                     }
@@ -102,44 +101,6 @@ public class LoginController {
             datasourceLockerZone.writeData(lockerZoneList);
         }
     }
-
-    private void writeLockerHistory(LockerZone zone, Locker locker){
-        String fileName = "LockerHistory/zone_"+zone.getZoneName()+"/locker_" + locker.getId() + ".json";
-        JsonbConfig config = new JsonbConfig().withFormatting(true);
-        try{
-            File file = new File("data",fileName);
-            Files.createDirectories(file.getParentFile().toPath());
-            ArrayList<Locker> history = new ArrayList<>();
-            if(file.exists()) {
-                try (FileInputStream fileInputStream = new FileInputStream(file);
-                     InputStreamReader inputStreamReader = new InputStreamReader(fileInputStream, StandardCharsets.UTF_8);
-                     BufferedReader buffer = new BufferedReader(inputStreamReader)) {
-                    Jsonb jsonbRead = JsonbBuilder.create();
-
-                    Locker[] lockerData = jsonbRead.fromJson(buffer, Locker[].class);
-                    if(lockerData!=null){
-                        history = new ArrayList<>(Arrays.asList(lockerData));
-                    }
-                } catch(Exception e){
-                    history = new ArrayList<>();
-                }
-            }
-            history.add(locker);
-            try (FileOutputStream fileOutputStream = new FileOutputStream(file);
-                 OutputStreamWriter outputStreamWriter = new OutputStreamWriter(fileOutputStream, StandardCharsets.UTF_8);
-                 BufferedWriter buffer = new BufferedWriter(outputStreamWriter)) {
-
-                Jsonb jsonb = JsonbBuilder.create(config);
-                jsonb.toJson(history, buffer);
-
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        } catch(IOException e){
-            throw new RuntimeException(e);
-        }
-    }
-
     private void resetLockerToDefault(LockerZone zone, Locker locker){
         if(locker instanceof ManualLocker manualLocker){
             String password = manualLocker.getPassKey();

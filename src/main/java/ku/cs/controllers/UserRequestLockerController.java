@@ -9,22 +9,30 @@ import ku.cs.services.LockerZoneListFileDatasource;
 import ku.cs.services.RequestListFileDatasource;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.HashMap;
 
 
 public class UserRequestLockerController {
     @FXML private DatePicker startLockerDate;
     @FXML private DatePicker endLockerDate;
-    @FXML private Label usernameLabel;
     @FXML private ComboBox<String> startHour;
     @FXML private ComboBox<String> endHour;
     @FXML private ComboBox<String> startMinute;
     @FXML private ComboBox<String> endMinute;
-    @FXML private Label idLabel;
-    @FXML private Label typeLockerLabel;
-    @FXML private Label typekeyLabel;
-    @FXML private Label sizeLockerLabel;
+    @FXML private Label usernameLabel;
+    @FXML private Label DateStartLabel;
+    @FXML private Label zoneLabel;
+    @FXML private Label lockerIDLabel;
+    @FXML private Label lockerTypeLabel;
+    @FXML private Label keyTypeLabel;
+    @FXML private Label lockerSizeLabel;
+    @FXML private Label hourStartLabel;
+    @FXML private Label minuteStartLabel;
+    @FXML private Label hourEndLabel, minuteEndLabel,dateEndLabel;
     @FXML private Label errorStartDate;
     @FXML private Label errorEndDate;
     @FXML private Label errorStartTime;
@@ -41,18 +49,24 @@ public class UserRequestLockerController {
     public void initialize() {
         loginSession = LoginSession.getLoginSession();
         Object data = FXRouter.getData();
+        usernameLabel.setText(loginSession.getCurrentUsername());
+        DateStartLabel.setText("");
+        hourStartLabel.setText("");
+        minuteStartLabel.setText("");
+        dateEndLabel.setText("");
+        hourEndLabel.setText("");
+        minuteEndLabel.setText("");
         lockerDetails = (HashMap<String,String>) data;
         datasourceRequest = new RequestListFileDatasource("request-list.json");
         requestList = datasourceRequest.readData();
-
-        usernameLabel.setText(loginSession.getCurrentUsername());
-        idLabel.setText(lockerDetails.get("id"));
-        typeLockerLabel.setText(lockerDetails.get("typeLocker"));
-        sizeLockerLabel.setText(lockerDetails.get("sizeLocker"));
+        zoneLabel.setText(lockerDetails.get("zone"));
+        lockerIDLabel.setText(lockerDetails.get("id"));
+        lockerTypeLabel.setText(lockerDetails.get("typeLocker"));
+        lockerSizeLabel.setText(lockerDetails.get("sizeLocker"));
         if(lockerDetails.get("typeLocker").equals("Manual")){
-            typekeyLabel.setText(lockerDetails.get("typeKey"));
+            keyTypeLabel.setText(lockerDetails.get("typeKey"));
         }else{
-            typekeyLabel.setText("Digital key");
+            keyTypeLabel.setText("Digital key");
         }
         for(int i=0;i<24;i++){
             String hour = String.format("%02d", i);
@@ -109,6 +123,19 @@ public class UserRequestLockerController {
         }
 
     }
+    @FXML void startLockerDateDatePicker(){DateStartLabel.setText(startLockerDate.getValue().toString());}
+
+    @FXML void startHourComboBox(){hourStartLabel.setText(startHour.getValue());}
+
+    @FXML void endLockerDateDatePicker(){dateEndLabel.setText(endLockerDate.getValue().toString());}
+
+    @FXML void endHourComboBox(){hourEndLabel.setText(endHour.getValue());}
+
+    @FXML void endMinuteComboBox(){minuteEndLabel.setText(endMinute.getValue());}
+
+    @FXML void startMinuteComboBox(){minuteStartLabel.setText(startMinute.getValue());}
+
+
     @FXML
     void OnCancel(){
         try {
@@ -117,15 +144,8 @@ public class UserRequestLockerController {
             throw new RuntimeException(e);
         }
     }
-    @FXML
-    void OnInfoRequestButton() {
-        try {
-            FXRouter.goTo("main-user-view-request");
-        }catch(IOException e){
-            throw new RuntimeException(e);
-        }
-    }
-    public boolean checkInputTextField(LocalDate startDate, LocalDate endDate,
+
+    private boolean checkInputTextField(LocalDate startDate, LocalDate endDate,
                                         String startHourValue,String endHourValue,
                                         String startMinuteValue,String endMinuteValue){
         boolean checkInput = true;
@@ -133,58 +153,32 @@ public class UserRequestLockerController {
         errorEndDate.setText("");
         errorStartTime.setText("");
         errorEndTime.setText("");
-        if(startDate==null){errorStartDate.setText("กรอกวันที่ในการเริ่มใช้บริการ");checkInput = false;}
-        else if(startDate.isBefore(LocalDate.now())){errorStartDate.setText("วันที่ในการเริ่มใช้บริการไม่ถูกต้อง");checkInput = false;}
+        if(startDate==null){errorStartDate.setText("Please select the start date.");checkInput = false;}
+        else if(startDate.isBefore(LocalDate.now())){errorStartDate.setText("The start date cannot be in the past.");checkInput = false;}
 
-        if(endDate==null){errorEndDate.setText("กรอกวันที่สิ้นสุดการใช้บริการ");checkInput = false;}
-        else if(endDate.isBefore(LocalDate.now())){errorEndDate.setText("วันที่สิ้นสุดการใช้บริการไม่ถูกต้อง");checkInput = false;}
+        if(endDate==null){errorEndDate.setText("Please select the end date.");checkInput = false;}
+        else if(endDate.isBefore(LocalDate.now())){errorEndDate.setText("The end date cannot be in the past.");checkInput = false;}
 
         if(startDate!=null && endDate !=null){
+            if(startDate.isEqual(endDate)){
+                int startHour = Integer.parseInt(startHourValue);
+                int endHour = Integer.parseInt(endHourValue);
+                int startMinute = Integer.parseInt(startMinuteValue);
+                int endMinute = Integer.parseInt(endMinuteValue);
+                if(endHour < startHour || (endHour == startHour && endMinute < startMinute)){
+                    errorEndTime.setText("The end time must be later than the start time.");
+                    checkInput = false;
+                }
+            }
             if(startDate.isAfter(endDate)){
-                errorStartDate.setText("วันที่เริ่มต้องไม่เกินวันที่สิ้นสุด");
+                errorStartDate.setText("The start date must not be later than the end date.");
                 checkInput = false;
             }
         }
-        if(startHourValue==null || startMinuteValue==null){errorStartTime.setText("กรอกเวลาในการเริ่มใช้บริการ");checkInput = false;}
-        if(endHourValue==null || endMinuteValue==null){errorEndTime.setText("กรอกเวลาในการสิ้นสุดการใช้บริการ");checkInput = false;}
+
+        if(startHourValue==null || startMinuteValue==null){errorStartTime.setText("Please select the start time.");checkInput = false;}
+        if(endHourValue==null || endMinuteValue==null){errorEndTime.setText("Please select the end time.");checkInput = false;}
 
         return checkInput;
-    }
-
-    @FXML
-    protected  void onBackButton(){
-        try{
-            loginSession.removeLoginSession();
-            FXRouter.goTo("login");
-        }catch(IOException e){
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    protected void onSettingButton() {
-        try {
-            FXRouter.goTo("settings", "main-user-zone");
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    protected  void onLockerInfoButton(){
-        try {
-            FXRouter.goTo("main-user-info-locker");
-        }catch(IOException e){
-            throw new RuntimeException(e);
-        }
-    }
-
-    @FXML
-    protected  void onServicePointButton(){
-        try {
-            FXRouter.goTo("main-user-zone");
-        }catch(IOException e){
-            throw new RuntimeException(e);
-        }
     }
 }
