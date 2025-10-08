@@ -14,7 +14,7 @@
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
             "fontSize": "medium",
-            "fontStyle": "Prompt",
+            "fontStyle": "prompt",
             "theme": "light"
         }
     },
@@ -33,7 +33,7 @@
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
             "fontSize": "medium",
-            "fontStyle": "Prompt",
+            "fontStyle": "prompt",
             "theme": "light"
         }
     },
@@ -52,7 +52,7 @@
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
             "fontSize": "medium",
-            "fontStyle": "Prompt",
+            "fontStyle": "prompt",
             "theme": "light"
         }
     },
@@ -61,7 +61,7 @@
         "authentication": {
             "username": "admin",
             "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
-            "lastLoginDateTime": "2025-10-08T04:46:47",
+            "lastLoginDateTime": "2025-10-08T21:05:58",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
@@ -71,8 +71,8 @@
         "profilePicturePath": "data/profile/2025-10-05_1759671716183.png",
         "setting": {
             "fontSize": "medium",
-            "fontStyle": "Prompt",
-            "theme": "light"
+            "fontStyle": "prompt",
+            "theme": "dark"
         }
     },
     {
@@ -90,7 +90,7 @@
         "profilePicturePath": "data/profile/2025-10-05_1759653771203.png",
         "setting": {
             "fontSize": "medium",
-            "fontStyle": "Prompt",
+            "fontStyle": "prompt",
             "theme": "light"
         },
         "zoneList": [
@@ -146,7 +146,7 @@
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
             "fontSize": "medium",
-            "fontStyle": "Prompt",
+            "fontStyle": "prompt",
             "theme": "light"
         }
     },
@@ -165,7 +165,7 @@
         "profilePicturePath": "data/profile/2025-09-25_1758812075890.jpg",
         "setting": {
             "fontSize": "medium",
-            "fontStyle": "Prompt",
+            "fontStyle": "prompt",
             "theme": "light"
         },
         "zoneList": [
@@ -205,7 +205,7 @@
         "profilePicturePath": "data/profile/2025-09-25_1758812037133.png",
         "setting": {
             "fontSize": "medium",
-            "fontStyle": "Prompt",
+            "fontStyle": "prompt",
             "theme": "light"
         },
         "zoneList": [
@@ -227,7 +227,7 @@
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
             "fontSize": "medium",
-            "fontStyle": "Prompt",
+            "fontStyle": "prompt",
             "theme": "light"
         },
         "zoneList": [
@@ -265,7 +265,7 @@
         "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
             "fontSize": "medium",
-            "fontStyle": "Prompt",
+            "fontStyle": "prompt",
             "theme": "light"
         },
         "zoneList": [

@@ -96,7 +96,7 @@ public class LoginController {
 
             if (role.equals("admin")) {
                 try {
-                    FXRouter.goTo("main-admin-manage-user");
+                    FXRouter.goTo("main-admin-manage-accounts");
                 } catch (IOException e) {
                     throw new RuntimeException();
                 }

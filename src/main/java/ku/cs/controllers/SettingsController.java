@@ -87,16 +87,18 @@ public class SettingsController {
             } else if (newValue.equals("dark")) {
                 setting.setTheme("dark");
             }
-           accountListDataSource.writeData(accountList);
+            accountListDataSource.writeData(accountList);
+            loginSession.setLoginSession(account);
+            loadPersonalSetting();
         });
 
-        fontStyleComboBox.getItems().addAll("Prompt", "Sarabun");
+        fontStyleComboBox.getItems().addAll("prompt", "sarabun");
         fontStyleComboBox.setValue(setting.getFontStyle());
         fontStyleComboBox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue.equals("Prompt")) {
-                setting.setFontStyle("Prompt");
-            } else if (newValue.equals("Sarabun")) {
-                setting.setFontStyle("Sarabun");
+            if (newValue.equals("prompt")) {
+                setting.setFontStyle("prompt");
+            } else if (newValue.equals("sarabun")) {
+                setting.setFontStyle("sarabun");
             }
             accountListDataSource.writeData(accountList);
             loginSession.setLoginSession(account);
@@ -134,19 +136,14 @@ public class SettingsController {
     private void loadPersonalSetting() {
         Setting setting = account.getSetting();
 
-        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize"));
-        switch (setting.getFontSize()) {
-            case "small" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/small.css").toExternalForm());
-            case "medium" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/medium.css").toExternalForm());
-            case "large" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/large.css").toExternalForm());
-        }
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
 
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
 
-        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle"));
-        switch(setting.getFontStyle()) {
-            case "Prompt" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/prompt.css").toExternalForm());
-            case "Sarabun" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/sarabun.css").toExternalForm());
-        }
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
     }
 
     private void displayProfileImage() {
