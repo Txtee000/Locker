@@ -14,13 +14,15 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class MainAdminManageUserController {
+public class MainAdminManageAccountsController {
     @FXML private Label usernameLabel;
     @FXML private ScrollPane accountListScrollPane;
     @FXML private TextField nameFilterTextField;
     @FXML private ComboBox<String> roleComboBox;
     @FXML private Circle profileCircle;
     @FXML private StackPane rootPane;
+
+    @FXML private Label totalAccountsLabel;
 
     private Datasource<AccountList> datasourceAccount;
     private AccountList accountList;
@@ -48,6 +50,7 @@ public class MainAdminManageUserController {
             showGrid(accountList.filterByNameAndRole(newText, roleComboBox.getValue()));
         });
 
+        totalAccountsLabel.setText(String.valueOf(accountList.getTotalAccounts()));
     }
 
     private void displayProfileImage() {
@@ -93,20 +96,16 @@ public class MainAdminManageUserController {
     private void loadPersonalSetting() {
         Setting setting = loginSession.getCurrentAccount().getSetting();
 
-        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize"));
-        switch (setting.getFontSize()) {
-            case "small" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/small.css").toExternalForm());
-            case "medium" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/medium.css").toExternalForm());
-            case "large" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/large.css").toExternalForm());
-        }
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
 
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
 
-        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle"));
-        switch(setting.getFontStyle()) {
-            case "Prompt" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/prompt.css").toExternalForm());
-            case "Sarabun" -> rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/sarabun.css").toExternalForm());
-        }
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
     }
+
 
     @FXML protected void onLogoutButton() {
         try{
@@ -135,7 +134,7 @@ public class MainAdminManageUserController {
 
     @FXML protected void onSettingButton() {
         try {
-            FXRouter.goTo("settings", "main-admin-manage-user");
+            FXRouter.goTo("settings", "main-admin-manage-accounts");
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

@@ -1,9 +1,13 @@
+* {
+    -fx-text-fill: -fx-color-text-primary;
+}
+
 .body{
     -fx-background-color: -fx-color-background;
 }
 
 .navBar{
-    -fx-background-color: white;
+    -fx-background-color: -fx-color-surface;
     -fx-background-radius: 0 20 20 0;
 }
 
@@ -11,7 +15,6 @@
     -fx-background-color: -fx-color-surface;
     -fx-border-color:  -fx-color-surface -fx-color-surface -fx-color-border -fx-color-surface ;
     -fx-border-image-width: 2 0 2 0;
-    /*-fx-padding: 16 0 16 20;*/
     -fx-font-size: 17px;
 
 }
@@ -24,7 +27,6 @@
 }
 
 #selectedBtn {
-    /*-fx-padding: 16 0 16 20;*/
     -fx-background-color: linear-gradient(to right, -fx-color-primary-dark, -fx-color-primary-light);
     -fx-background-radius: 0 16 16 0;
     -fx-text-fill: white;
@@ -34,16 +36,19 @@
 .setting{
     -fx-background-color: None;
     -fx-font-size: 13px;
+
 }
 .setting:hover{
-    -fx-text-fill: #6E63E5;
+    -fx-text-fill: -fx-color-primary-light;
+    -fx-graphic: url("../../images/settingOn.png");
 }
 .logout {
     -fx-background-color: None;
     -fx-font-size: 13px;
 }
 .logout:hover {
-    -fx-text-fill: #6E63E5;
+    -fx-text-fill: -fx-color-primary-light;
+    -fx-graphic: url("../../images/logoutOn.png");
 }
 
 .table-head {
@@ -54,10 +59,15 @@
     -fx-background-color: transparent;
 }
 
+.separator .line {
+    -fx-border-width: 0.5px;
+    -fx-border-color: #acacb1;
+}
+
 #table {
     -fx-background-color: -fx-color-surface;
     -fx-background-radius: 20px 20px 0px 0px;
-    -fx-border-width: 2px 2px 0 2px;
+    -fx-border-width: 1px 1px 0 1px;
     -fx-border-color: -fx-color-border;
     -fx-border-radius: 20px 20px 0px 0px;
 }
@@ -70,7 +80,7 @@
 .combo-box {
     -fx-background-color: -fx-color-surface;
     -fx-background-radius: 20px;
-    -fx-border-width: 2px;
+    -fx-border-width: 1px;
     -fx-border-radius: 20px;
     -fx-border-color: -fx-color-border;
 }
@@ -86,6 +96,7 @@
 
 .combo-box-popup .list-cell {
     -fx-background-radius: 20px;
+    -fx-background-color: -fx-color-surface;
 }
 
 .combo-box-popup .list-cell:selected {

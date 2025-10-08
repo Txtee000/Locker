@@ -78,7 +78,7 @@ public class MainAdminManageStaffController {
 
     @FXML protected void onManageUser() {
         try {
-            FXRouter.goTo("main-admin-manage-user");
+            FXRouter.goTo("main-admin-manage-accounts");
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
@@ -14,13 +13,13 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<HBox prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-user-select-zone.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainUserSelectZoneController">
+<HBox fx:id="rootPane" prefHeight="720.0" prefWidth="1280.0" styleClass="container" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainUserSelectZoneController">
     <children>
-        <VBox prefHeight="720.0" prefWidth="339.0" styleClass="navBar">
+        <VBox minWidth="-Infinity" prefHeight="720.0" prefWidth="300.0" styleClass="navBar">
             <children>
-                <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" styleClass="logo">
+                <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                     <children>
-                        <Label prefHeight="78.0" prefWidth="376.0" style="-fx-managed: 20;" styleClass="logoName" text="Locker LockJai">
+                        <Label prefHeight="78.0" prefWidth="376.0" styleClass="logoName" text="LockerLockJai">
                             <font>
                                 <Font name="DIN Alternate Bold" size="32.0" />
                             </font>
@@ -30,7 +29,7 @@
                         <Insets top="32.0" />
                     </VBox.margin>
                 </HBox>
-                <Button id="selectedBtn" alignment="BASELINE_LEFT" contentDisplay="CENTER" graphicTextGap="10.0" lineSpacing="5.0" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="48.0" prefWidth="379.0" text="Locker Selection" textAlignment="CENTER">
+                <Button id="selectedBtn" alignment="BASELINE_LEFT" contentDisplay="CENTER" graphicTextGap="10.0" lineSpacing="5.0" minHeight="-Infinity" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="379.0" text="Locker Selection" textAlignment="CENTER">
                     <font>
                         <Font name="Arial Rounded MT Bold" size="20.0" />
                     </font>
@@ -38,7 +37,7 @@
                         <Insets top="32.0" />
                     </VBox.margin>
                 </Button>
-                <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#OnInfoRequestButton" prefHeight="16.0" prefWidth="410.0" styleClass="btn" text="Request History">
+                <Button alignment="BASELINE_LEFT" minHeight="-Infinity" mnemonicParsing="false" onAction="#OnInfoRequestButton" prefHeight="50.0" prefWidth="410.0" styleClass="btn" text="Request History">
                     <font>
                         <Font name="Arial Rounded MT Bold" size="20.0" />
                     </font>
@@ -46,7 +45,7 @@
                         <Insets />
                     </VBox.margin>
                 </Button>
-                <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onLockerInfoButton" prefHeight="48.0" prefWidth="338.0" styleClass="btn" text="My  Lockers">
+                <Button alignment="BASELINE_LEFT" minHeight="-Infinity" mnemonicParsing="false" onAction="#onLockerInfoButton" prefHeight="50.0" prefWidth="300.0" styleClass="btn" text="My  Lockers">
                     <font>
                         <Font name="Arial Rounded MT Bold" size="20.0" />
                     </font>
@@ -61,7 +60,7 @@
                 </Pane>
                 <VBox alignment="CENTER" prefHeight="30.0">
                     <children>
-                        <Line endX="202.2467803955078" endY="0.37867969274520874" startX="-134.54608154296875" startY="0.08578646183013916" stroke="#bababa" />
+                        <Line endX="164.74681091308594" endY="0.0853084921836853" startX="-134.54608154296875" startY="0.08578646183013916" stroke="#bababa" />
                     </children>
                 </VBox>
                 <Label prefHeight="20.0" prefWidth="91.0" text="SETTINGS" textFill="#979696">
@@ -72,49 +71,25 @@
                         <Insets left="20.0" top="10.0" />
                     </VBox.margin>
                 </Label>
-                <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" onMouseClicked="#onSetting" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
+                <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
                     <children>
-                        <Button ellipsisString="" mnemonicParsing="false" onAction="#onBackButton" prefHeight="26.0" prefWidth="25.0" styleClass="setting">
+                        <Button alignment="BASELINE_LEFT" ellipsisString="" mnemonicParsing="false" onAction="#onSetting" prefHeight="30.0" prefWidth="131.0" styleClass="setting" text="Settings">
                             <HBox.margin>
                                 <Insets />
                             </HBox.margin>
-                            <graphic>
-                                <ImageView fx:id="settingImg" fitHeight="32.0" fitWidth="32.0" opacity="0.7">
-                                    <image>
-                                        <Image url="@../../../images/settingOff.png" />
-                                    </image>
-                                </ImageView>
-                            </graphic>
                         </Button>
-                        <Label text="Setting">
-                            <font>
-                                <Font name="Arial Rounded MT Bold" size="13.0" />
-                            </font>
-                        </Label>
                     </children>
                     <VBox.margin>
                         <Insets bottom="4.0" left="10.0" top="10.0" />
                     </VBox.margin>
                 </HBox>
-                <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" onMouseClicked="#onBackButton" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
+                <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
                     <children>
-                        <Button mnemonicParsing="false" onAction="#onBackButton" prefWidth="25.0" styleClass="logout">
+                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onBackButton" prefHeight="30.0" prefWidth="149.0" styleClass="logout" text="Logout">
                             <HBox.margin>
                                 <Insets />
                             </HBox.margin>
-                            <graphic>
-                                <ImageView fx:id="logoutImg" fitHeight="32.0" fitWidth="32.0" opacity="0.7" pickOnBounds="true" preserveRatio="true" styleClass="img">
-                                    <image>
-                                        <Image url="@../../../images/logoutOff.png" />
-                                    </image>
-                                </ImageView>
-                            </graphic>
                         </Button>
-                        <Label text="Logout">
-                            <font>
-                                <Font name="Arial Rounded MT Bold" size="13.0" />
-                            </font>
-                        </Label>
                     </children>
                     <VBox.margin>
                         <Insets left="10.0" />
@@ -122,7 +97,7 @@
                 </HBox>
                 <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="320.0">
                     <children>
-                        <Circle fx:id="profileCircle" fill="DODGERBLUE" radius="35.0" stroke="BLACK" strokeType="INSIDE">
+                        <Circle fx:id="profileCircle" fill="DODGERBLUE" radius="35.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
                             <HBox.margin>
                                 <Insets right="20.0" />
                             </HBox.margin>
@@ -149,8 +124,11 @@
                         </VBox>
                     </children>
                     <VBox.margin>
-                        <Insets bottom="32.0" left="20.0" top="20.0" />
+                        <Insets top="10.0" />
                     </VBox.margin>
+               <padding>
+                  <Insets bottom="20.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
                 </HBox>
             </children>
         </VBox>
@@ -254,7 +232,7 @@
             </HBox>
                 <HBox prefHeight="568.0" prefWidth="942.0" VBox.vgrow="ALWAYS">
                     <children>
-                        <VBox prefHeight="510.0" prefWidth="875.0" styleClass="img" HBox.hgrow="ALWAYS">
+                        <VBox prefHeight="510.0" prefWidth="875.0" HBox.hgrow="ALWAYS">
                             <children>
                                 <ScrollPane fx:id="lockerListScrollPane" prefHeight="570.0" prefWidth="825.0" styleClass="lockerScrollPanel" VBox.vgrow="ALWAYS">
                                     <VBox.margin>
@@ -271,4 +249,8 @@
             </HBox.margin>
         </VBox>
     </children>
+   <stylesheets>
+      <URL value="@../../../css/page/main-user-select-zone.css" />
+      <URL value="@../../../css/theme/light.css" />
+   </stylesheets>
 </HBox>

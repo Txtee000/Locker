@@ -6,22 +6,20 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<StackPane fx:id="rootPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainAdminManageUserController">
+<StackPane fx:id="rootPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainAdminManageAccountsController">
     <children>
         <HBox prefHeight="720.0" prefWidth="1280.0" styleClass="body">
             <children>
-                <VBox maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="256.0" styleClass="navBar" HBox.hgrow="ALWAYS">
+                <VBox maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="300.0" styleClass="navBar" HBox.hgrow="ALWAYS">
                     <children>
                         <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" styleClass="logo">
                             <children>
@@ -30,7 +28,7 @@
                                         <Font name="DIN Alternate Bold" size="32.0" />
                                     </font>
                            <padding>
-                              <Insets left="20.0" />
+                              <Insets left="40.0" />
                            </padding>
                                 </Label>
                             </children>
@@ -46,10 +44,10 @@
                                 <Insets top="20.0" />
                             </VBox.margin>
                      <padding>
-                        <Insets bottom="5.0" left="10.0" top="5.0" />
+                        <Insets bottom="5.0" left="20.0" top="5.0" />
                      </padding>
                         </Button>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onManageZone" prefHeight="48.0" prefWidth="410.0" styleClass="btn" text="Manage Zones">
+                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onManageZone" prefHeight="48.0" prefWidth="296.0" styleClass="btn" text="Manage Zones">
                             <font>
                                 <Font name="Arial Rounded MT Bold" size="20.0" />
                             </font>
@@ -57,7 +55,7 @@
                                 <Insets />
                             </VBox.margin>
                      <padding>
-                        <Insets bottom="5.0" left="10.0" top="5.0" />
+                        <Insets bottom="5.0" left="20.0" top="5.0" />
                      </padding>
                         </Button>
                         <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onManageStaff" prefHeight="48.0" prefWidth="345.0" styleClass="btn" text="Manage Staff">
@@ -68,11 +66,11 @@
                                 <Insets />
                             </VBox.margin>
                      <padding>
-                        <Insets bottom="5.0" left="10.0" top="5.0" />
+                        <Insets bottom="5.0" left="20.0" top="5.0" />
                      </padding>
                         </Button>
                         <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="129.0" prefWidth="256.0" VBox.vgrow="ALWAYS" />
-                        <Line endX="120.74681091308594" endY="0.08571404218673706" startX="-134.54608154296875" startY="0.08578646183013916" stroke="#bababa" />
+                  <Separator prefWidth="200.0" />
                         <Label prefHeight="20.0" prefWidth="91.0" text="SETTINGS" textFill="#979696">
                             <font>
                                 <Font name="Arial Unicode MS" size="16.0" />
@@ -83,17 +81,10 @@
                         </Label>
                         <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
                             <children>
-                                <Button fx:id="settingBtn" alignment="BOTTOM_LEFT" ellipsisString="" mnemonicParsing="false" onAction="#onSettingButton" prefHeight="41.0" prefWidth="238.0" styleClass="setting" text="Setting">
+                                <Button fx:id="settingBtn" alignment="BASELINE_LEFT" ellipsisString="" mnemonicParsing="false" onAction="#onSettingButton" prefHeight="41.0" prefWidth="238.0" styleClass="setting" text="Setting">
                                     <HBox.margin>
                                         <Insets />
                                     </HBox.margin>
-                                    <graphic>
-                                        <ImageView fx:id="settingImg" fitHeight="32.0" fitWidth="32.0" opacity="0.7">
-                                            <image>
-                                                <Image url="@../../../images/settingOff.png" />
-                                            </image>
-                                        </ImageView>
-                                    </graphic>
                                     <font>
                                         <Font name="Arial Rounded MT Bold" size="13.0" />
                                     </font>
@@ -109,13 +100,6 @@
                                     <HBox.margin>
                                         <Insets />
                                     </HBox.margin>
-                                    <graphic>
-                                        <ImageView fx:id="logoutImg" fitHeight="32.0" fitWidth="32.0" opacity="0.7" pickOnBounds="true" preserveRatio="true" styleClass="img">
-                                            <image>
-                                                <Image url="@../../../images/logoutOff.png" />
-                                            </image>
-                                        </ImageView>
-                                    </graphic>
                                     <font>
                                         <Font name="Arial Rounded MT Bold" size="13.0" />
                                     </font>
@@ -154,7 +138,7 @@
                                 </VBox>
                             </children>
                             <VBox.margin>
-                                <Insets top="20.0" />
+                                <Insets top="10.0" />
                             </VBox.margin>
                      <padding>
                         <Insets bottom="20.0" left="15.0" right="15.0" top="15.0" />
@@ -164,11 +148,11 @@
                 </VBox>
                 <VBox minHeight="-Infinity" prefHeight="720.0" prefWidth="943.0" spacing="5.0" styleClass="container" HBox.hgrow="ALWAYS">
                     <children>
-                        <HBox alignment="CENTER_LEFT" minHeight="45.0" prefHeight="91.0" prefWidth="1024.0" spacing="20.0" VBox.vgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" minHeight="45.0" prefHeight="77.0" prefWidth="1024.0" spacing="20.0" VBox.vgrow="ALWAYS">
                      <children>
                         <StackPane alignment="CENTER_LEFT" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="46.0" prefWidth="285.0">
                            <children>
-                              <TextField fx:id="nameFilterTextField" prefHeight="40.0" prefWidth="285.0" promptText="Search By name">
+                              <TextField fx:id="nameFilterTextField" prefHeight="40.0" prefWidth="285.0" promptText="Search By Name">
                                  <padding>
                                     <Insets left="30.0" />
                                  </padding></TextField>
@@ -179,13 +163,30 @@
                               </Label>
                            </children>
                         </StackPane>
-                        <ComboBox fx:id="roleComboBox" prefHeight="37.0" prefWidth="150.0" />
+                        <ComboBox fx:id="roleComboBox" minHeight="-Infinity" prefHeight="40.0" prefWidth="150.0" />
                      </children>
                      <padding>
                         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                      </padding>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
                         </HBox>
-                  <HBox prefHeight="110.0" prefWidth="1024.0" />
+                  <HBox prefHeight="110.0" prefWidth="1024.0">
+                     <children>
+                        <VBox prefHeight="89.0" prefWidth="178.0" spacing="5.0" styleClass="stat-card">
+                           <children>
+                              <Label styleClass="stat-card-header" text="Total Accounts" />
+                              <Label fx:id="totalAccountsLabel" styleClass="stat-card-number" text="000" />
+                           </children>
+                           <padding>
+                              <Insets left="12.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                     <padding>
+                        <Insets left="15.0" />
+                     </padding></HBox>
                   <VBox id="table" prefHeight="570.0" prefWidth="1024.0" VBox.vgrow="ALWAYS">
                      <children>
                         <HBox id="table-head-tab" minHeight="-Infinity" prefHeight="26.0" prefWidth="1024.0" spacing="5.0">

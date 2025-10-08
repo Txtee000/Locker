@@ -1,3 +1,7 @@
+* {
+    -fx-text-fill: -fx-color-text-primary;
+}
+
 .separator .line {
     -fx-border-width: 1px;
     -fx-border-color: -fx-color-border;
@@ -127,8 +131,8 @@
 
 .combo-box-popup .list-cell {
     -fx-background-radius: 10px;
+    -fx-background-color: -fx-color-surface;
 }
-
 .combo-box-popup .list-cell:selected {
     -fx-background-color: -fx-color-primary;
 }
@@ -158,4 +162,8 @@
 
 #large {
     -fx-font-size: 19px;
+}
+
+#head {
+    -fx-text-fill: white;
 }

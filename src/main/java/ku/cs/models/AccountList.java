@@ -119,4 +119,5 @@ public class AccountList {
     }
 
 
+    public int getTotalAccounts() {return accountList.size();}
 }
