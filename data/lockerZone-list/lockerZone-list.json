@@ -190,7 +190,7 @@
             {
                 "type": "ManualLocker",
                 "id": 4,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Manual",
                 "passKey": "",
@@ -229,6 +229,18 @@
             }
         ],
         "keyList": [
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "333",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "1",
+                "available": true,
+                "lockerId": 0
+            },
             {
                 "TYPEKEY": "Cable Key",
                 "passKey": "12",

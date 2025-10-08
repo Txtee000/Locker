@@ -27,10 +27,10 @@ import java.util.HashSet;
 
 public class UserOwnLockerComponentController implements FXComponent.ComponentController {
     @FXML private Label idLabel;
-    @FXML private Label typeLockerLabel;
+    @FXML private Label lockerTypeLabel;
     @FXML private Label typekeyLabel;
     @FXML private Label zoneLabel;
-    @FXML private Label sizeLockerLabel;
+    @FXML private Label sizeLabel;
     private Locker locker;
     private ManualLocker manualLocker;
     private HashMap<String, String> lockerDetails;
@@ -44,16 +44,16 @@ public class UserOwnLockerComponentController implements FXComponent.ComponentCo
 
     private void clearLocker(){
         idLabel.setText("");
-        typeLockerLabel.setText("");
+        lockerTypeLabel.setText("");
         typekeyLabel.setText("");
-        sizeLockerLabel.setText("");
+        sizeLabel.setText("");
         zoneLabel.setText("");
     }
     private void showLocker(){
         if(lockerDetails != null){
             idLabel.setText(lockerDetails.get("id"));
-            typeLockerLabel.setText(lockerDetails.get("typeLocker"));
-            sizeLockerLabel.setText(lockerDetails.get("sizeLocker"));
+            lockerTypeLabel.setText(lockerDetails.get("typeLocker"));
+            sizeLabel.setText(lockerDetails.get("sizeLocker"));
             zoneLabel.setText(lockerDetails.get("zone"));
             if (lockerDetails.get("typeLocker").equals("Manual")) {
                 typekeyLabel.setText(lockerDetails.get("typeKey"));
@@ -64,7 +64,7 @@ public class UserOwnLockerComponentController implements FXComponent.ComponentCo
         }
     }
     @FXML
-    public void onShowLockerButton(ActionEvent event){
+    public void onShowLockerButton(){
         try {
             FXRouter.goTo("view-locker-detail",lockerDetails);
         }catch (Exception e){

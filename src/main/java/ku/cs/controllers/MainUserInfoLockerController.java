@@ -87,7 +87,7 @@ public class MainUserInfoLockerController {
             }
             LockerListScrollPane.setContent(vBox);
             LockerListScrollPane.setFitToWidth(true);
-            LockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.ALWAYS);
+            LockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
             LockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         }catch (Exception e){
             e.printStackTrace();
