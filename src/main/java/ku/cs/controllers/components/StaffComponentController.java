@@ -32,9 +32,9 @@ public class StaffComponentController implements FXComponent.ComponentController
         nameLabel.setText(staff.getFirstname()+ " "+staff.getLastname());
         usernameLabel.setText(staff.getAuthentication().getUsername());
         if (staff.getAccountStatus()) {
-            statusLabel.setText("ปกติ");
+            statusLabel.setText("normal");
         } else {
-            statusLabel.setText("ถูกระงับ");
+            statusLabel.setText("banned");
         }
 
         if (staff.getAuthentication().getIsDefaultPassword()) {
