@@ -3,14 +3,14 @@
         "zoneName": "c",
         "lockerIdCount": 8,
         "totalLocker": 7,
-        "availableLocker": 7,
-        "unavailableLocker": 0,
+        "availableLocker": 5,
+        "unavailableLocker": 1,
         "maintainLocker": 0,
         "lockerList": [
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 0,
+                "status": -1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "3123",
@@ -23,14 +23,14 @@
             {
                 "type": "ManualLocker",
                 "id": 2,
-                "status": 0,
+                "status": 1,
                 "size": 3,
                 "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
+                "passKey": "13",
+                "requester": "user",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
+                "startDate": "2025-10-09 03:05",
+                "endDate": "2025-10-09 08:08",
                 "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Cable Key"
             },
@@ -41,8 +41,8 @@
                 "size": 3,
                 "typeLocker": "Manual",
                 "passKey": "",
-                "requester": "",
-                "inRequest": false,
+                "requester": "user",
+                "inRequest": true,
                 "startDate": "",
                 "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png",
@@ -97,8 +97,8 @@
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "4444",
-                "requester": "",
-                "inRequest": false,
+                "requester": "user",
+                "inRequest": true,
                 "startDate": "",
                 "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
@@ -114,8 +114,8 @@
             {
                 "TYPEKEY": "Cable Key",
                 "passKey": "13",
-                "available": true,
-                "lockerId": 0
+                "available": false,
+                "lockerId": 2
             },
             {
                 "TYPEKEY": "Cable Key",

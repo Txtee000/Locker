@@ -92,13 +92,12 @@
 
         }
         public void resetColor() {
-            lockerBox.setStyle("-fx-background-color: white;");
-            lockerBox.setStyle("-fx-border-color:  Gainsboro;");
+            lockerBox.setStyle("-fx-background-color: -fx-color-surface;");
             lockerBox.setStyle("-fx-background-radius: 20px;");
-            idLockerLabel.setStyle("-fx-text-fill: black;");
-            typeLockerLabel.setStyle("-fx-text-fill: black;");
-            typeKeyLabel.setStyle("-fx-text-fill: black;");
-            sizeLockerLabel.setStyle("-fx-text-fill: black;");
+            idLockerLabel.setStyle("-fx-text-fill: -fx-color-text-primary;");
+            typeLockerLabel.setStyle("-fx-text-fill: -fx-color-text-primary;");
+            typeKeyLabel.setStyle("-fx-text-fill: -fx-color-text-primary;");
+            sizeLockerLabel.setStyle("-fx-text-fill: -fx-color-text-primary;");
         }
 
 

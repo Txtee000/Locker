@@ -52,15 +52,15 @@ public class StaffManageLockerComponentController implements FXComponent.Compone
             else typeKeyLabel.setText("Digital Key");
 
             if(locker.getStatus() == 0) {
-                statusLockerLabel.setStyle("-fx-text-fill: green;");
+                statusLockerLabel.setStyle("-fx-text-fill: -fx-color-text-status0;");
                 statusLockerLabel.setText("Available");
             }
             else if(locker.getStatus() == 1) {
-                statusLockerLabel.setStyle("-fx-text-fill: red;");
+                statusLockerLabel.setStyle("-fx-text-fill: -fx-color-text-status1;");
                 statusLockerLabel.setText("In Use");
             }
             else if(locker.getStatus() == -1) {
-                statusLockerLabel.setStyle("-fx-text-fill: #bf7f04;");
+                statusLockerLabel.setStyle("-fx-text-fill: -fx-color-text-status-1;");
                 statusLockerLabel.setText("Maintenance");
             }
         }

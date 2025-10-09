@@ -2,6 +2,7 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import ku.cs.controllers.components.StaffServiceLockerHistoryComponentController;
 import ku.cs.controllers.components.StaffServiceRequesterComponentController;
@@ -14,6 +15,9 @@ import java.util.Collections;
 public class MainStaffServiceLockerHistoryController {
     @FXML private ScrollPane selectLockerScrollPane;
     @FXML private ScrollPane historyScrollPane;
+
+    @FXML private VBox rootPane;
+
 
     private Datasource<AccountList> accountDataSource;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
@@ -28,7 +32,7 @@ public class MainStaffServiceLockerHistoryController {
 
     @FXML public void initialize() {
         loginSession = LoginSession.getLoginSession();
-
+        loadPersonalSetting();
         accountDataSource = new AccountListDataSource("account-list.json");
         accountList = accountDataSource.readData();
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
@@ -51,6 +55,18 @@ public class MainStaffServiceLockerHistoryController {
         }
 
         lastSelectedLocker = newSelected;
+    }
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
     }
 
     @FXML public void showGridHistory(Locker locker){

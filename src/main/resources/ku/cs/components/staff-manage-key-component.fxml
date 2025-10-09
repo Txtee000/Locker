@@ -2,46 +2,34 @@
 
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<HBox alignment="CENTER" prefHeight="90.0" prefWidth="799.0" style="-fx-background-color: white; -fx-background-radius: 20;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffManageKeyComponentController">
+<?import java.net.URL?>
+<HBox alignment="CENTER_LEFT" prefHeight="90.0" prefWidth="799.0" styleClass="body" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffManageKeyComponentController">
    <children>
-      <Pane prefHeight="200.0" prefWidth="200.0">
-         <children>
-            <Label fx:id="typeKeyLabel" alignment="CENTER" prefHeight="90.0" prefWidth="200.0" text="typeKey" textOverrun="CLIP">
-               <font>
-                  <Font size="15.0" />
-               </font>
-            </Label>
-         </children>
-      </Pane>
-      <Pane prefHeight="200.0" prefWidth="200.0">
-         <children>
-            <Label fx:id="passKeyLabel" alignment="CENTER" prefHeight="90.0" prefWidth="200.0" text="passKey">
-               <font>
-                  <Font size="15.0" />
-               </font>
-            </Label>
-         </children>
-      </Pane>
-      <Pane prefHeight="200.0" prefWidth="200.0">
-         <children>
-            <Label fx:id="useLockerLabel" alignment="CENTER" prefHeight="90.0" prefWidth="200.0" text="useLocker">
-               <font>
-                  <Font size="15.0" />
-               </font>
-            </Label>
-         </children>
-      </Pane>
-      <Pane prefHeight="200.0" prefWidth="200.0">
-         <children>
-            <Label fx:id="statusLockerLabel" alignment="CENTER" prefHeight="90.0" prefWidth="200.0" text="statusKey">
-               <font>
-                  <Font size="15.0" />
-               </font>
-            </Label>
-         </children>
-      </Pane>
+      <Label fx:id="typeKeyLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="87.0" prefWidth="140.0" text="typeKey" textOverrun="CLIP" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+      <Label fx:id="passKeyLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" prefWidth="140.0" text="passKey" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+      <Label fx:id="useLockerLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" prefWidth="140.0" text="useLocker" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+      <Label fx:id="statusLockerLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" prefWidth="140.0" text="statusKey" HBox.hgrow="ALWAYS">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
    </children>
+    <stylesheets>
+        <URL value ="@../../../css/components/staff-component.css"/>
+        <URL value="@../../../css/theme/light.css" />
+    </stylesheets>
 </HBox>

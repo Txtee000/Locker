@@ -233,6 +233,25 @@
                <children>
                   <VBox prefHeight="425.0" prefWidth="942.0" styleClass="img" HBox.hgrow="ALWAYS">
                      <children>
+                        <HBox id="table-head-tab" minHeight="-Infinity" prefHeight="26.0" prefWidth="1024.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                           <padding>
+                              <Insets left="20.0" right="20.0" />
+                           </padding>
+                           <children>
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" prefHeight="17.0" prefWidth="115.0" styleClass="table-head" text="ID" HBox.hgrow="ALWAYS">
+                                 <HBox.margin>
+                                    <Insets left="62.0" />
+                                 </HBox.margin></Label>
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="17.0" prefWidth="140.0" styleClass="table-head" text="NAME" HBox.hgrow="ALWAYS" />
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="17.0" prefWidth="140.0" styleClass="table-head" text="TYPE" HBox.hgrow="ALWAYS" />
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="17.0" prefWidth="130.0" styleClass="table-head" text="KEY" HBox.hgrow="ALWAYS" />
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="17.0" prefWidth="120.0" styleClass="table-head" text="status" HBox.hgrow="ALWAYS" />
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="17.0" prefWidth="99.0" styleClass="table-head" text="ACTION" HBox.hgrow="ALWAYS" />
+                           </children>
+                           <VBox.margin>
+                              <Insets left="40.0" right="40.0" top="8.0" />
+                           </VBox.margin>
+                        </HBox>
                         <ScrollPane fx:id="lockerListScrollPane" fitToWidth="true" prefHeight="1014.0" prefWidth="863.0" styleClass="scrollView" VBox.vgrow="ALWAYS">
                            <VBox.margin>
                               <Insets bottom="20.0" left="40.0" right="40.0" />

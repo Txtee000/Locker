@@ -1,9 +1,26 @@
+*{
+    -fx-text-fill: -fx-color-text-primary;
+}
 .body{
-    -fx-background-color: linear-gradient(to right, rgba(110, 99, 229, 0.41), rgba(253, 32, 117, 0.43));
+    -fx-background-color: -fx-color-surface,linear-gradient(to right, rgba(110, 99, 229, 0.41), rgba(253, 32, 117, 0.43));
 }
 .container{
-    -fx-background-color: rgba(255, 255, 255, 0.7);
+    -fx-background-color: -fx-color-surface;
     -fx-background-radius: 20;
+}
+.label{
+    -fx-font-size: 24;
+}
+.textField{
+    -fx-pref-height: 40;
+    -fx-text-fill: -fx-color-text-primary;
+}
+#errorLabel{
+    -fx-font-size: 16;
+}
+#title{
+    -fx-font-size: 40;
+
 }
 #backBtn{
     -fx-background-color: #9c92f4;
@@ -11,6 +28,9 @@
 }
 #backBtn:hover{
     -fx-background-color: rgb(97, 84, 255);
+}
+.radioBtn{
+    -fx-font-size: 24;
 }
 .radioBtn > .radio{
     -fx-background-color: none;
@@ -26,6 +46,7 @@
     -fx-background-color: white;
 }
 #confirmBtn{
+    -fx-font-size: 24;
     -fx-background-color: linear-gradient(to right, rgba(110, 99, 229, 0.84), rgba(253, 32, 117, 0.76));
     -fx-text-fill: white;
     -fx-background-radius: 20;

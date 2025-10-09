@@ -3,6 +3,7 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import ku.cs.controllers.components.StaffServiceRequestKeyComponentController;
 import ku.cs.controllers.components.StaffServiceRequesterComponentController;
@@ -17,6 +18,8 @@ public class MainStaffServiceLockerRequestController {
     @FXML private ScrollPane requestListScrollPane;
     @FXML private ScrollPane keyListScrollPane;
     @FXML private Label errorLabel;
+    @FXML private VBox rootPane;
+
 
     private Datasource<AccountList> accountDataSource;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
@@ -38,9 +41,10 @@ public class MainStaffServiceLockerRequestController {
 
 
     @FXML public void initialize(){
-        loginSession = LoginSession.getLoginSession();
-        selectedRequest = SelectedRequest.getSelectRequest();
 
+        loginSession = LoginSession.getLoginSession();
+        loadPersonalSetting();
+        selectedRequest = SelectedRequest.getSelectRequest();
 
         accountDataSource = new AccountListDataSource("account-list.json");
         accountList = accountDataSource.readData();
@@ -75,6 +79,18 @@ public class MainStaffServiceLockerRequestController {
         }
 
         lastSelectedKey = newSelected;
+    }
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
     }
 
     @FXML private void showGridRequest(RequestList requestList){

@@ -40,11 +40,11 @@ public class StaffManageKeyComponentController implements FXComponent.ComponentC
         if (key.getLockerId() == 0) useLockerLabel.setText("-");
         else useLockerLabel.setText(String.valueOf(key.getLockerId()));
         if (key.isAvailable()){
-            statusLockerLabel.setStyle("-fx-text-fill: green;");
+            statusLockerLabel.setStyle("-fx-text-fill: -fx-color-text-status0;");
             statusLockerLabel.setText("Available");
         }
         else{
-            statusLockerLabel.setStyle("-fx-text-fill: red;");
+            statusLockerLabel.setStyle("-fx-text-fill: -fx-color-text-status1;");
             statusLockerLabel.setText("In Use");
         }
     }

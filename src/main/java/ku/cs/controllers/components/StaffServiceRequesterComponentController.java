@@ -82,7 +82,7 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
         if (dateString == null || dateString.isEmpty()) return "-";
 
         DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n\tHH:mm");
+        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n    HH:mm");
 
         LocalDateTime dateTime = LocalDateTime.parse(dateString, inputFormatter);
         return dateTime.format(outputFormatter);
@@ -112,7 +112,7 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
                         "-fx-background-insets: 0;" +
                         "-fx-background-color: white;"
         );
-        lockerSizeLabel.setStyle("-fx-text-fill: black;");
+        lockerSizeLabel.setStyle("-fx-text-fill: -fx-color-surface;");
         idLabel.setStyle("-fx-text-fill: black;");
         endDateLabel.setStyle("-fx-text-fill: black;");
         startDateLabel.setStyle("-fx-text-fill: black;");

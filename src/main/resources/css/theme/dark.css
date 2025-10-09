@@ -15,6 +15,10 @@
     -fx-color-text-primary: #F5F5F7;
     -fx-color-text-secondary: #C2C2CC;
     -fx-color-text-disable: #7A7A85;
+
+    -fx-color-text-status0: #58e858;
+    -fx-color-text-status-1: #ffbf6a;
+    -fx-color-text-status1: #ff4b4b;
 }
 
 .setting {
