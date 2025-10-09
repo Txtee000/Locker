@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.Staff;
 import ku.cs.services.FXComponent;
@@ -16,7 +17,7 @@ public class StaffComponentController implements FXComponent.ComponentController
     @FXML private Label statusLabel;
     @FXML private Label defaultPwLabel;
 
-    @FXML private ImageView profileImage;;
+    @FXML private Circle profileCircle;
 
     Staff staff;
 
@@ -43,15 +44,7 @@ public class StaffComponentController implements FXComponent.ComponentController
     }
 
     private void displayPfp() {
-        Circle circle = new Circle(25, 25, 25);
-        profileImage.setFitWidth(50);
-        profileImage.setFitHeight(50);
-        profileImage.setPreserveRatio(false);
-        profileImage.setClip(circle);
-        if (!staff.getProfilePicturePath().isEmpty()) {
-            profileImage.setImage(staff.getProfileImage());
-        }
-
+        profileCircle.setFill(new ImagePattern(staff.getProfileImage()));
     }
 
     @FXML

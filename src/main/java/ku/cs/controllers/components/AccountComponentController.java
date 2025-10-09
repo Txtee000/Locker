@@ -53,25 +53,29 @@ public class AccountComponentController implements FXComponent.ComponentControll
         if (accountDetails != null) {
             switch (accountDetails.getRole()) {
                 case "admin":
-                    roleLabel.setText("ผู้ดูแลระบบ");
+                    roleLabel.setText("admin");
+                    roleLabel.setStyle("-fx-background-color: #ff5353;");
                     break;
                 case "user":
-                    roleLabel.setText("ผู้ใช้งาน");
+                    roleLabel.setText("user");
+                    roleLabel.setStyle("-fx-background-color: #5bbe48;");
                     break;
                 case "staff":
-                    roleLabel.setText("เจ้าหน้าที่");
+                    roleLabel.setText("staff");
+                    roleLabel.setStyle("-fx-background-color: #538fff;");
                     break;
             }
 
             if (accountDetails.getAccountStatus()) {
-                statusLabel.setText("ปกติ");
+                statusLabel.setText("normal");
                 unBanButton.setDisable(true);
             } else {
-                statusLabel.setText("ถูกระงับ");
+                statusLabel.setText("banned");
                 banButton.setDisable(true);
             }
             usernameLabel.setText(accountDetails.getAuthentication().getUsername());
-            lastLogin.setText(accountDetails.getAuthentication().getLastLoginDateTime());
+            String lastLoginDateTime = accountDetails.getAuthentication().getLastLoginDateTime();
+            lastLogin.setText(lastLoginDateTime.replace("T", " "));
             nameLabel.setText(accountDetails.getFirstname() + " " + accountDetails.getLastname());
 
         }
@@ -91,7 +95,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
                 account.setAccountStatus(false);
                 datasourceAccount.writeData(accountList);
             }
-            statusLabel.setText("ถูกระงับ");
+            statusLabel.setText("banned");
             banButton.setDisable(true);
             unBanButton.setDisable(false);
         }
@@ -108,7 +112,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
                 datasourceAccount.writeData(accountList);
             }
 
-            statusLabel.setText("ปกติ");
+            statusLabel.setText("normal");
             banButton.setDisable(false);
             unBanButton.setDisable(true);
         }

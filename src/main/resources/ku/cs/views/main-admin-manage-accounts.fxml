@@ -8,6 +8,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
@@ -47,7 +48,7 @@
                         <Insets bottom="5.0" left="20.0" top="5.0" />
                      </padding>
                         </Button>
-                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onManageZone" prefHeight="48.0" prefWidth="296.0" styleClass="btn" text="Manage Zones">
+                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onManageZone" prefHeight="48.0" prefWidth="304.0" styleClass="btn" text="Manage Zones">
                             <font>
                                 <Font name="Arial Rounded MT Bold" size="20.0" />
                             </font>
@@ -69,7 +70,14 @@
                         <Insets bottom="5.0" left="20.0" top="5.0" />
                      </padding>
                         </Button>
-                        <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="129.0" prefWidth="256.0" VBox.vgrow="ALWAYS" />
+                        <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="129.0" prefWidth="256.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <ScrollPane layoutX="41.0" layoutY="-35.0" prefHeight="200.0" prefWidth="200.0" visible="false">
+                          <content>
+                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="200.0" prefWidth="200.0" />
+                          </content>
+                        </ScrollPane>
+                     </children></Pane>
                   <Separator prefWidth="200.0" />
                         <Label prefHeight="20.0" prefWidth="91.0" text="SETTINGS" textFill="#979696">
                             <font>
@@ -148,11 +156,13 @@
                 </VBox>
                 <VBox minHeight="-Infinity" prefHeight="720.0" prefWidth="943.0" spacing="5.0" styleClass="container" HBox.hgrow="ALWAYS">
                     <children>
-                        <HBox alignment="CENTER_LEFT" minHeight="45.0" prefHeight="77.0" prefWidth="1024.0" spacing="20.0" VBox.vgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" minHeight="45.0" prefHeight="77.0" prefWidth="1024.0" spacing="15.0" VBox.vgrow="ALWAYS">
                      <children>
+                        <Label styleClass="page-name" text="Account List" />
+                        <Pane prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
                         <StackPane alignment="CENTER_LEFT" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="46.0" prefWidth="285.0">
                            <children>
-                              <TextField fx:id="nameFilterTextField" prefHeight="40.0" prefWidth="285.0" promptText="Search By Name">
+                              <TextField fx:id="nameFilterTextField" prefHeight="40.0" prefWidth="285.0" promptText="Search By Name" styleClass="search-bar">
                                  <padding>
                                     <Insets left="30.0" />
                                  </padding></TextField>
@@ -172,12 +182,39 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                         </HBox>
-                  <HBox prefHeight="110.0" prefWidth="1024.0">
+                  <HBox maxHeight="-Infinity" prefHeight="110.0" prefWidth="1024.0" spacing="10.0">
                      <children>
                         <VBox prefHeight="89.0" prefWidth="178.0" spacing="5.0" styleClass="stat-card">
                            <children>
                               <Label styleClass="stat-card-header" text="Total Accounts" />
                               <Label fx:id="totalAccountsLabel" styleClass="stat-card-number" text="000" />
+                           </children>
+                           <padding>
+                              <Insets left="12.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                        <VBox prefHeight="89.0" prefWidth="178.0" spacing="5.0" styleClass="stat-card">
+                           <children>
+                              <Label styleClass="stat-card-header" text="Admin" />
+                              <Label fx:id="adminLabel" styleClass="stat-card-number" text="000" />
+                           </children>
+                           <padding>
+                              <Insets left="12.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                        <VBox prefHeight="89.0" prefWidth="178.0" spacing="5.0" styleClass="stat-card">
+                           <children>
+                              <Label styleClass="stat-card-header" text="Staff" />
+                              <Label fx:id="staffLabel" styleClass="stat-card-number" text="000" />
+                           </children>
+                           <padding>
+                              <Insets left="12.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                        <VBox prefHeight="89.0" prefWidth="178.0" spacing="5.0" styleClass="stat-card">
+                           <children>
+                              <Label styleClass="stat-card-header" text="User" />
+                              <Label fx:id="userLabel" styleClass="stat-card-number" text="000" />
                            </children>
                            <padding>
                               <Insets left="12.0" top="12.0" />
@@ -189,21 +226,30 @@
                      </padding></HBox>
                   <VBox id="table" prefHeight="570.0" prefWidth="1024.0" VBox.vgrow="ALWAYS">
                      <children>
-                        <HBox id="table-head-tab" minHeight="-Infinity" prefHeight="26.0" prefWidth="1024.0" spacing="5.0">
+                        <HBox id="table-head-tab" minHeight="-Infinity" prefHeight="26.0" prefWidth="1024.0">
                            <padding>
-                              <Insets left="20.0" right="20.0" />
+                              <Insets left="10.0" right="10.0" />
                            </padding>
                            <children>
-                              <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" prefWidth="60.0" styleClass="table-head" text="profile" HBox.hgrow="ALWAYS" />
-                              <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="157.0" styleClass="table-head" text="name" HBox.hgrow="ALWAYS" />
-                              <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="105.0" styleClass="table-head" text="role" HBox.hgrow="ALWAYS" />
-                              <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="128.0" styleClass="table-head" text="username" HBox.hgrow="ALWAYS" />
-                              <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="147.0" styleClass="table-head" text="lastLoginDateTime" HBox.hgrow="ALWAYS" />
+                              <Label alignment="CENTER" contentDisplay="TOP" minWidth="-Infinity" prefWidth="60.0" styleClass="table-head" text="profile" HBox.hgrow="ALWAYS" />
+                              <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="157.0" styleClass="table-head" text="name" HBox.hgrow="ALWAYS">
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="15.0" />
+                                 </HBox.margin></Label>
+                              <Label alignment="CENTER" contentDisplay="TOP" minWidth="-Infinity" prefWidth="105.0" styleClass="table-head" text="role" HBox.hgrow="ALWAYS" />
+                              <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="128.0" styleClass="table-head" text="username" HBox.hgrow="ALWAYS">
+                                 <HBox.margin>
+                                    <Insets left="10.0" right="15.0" />
+                                 </HBox.margin></Label>
+                              <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="147.0" styleClass="table-head" text="lastLoginDateTime" HBox.hgrow="ALWAYS">
+                                 <padding>
+                                    <Insets left="10.0" right="15.0" />
+                                 </padding></Label>
                               <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="65.0" styleClass="table-head" text="status" HBox.hgrow="ALWAYS" />
-                              <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="100.0" styleClass="table-head" text="action" HBox.hgrow="ALWAYS" />
+                              <Label alignment="CENTER" contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="149.0" styleClass="table-head" text="action" HBox.hgrow="ALWAYS" />
                            </children>
                         </HBox>
-                                  <ScrollPane fx:id="accountListScrollPane" prefHeight="615.0" prefWidth="920.0" styleClass="scrollView" VBox.vgrow="ALWAYS">
+                                  <ScrollPane fx:id="accountListScrollPane" prefHeight="615.0" prefWidth="920.0" VBox.vgrow="ALWAYS">
                                       <VBox.margin>
                                           <Insets />
                                       </VBox.margin>

@@ -9,9 +9,9 @@
 
     -fx-color-background: #f0f2fa;
     -fx-color-surface: #ffffff;  /* white color */
-    -fx-color-surface2: #F3F2FD;
+    -fx-color-surface2: #e4e3ed;
     /*border or divider*/
-    -fx-color-border: #E1E1F3;
+    -fx-color-border: #e5e5f0;
 
     -fx-color-text-primary: #1C1C1E;
     -fx-color-text-secondary: #5A5A60;

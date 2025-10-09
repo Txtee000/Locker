@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -8,9 +9,9 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<HBox id="topPane" alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="891.0" spacing="5.0" stylesheets="@../../../css/components/account-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.AccountComponentController">
+<HBox id="topPane" alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="891.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.AccountComponentController">
    <children>
-      <Circle fx:id="pfp" fill="DODGERBLUE" radius="29.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fx:id="pfp" fill="DODGERBLUE" radius="30.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
       <Label id="usernameLabel" fx:id="nameLabel" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="21.0" prefWidth="157.0" text="name" HBox.hgrow="ALWAYS">
          <font>
             <Font size="15.0" />
@@ -19,7 +20,7 @@
             <Insets bottom="15.0" left="10.0" right="15.0" top="15.0" />
          </HBox.margin>
       </Label>
-      <VBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="103.0" prefWidth="105.0">
+      <VBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="58.0" prefWidth="100.0">
          <children>
             <Label id="roleLabel" fx:id="roleLabel" alignment="CENTER" text="role">
                <font>
@@ -50,13 +51,13 @@
             <Insets bottom="15.0" left="10.0" right="15.0" top="15.0" />
          </HBox.margin>
       </Label>
-      <Label fx:id="statusLabel" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="65.0" text="status" HBox.hgrow="ALWAYS" />
-      <Button fx:id="banButton" mnemonicParsing="false" onAction="#onBan" prefHeight="30.0" prefWidth="33.0" HBox.hgrow="ALWAYS">
+      <Label fx:id="statusLabel" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="47.0" text="status" HBox.hgrow="ALWAYS" />
+      <Button id="banBtn" fx:id="banButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onBan" prefHeight="30.0" prefWidth="60.0" text="ban" HBox.hgrow="ALWAYS">
          <HBox.margin>
             <Insets bottom="10.0" left="10.0" top="10.0" />
          </HBox.margin>
       </Button>
-      <Button fx:id="unBanButton" mnemonicParsing="false" onAction="#onUnban" prefHeight="30.0" prefWidth="33.0" HBox.hgrow="ALWAYS">
+      <Button id="unBanBtn" fx:id="unBanButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onUnban" prefHeight="30.0" prefWidth="60.0" text="unban" HBox.hgrow="ALWAYS">
          <HBox.margin>
             <Insets bottom="10.0" left="10.0" top="10.0" />
          </HBox.margin>
@@ -65,4 +66,8 @@
    <padding>
       <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
    </padding>
+   <stylesheets>
+      <URL value="@../../../css/components/account-component.css" />
+      <URL value="@../../../css/theme/light.css" />
+   </stylesheets>
 </HBox>

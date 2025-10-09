@@ -1,11 +1,16 @@
 #topPane {
     -fx-border-width: 1px;
     -fx-border-radius: 10px;
-    -fx-border-color: #909090;
+    -fx-border-color: -fx-color-border;
     -fx-background-radius: 10px;
-    -fx-background-color: #D9D9D9;
+    -fx-background-color: -fx-color-background;
 }
 
+#topPane:hover {
+    -fx-background-color: -fx-color-surface2;
+    -fx-scale-y: 1.06;
+    -fx-scale-x: 1.01;
+}
 
 .text-field:disabled {
     -fx-opacity: 1;
@@ -13,12 +18,119 @@
     -fx-font-size: 18px;
 }
 
-.editButton {
-    -fx-background-color: rgba(0, 0, 0, 0);
-    -fx-opacity: 0.5;
+#edit-button {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #446faa;
+    -fx-text-fill: #446faa;
+}
+
+#edit-button:hover {
+    -fx-background-color: #446faa;
+    -fx-text-fill: white;
+}
+
+#remove-btn {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #d46464;
+    -fx-text-fill: #d46464;
+}
+
+#remove-btn:hover {
+    -fx-background-color: #d46464;
+    -fx-text-fill: white;
 }
 
 .dialog {
     -fx-background-color: rgba(0, 0, 0, 0.7);
     -fx-background-radius: 10px;
+}
+
+#zone-name {
+    -fx-font-size: 30px;
+}
+
+.number {
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+}
+
+.text-field {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-border-color: -fx-color-border;
+}
+
+.text-field:focused {
+    -fx-border-color: -fx-color-primary;
+}
+
+
+#save-btn {
+    -fx-background-color: -fx-color-primary-dark;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-border-color: -fx-color-border;
+    -fx-font-size: 14px;
+}
+
+#save-btn:hover {
+    -fx-background-color: -fx-color-primary-light;
+}
+
+.cancel-btn {
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-border-color: -fx-color-border;
+    -fx-font-size: 14px;
+}
+
+.cancel-btn:hover {
+    -fx-background-color: -fx-color-border;
+}
+
+#confirm-btn {
+    -fx-background-color: #d46464;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #d46464;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+#confirm-btn:hover {
+    -fx-background-color: #e79494;
+    -fx-text-fill: #d46464;
+}
+
+#confirm-text {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+}
+
+#available {
+    -fx-text-fill: #2ECC71;
+}
+
+#unavailable {
+    -fx-text-fill: #E74C3C;
+}
+
+#maintain {
+    -fx-text-fill: #F1C40F;
+}
+
+#total {
+    -fx-text-fill: -fx-color-primary;
 }

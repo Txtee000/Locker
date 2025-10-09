@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -13,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/login.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.LoginController">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.LoginController">
    <children>
       <VBox id="backgroundImageFrame" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS" />
       <VBox id="rightPane" alignment="CENTER" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="200.0" prefWidth="100.0" spacing="10.0" HBox.hgrow="ALWAYS">
@@ -32,7 +33,7 @@
                   <Insets left="170.0" right="170.0" />
                </VBox.margin>
                <children>
-                  <Label maxWidth="1.7976931348623157E308" text="Login                                            ">
+                  <Label ellipsisString="" maxWidth="1.7976931348623157E308" prefHeight="32.0" prefWidth="323.0" text="Login                                            ">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -101,4 +102,8 @@
             </HBox>
          </children></VBox>
    </children>
+   <stylesheets>
+      <URL value="@../../../css/page/login.css" />
+      <URL value="@../../../css/fontStyle/prompt.css" />
+   </stylesheets>
 </HBox>
