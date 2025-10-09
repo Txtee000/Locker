@@ -4,7 +4,11 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
@@ -18,6 +22,11 @@ import java.util.Collections;
 public class MainAdminManageStaffController {
     @FXML private Label usernameLabel;
     @FXML private ScrollPane staffListScrollPane;
+    @FXML private StackPane rootPane;
+
+    @FXML private Circle profileCircle;
+
+    @FXML private TextField nameFilterTextField;
 
     Datasource<AccountList> datasourceAccount;
     AccountList accountList;
@@ -28,21 +37,44 @@ public class MainAdminManageStaffController {
     public void initialize() {
         loginSession = LoginSession.getLoginSession();
         usernameLabel.setText(loginSession.getCurrentUsername());
+        loadPersonalSetting();
+        displayProfileImage();
 
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
 
-        showGrid(accountList.getStaffList());
+        showGrid(accountList.filterByNameAndRole("","staff"));
+
+        nameFilterTextField.textProperty().addListener((obs, oldText, newText) -> {
+            showGrid(accountList.filterByNameAndRole(newText,"staff"));
+        });
     }
 
-    private void showGrid(ArrayList<Staff> staffs) {
+    private void displayProfileImage() {
+        profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
+    }
+
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
+    }
+
+    private void showGrid(ArrayList<Account> staffs) {
         try {
             VBox vBox = new VBox();
-            vBox.setSpacing(10);
+            vBox.setSpacing(5);
             vBox.setPadding(new Insets(10,10,10,10));
 
 
-            for (Staff staff : staffs) {
+            for (Account staff : staffs) {
                 FXComponent.addTo(vBox, "staff-component", staff);
             }
 
@@ -59,7 +91,7 @@ public class MainAdminManageStaffController {
 
 
 
-    @FXML protected void onBackButton() {
+    @FXML protected void onLogoutButton() {
         try{
             loginSession.removeLoginSession();
             FXRouter.goTo("login");

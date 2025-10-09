@@ -23,6 +23,9 @@ public class MainAdminManageAccountsController {
     @FXML private StackPane rootPane;
 
     @FXML private Label totalAccountsLabel;
+    @FXML private Label adminLabel;
+    @FXML private Label staffLabel;
+    @FXML private Label userLabel;
 
     private Datasource<AccountList> datasourceAccount;
     private AccountList accountList;
@@ -51,6 +54,9 @@ public class MainAdminManageAccountsController {
         });
 
         totalAccountsLabel.setText(String.valueOf(accountList.getTotalAccounts()));
+        adminLabel.setText(String.valueOf(accountList.filterByNameAndRole("","admin").size()));
+        staffLabel.setText(String.valueOf(accountList.filterByNameAndRole("","staff").size()));
+        userLabel.setText(String.valueOf(accountList.filterByNameAndRole("","user").size()));
     }
 
     private void displayProfileImage() {

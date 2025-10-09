@@ -12,7 +12,10 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
@@ -43,17 +46,26 @@ public class AdminAddStaffController {
 
     @FXML ScrollPane zoneScrollPane;
 
-    @FXML ImageView previewImage;
+    @FXML Circle profileCircle;
 
-    Datasource<AccountList> datasourceAccount;
-    Datasource<LockerZoneList> datasourceLockerZoneList;
-    LockerZoneList lockerZoneList;
-    AccountList accountList;
-    ArrayList<String> staffZones;
-    Account account;
+    @FXML StackPane rootPane;
+
+    private Datasource<AccountList> datasourceAccount;
+    private Datasource<LockerZoneList> datasourceLockerZoneList;
+    private LockerZoneList lockerZoneList;
+    private AccountList accountList;
+    private ArrayList<String> staffZones;
+    private Account account;
     private File pendingProfilePicture;
+
+    private LoginSession loginSession;
+
     @FXML
     private void initialize() {
+
+        loginSession = loginSession.getLoginSession();
+        loadPersonalSetting();
+
 
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
@@ -63,6 +75,21 @@ public class AdminAddStaffController {
         showGrid(lockerZoneList.getZoneList());
         hideErrors();
 
+        profileCircle.setFill(new ImagePattern(new Image(getClass().getResource("/images/defaultPfp.jpg").toExternalForm())));
+    }
+
+
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
     }
 
 
@@ -70,7 +97,7 @@ public class AdminAddStaffController {
         try {
             VBox vBox = new VBox();
             vBox.setSpacing(5);
-
+            vBox.setPadding(new Insets(5,5,5,5));
             staffZones = new ArrayList<>();
             HashMap<String, Object> data = new HashMap<>(); // data for component sent multiple object
             data.put("staffZones", staffZones);
@@ -150,7 +177,7 @@ public class AdminAddStaffController {
             File file = chooser.showOpenDialog(source.getScene().getWindow());
             if(file != null){
                 pendingProfilePicture = file;
-                previewImage.setImage(new Image(file.toURI().toString()));
+                profileCircle.setFill(new ImagePattern(new Image(file.toURI().toString())));
             }
         }catch (Exception e){
             e.printStackTrace();
@@ -160,7 +187,6 @@ public class AdminAddStaffController {
     @FXML protected void onConfirmCreateStaff() {
 
         hideErrors();
-        System.out.println(staffZones);
         if (!inputValidation()) {return;} // if input wrong will return
 
         Staff staff = new Staff(usernameTextField.getText(),

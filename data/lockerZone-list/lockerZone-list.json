@@ -278,5 +278,17 @@
                 "lockerId": 0
             }
         ]
+    },
+    {
+        "zoneName": "มหาวิทยาลัยเกษตรศาสตร์",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
     }
 ]

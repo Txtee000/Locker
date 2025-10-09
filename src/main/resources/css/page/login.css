@@ -46,14 +46,13 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 6, 0, 0, 4);
     -fx-border-radius: 10px;
     -fx-text-fill: white;
-    -fx-transition: -fx-background-color 0.3s;
 
 }
 
 #loginButton:hover {
     -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #7E73F0 0%, #F28BBE 100%);
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 12, 0, 0, 6);
-    -fx-translate-y: -2;
+    -fx-translate-y: -1;
 }
 
 #loginButton:pressed {

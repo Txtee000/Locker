@@ -1,20 +1,5 @@
 
-.text-field {
-    -fx-background-color: -fx-color-surface;
-    -fx-background-radius: 20px;
-    -fx-border-width: 1px;
-    -fx-border-radius: 20px;
-    -fx-border-color: -fx-color-border;
-}
 
-.text-field:focused {
-    -fx-border-color: -fx-color-primary;
-}
-
-#search-icon {
-    -fx-graphic: url("../../images/search-line.png");
-    -fx-opacity: 0.7;
-}
 
 .stat-card {
     -fx-background-color: -fx-color-surface;

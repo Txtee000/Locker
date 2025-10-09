@@ -8,6 +8,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
@@ -23,6 +25,9 @@ public class MainAdminManageZoneController {
     @FXML private Label newZoneErrorLabel;
     @FXML private TextField newZoneTextField;
     @FXML private StackPane newZoneDialog;
+    @FXML private Circle profileCircle;
+
+    @FXML private StackPane rootPane;
 
     private Datasource<LockerZoneList> datasourceLockerZoneList;
     private LockerZoneList lockerZoneList;
@@ -33,6 +38,8 @@ public class MainAdminManageZoneController {
     public void initialize() {
         loginSession = LoginSession.getLoginSession();
         usernameLabel.setText(loginSession.getCurrentUsername());
+        loadPersonalSetting();
+        displayProfileImage();
 
         datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = datasourceLockerZoneList.readData();
@@ -42,10 +49,29 @@ public class MainAdminManageZoneController {
         showGrid(lockerZoneList.getZoneList());
     }
 
+    private void displayProfileImage() {
+        profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
+    }
+
+
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
+    }
+
+
     private void showGrid(ArrayList<LockerZone> zones) {
         try {
             VBox vBox = new VBox();
-            vBox.setSpacing(10);
+            vBox.setSpacing(5);
             vBox.setPadding(new Insets(10,10,10,10));
 
             for (LockerZone zone : zones) {
@@ -62,7 +88,7 @@ public class MainAdminManageZoneController {
 
     }
 
-    @FXML protected void onBackButton() {
+    @FXML protected void onLogoutButton() {
         try{
             loginSession.removeLoginSession();
             FXRouter.goTo("login");

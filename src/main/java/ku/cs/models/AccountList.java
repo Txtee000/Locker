@@ -98,26 +98,6 @@ public class AccountList {
         return accountList;
     }
 
-    public ArrayList<Staff> getStaffList() {
-        ArrayList<Staff> staffList = new ArrayList<>();
-        for (Account account : accountList) {
-            if (account instanceof  Staff) {
-                staffList.add((Staff) account);
-            }
-        }
-        return staffList;
-    }
-
-    public ArrayList<User> getUserList() {
-        ArrayList<User> userList = new ArrayList<>();
-        for (Account account : accountList) {
-            if (account instanceof  User) {
-                userList.add((User) account);
-            }
-        }
-        return userList;
-    }
-
 
     public int getTotalAccounts() {return accountList.size();}
 }
