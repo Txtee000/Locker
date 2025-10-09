@@ -217,7 +217,16 @@
                                           <Insets left="30.0" />
                                        </padding>
                                        <children>
-                                          <Label prefHeight="20.0" prefWidth="181.0" styleClass="topicLabel" text="Themes" />
+                                          <VBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="100.0" prefWidth="240.0">
+                                             <children>
+                                                <Label prefHeight="20.0" prefWidth="181.0" styleClass="topicLabel" text="Themes" />
+                                                <Label styleClass="helper-text" text="Choose light or dark to match your preference." wrapText="true">
+                                                   <font>
+                                                      <Font size="13.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
                                           <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
                                           <ComboBox fx:id="themeComboBox" minWidth="-Infinity" prefHeight="40.0" prefWidth="180.0" />
                                           <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="552.0" HBox.hgrow="ALWAYS" />
@@ -236,7 +245,16 @@
                                           <Insets left="30.0" />
                                        </padding>
                                        <children>
-                                          <Label prefHeight="20.0" prefWidth="181.0" styleClass="topicLabel" text="Fonts" />
+                                          <VBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="100.0" prefWidth="240.0">
+                                             <children>
+                                                <Label prefHeight="20.0" prefWidth="181.0" styleClass="topicLabel" text="Fonts" />
+                                                <Label styleClass="helper-text" text="Customize your app’s appearance with font style and size." wrapText="true">
+                                                   <font>
+                                                      <Font size="13.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
                                           <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="75.0" HBox.hgrow="ALWAYS" />
                                           <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="100.0" spacing="10.0" styleClass="fontSizePane">
                                              <children>
