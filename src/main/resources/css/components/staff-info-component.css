@@ -1,0 +1,18 @@
+#topPane {
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-border-color: -fx-color-border;
+    -fx-background-radius: 10px;
+    -fx-background-color: -fx-color-background;
+}
+
+#topPane:hover {
+    -fx-background-color: -fx-color-surface2;
+    -fx-scale-y: 1.06;
+    -fx-scale-x: 1.01;
+}
+
+#edit-btn {
+    -fx-graphic: url("../../images/edit-person.png");
+    -fx-background-color: transparent;
+}

@@ -1,18 +1,31 @@
-#topPane {
-    -fx-border-width: 1px;
-    -fx-border-radius: 10px;
-    -fx-border-color: -fx-color-border;
-    -fx-background-radius: 10px;
-    -fx-background-color: -fx-color-background;
+* {
+    -fx-text-fill: -fx-color-text-primary;
 }
 
-#topPane:hover {
-    -fx-background-color: -fx-color-surface2;
-    -fx-scale-y: 1.06;
-    -fx-scale-x: 1.01;
-}
+.body{
+    -fx-background-color: -fx-color-surface;
 
-#edit-btn {
-    -fx-graphic: url("../../images/edit-person.png");
-    -fx-background-color: transparent;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-border-width: 1.5;
+    -fx-border-color: transparent;
+    -fx-border-insets: 0;
+    -fx-background-insets: 0;
+}
+.body:hover {
+    -fx-background-insets: 0;
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(186, 156, 255, 0.44) 0%, rgba(250, 127, 216, 0.34) 100%);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.5, 0, 3);
+}
+.btnSelect{
+    -fx-background-color:  -fx-color-border;
+    -fx-background-radius: 20;
+}
+.btnSelect:hover{
+    -fx-background-color:  #6E63E5;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.5, 0, 3);
 }

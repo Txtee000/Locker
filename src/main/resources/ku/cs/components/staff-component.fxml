@@ -26,7 +26,7 @@
       <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
    </padding>
    <stylesheets>
-      <URL value="@../../../css/components/staff-component.css" />
       <URL value="@../../../css/theme/light.css" />
+      <URL value="@../../../css/components/staff-info-component.css" />
    </stylesheets>
 </HBox>
