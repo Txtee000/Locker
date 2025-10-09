@@ -54,11 +54,13 @@ public class ZoneMiniComponent  implements FXComponent.ComponentController {
     protected void onToggle() {
         if (!toggle) {
             topPane.setStyle("-fx-opacity: 1;");
+            topPane.setStyle("-fx-border-color: -fx-color-primary;-fx-border-width: 2px;");
             staffZones.remove(zone.getZoneName());
             staffZones.add(zone.getZoneName());
             toggle = true;
         } else {
             topPane.setStyle("-fx-opacity: 0.6;");
+            topPane.setStyle("-fx-border-color: -fx-color-border;-fx-border-width: 1px;");
             staffZones.remove(zone.getZoneName());
             toggle = false;
         }

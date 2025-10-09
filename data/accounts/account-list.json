@@ -61,7 +61,7 @@
         "authentication": {
             "username": "admin",
             "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
-            "lastLoginDateTime": "2025-10-09T21:28:29",
+            "lastLoginDateTime": "2025-10-10T02:19:41",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
@@ -72,7 +72,7 @@
         "setting": {
             "fontSize": "medium",
             "fontStyle": "prompt",
-            "theme": "dark"
+            "theme": "light"
         }
     },
     {
@@ -80,7 +80,7 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-09T04:51:34",
+            "lastLoginDateTime": "2025-10-10T00:44:13",
             "isDefaultPassword": false
         },
         "firstname": "ณัฐพล",
@@ -297,9 +297,9 @@
         "type": "staff",
         "authentication": {
             "username": "test11",
-            "password": "1",
+            "password": "eF8+x+sy8wuQzQ/PNlfTiLX/Qpfy+XFv9m6bacBd3Qk=",
             "lastLoginDateTime": "2025-10-09T21:27:55",
-            "isDefaultPassword": true
+            "isDefaultPassword": false
         },
         "firstname": "11",
         "lastname": "11",

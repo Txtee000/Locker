@@ -1,11 +1,119 @@
+* {
+    -fx-text-fill: -fx-color-text-primary;
+}
+
 .textFieldPane {
-    -fx-background-color: #EDEDED;
+    -fx-background-color: -fx-color-surface;
     -fx-background-insets: 10px;
-    -fx-background-radius: 10;
+    -fx-background-radius: 20px;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0.5, 2, 2);
 }
 
 ScrollPane:focused {
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
+}
+
+.new-field {
+    -fx-background-color: transparent;
+}
+
+.error-message {
+    -fx-font-size: 12px;
+    -fx-text-fill: red;
+}
+
+.field-message {
+    -fx-font-size: 14x;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-color-text-secondary;
+}
+
+.separator .line {
+    -fx-border-width: 1px;
+    -fx-border-color: -fx-color-border;
+}
+
+
+.scroll-pane {
+    -fx-background-color: -fx-color-background;
+    -fx-background-radius: 10px;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar .thumb {
+    -fx-background-color: -fx-color-primary-dark;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 3px;
+}
+
+.table-topic {
+    -fx-text-fill: -fx-color-text-secondary;
+}
+
+#page-label {
+    -fx-text-fill: linear-gradient(to bottom right, -fx-color-primary, -fx-color-primary-light, -fx-color-primary-dark, -fx-color-primary-light, -fx-color-primary-dark);
+}
+
+#create-btn {
+    -fx-background-color: linear-gradient(to right,-fx-color-primary, -fx-color-primary-light, -fx-color-secondary-light);
+    -fx-background-radius: 20px;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 6, 0, 0, 4);
+}
+
+#create-btn:hover {
+    -fx-background-color: linear-gradient(to left,-fx-color-primary, -fx-color-primary-light, -fx-color-secondary-light);
+}
+
+#create-btn:pressed {
+    -fx-translate-y: 1px;
+}
+
+#container {
+    -fx-background-color: -fx-color-background;
+}
+
+#choose-profile {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1.5px;
+    -fx-border-color: linear-gradient(to right, -fx-color-primary, -fx-color-primary-light, -fx-color-secondary-light);
+    -fx-border-radius: 10px;
+    -fx-text-fill: linear-gradient(to right, -fx-color-primary, -fx-color-primary-light, -fx-color-secondary-light);
+}
+
+#choose-profile:hover {
+    -fx-background-color: linear-gradient(to right, -fx-color-primary, -fx-color-primary-light, -fx-color-secondary-light);
+    -fx-text-fill: white;
+}
+
+#remove-profile {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10px;
+    -fx-border-width: 1.5px;
+    -fx-border-color: #fc5d5d;
+    -fx-border-radius: 10px;
+    -fx-graphic: url("../../images/trash-red.png");
+}
+
+#remove-profile:hover {
+    -fx-background-color: #fc5d5d;
+    -fx-graphic: url("../../images/trash-white.png");
+}
+
+#back-btn {
+    -fx-background-color: -fx-color-primary;
+    -fx-background-radius: 35px;
+}
+
+#back-btn:hover {
+    -fx-background-color: -fx-color-primary-light;
 }
