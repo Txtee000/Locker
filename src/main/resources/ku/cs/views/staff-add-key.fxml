@@ -11,26 +11,26 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<StackPane prefHeight="720.0" prefWidth="1280.0" styleClass="body" stylesheets="@../../../css/page/staff-add-check-obj.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.StaffAddKeyController">
+<StackPane fx:id="rootPane" prefHeight="720.0" prefWidth="1280.0" styleClass="body" stylesheets="@../../../css/page/staff-add-check-obj.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.StaffAddKeyController">
    <children>
-      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="428.0" prefWidth="566.0" styleClass="container">
+      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="428.0" prefWidth="602.0" styleClass="container">
          <children>
-            <Label layoutX="204.0" layoutY="41.0" text="Add Key">
+            <Label id="title" layoutX="231.0" layoutY="42.0" text="Add Key">
                <font>
                   <Font name="Arial Rounded MT Bold" size="40.0" />
                </font>
             </Label>
-            <Label layoutX="50.0" layoutY="146.0" text="TypeKey">
+            <Label layoutX="60.0" layoutY="146.0" text="TypeKey">
                <font>
                   <Font name="Arial Rounded MT Bold" size="24.0" />
                </font>
             </Label>
-            <Label layoutX="50.0" layoutY="230.0" text="PassKey">
+            <Label layoutX="60.0" layoutY="230.0" text="PassKey">
                <font>
                   <Font name="Arial Rounded MT Bold" size="24.0" />
                </font>
             </Label>
-            <RadioButton fx:id="masterKeyRadio" layoutX="189.0" layoutY="146.0" mnemonicParsing="false" styleClass="radioBtn" text="Master Key">
+            <RadioButton fx:id="masterKeyRadio" layoutX="199.0" layoutY="146.0" mnemonicParsing="false" styleClass="radioBtn" text="Master Key">
                <font>
                   <Font name="Arial Rounded MT Bold" size="24.0" />
                </font>
@@ -38,18 +38,18 @@
                   <ToggleGroup fx:id="typeKey" />
                </toggleGroup>
             </RadioButton>
-            <RadioButton fx:id="cableKeyRadio" layoutX="376.0" layoutY="146.0" mnemonicParsing="false" styleClass="radioBtn" text="Cable Key" toggleGroup="$typeKey">
+            <RadioButton fx:id="cableKeyRadio" layoutX="386.0" layoutY="146.0" mnemonicParsing="false" styleClass="radioBtn" text="Cable Key" toggleGroup="$typeKey">
                <font>
                   <Font name="Arial Rounded MT Bold" size="24.0" />
                </font>
             </RadioButton>
-            <TextField fx:id="givePassKeyTextField" layoutX="189.0" layoutY="230.0" prefHeight="35.0" prefWidth="200.0" />
-            <Button id="confirmBtn" layoutX="130.0" layoutY="325.0" mnemonicParsing="false" onAction="#onConfirmButton" prefHeight="56.0" prefWidth="306.0" styleClass="con" text="Confirm">
+            <TextField fx:id="givePassKeyTextField" layoutX="199.0" layoutY="230.0" prefHeight="35.0" prefWidth="180.0" />
+            <Button id="confirmBtn" layoutX="140.0" layoutY="325.0" mnemonicParsing="false" onAction="#onConfirmButton" prefHeight="56.0" prefWidth="306.0" styleClass="con" text="Confirm">
                <font>
                   <Font name="Arial Rounded MT Bold" size="24.0" />
                </font>
             </Button>
-            <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="86.0" layoutY="301.0" prefHeight="20.0" prefWidth="396.0" text="error" textAlignment="CENTER" textFill="RED">
+            <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="96.0" layoutY="301.0" prefHeight="20.0" prefWidth="396.0" text="error" textAlignment="CENTER" textFill="RED">
                <font>
                   <Font name="Arial Rounded MT Bold" size="16.0" />
                </font>

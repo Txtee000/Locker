@@ -66,7 +66,7 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
         if (dateString == null || dateString.isEmpty()) return "-";
 
         DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n\tHH:mm");
+        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n    HH:mm");
 
         LocalDateTime dateTime = LocalDateTime.parse(dateString, inputFormatter);
         return dateTime.format(outputFormatter);

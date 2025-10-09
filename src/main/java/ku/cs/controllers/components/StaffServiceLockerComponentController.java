@@ -85,12 +85,12 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
             LocalDateTime end = LocalDateTime.parse(locker.getEndDate(), formatter);
 
             if(end.isAfter(now) || end.isEqual(now)) {
-                durationStatusLabel.setStyle("-fx-text-fill: green;");
+                durationStatusLabel.setStyle("-fx-text-fill: -fx-color-text-status0;");
                 disableButton.disableProperty().set(true);
                 durationStatusLabel.setText("In time");
             }
             else {
-                durationStatusLabel.setStyle("-fx-text-fill: red;");
+                durationStatusLabel.setStyle("-fx-text-fill: -fx-color-text-status1;");
                 disableButton.disableProperty().set(false);
                 durationStatusLabel.setText("Expired");
             }
@@ -100,7 +100,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
         if (dateString == null || dateString.isEmpty()) return "-";
 
         DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n\tHH:mm");
+        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n    HH:mm");
 
         LocalDateTime dateTime = LocalDateTime.parse(dateString, inputFormatter);
         return dateTime.format(outputFormatter);

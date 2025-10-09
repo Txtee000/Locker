@@ -4,7 +4,7 @@
 
 
 .body{
-    -fx-background-color: linear-gradient(to left, -fx-color-primary-light , rgba(255, 40, 126, 0.23), rgba(253, 32, 117, 0.3));
+    -fx-background-color: -fx-color-background;
 }
 .logoName{
     -fx-padding: 0 0 0 40;
@@ -47,31 +47,37 @@
 }
 #selectZone:showing{
     -fx-border-radius: 10 10 0 0;
+
 }
 #selectZone .list-view{
     -fx-background-color: -fx-color-surface;
+    -fx-effect: dropshadow(gaussian, -fx-color-surface2, 25, 0.3, 0, 8);
 }
-#selectZone .list-view:hover{
-    -fx-background-color: -fx-color-surface2;
-}
+
 #selectZone .list-cell{
     -fx-padding: 10;
+    -fx-background-color: none;
+}
+#selectZone .list-cell:hover {
+    -fx-background-color: -fx-color-surface2;
 }
 
 
 .addObj{
     -fx-background-color: None;
-    -fx-border-color: linear-gradient(to left, rgba(110, 99, 229, 0.82), rgba(255, 40, 126, 0.81), rgb(194, 74, 132));
+    -fx-border-color: linear-gradient(to left,-fx-color-primary, -fx-color-primary-light, -fx-color-secondary-light,-fx-color-secondary);
     -fx-background-radius: 12;
-    -fx-text-fill: linear-gradient(to left, rgba(70, 60, 177, 0.94), rgba(237, 30, 93, 0.96));
+    -fx-text-fill: linear-gradient(to left, -fx-color-primary, -fx-color-secondary);
+    -fx-font-size: 14;
+    -fx-font-weight: Bold;
     -fx-border-radius: 10;
-    -fx-border-width: 2;
+    -fx-border-width: 3;
     -fx-padding: 12;
 }
 .addObj:hover{
     -fx-border-color: none;
     -fx-text-fill: white;
-    -fx-background-color: linear-gradient(to right, rgba(79, 70, 179, 0.6), rgba(255, 40, 130, 0.47), rgba(220, 19, 96, 0.65));
+    -fx-background-color: linear-gradient(to right, rgb(103, 93, 214), rgb(255, 132, 194), rgb(255, 79, 144));
 
 }
 .setting{
@@ -102,14 +108,23 @@
     -fx-text-fill: white;
 }
 #total{
-    -fx-background-color: linear-gradient(to right, -fx-color-secondary, -fx-color-secondary-light);
+    -fx-background-color: linear-gradient(to right, #C24A84, #E568A0);
 }
 #available {
-    -fx-background-color: linear-gradient(to right, -fx-color-secondary, -fx-color-secondary-light);
+    -fx-background-color: linear-gradient(to right, #C24A84, #E568A0);
 }
 #unavailable{
-    -fx-background-color: linear-gradient(to right, -fx-color-primary-light, -fx-color-primary);
+    -fx-background-color: linear-gradient(to right, #8E86F0, #6E63E5);
 }
 #maintain{
-    -fx-background-color: linear-gradient(to right, -fx-color-primary-light, -fx-color-primary);
+    -fx-background-color: linear-gradient(to right, #8E86F0, #6E63E5);
+}
+.scrollView{
+    -fx-background-color: -fx-color-surface2;
+}
+.scrollView .viewport{
+    -fx-background-color: -fx-color-surface2;
+}
+#table-head-tab{
+    -fx-border-color: transparent transparent -fx-color-border transparent;
 }

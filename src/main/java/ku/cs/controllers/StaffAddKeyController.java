@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.StackPane;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
@@ -16,6 +17,9 @@ public class StaffAddKeyController {
     @FXML private RadioButton cableKeyRadio;
     @FXML private TextField givePassKeyTextField ;
     @FXML private Label errorLabel;
+
+    @FXML private StackPane rootPane;
+
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private Datasource<AccountList>  accountDataSource;
 
@@ -28,7 +32,9 @@ public class StaffAddKeyController {
 
     @FXML
     public void initialize() {
+
         loginSession = LoginSession.getLoginSession();
+        loadPersonalSetting();
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
         accountDataSource = new AccountListDataSource("account-list.json");
@@ -39,6 +45,19 @@ public class StaffAddKeyController {
         lockerZone = lockerZoneList.findZoneByName(zone);
 
         errorLabel.setText("");
+    }
+
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
     }
 
     @FXML protected void onBackButton() {

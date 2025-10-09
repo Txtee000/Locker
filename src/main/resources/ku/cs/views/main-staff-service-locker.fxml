@@ -163,19 +163,35 @@
                         </Button>
                      </children>
                   </HBox>
-                  <HBox prefHeight="701.0" prefWidth="974.0" VBox.vgrow="ALWAYS">
+                  <VBox prefHeight="695.0" prefWidth="889.0" styleClass="img">
                      <children>
-                        <VBox prefHeight="695.0" prefWidth="889.0" styleClass="img" HBox.hgrow="ALWAYS">
+                        <HBox id="table-head-tab" minHeight="-Infinity" prefHeight="26.0" prefWidth="1024.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                           <padding>
+                              <Insets left="20.0" right="20.0" />
+                           </padding>
                            <children>
-                              <ScrollPane fx:id="lockerListScrollPane" prefHeight="699.0" prefWidth="862.0" styleClass="scrollView" VBox.vgrow="ALWAYS">
-                                 <VBox.margin>
-                                    <Insets bottom="20.0" left="40.0" right="40.0" />
-                                 </VBox.margin>
-                              </ScrollPane>
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" prefHeight="17.0" prefWidth="0.0" styleClass="table-head" text="LOCKER" HBox.hgrow="ALWAYS">
+                                 <HBox.margin>
+                                    <Insets left="30.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="17.0" prefWidth="35.0" styleClass="table-head" text="USER" HBox.hgrow="ALWAYS" />
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="17.0" prefWidth="66.0" styleClass="table-head" text="START" HBox.hgrow="ALWAYS" />
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="17.0" prefWidth="20.0" styleClass="table-head" text="END" HBox.hgrow="ALWAYS" />
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="17.0" prefWidth="20.0" styleClass="table-head" text="  STATUS" HBox.hgrow="ALWAYS" />
+                              <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="17.0" prefWidth="0.0" styleClass="table-head" text="   ACTION" HBox.hgrow="ALWAYS" />
                            </children>
-                        </VBox>
+                           <VBox.margin>
+                              <Insets left="40.0" right="40.0" top="8.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <ScrollPane fx:id="lockerListScrollPane" prefHeight="699.0" prefWidth="862.0" styleClass="scrollView" VBox.vgrow="ALWAYS">
+                           <VBox.margin>
+                              <Insets bottom="20.0" left="40.0" right="40.0" />
+                           </VBox.margin>
+                        </ScrollPane>
                      </children>
-                  </HBox>
+                  </VBox>
                </children>
                <HBox.margin>
                   <Insets />

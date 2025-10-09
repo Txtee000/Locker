@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -8,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-staff-service-locker-request.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainStaffServiceLockerHistoryController">
+<VBox fx:id="rootPane" prefHeight="720.0" prefWidth="1280.0" styleClass="body" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainStaffServiceLockerHistoryController">
    <children>
       <Label id="title" text="History">
          <font>
@@ -18,14 +19,55 @@
             <Insets left="40.0" top="40.0" />
          </VBox.margin>
       </Label>
-      <HBox prefHeight="479.0" prefWidth="1280.0">
+      <HBox prefHeight="479.0" prefWidth="1280.0" VBox.vgrow="ALWAYS">
          <children>
-            <ScrollPane id="box1" fx:id="selectLockerScrollPane" prefHeight="479.0" prefWidth="640.0">
+            <VBox HBox.hgrow="ALWAYS">
                <HBox.margin>
                   <Insets right="40.0" />
                </HBox.margin>
-            </ScrollPane>
-            <ScrollPane id="box2" fx:id="historyScrollPane" prefHeight="479.0" prefWidth="640.0" />
+               <children>
+                  <HBox id="table-head-tab" minHeight="-Infinity" prefHeight="26.0" prefWidth="633.0" spacing="5.0">
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding>
+                     <children>
+                        <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="20.0" styleClass="table-head" text="LOCKER" HBox.hgrow="ALWAYS">
+                           <HBox.margin>
+                              <Insets left="20.0" />
+                           </HBox.margin>
+                        </Label>
+                        <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="0.0" styleClass="table-head" text="TYPE" HBox.hgrow="ALWAYS" />
+                        <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="24.0" styleClass="table-head" text="KEY" HBox.hgrow="ALWAYS" />
+                        <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="90.0" styleClass="table-head" text="SIZE" />
+                     </children>
+                  </HBox>
+                  <ScrollPane fx:id="selectLockerScrollPane" prefHeight="479.0" prefWidth="640.0" styleClass="scrollView" />
+               </children>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS">
+               <children>
+                  <HBox id="table-head-tab" minHeight="-Infinity" prefHeight="26.0" prefWidth="633.0" spacing="5.0">
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding>
+                     <children>
+                        <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="40.0" styleClass="table-head" text="NAME" HBox.hgrow="ALWAYS">
+                           <HBox.margin>
+                              <Insets left="20.0" />
+                           </HBox.margin>
+                        </Label>
+                        <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="40.0" styleClass="table-head" text="START" HBox.hgrow="ALWAYS" />
+                        <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="0.0" styleClass="table-head" text="END" HBox.hgrow="ALWAYS">
+                           <HBox.margin>
+                              <Insets right="20.0" />
+                           </HBox.margin>
+                        </Label>
+                        <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="101.0" styleClass="table-head" text="PASSKEY" />
+                     </children>
+                  </HBox>
+                  <ScrollPane fx:id="historyScrollPane" prefHeight="479.0" prefWidth="640.0" styleClass="scrollView" />
+               </children>
+            </VBox>
          </children>
          <VBox.margin>
             <Insets left="40.0" right="40.0" top="20.0" />
@@ -47,4 +89,8 @@
          </VBox.margin>
       </HBox>
    </children>
+   <stylesheets>
+      <URL value="@../../../css/page/main-staff-service-locker-other.css" />
+      <URL value="@../../../css/theme/light.css" />
+   </stylesheets>
 </VBox>
