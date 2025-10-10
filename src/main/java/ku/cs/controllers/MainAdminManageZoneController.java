@@ -26,8 +26,10 @@ public class MainAdminManageZoneController {
     @FXML private TextField newZoneTextField;
     @FXML private StackPane newZoneDialog;
     @FXML private Circle profileCircle;
+    @FXML private TextField nameFilterTextField;
 
     @FXML private StackPane rootPane;
+
 
     private Datasource<LockerZoneList> datasourceLockerZoneList;
     private LockerZoneList lockerZoneList;
@@ -47,6 +49,10 @@ public class MainAdminManageZoneController {
 
         newZoneErrorLabel.setText("");
         showGrid(lockerZoneList.getZoneList());
+
+        nameFilterTextField.textProperty().addListener((obs, oldText, newText) -> {
+            showGrid(lockerZoneList.filterZoneByName(newText));
+        });
     }
 
     private void displayProfileImage() {

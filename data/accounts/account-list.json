@@ -61,7 +61,7 @@
         "authentication": {
             "username": "admin",
             "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
-            "lastLoginDateTime": "2025-10-10T16:29:26",
+            "lastLoginDateTime": "2025-10-10T19:31:24",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
@@ -72,7 +72,7 @@
         "setting": {
             "fontSize": "medium",
             "fontStyle": "prompt",
-            "theme": "light"
+            "theme": "dark"
         }
     },
     {
