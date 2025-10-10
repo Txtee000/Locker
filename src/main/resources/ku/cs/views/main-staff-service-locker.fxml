@@ -199,11 +199,11 @@
             </VBox>
          </children>
       </HBox>
-      <StackPane fx:id="changePassKeyContent" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="720.0" prefWidth="1280.0" styleClass="backgroundChangePassword" stylesheets="@../../../css/page/main-staff-service-locker.css" visible="false">
+      <StackPane fx:id="changePassKeyContent" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="720.0" prefWidth="1280.0" styleClass="backgroundChangePassword" stylesheets="@../../../css/page/main-staff-service-locker.css">
          <children>
             <VBox id="changePassContainer" alignment="TOP_CENTER" maxHeight="400.0" maxWidth="520.0" minHeight="444.0" minWidth="307.0" prefHeight="467.0" prefWidth="623.0" styleClass="content">
                <children>
-                  <Label text="Change Passkey">
+                  <Label id="title" text="Change Passkey">
                      <font>
                         <Font name="Arial Rounded MT Bold" size="40.0" />
                      </font>
@@ -241,13 +241,13 @@
                   </HBox>
                   <Label fx:id="errorLabel" prefHeight="20.0" prefWidth="264.0" text="errorLabel" textFill="RED">
                      <VBox.margin>
-                        <Insets bottom="8.0" top="28.0" />
+                        <Insets bottom="8.0" top="20.0" />
                      </VBox.margin>
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <Button id="confirmBtn" mnemonicParsing="false" onAction="#onConfirmChangePassKeyButton" prefHeight="61.0" prefWidth="269.0" stylesheets="@../../../css/page/main-staff-service-locker.css" text="Confirm">
+                  <Button id="confirmBtn" fx:id="btn" mnemonicParsing="false" onAction="#onConfirmChangePassKeyButton" prefHeight="61.0" prefWidth="269.0" stylesheets="@../../../css/page/main-staff-service-locker.css" text="Confirm">
                      <VBox.margin>
                         <Insets />
                      </VBox.margin>

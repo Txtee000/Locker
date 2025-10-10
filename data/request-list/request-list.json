@@ -12,7 +12,7 @@
     },
     {
         "endDate": "2025-10-11 02:03",
-        "expired": false,
+        "expired": true,
         "lockerRequestId": 3,
         "lockerRequestZone": "c",
         "passUsed": "3",
@@ -34,7 +34,7 @@
     },
     {
         "endDate": "2025-10-11 02:04",
-        "expired": false,
+        "expired": true,
         "lockerRequestId": 1,
         "lockerRequestZone": "c",
         "passUsed": "1",

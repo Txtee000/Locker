@@ -3,21 +3,21 @@
         "zoneName": "c",
         "lockerIdCount": 9,
         "totalLocker": 8,
-        "availableLocker": 6,
-        "unavailableLocker": 2,
+        "availableLocker": 4,
+        "unavailableLocker": 3,
         "maintainLocker": 0,
         "lockerList": [
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 1,
+                "status": -1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "1",
-                "requester": "user",
+                "requester": "",
                 "inRequest": false,
-                "startDate": "2025-10-10 01:05",
-                "endDate": "2025-10-11 02:04",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
@@ -37,14 +37,14 @@
             {
                 "type": "Locker",
                 "id": 3,
-                "status": 1,
+                "status": 0,
                 "size": 3,
                 "typeLocker": "Digital",
-                "passKey": "3",
+                "passKey": "123",
                 "requester": "",
                 "inRequest": false,
-                "startDate": "2025-10-11 01:02",
-                "endDate": "2025-10-11 12:21",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {

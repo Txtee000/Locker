@@ -19,14 +19,14 @@
    <children>
       <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="554.0" prefWidth="711.0" styleClass="container" StackPane.alignment="CENTER">
          <children>
-            <VBox alignment="CENTER" layoutX="50.0" layoutY="47.0" prefHeight="466.0" prefWidth="617.0">
+            <VBox alignment="CENTER" layoutX="50.0" layoutY="47.0" prefHeight="466.0" prefWidth="669.0">
                <children>
                   <Label id="title" alignment="CENTER" contentDisplay="CENTER" prefHeight="45.0" prefWidth="520.0" text="Add Locker" textAlignment="CENTER">
                      <font>
                         <Font name="Arial Rounded MT Bold" size="40.0" />
                      </font>
                   </Label>
-                  <HBox alignment="CENTER" prefHeight="345.0" prefWidth="520.0">
+                  <HBox alignment="CENTER" prefHeight="343.0" prefWidth="659.0">
                      <children>
                         <VBox alignment="TOP_RIGHT" prefHeight="345.0" prefWidth="320.0">
                            <children>
@@ -76,7 +76,7 @@
                               <Insets left="20.0" />
                            </HBox.margin>
                         </VBox>
-                        <VBox prefHeight="345.0" prefWidth="342.0">
+                        <VBox prefHeight="343.0" prefWidth="371.0">
                            <children>
                               <Label fx:id="idLabel" text="idLabel">
                                  <font>
@@ -86,9 +86,9 @@
                                     <Insets top="40.0" />
                                  </VBox.margin>
                               </Label>
-                              <HBox prefHeight="36.0" prefWidth="278.0">
+                              <HBox prefHeight="36.0" prefWidth="290.0">
                                  <children>
-                                    <RadioButton fx:id="digitalRadio" mnemonicParsing="false" prefHeight="36.0" prefWidth="129.0" styleClass="radioBtn" text="Digital">
+                                    <RadioButton fx:id="digitalRadio" mnemonicParsing="false" prefHeight="36.0" prefWidth="136.0" styleClass="radioBtn" text="Digital">
                                        <toggleGroup>
                                           <ToggleGroup fx:id="typeLocker" />
                                        </toggleGroup>
@@ -99,7 +99,7 @@
                                           <Insets right="8.0" />
                                        </HBox.margin>
                                     </RadioButton>
-                                    <RadioButton fx:id="manualRadio" mnemonicParsing="false" prefHeight="36.0" prefWidth="137.0" styleClass="radioBtn" text="Manual" toggleGroup="$typeLocker">
+                                    <RadioButton fx:id="manualRadio" mnemonicParsing="false" prefHeight="36.0" prefWidth="164.0" styleClass="radioBtn" text="Manual" toggleGroup="$typeLocker">
                                        <font>
                                           <Font name="Arial Rounded MT Bold" size="20.0" />
                                        </font>
@@ -144,7 +144,7 @@
                                           <Font name="Arial Rounded MT Bold" size="20.0" />
                                        </font>
                                        <HBox.margin>
-                                          <Insets right="8.0" />
+                                          <Insets right="16.0" />
                                        </HBox.margin>
                                     </RadioButton>
                                     <RadioButton fx:id="mediumSizeRadio" mnemonicParsing="false" styleClass="radioBtn" text="2" toggleGroup="$sizeLocker">
@@ -152,7 +152,7 @@
                                           <Font name="Arial Rounded MT Bold" size="20.0" />
                                        </font>
                                        <HBox.margin>
-                                          <Insets right="8.0" />
+                                          <Insets right="16.0" />
                                        </HBox.margin>
                                     </RadioButton>
                                     <RadioButton fx:id="largeSizeRadio" mnemonicParsing="false" styleClass="radioBtn" text="3" toggleGroup="$sizeLocker">
