@@ -1,6 +1,6 @@
 package ku.cs.models;
 
-public class Request {
+public class Request implements Comparable<Request> {
     private int requestId;
     private int lockerRequestId;
     private String lockerRequestZone;
@@ -76,4 +76,14 @@ public class Request {
     public String getRequester() {return requester;}
     public String getStartDate() {return startDate;}
     public String getEndDate() {return endDate;}
+    @Override
+    public int compareTo(Request o) {
+        if(this.requestId < o.requestId){
+            return 1;
+        }
+        else if(this.requestId > o.requestId){
+            return -1;
+        }
+        return 0;
+    }
 }

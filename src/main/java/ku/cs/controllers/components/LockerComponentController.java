@@ -2,10 +2,8 @@ package ku.cs.controllers.components;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import ku.cs.models.Locker;
-import ku.cs.models.LockerZone;
-import ku.cs.models.LockerZoneList;
-import ku.cs.models.ManualLocker;
+import javafx.scene.layout.HBox;
+import ku.cs.models.*;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
@@ -20,6 +18,7 @@ public class LockerComponentController implements FXComponent.ComponentControlle
     @FXML private Label typeLockerLabel;
     @FXML private Label typekeyLabel;
     @FXML private Label sizeLockerLabel;
+    @FXML private HBox rootPane;
     private Locker locker;
     private ManualLocker manualLocker;
     private HashMap<String, String> lockerDetails;
