@@ -87,6 +87,23 @@ public class RegisterController {
             }
         }
     }
+    private boolean isFirstNameTaken(String firstNameString){
+        for(Account account :accountList.getAccountList()){
+            if(account.getFirstname().equals(firstNameString)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isLastNameTaken(String lastNameString){
+        for(Account account :accountList.getAccountList()){
+            if(account.getLastname().equals(lastNameString)){
+                return true;
+            }
+        }
+        return false;
+    }
 
     private boolean isEmailTaken(String emailString){
         for(Account account: accountList.getAccountList()){
@@ -181,8 +198,13 @@ public class RegisterController {
             errorFirstNameLabel.setText("First name cannot contain numbers.");
             return false;
         }
+        if(isFirstNameTaken(firstNameString)){
+            errorFirstNameLabel.setText("First name is already taken.");
+            return false;
+        }
         return true;
     }
+
     private boolean checkLastNameFormat(String lastNameString){
         if(lastNameString.isEmpty()){
             errorLastNameLabel.setText("Please enter your last name.");
@@ -190,6 +212,10 @@ public class RegisterController {
         }
         if(Pattern.compile("[0-9]").matcher(lastNameString).find()){
             errorLastNameLabel.setText("Last name cannot contain numbers.");
+            return false;
+        }
+        if(isLastNameTaken(lastNameString)){
+            errorLastNameLabel.setText("Last name is already taken.");
             return false;
         }
         return true;
