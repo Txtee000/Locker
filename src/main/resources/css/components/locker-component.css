@@ -12,8 +12,8 @@
     -fx-padding: 15;
 }
 #locker:hover {
-    -fx-border-insets: 0;
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -fx-color-primary-light 0%,  -fx-color-secondary 100%);
+    -fx-background-insets: 0;
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(186, 156, 255, 0.44) 0%, rgba(250, 127, 216, 0.34) 100%);
     -fx-scale-x: 1.02;
     -fx-scale-y: 1.02;
     -fx-cursor: hand;
