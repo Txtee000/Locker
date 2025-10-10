@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
@@ -226,6 +227,10 @@
                                     <VBox.margin>
                                         <Insets bottom="15.0" left="40.0" right="40.0" />
                                     </VBox.margin>
+                           <styleClass>
+                              <String fx:value="container" />
+                              <String fx:value="lockerScrollPanel" />
+                           </styleClass>
                                 </ScrollPane>
                             </children>
                         </VBox>
