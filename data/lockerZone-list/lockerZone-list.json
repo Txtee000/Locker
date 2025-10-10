@@ -253,5 +253,101 @@
                 "lockerId": 5
             }
         ]
+    },
+    {
+        "zoneName": "1111111111111111111111",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
+    },
+    {
+        "zoneName": "1111111111111111111112",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
+    },
+    {
+        "zoneName": "aaaaaaaaaaaaaaaaaaaaa",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
+    },
+    {
+        "zoneName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
+    },
+    {
+        "zoneName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
+    },
+    {
+        "zoneName": "11111111111111111111111",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
+    },
+    {
+        "zoneName": "111111111111111111111111",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
+    },
+    {
+        "zoneName": "111111111111111111111",
+        "lockerIdCount": 1,
+        "totalLocker": 0,
+        "availableLocker": 0,
+        "unavailableLocker": 0,
+        "maintainLocker": 0,
+        "lockerList": [
+        ],
+        "keyList": [
+        ]
     }
 ]

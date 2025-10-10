@@ -26,8 +26,10 @@ public class MainAdminManageZoneController {
     @FXML private TextField newZoneTextField;
     @FXML private StackPane newZoneDialog;
     @FXML private Circle profileCircle;
+    @FXML private TextField nameFilterTextField;
 
     @FXML private StackPane rootPane;
+
 
     private Datasource<LockerZoneList> datasourceLockerZoneList;
     private LockerZoneList lockerZoneList;
@@ -47,6 +49,10 @@ public class MainAdminManageZoneController {
 
         newZoneErrorLabel.setText("");
         showGrid(lockerZoneList.getZoneList());
+
+        nameFilterTextField.textProperty().addListener((obs, oldText, newText) -> {
+            showGrid(lockerZoneList.filterZoneByName(newText));
+        });
     }
 
     private void displayProfileImage() {
@@ -123,18 +129,35 @@ public class MainAdminManageZoneController {
         newZoneDialog.setVisible(false);
     }
 
-    @FXML protected void newZoneConfirm() {
+
+
+    private boolean inputValidation() {
+
         if (newZoneTextField.getText().equals("")) {
             newZoneErrorLabel.setText("Please enter the new zone name");
+            return false;
         } else if (lockerZoneList.findZoneByName(newZoneTextField.getText()) != null) {
             newZoneErrorLabel.setText("This zone already exists");
-        } else {
+            return false;
+        } else if (newZoneTextField.getText().trim().length() > 22) {
+            newZoneErrorLabel.setText("Zone name too long.");
+            return false;
+        }
+
+        return true;
+    }
+
+
+    @FXML protected void newZoneConfirm() {
+
+        if (inputValidation()) {
             newZoneErrorLabel.setText("");
             lockerZoneList.addZone(newZoneTextField.getText());
             datasourceLockerZoneList.writeData(lockerZoneList);
             showGrid(lockerZoneList.getZoneList());
             newZoneDialog.setVisible(false);
         }
+
     }
 
     @FXML protected void onSettingButton() {

@@ -49,4 +49,15 @@ public class LockerZoneList {
         return null;
     }
 
+    public ArrayList<LockerZone> filterZoneByName(String zoneName) {
+        ArrayList<LockerZone> filteredZoneList = new ArrayList<>();
+        for (LockerZone lockerZone : lockerZoneList) {
+            if (lockerZone.getZoneName().contains(zoneName)) {
+                filteredZoneList.add(lockerZone);
+            }
+        }
+
+        return filteredZoneList;
+    }
+
 }

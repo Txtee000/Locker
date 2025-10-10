@@ -52,12 +52,12 @@
          </HBox.margin>
       </Label>
       <Label fx:id="statusLabel" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="47.0" text="status" HBox.hgrow="ALWAYS" />
-      <Button id="banBtn" fx:id="banButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onBan" prefHeight="30.0" prefWidth="60.0" text="ban" HBox.hgrow="ALWAYS">
+      <Button id="banBtn" fx:id="banButton" minHeight="30.0" minWidth="60.0" mnemonicParsing="false" onAction="#onBan" text="ban" HBox.hgrow="ALWAYS">
          <HBox.margin>
             <Insets bottom="10.0" left="10.0" top="10.0" />
          </HBox.margin>
       </Button>
-      <Button id="unBanBtn" fx:id="unBanButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onUnban" prefHeight="30.0" prefWidth="60.0" text="unban" HBox.hgrow="ALWAYS">
+      <Button id="unBanBtn" fx:id="unBanButton" minHeight="30.0" minWidth="60.0" mnemonicParsing="false" onAction="#onUnban" text="unban" HBox.hgrow="ALWAYS">
          <HBox.margin>
             <Insets bottom="10.0" left="10.0" top="10.0" />
          </HBox.margin>
