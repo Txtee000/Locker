@@ -1,57 +1,29 @@
 [
     {
         "zoneName": "c",
-        "lockerIdCount": 8,
-        "totalLocker": 7,
-        "availableLocker": 7,
-        "unavailableLocker": 0,
+        "lockerIdCount": 9,
+        "totalLocker": 8,
+        "availableLocker": 6,
+        "unavailableLocker": 2,
         "maintainLocker": 0,
         "lockerList": [
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 0,
-                "size": 2,
+                "status": 1,
+                "size": 1,
                 "typeLocker": "Digital",
-                "passKey": "3123",
+                "passKey": "1",
                 "requester": "user",
-                "inRequest": true,
-                "startDate": "",
-                "endDate": "",
+                "inRequest": false,
+                "startDate": "2025-10-10 01:05",
+                "endDate": "2025-10-11 02:04",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
                 "type": "ManualLocker",
                 "id": 2,
                 "status": 0,
-                "size": 3,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
-                "typeKey": "Cable Key"
-            },
-            {
-                "type": "ManualLocker",
-                "id": 3,
-                "status": 0,
-                "size": 3,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
-                "typeKey": "Master Key"
-            },
-            {
-                "type": "ManualLocker",
-                "id": 4,
-                "status": 0,
                 "size": 2,
                 "typeLocker": "Manual",
                 "passKey": "",
@@ -61,166 +33,82 @@
                 "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Cable Key"
-            },
-            {
-                "type": "ManualLocker",
-                "id": 5,
-                "status": 0,
-                "size": 1,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "user",
-                "inRequest": true,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
-                "typeKey": "Master Key"
-            },
-            {
-                "type": "ManualLocker",
-                "id": 6,
-                "status": 0,
-                "size": 2,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
-                "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
-                "typeKey": "Master Key"
             },
             {
                 "type": "Locker",
-                "id": 7,
-                "status": 0,
-                "size": 1,
+                "id": 3,
+                "status": 1,
+                "size": 3,
                 "typeLocker": "Digital",
-                "passKey": "4444",
+                "passKey": "3",
                 "requester": "",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
+                "startDate": "2025-10-11 01:02",
+                "endDate": "2025-10-11 12:21",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
-            }
-        ],
-        "keyList": [
-            {
-                "TYPEKEY": "Cable Key",
-                "passKey": "5",
-                "available": true,
-                "lockerId": 0
-            },
-            {
-                "TYPEKEY": "Cable Key",
-                "passKey": "13",
-                "available": true,
-                "lockerId": 0
-            },
-            {
-                "TYPEKEY": "Cable Key",
-                "passKey": "131",
-                "available": true,
-                "lockerId": 0
-            },
-            {
-                "TYPEKEY": "Master Key",
-                "passKey": "333",
-                "available": true,
-                "lockerId": 0
-            },
-            {
-                "TYPEKEY": "Cable Key",
-                "passKey": "234",
-                "available": true,
-                "lockerId": 0
-            }
-        ]
-    },
-    {
-        "zoneName": "d",
-        "lockerIdCount": 7,
-        "totalLocker": 6,
-        "availableLocker": 5,
-        "unavailableLocker": 0,
-        "maintainLocker": 0,
-        "lockerList": [
-            {
-                "type": "ManualLocker",
-                "id": 1,
-                "status": -1,
-                "size": 3,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "user",
-                "inRequest": true,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
-                "typeKey": "Cable Key"
-            },
-            {
-                "type": "ManualLocker",
-                "id": 2,
-                "status": 0,
-                "size": 2,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "user",
-                "inRequest": true,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
-                "typeKey": "Master Key"
-            },
-            {
-                "type": "ManualLocker",
-                "id": 3,
-                "status": 0,
-                "size": 1,
-                "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "user",
-                "inRequest": true,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
-                "typeKey": "Cable Key"
             },
             {
                 "type": "ManualLocker",
                 "id": 4,
                 "status": 1,
-                "size": 2,
+                "size": 3,
                 "typeLocker": "Manual",
-                "passKey": "",
+                "passKey": "1234",
                 "requester": "user",
-                "inRequest": true,
-                "startDate": "",
-                "endDate": "",
+                "inRequest": false,
+                "startDate": "2025-10-11 03:02",
+                "endDate": "2025-10-11 06:07",
                 "itemsPicturePath": "/images/defaultImageLocker.png",
-                "typeKey": "Cable Key"
+                "typeKey": "Master Key"
             },
             {
                 "type": "Locker",
                 "id": 5,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
-                "passKey": "1111",
+                "passKey": "3333",
+                "requester": "user",
+                "inRequest": false,
+                "startDate": "2025-10-10 03:02",
+                "endDate": "2025-10-31 01:02",
+                "itemsPicturePath": "/images/defaultImageLocker.png"
+            },
+            {
+                "type": "ManualLocker",
+                "id": 6,
+                "status": 0,
+                "size": 1,
+                "typeLocker": "Manual",
+                "passKey": "",
                 "requester": "",
                 "inRequest": false,
                 "startDate": "",
                 "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "typeKey": "Master Key"
+            },
+            {
+                "type": "ManualLocker",
+                "id": 7,
+                "status": 0,
+                "size": 3,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "typeKey": "Master Key"
             },
             {
                 "type": "Locker",
-                "id": 6,
+                "id": 8,
                 "status": 0,
-                "size": 3,
+                "size": 1,
                 "typeLocker": "Digital",
-                "passKey": "3131",
+                "passKey": "3",
                 "requester": "",
                 "inRequest": false,
                 "startDate": "",
@@ -231,33 +119,9 @@
         "keyList": [
             {
                 "TYPEKEY": "Master Key",
-                "passKey": "333",
-                "available": true,
-                "lockerId": 0
-            },
-            {
-                "TYPEKEY": "Master Key",
-                "passKey": "1",
-                "available": true,
-                "lockerId": 0
-            },
-            {
-                "TYPEKEY": "Cable Key",
-                "passKey": "12",
-                "available": true,
-                "lockerId": 0
-            },
-            {
-                "TYPEKEY": "Master Key",
-                "passKey": "2",
-                "available": true,
-                "lockerId": 0
-            },
-            {
-                "TYPEKEY": "Cable Key",
-                "passKey": "33",
-                "available": true,
-                "lockerId": 0
+                "passKey": "1234",
+                "available": false,
+                "lockerId": 4
             },
             {
                 "TYPEKEY": "Cable Key",
@@ -267,28 +131,127 @@
             },
             {
                 "TYPEKEY": "Cable Key",
-                "passKey": "4",
+                "passKey": "11",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "32",
+                "available": true,
+                "lockerId": 0
+            },
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "444",
                 "available": true,
                 "lockerId": 0
             },
             {
                 "TYPEKEY": "Cable Key",
-                "passKey": "5",
+                "passKey": "55",
                 "available": true,
                 "lockerId": 0
             }
         ]
     },
     {
-        "zoneName": "มหาวิทยาลัยเกษตรศาสตร์",
-        "lockerIdCount": 1,
-        "totalLocker": 0,
-        "availableLocker": 0,
+        "zoneName": "d",
+        "lockerIdCount": 7,
+        "totalLocker": 6,
+        "availableLocker": 6,
         "unavailableLocker": 0,
         "maintainLocker": 0,
         "lockerList": [
+            {
+                "type": "Locker",
+                "id": 1,
+                "status": 0,
+                "size": 3,
+                "typeLocker": "Digital",
+                "passKey": "1234",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png"
+            },
+            {
+                "type": "ManualLocker",
+                "id": 2,
+                "status": 1,
+                "size": 3,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "2025-10-11 12:12",
+                "endDate": "2025-10-11 13:11",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "typeKey": "Master Key"
+            },
+            {
+                "type": "ManualLocker",
+                "id": 3,
+                "status": 0,
+                "size": 2,
+                "typeLocker": "Manual",
+                "passKey": "",
+                "requester": "user",
+                "inRequest": true,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "typeKey": "Cable Key"
+            },
+            {
+                "type": "Locker",
+                "id": 4,
+                "status": 1,
+                "size": 1,
+                "typeLocker": "Digital",
+                "passKey": "4432",
+                "requester": "user",
+                "inRequest": false,
+                "startDate": "2025-10-11 11:11",
+                "endDate": "2025-10-11 12:12",
+                "itemsPicturePath": "/images/defaultImageLocker.png"
+            },
+            {
+                "type": "ManualLocker",
+                "id": 5,
+                "status": 1,
+                "size": 1,
+                "typeLocker": "Manual",
+                "passKey": "12324",
+                "requester": "user",
+                "inRequest": false,
+                "startDate": "2025-10-25 00:00",
+                "endDate": "2025-10-25 05:06",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "typeKey": "Master Key"
+            },
+            {
+                "type": "Locker",
+                "id": 6,
+                "status": 0,
+                "size": 1,
+                "typeLocker": "Digital",
+                "passKey": "13",
+                "requester": "",
+                "inRequest": false,
+                "startDate": "",
+                "endDate": "",
+                "itemsPicturePath": "/images/defaultImageLocker.png"
+            }
         ],
         "keyList": [
+            {
+                "TYPEKEY": "Master Key",
+                "passKey": "12324",
+                "available": false,
+                "lockerId": 5
+            }
         ]
     }
 ]

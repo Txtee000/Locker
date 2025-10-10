@@ -100,8 +100,12 @@ public class MainStaffServiceLockerRequestController {
             ArrayList<Request> requests = new ArrayList();
             requests.addAll(requestList.getRequestList());
             for (Request request : requests) {
-                if(request.getStatus() == 0 && request.getLockerRequestZone().equals(lockerZone.getZoneName())){
+                if(request.getStatus() == 0 && !request.isExpired() &&request.getLockerRequestZone().equals(lockerZone.getZoneName())){
                     FXComponent.addTo(vBox, "staff-service-requester-component", new Object[]{this, request});
+                }
+                else if(request.getStatus() == 0 && request.isExpired()){
+                    lockerZone.findLockerById(request.getLockerRequestId()).setInRequest(false);
+                    lockerZoneListDatasource.writeData(lockerZoneList);
                 }
 
             }
@@ -145,6 +149,8 @@ public class MainStaffServiceLockerRequestController {
     }
 
     @FXML protected void onBackButton(){
+        selectedRequest.setKey(null);
+        selectedRequest.setRequest(null);
         try{
             FXRouter.goTo("main-staff-service-locker");
         }catch (Exception e){
@@ -152,6 +158,14 @@ public class MainStaffServiceLockerRequestController {
         }
     }
     @FXML protected void onConfirmButton(){
+        if (selectedRequest == null ) {
+            errorLabel.setText("Please select a request.");
+            return;
+        }
+        if(selectedRequest.getRequest() == null){
+            errorLabel.setText("Please select a request.");
+            return;
+        }
         locker = lockerZone.findLockerById(selectedRequest.getRequest().getLockerRequestId());
         request = requestList.findRequestByRequestId(selectedRequest.getRequest().getRequestId());
         request.setStatus(1);
@@ -177,6 +191,8 @@ public class MainStaffServiceLockerRequestController {
         request.setPassUsed(locker.getPassKey());
         requestListDatasource.writeData(requestList);
         lockerZoneListDatasource.writeData(lockerZoneList);
+        selectedRequest.setKey(null);
+        selectedRequest.setRequest(null);
 
         try{
             FXRouter.goTo("main-staff-service-locker-request");
@@ -198,8 +214,12 @@ public class MainStaffServiceLockerRequestController {
         request.setStatus(-1);
         locker = lockerZone.findLockerById(selectedRequest.getRequest().getLockerRequestId());
         locker.setInRequest(false);
+        locker.setRequester("");
+        selectedRequest.setKey(null);
+        selectedRequest.setRequest(null);
         try{
             requestListDatasource.writeData(requestList);
+            lockerZoneListDatasource.writeData(lockerZoneList);
             FXRouter.goTo("main-staff-service-locker-request");
         }catch (Exception e){
             throw new RuntimeException(e);

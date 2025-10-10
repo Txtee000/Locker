@@ -110,13 +110,13 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
         requesterBox.setStyle(
                 "-fx-background-radius: 20;" +
                         "-fx-background-insets: 0;" +
-                        "-fx-background-color: white;"
+                        "-fx-background-color: -fx-color-surface;"
         );
-        lockerSizeLabel.setStyle("-fx-text-fill: -fx-color-surface;");
-        idLabel.setStyle("-fx-text-fill: black;");
-        endDateLabel.setStyle("-fx-text-fill: black;");
-        startDateLabel.setStyle("-fx-text-fill: black;");
-        nameUserLabel.setStyle("-fx-text-fill: black;");
+        lockerSizeLabel.setStyle("-fx-text-fill: -fx-color-text-primary;");
+        idLabel.setStyle("-fx-text-fill: -fx-color-text-primary;");
+        endDateLabel.setStyle("-fx-text-fill: -fx-color-text-primary;");
+        startDateLabel.setStyle("-fx-text-fill: -fx-color-text-primary;");
+        nameUserLabel.setStyle("-fx-text-fill: -fx-color-text-primary;");
     }
 
 
