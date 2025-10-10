@@ -7,6 +7,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <StackPane id="topPane" prefHeight="80.0" prefWidth="893.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.ZoneComponentController">
@@ -63,7 +64,15 @@
       </HBox>
       <HBox fx:id="editZoneDialog" alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="200.0" spacing="10.0" styleClass="dialog" visible="false">
          <children>
-            <TextField fx:id="zoneNameTextField" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="228.0" text="ZoneName" />
+            <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label id="error" fx:id="changeNameErrorLabel" text="changeNameError" textFill="RED" />
+                  <TextField fx:id="zoneNameTextField" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="228.0" text="ZoneName" />
+               </children>
+               <padding>
+                  <Insets bottom="20.0" />
+               </padding>
+            </VBox>
             <Button mnemonicParsing="false" onAction="#onCancel" styleClass="cancel-btn" text="cancel" />
             <Button id="save-btn" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#onSaveName" prefHeight="30.0" prefWidth="61.0" text="save" />
          </children>
@@ -73,7 +82,7 @@
       </HBox>
       <HBox fx:id="deleteZoneDialog" alignment="CENTER_RIGHT" prefHeight="80.0" prefWidth="200.0" spacing="10.0" styleClass="dialog" visible="false">
          <children>
-            <Label id="confirm-text" text="Are you sure you want to delete this zone?" />
+            <Label id="confirm-text" fx:id="deleteZoneLabel" text="Are you sure you want to delete this zone?" />
             <Button minHeight="30.0" minWidth="72.0" mnemonicParsing="false" onAction="#onDeleteCancel" styleClass="cancel-btn" text="Cancel" />
             <Button id="confirm-btn" minHeight="30.0" mnemonicParsing="false" onAction="#onDeleteConfirm" text="Confirm" />
          </children>

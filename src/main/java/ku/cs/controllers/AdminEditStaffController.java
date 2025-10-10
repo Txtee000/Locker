@@ -44,14 +44,14 @@ public class AdminEditStaffController {
     @FXML ScrollPane zoneScrollPane;
     @FXML StackPane rootPane;
 
-    File pendingProfilePicture;
-    Datasource<AccountList> datasourceAccount;
-    AccountList accountList;
-    Datasource<LockerZoneList> datasourceLockerZoneList;
-    LockerZoneList lockerZoneList;
-    Staff staff;
-    ArrayList<String> staffZones;
-    Staff account;
+    private File pendingProfilePicture;
+    private Datasource<AccountList> datasourceAccount;
+    private AccountList accountList;
+    private Datasource<LockerZoneList> datasourceLockerZoneList;
+    private LockerZoneList lockerZoneList;
+    private Staff staff;
+    private ArrayList<String> staffZones;
+    private Staff account;
 
     private LoginSession loginSession;
 
@@ -169,12 +169,23 @@ public class AdminEditStaffController {
             valid = true;
 
         }
-        if (firstnameTextField.getText().isEmpty()) {
+        if (staff.getFirstname().equals(firstnameTextField.getText().trim())) {
+            valid = true;
+        } else if (firstnameTextField.getText().isEmpty()) {
             firstnameError.setText("Please enter firstname");
             valid = false;
+        } else if (accountList.findAccountByFirstname(firstnameTextField.getText().trim()) != null) {
+            firstnameError.setText("firstname already exists");
+            valid = false;
         }
-        if (lastnameTextField.getText().isEmpty()) {
+
+        if (staff.getLastname().equals(lastnameTextField.getText().trim())) {
+            valid = true;
+        } else if (lastnameTextField.getText().isEmpty()) {
             lastnameError.setText("Please enter lastname");
+            valid = false;
+        } else if (accountList.findAccountByLastname(lastnameTextField.getText().trim()) != null) {
+            lastnameError.setText("lastname already exists");
             valid = false;
         }
 
@@ -186,16 +197,18 @@ public class AdminEditStaffController {
     protected void onSave() {
         hideErrors();
         if (!inputValidation()) {return;}
-        account.getAuthentication().changeUsername(usernameTextField.getText());
+
+        account.getAuthentication().changeUsername(usernameTextField.getText().trim());
         if (!passwordTextField.getText().isEmpty()) {
             account.getAuthentication().changePassword(passwordTextField.getText());
             if (account.getAuthentication().getIsDefaultPassword()) {
                 account.getAuthentication().setIsDefaultPassword(false);
             }
         }
-        account.setFirstName(firstnameTextField.getText());
-        account.setLastName(lastnameTextField.getText());
+        account.setFirstName(firstnameTextField.getText().trim());
+        account.setLastName(lastnameTextField.getText().trim());
         account.replaceZone(staffZones);
+
         if(pendingProfilePicture != null){
             try{
                 File destDir = new File("data","profile");

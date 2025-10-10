@@ -48,6 +48,24 @@ public class AccountList {
         return null;
     }
 
+    public Account findAccountByFirstname(String firstname) {
+        for (Account account : accountList) {
+            if (account.getFirstname().equals(firstname)) {
+                return account;
+            }
+        }
+        return null;
+    }
+
+    public Account findAccountByLastname(String lastname) {
+        for (Account account : accountList) {
+            if (account.getLastname().equals(lastname)) {
+                return account;
+            }
+        }
+        return null;
+    }
+
     public ArrayList<Account> filterByName(String name) {
         ArrayList<Account> filteredList = new ArrayList<>();
 

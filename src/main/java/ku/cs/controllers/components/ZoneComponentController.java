@@ -1,26 +1,26 @@
 package ku.cs.controllers.components;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import ku.cs.models.LockerZone;
 import ku.cs.models.LockerZoneList;
-import ku.cs.services.Datasource;
-import ku.cs.services.FXComponent;
-import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDatasource;
+import ku.cs.models.RequestList;
+import ku.cs.services.*;
 
 public class ZoneComponentController implements FXComponent.ComponentController {
-    @FXML Label availableLabel;
-    @FXML Label unAvailableLabel;
-    @FXML Label maintainLabel;
-    @FXML Label totalLabel;
-    @FXML Label zoneNameLabel;
-    @FXML TextField zoneNameTextField;
-    @FXML HBox editZoneDialog;
-    @FXML HBox deleteZoneDialog;
+    @FXML private  Label availableLabel;
+    @FXML private  Label unAvailableLabel;
+    @FXML private  Label maintainLabel;
+    @FXML private  Label totalLabel;
+    @FXML private  Label zoneNameLabel;
+    @FXML private  TextField zoneNameTextField;
+    @FXML private  HBox editZoneDialog;
+    @FXML private  HBox deleteZoneDialog;
+
+    @FXML private Label changeNameErrorLabel;
+    @FXML private Label deleteZoneLabel;
 
     LockerZone lockerZone;
 
@@ -40,11 +40,33 @@ public class ZoneComponentController implements FXComponent.ComponentController 
     }
 
 
+    private boolean inputValidation() {
+        Datasource<LockerZoneList> datasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        LockerZoneList zoneList = datasource.readData();
+
+        if (zoneNameTextField.getText().equals("")) {
+            changeNameErrorLabel.setText("Please enter the zone name");
+            return false;
+        } else if (zoneList.findZoneByName(zoneNameTextField.getText()) != null) {
+            changeNameErrorLabel.setText("This zone already exists");
+            return false;
+        } else if (zoneNameTextField.getText().trim().length() > 22) {
+            changeNameErrorLabel.setText("Zone name too long.");
+            return false;
+        }
+
+        return true;
+    }
+
     @FXML
     protected void onSaveName() {
         Datasource<LockerZoneList> datasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         LockerZoneList zoneList = datasource.readData();
-        if (zoneList.changeZoneName(lockerZone.getZoneName(), zoneNameTextField.getText())) {
+
+
+        if (zoneNameTextField.getText().trim().equals(lockerZone.getZoneName())) {
+            editZoneDialog.setVisible(false);
+        } else if (inputValidation() && zoneList.changeZoneName(lockerZone.getZoneName(), zoneNameTextField.getText().trim())) {
             lockerZone.setZoneName(zoneNameTextField.getText());
             displayZone();
             editZoneDialog.setVisible(false);
@@ -62,11 +84,14 @@ public class ZoneComponentController implements FXComponent.ComponentController 
     protected void renameZone() {
         editZoneDialog.setVisible(true);
         zoneNameTextField.setText(lockerZone.getZoneName());
+        changeNameErrorLabel.setText("");
     }
 
 
     @FXML
     protected void onRemove() {
+        deleteZoneLabel.setText("Are you sure you want to delete this zone?");
+        deleteZoneLabel.setStyle("-fx-text-fill: white;");
         deleteZoneDialog.setVisible(true);
     }
 
@@ -74,11 +99,23 @@ public class ZoneComponentController implements FXComponent.ComponentController 
     @FXML
     protected void onDeleteConfirm() {
         try {
-            Datasource<LockerZoneList> datasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-            LockerZoneList zoneList = datasource.readData();
-            zoneList.removeZoneByName(lockerZone.getZoneName());
-            datasource.writeData(zoneList);
-            FXRouter.goTo("main-admin-manage-zone");
+            if (lockerZone.getUnavailableLocker() == 0) {
+                Datasource<LockerZoneList> datasourceLockerZone = new LockerZoneListFileDatasource("lockerZone-list.json");
+                Datasource<RequestList> datasourceRequestList = new RequestListFileDatasource("request-list.json");
+                RequestList requestList = datasourceRequestList.readData();
+                LockerZoneList zoneList = datasourceLockerZone.readData();
+
+                requestList.rejectAllPendingRequests(lockerZone.getZoneName());
+                zoneList.removeZoneByName(lockerZone.getZoneName());
+
+                datasourceRequestList.writeData(requestList);
+                datasourceLockerZone.writeData(zoneList);
+                FXRouter.goTo("main-admin-manage-zone");
+            } else {
+                deleteZoneLabel.setText("Zone can’t be deleted while lockers are in use.");
+                deleteZoneLabel.setStyle("-fx-text-fill: red;");
+            }
+
         } catch (Exception e){
             throw new RuntimeException(e);
         }

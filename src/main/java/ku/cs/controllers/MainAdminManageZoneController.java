@@ -152,7 +152,7 @@ public class MainAdminManageZoneController {
 
         if (inputValidation()) {
             newZoneErrorLabel.setText("");
-            lockerZoneList.addZone(newZoneTextField.getText());
+            lockerZoneList.addZone(newZoneTextField.getText().trim());
             datasourceLockerZoneList.writeData(lockerZoneList);
             showGrid(lockerZoneList.getZoneList());
             newZoneDialog.setVisible(false);

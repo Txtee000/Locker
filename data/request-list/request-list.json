@@ -96,7 +96,7 @@
         "requestId": 9,
         "requester": "user",
         "startDate": "2025-10-11 12:12",
-        "status": 0
+        "status": -1
     },
     {
         "endDate": "2025-10-11 12:21",
@@ -129,6 +129,50 @@
         "requestId": 12,
         "requester": "user",
         "startDate": "2025-10-11 03:11",
+        "status": -1
+    },
+    {
+        "endDate": "2025-10-13 02:02",
+        "expired": false,
+        "lockerRequestId": 1,
+        "lockerRequestZone": "d",
+        "passUsed": "1234",
+        "requestId": 13,
+        "requester": "user",
+        "startDate": "2025-10-12 02:01",
+        "status": 1
+    },
+    {
+        "endDate": "2025-10-13 00:00",
+        "expired": false,
+        "lockerRequestId": 1,
+        "lockerRequestZone": "เล้าไก่",
+        "passUsed": "123123123",
+        "requestId": 14,
+        "requester": "user",
+        "startDate": "2025-10-12 00:00",
+        "status": 1
+    },
+    {
+        "endDate": "2025-10-12 00:00",
+        "expired": false,
+        "lockerRequestId": 1,
+        "lockerRequestZone": "ฟาร์มไก่",
+        "passUsed": "",
+        "requestId": 15,
+        "requester": "user",
+        "startDate": "2025-10-11 01:15",
+        "status": -1
+    },
+    {
+        "endDate": "2025-10-12 00:00",
+        "expired": false,
+        "lockerRequestId": 2,
+        "lockerRequestZone": "ฟาร์มไก่",
+        "passUsed": "",
+        "requestId": 16,
+        "requester": "user",
+        "startDate": "2025-10-11 00:05",
         "status": -1
     }
 ]

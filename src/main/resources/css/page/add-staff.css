@@ -24,7 +24,7 @@ ScrollPane:focused {
 }
 
 .field-message {
-    -fx-font-size: 14x;
+    -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-text-fill: -fx-color-text-secondary;
 }

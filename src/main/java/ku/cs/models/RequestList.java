@@ -46,5 +46,13 @@ public class RequestList {
         return null;
     }
 
+    public void rejectAllPendingRequests(String zoneName) {
+        for (Request request : requestList) {
+            if (request.getLockerRequestZone().equals(zoneName) && request.getStatus() == 0 && !request.isExpired()) {
+                request.setStatus(-1);
+            }
+        }
+    }
+
     public ArrayList<Request> getRequestList() {return requestList;}
 }

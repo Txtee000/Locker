@@ -131,16 +131,22 @@ public class AdminAddStaffController {
         if (usernameTextField.getText().isEmpty()) {
             usernameError.setText("Please enter username");
             valid = false;
-        } else if (accountList.findAccountByUsername(usernameTextField.getText()) != null  ) {
+        } else if (accountList.findAccountByUsername(usernameTextField.getText().trim()) != null  ) {
             usernameError.setText("username already exists");
             valid = false;
         }
         if (firstnameTextField.getText().isEmpty()) {
             firstnameError.setText("Please enter firstname");
             valid = false;
+        } else if (accountList.findAccountByFirstname(firstnameTextField.getText().trim()) != null  ) {
+            firstnameError.setText("firstname already exists");
+            valid = false;
         }
         if (lastnameTextField.getText().isEmpty()) {
             lastnameError.setText("Please enter lastname");
+            valid = false;
+        } else if (accountList.findAccountByLastname(lastnameTextField.getText().trim()) != null  ) {
+            lastnameError.setText("lastname already exists");
             valid = false;
         }
         if (passwordTextField.getText().isEmpty()) {
@@ -189,10 +195,10 @@ public class AdminAddStaffController {
         hideErrors();
         if (!inputValidation()) {return;} // if input wrong will return
 
-        Staff staff = new Staff(usernameTextField.getText(),
-                passwordTextField.getText(),
-                firstnameTextField.getText(),
-                lastnameTextField.getText()
+        Staff staff = new Staff(usernameTextField.getText().trim(),
+                passwordTextField.getText().trim(),
+                firstnameTextField.getText().trim(),
+                lastnameTextField.getText().trim()
         );
 
         staff.addZone(staffZones);

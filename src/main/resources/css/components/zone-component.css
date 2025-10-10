@@ -135,3 +135,8 @@
 #total {
     -fx-text-fill: -fx-color-primary;
 }
+
+#error {
+    -fx-text-fill: red;
+    -fx-font-size: 12px;
+}

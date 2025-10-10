@@ -145,7 +145,7 @@ public class LoginController {
         error.setText("");
 
         if (username.equals("") || accountList.findAccountByUsername(username) == null) {
-            usernameError.setText("Invalid username. Please check and try again.");
+            usernameError.setText("Invalid username. Please try again.");
             return;
         } else {
             usernameError.setText("");
