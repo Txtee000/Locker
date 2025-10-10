@@ -23,7 +23,7 @@
                     <children>
                         <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" styleClass="logo">
                             <children>
-                                <Label prefHeight="78.0" prefWidth="376.0" text="LockerLockJai">
+                                <Label prefHeight="78.0" prefWidth="376.0" styleClass="app-name" text="LockerLockJai">
                                     <font>
                                         <Font name="DIN Alternate Bold" size="32.0" />
                                     </font>

@@ -13,7 +13,7 @@
    <children>
       <HBox alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="80.0" prefWidth="891.0" spacing="5.0">
          <children>
-            <Label id="zone-name" fx:id="zoneNameLabel" maxWidth="1.7976931348623157E308" prefHeight="45.0" prefWidth="311.0" text="ZoneName" HBox.hgrow="ALWAYS">
+            <Label id="zone-name" fx:id="zoneNameLabel" maxWidth="1.7976931348623157E308" prefHeight="45.0" prefWidth="332.0" text="ZoneName" HBox.hgrow="ALWAYS">
                <font>
                   <Font size="20.0" />
                </font>
@@ -52,8 +52,8 @@
             </Label>
             <HBox alignment="CENTER_LEFT" prefHeight="81.0" prefWidth="55.0" spacing="10.0">
                <children>
-                  <Button id="edit-button" fx:id="editButton" alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#renameZone" prefHeight="30.0" prefWidth="65.0" text="edit" />
-                  <Button id="remove-btn" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onRemove" prefHeight="30.0" prefWidth="65.0" text="delete" />
+                  <Button id="edit-button" fx:id="editButton" alignment="CENTER" minHeight="30.0" minWidth="65.0" mnemonicParsing="false" onAction="#renameZone" text="edit" />
+                  <Button id="remove-btn" ellipsisString="" minHeight="30.0" minWidth="70.0" mnemonicParsing="false" onAction="#onRemove" text="delete" />
                </children>
             </HBox>
          </children>
@@ -74,8 +74,8 @@
       <HBox fx:id="deleteZoneDialog" alignment="CENTER_RIGHT" prefHeight="80.0" prefWidth="200.0" spacing="10.0" styleClass="dialog" visible="false">
          <children>
             <Label id="confirm-text" text="Are you sure you want to delete this zone?" />
-            <Button minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onDeleteCancel" prefHeight="30.0" prefWidth="72.0" styleClass="cancel-btn" text="Cancel" />
-            <Button id="confirm-btn" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#onDeleteConfirm" prefHeight="30.0" text="Confirm" />
+            <Button minHeight="30.0" minWidth="72.0" mnemonicParsing="false" onAction="#onDeleteCancel" styleClass="cancel-btn" text="Cancel" />
+            <Button id="confirm-btn" minHeight="30.0" mnemonicParsing="false" onAction="#onDeleteConfirm" text="Confirm" />
          </children>
          <padding>
             <Insets right="45.0" />

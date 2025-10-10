@@ -129,18 +129,35 @@ public class MainAdminManageZoneController {
         newZoneDialog.setVisible(false);
     }
 
-    @FXML protected void newZoneConfirm() {
+
+
+    private boolean inputValidation() {
+
         if (newZoneTextField.getText().equals("")) {
             newZoneErrorLabel.setText("Please enter the new zone name");
+            return false;
         } else if (lockerZoneList.findZoneByName(newZoneTextField.getText()) != null) {
             newZoneErrorLabel.setText("This zone already exists");
-        } else {
+            return false;
+        } else if (newZoneTextField.getText().trim().length() > 22) {
+            newZoneErrorLabel.setText("Zone name too long.");
+            return false;
+        }
+
+        return true;
+    }
+
+
+    @FXML protected void newZoneConfirm() {
+
+        if (inputValidation()) {
             newZoneErrorLabel.setText("");
             lockerZoneList.addZone(newZoneTextField.getText());
             datasourceLockerZoneList.writeData(lockerZoneList);
             showGrid(lockerZoneList.getZoneList());
             newZoneDialog.setVisible(false);
         }
+
     }
 
     @FXML protected void onSettingButton() {

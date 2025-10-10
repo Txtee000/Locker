@@ -6,6 +6,10 @@
     -fx-background-color: -fx-color-background;
 }
 
+.app-name {
+    -fx-font-size: 32px;
+}
+
 .navBar{
     -fx-background-color: -fx-color-surface;
     -fx-background-radius: 0 20 20 0;
