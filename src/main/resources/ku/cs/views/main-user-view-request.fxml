@@ -223,7 +223,7 @@
                     <children>
                         <VBox prefHeight="510.0" prefWidth="909.0" styleClass="img" HBox.hgrow="ALWAYS">
                             <children>
-                                <ScrollPane fx:id="RequestListScrollPane" prefHeight="599.0" prefWidth="861.0" stylesheets="@../../../css/page/main-user-view-request.css" VBox.vgrow="ALWAYS">
+                                <ScrollPane fx:id="RequestListScrollPane" fitToWidth="true" prefHeight="599.0" prefWidth="861.0" stylesheets="@../../../css/page/main-user-view-request.css" VBox.vgrow="ALWAYS">
                                     <VBox.margin>
                                         <Insets bottom="15.0" left="40.0" right="40.0" />
                                     </VBox.margin>

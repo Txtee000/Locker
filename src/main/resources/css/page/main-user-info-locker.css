@@ -7,3 +7,11 @@
     -fx-background-radius: 20;
     -fx-padding: 5;
 }
+
+.container{
+    -fx-background-color: -fx-color-background;
+}
+
+* {
+    -fx-text-fill: -fx-color-text-primary;
+}

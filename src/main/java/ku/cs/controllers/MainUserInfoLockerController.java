@@ -3,6 +3,7 @@ package ku.cs.controllers;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
@@ -67,6 +68,7 @@ public class MainUserInfoLockerController {
         try{
             VBox vBox = new VBox();
             vBox.setSpacing(10);
+            vBox.setPadding(new Insets(10, 15, 10, 15));
             for(LockerZone zone: lockerZoneList.getZoneList()){
               ArrayList<Locker> ownLocker = zone.getOwnLockerList(loginSession.getCurrentUsername());
               Collections.sort(ownLocker);

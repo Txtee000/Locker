@@ -1,11 +1,9 @@
-*{
-    -fx-text-fill: -fx-color-text-primary;
-}
+
 .container{
     -fx-background-color: -fx-color-background;
 }
 
-.locker{
+#locker{
     -fx-border-radius: 20;
     -fx-background-radius: 20;
     -fx-border-width: 1.5;
@@ -13,23 +11,19 @@
     -fx-border-insets: 0;
     -fx-padding: 15;
 }
-.locker:hover {
+#locker:hover {
     -fx-border-insets: 0;
-    -fx-background-color:linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary 0%, -fx-color-secondary 100%);
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, -fx-color-primary-light 0%,  -fx-color-secondary 100%);
     -fx-scale-x: 1.02;
     -fx-scale-y: 1.02;
     -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.5, 0, 3);
 }
-.btn{
-    -fx-border-radius: 20;
-    -fx-background-radius: 20;
-    -fx-background-color: -fx-color-primary-light;
-    -fx-border-color:  -fx-color-surface -fx-color-surface -fx-color-border -fx-color-surface ;
+#btn{
+    -fx-text-fill: white;
+    -fx-background-color:   -fx-color-primary;
 }
-.btn:hover{
-    -fx-border-radius: 20;
-    -fx-background-radius: 20;
-    -fx-background-color:linear-gradient(from 0% 0% to 100% 100%, -fx-color-primary   0%, -fx-color-primary-light 100%);
+#btn:hover{
+    -fx-background-color: linear-gradient(to right, -fx-color-primary-light, -fx-color-primary);
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.5, 0, 3);
 }

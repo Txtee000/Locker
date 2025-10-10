@@ -8,6 +8,7 @@
     import javafx.scene.control.Label;
     import javafx.scene.image.Image;
     import javafx.scene.image.ImageView;
+    import javafx.scene.layout.HBox;
     import javafx.stage.FileChooser;
     import ku.cs.models.*;
     import ku.cs.services.FXRouter;
@@ -21,147 +22,173 @@
     import java.util.HashMap;
 
     public class UserViewLockerDetailController {
-            @FXML private Label usernameLabel;
-            @FXML private Label zoneNameLabel;
-            @FXML private Label lockerIDLabel,lockerTypeLabel,lockerPasswordLabel,lockerSizeLabel;
-            @FXML private Label startDateLabel,startTimeLabel;
-            @FXML private Label endDateLabel,endTimeLabel;
-            @FXML private ImageView lockerImageView;
-            private HashMap<String,String> lockerDetails;
-            private LockerZoneListFileDatasource lockerZoneListFileDatasource;
-            private LockerZoneList lockerZoneList;
-            private Locker locker;
-            private LockerZone zone;
-            private File pendingProfilePicture;
-            private LoginSession loginSession;
-            private boolean pendingDefaultImage = false;
-            public void initialize() {
-                loginSession = LoginSession.getLoginSession();
-                Object data = FXRouter.getData();
-                lockerDetails = (HashMap<String,String>) data;
-                lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-                lockerZoneList = lockerZoneListFileDatasource.readData();
-                zone = lockerZoneList.findZoneByName(lockerDetails.get("zone"));
-                locker = zone.findLockerById(Integer.parseInt(lockerDetails.get("id")));
-                showDetail(locker);
-            }
-            @FXML
-            void onBackButton(){
-                try{
-                    FXRouter.goTo("main-user-info-locker");
-                }catch(IOException e){
-                    throw new RuntimeException(e);
-                }
-            }
-            private void showDetail(Locker locker) {
-                if(locker.getItemsPicturePath().startsWith("/images/")){
-                    lockerImageView.setImage(new Image(getClass().getResource(locker.getItemsPicturePath()).toExternalForm()));
-                }else{
-                    lockerImageView.setImage(new Image(new File(locker.getItemsPicturePath()).toURI().toString()));
-                }
-                lockerIDLabel.setText(String.valueOf(locker.getId()));
-                if(locker instanceof ManualLocker manualLocker){
-                    lockerPasswordLabel.setText(manualLocker.getTypeKey());
-                }else{
-                    lockerPasswordLabel.setText(locker.getPassKey());
-                }
-                lockerSizeLabel.setText(String.valueOf(locker.getSize()));
-                String[] dateString= locker.getStartDate().split(" ");
-                startDateLabel.setText(dateString[0]);
-                startTimeLabel.setText(dateString[1]);
-                String[] endDateString= locker.getEndDate().split(" ");
-                endDateLabel.setText(endDateString[0]);
-                endTimeLabel.setText(endDateString[1]);
-                lockerTypeLabel.setText(locker.getTypeLocker());
-                usernameLabel.setText(loginSession.getCurrentUsername());
-                zoneNameLabel.setText(lockerDetails.get("zone"));
-            }
+        @FXML
+        private Label usernameLabel;
+        @FXML
+        private Label zoneNameLabel;
+        @FXML
+        private Label lockerIDLabel, lockerTypeLabel, lockerPasswordLabel, lockerSizeLabel;
+        @FXML
+        private Label startDateLabel, startTimeLabel;
+        @FXML private Label typeKeyLabel;
+        @FXML
+        private Label endDateLabel, endTimeLabel;
+        @FXML
+        private ImageView lockerImageView;
+        private HashMap<String, String> lockerDetails;
+        private LockerZoneListFileDatasource lockerZoneListFileDatasource;
+        private LockerZoneList lockerZoneList;
+        private Locker locker;
+        private LockerZone zone;
+        private File pendingProfilePicture;
+        private LoginSession loginSession;
+        private boolean pendingDefaultImage = false;
 
-            @FXML void onDefault(){
-                pendingDefaultImage = true;
-                pendingProfilePicture = null;
-                lockerImageView.setImage(new Image(getClass().getResource("/images/defaultImageLocker.png").toExternalForm()));
-            }
+        @FXML HBox rootPane;
 
-            @FXML
-            void onUpload(ActionEvent event){
-                try{
-                    FileChooser chooser = new FileChooser();
-                    chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
-                    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("images PNG JPG", "*.png", "*.jpg", "*.jpeg"));
-                    Node source = (Node) event.getSource();
-                    File file = chooser.showOpenDialog(source.getScene().getWindow());
-                    if(file != null){
+        public void initialize() {
+            loginSession = LoginSession.getLoginSession();
+            Object data = FXRouter.getData();
+            lockerDetails = (HashMap<String, String>) data;
+            loadPersonalSetting();
+            lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+            lockerZoneList = lockerZoneListFileDatasource.readData();
+            zone = lockerZoneList.findZoneByName(lockerDetails.get("zone"));
+            locker = zone.findLockerById(Integer.parseInt(lockerDetails.get("id")));
+            showDetail(locker);
+        }
+
+        @FXML
+        void onBackButton() {
+            try {
+                FXRouter.goTo("main-user-info-locker");
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        private void loadPersonalSetting() {
+            Setting setting = loginSession.getCurrentAccount().getSetting();
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
+        }
+
+
+        private void showDetail(Locker locker) {
+            if (locker.getItemsPicturePath().startsWith("/images/")) {
+                lockerImageView.setImage(new Image(getClass().getResource(locker.getItemsPicturePath()).toExternalForm()));
+            } else {
+                lockerImageView.setImage(new Image(new File(locker.getItemsPicturePath()).toURI().toString()));
+            }
+            lockerIDLabel.setText(String.valueOf(locker.getId()));
+            if (locker instanceof ManualLocker manualLocker) {
+                typeKeyLabel.setText(manualLocker.getTypeKey());
+            } else {
+                typeKeyLabel.setText("-");
+            }
+            lockerPasswordLabel.setText(locker.getPassKey());
+            lockerSizeLabel.setText(String.valueOf(locker.getSize()));
+            String[] dateString = locker.getStartDate().split(" ");
+            startDateLabel.setText(dateString[0]);
+            startTimeLabel.setText(dateString[1]);
+            String[] endDateString = locker.getEndDate().split(" ");
+            endDateLabel.setText(endDateString[0]);
+            endTimeLabel.setText(endDateString[1]);
+            lockerTypeLabel.setText(locker.getTypeLocker());
+            usernameLabel.setText(loginSession.getCurrentUsername());
+            zoneNameLabel.setText(lockerDetails.get("zone"));
+        }
+
+        @FXML
+        void onDefault() {
+            pendingDefaultImage = true;
+            pendingProfilePicture = null;
+            lockerImageView.setImage(new Image(getClass().getResource("/images/defaultImageLocker.png").toExternalForm()));
+        }
+
+        @FXML
+        void onUpload(ActionEvent event) {
+            try {
+                FileChooser chooser = new FileChooser();
+                chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
+                chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("images PNG JPG", "*.png", "*.jpg", "*.jpeg"));
+                Node source = (Node) event.getSource();
+                File file = chooser.showOpenDialog(source.getScene().getWindow());
+                if (file != null) {
+                    pendingDefaultImage = false;
+                    pendingProfilePicture = file;
+                    lockerImageView.setImage(new Image(file.toURI().toString()));
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        @FXML
+        private void onConfirm() {
+            try {
+                if (pendingDefaultImage) {
+                    Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+                    confirm.setTitle("Confirm Default to Image");
+                    confirm.setHeaderText("Are you sure?");
+                    confirm.setContentText("This will replace your current image with the default image.");
+                    var userSelection = confirm.showAndWait();
+                    if (userSelection.isPresent() && userSelection.get() == ButtonType.OK) {
+                        String oldPath = locker.getItemsPicturePath();
+                        if (!oldPath.equals("/images/defaultImageLocker.png")) {
+                            File oldFile = new File(oldPath);
+                            if (oldFile.exists()) {
+                                oldFile.delete();
+                            }
+                        }
+                        locker.changeItemsPicturePath("/images/defaultImageLocker.png");
+                        lockerZoneListFileDatasource.writeData(lockerZoneList);
+                        lockerImageView.setImage(new Image(getClass().getResource("/images/defaultImageLocker.png").toExternalForm()));
                         pendingDefaultImage = false;
-                        pendingProfilePicture = file;
-                        lockerImageView.setImage(new Image(file.toURI().toString()));
                     }
-                }catch (Exception e){
-                    e.printStackTrace();
+                    return;
                 }
+                if (pendingProfilePicture != null) {
+                    Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+                    confirm.setTitle("Confirm New Image");
+                    confirm.setHeaderText("Are you sure?");
+                    confirm.setContentText("This will replace your current image with your current locker image.");
+                    var userSelection = confirm.showAndWait();
+                    if (userSelection.isPresent() && userSelection.get() == ButtonType.OK) {
+                        File destDir = new File("data", "locker");
+                        if (!destDir.exists()) destDir.mkdirs();
+                        String[] fileSplit = pendingProfilePicture.getName().split("\\.");
+                        String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "." + fileSplit[fileSplit.length - 1];
+                        Path target = FileSystems.getDefault().getPath(
+                                destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
+                        );
+                        String oldPath = locker.getItemsPicturePath();
+                        if (!oldPath.equals("/images/defaultImageLocker.png")) {
+                            File oldFile = new File(oldPath);
+                            if (oldFile.exists()) {
+                                oldFile.delete();
+                            }
+                        }
+                        Files.copy(pendingProfilePicture.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
+                        locker.changeItemsPicturePath("data/locker/" + filename);
+                        lockerZoneListFileDatasource.writeData(lockerZoneList);
+                        lockerImageView.setImage(new Image(pendingProfilePicture.toURI().toString()));
+                        pendingProfilePicture = null;
+                    }
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
 
-            @FXML private void onConfirm(){
-               try{
-                   if(pendingDefaultImage) {
-                       Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-                       confirm.setTitle("Confirm Default to Image");
-                       confirm.setHeaderText("Are you sure?");
-                       confirm.setContentText("This will replace your current image with the default image.");
-                       var userSelection = confirm.showAndWait();
-                       if (userSelection.isPresent() && userSelection.get() == ButtonType.OK) {
-                           String oldPath = locker.getItemsPicturePath();
-                           if (!oldPath.equals("/images/defaultImageLocker.png")) {
-                               File oldFile = new File(oldPath);
-                               if (oldFile.exists()) {
-                                   oldFile.delete();
-                               }
-                           }
-                           locker.changeItemsPicturePath("/images/defaultImageLocker.png");
-                           lockerZoneListFileDatasource.writeData(lockerZoneList);
-                           lockerImageView.setImage(new Image(getClass().getResource("/images/defaultImageLocker.png").toExternalForm()));
-                           new Alert(Alert.AlertType.INFORMATION, "Locker photo reset to default successfully.").showAndWait();
-                           pendingDefaultImage = false;
-                       }
-                       return;
-                   }
-                   if(pendingProfilePicture != null) {
-                       Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-                       confirm.setTitle("Confirm New Image");
-                       confirm.setHeaderText("Are you sure?");
-                       confirm.setContentText("This will replace your current image with your current locker image.");
-                       var userSelection = confirm.showAndWait();
-                       if (userSelection.isPresent() && userSelection.get() == ButtonType.OK) {
-                           File destDir = new File("data", "locker");
-                           if (!destDir.exists()) destDir.mkdirs();
-                           String[] fileSplit = pendingProfilePicture.getName().split("\\.");
-                           String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "." + fileSplit[fileSplit.length - 1];
-                           Path target = FileSystems.getDefault().getPath(
-                                   destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
-                           );
-                           String oldPath = locker.getItemsPicturePath();
-                           if (!oldPath.equals("/images/defaultImageLocker.png")) {
-                               File oldFile = new File(oldPath);
-                               if (oldFile.exists()) {
-                                   oldFile.delete();
-                               }
-                           }
-                           Files.copy(pendingProfilePicture.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
-                           locker.changeItemsPicturePath("data/locker/" + filename);
-                           lockerZoneListFileDatasource.writeData(lockerZoneList);
-                           lockerImageView.setImage(new Image(pendingProfilePicture.toURI().toString()));
-                           new Alert(Alert.AlertType.INFORMATION, "New locker photo has been saved.").showAndWait();
-                           pendingProfilePicture = null;
-                       }
-                       return;
-                   }
-                   new Alert(Alert.AlertType.INFORMATION, "No changes to confirm.").showAndWait();
-               }catch (Exception e){
-                   e.printStackTrace();
-               }
 
-
-            }
+        }
 
 
     }

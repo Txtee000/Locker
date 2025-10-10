@@ -17,6 +17,9 @@
                </padding>
             </Label>
          </children>
+         <padding>
+            <Insets right="40.0" />
+         </padding>
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
          <children>
@@ -29,6 +32,9 @@
                </padding>
             </Label>
          </children>
+         <padding>
+            <Insets left="25.0" right="50.0" />
+         </padding>
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
          <children>
@@ -38,7 +44,7 @@
             <Insets />
          </HBox.margin>
          <padding>
-            <Insets left="10.0" right="10.0" />
+            <Insets left="25.0" right="25.0" />
          </padding>
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
@@ -46,7 +52,7 @@
             <Label fx:id="endDateLabel" text="End Date" />
          </children>
          <padding>
-            <Insets left="10.0" right="10.0" />
+            <Insets left="25.0" right="25.0" />
          </padding>
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
@@ -55,7 +61,7 @@
             <Label fx:id="typekeyLabel1" />
          </children>
          <padding>
-            <Insets left="10.0" right="10.0" />
+            <Insets left="50.0" right="25.0" />
          </padding>
       </HBox>
    </children>

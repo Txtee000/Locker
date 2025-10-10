@@ -59,7 +59,9 @@
 #selectZone .list-cell{
     -fx-padding: 10;
 }
-
+.lockerScrollPanel .viewport{
+    -fx-padding: 10;
+}
 .lockerScrollPanel{
     -fx-background-color: transparent;
     -fx-background : transparent;

@@ -99,6 +99,7 @@ public class MainUserSelectZoneController {
         try {
             VBox vBox = new VBox();
             vBox.setSpacing(10);
+            vBox.setPadding(new Insets(10, 15, 10, 15));
             lockerList = new ArrayList<>();
             lockerList.addAll(selectedZone.getLockerList());
             Collections.sort(lockerList);
@@ -115,7 +116,6 @@ public class MainUserSelectZoneController {
                 }
                 FXComponent.addTo(vBox, "locker-component", lockerDetails);
             }
-
             lockerListScrollPane.setContent(vBox);
             lockerListScrollPane.setFitToWidth(true);
             lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);

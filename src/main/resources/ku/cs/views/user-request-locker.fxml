@@ -305,7 +305,7 @@
                                                 <VBox prefHeight="45.0" prefWidth="442.0">
                                                    <children>
                                                       <DatePicker fx:id="startLockerDate" onAction="#startLockerDateDatePicker" prefHeight="25.0" prefWidth="279.0" promptText="Select the date you begin using the locker" styleClass="Field" />
-                                                      <Label fx:id="errorStartDate" prefHeight="17.0" prefWidth="257.0" text="errorStartDate" textFill="RED">
+                                                      <Label fx:id="errorStartDate" prefHeight="17.0" prefWidth="257.0" styleClass="errorLabel" text="errorStartDate" textFill="RED">
                                                          <VBox.margin>
                                                             <Insets left="15.0" top="5.0" />
                                                          </VBox.margin>
@@ -345,7 +345,7 @@
                                                    <children>
                                                       <VBox prefHeight="45.0" prefWidth="528.0">
                                                          <children>
-                                                            <Label fx:id="errorStartTime" prefHeight="17.0" prefWidth="313.0" text="errorStartTime" textFill="RED">
+                                                            <Label fx:id="errorStartTime" prefHeight="17.0" prefWidth="313.0" styleClass="errorLabel" text="errorStartTime" textFill="RED">
                                                                <VBox.margin>
                                                                   <Insets left="15.0" right="15.0" top="5.0" />
                                                                </VBox.margin>
@@ -384,7 +384,7 @@
                                                       <VBox prefHeight="45.0" prefWidth="528.0">
                                                          <children>
                                                             <DatePicker fx:id="endLockerDate" onAction="#endLockerDateDatePicker" prefHeight="25.0" prefWidth="275.0" promptText="Select the date you begin using the locker" styleClass="Field" />
-                                                            <Label fx:id="errorEndDate" prefHeight="17.0" prefWidth="276.0" text="errorEndDate" textFill="RED">
+                                                            <Label fx:id="errorEndDate" prefHeight="17.0" prefWidth="276.0" styleClass="errorLabel" text="errorEndDate" textFill="RED">
                                                                <VBox.margin>
                                                                   <Insets left="15.0" top="5.0" />
                                                                </VBox.margin>
@@ -422,7 +422,7 @@
                                                       </VBox>
                                                    </children>
                                                 </VBox>
-                                                <Label fx:id="errorEndTime" prefHeight="17.0" prefWidth="417.0" text="errortEndTime" textFill="RED">
+                                                <Label fx:id="errorEndTime" prefHeight="17.0" prefWidth="417.0" styleClass="errorLabel" text="errortEndTime" textFill="RED">
                                                    <VBox.margin>
                                                       <Insets left="15.0" right="15.0" top="5.0" />
                                                    </VBox.margin>

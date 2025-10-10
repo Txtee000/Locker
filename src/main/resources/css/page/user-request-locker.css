@@ -3,76 +3,99 @@
 }
 .container{
     -fx-background-color: -fx-color-background;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-border-color: linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary-dark 0%, -fx-color-secondary-dark 100%);
 }
 
 .FrameRequestLocker {
-    -fx-border-width: 2;
-    -fx-border-radius: 12;
-    -fx-border-color:  linear-gradient(to right, rgba(70, 60, 177, 0.94), rgba(46, 29, 236, 0.6));
 }
-.root {
-    -fx-background-color: linear-gradient(to bottom, #fafaff, #f7f7ff);
-    -fx-text-fill: #2a2a2a;
-    -fx-font-smoothing-type: gray;
-}
+
 .btn{
-    -fx-background-color: linear-gradient(to right, rgba(70, 60, 177, 0.94), rgba(46, 29, 236, 0.6));
-    -fx-text-fill: white;
+    -fx-background-color:  -fx-color-primary;
     -fx-border-color:  None;
 }
 .btn:hover{
-    -fx-background-color: linear-gradient(to right, rgba(85, 75, 200, 1), rgba(60, 45, 255, 0.85));
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary-light 0%, -fx-color-primary 100%);
     -fx-effect: dropshadow(gaussian, rgba(70, 60, 177, 0.4), 10, 0.3, 0, 3);
     -fx-scale-x: 1.04;
     -fx-scale-y: 1.04;
     -fx-cursor: hand;
 }
 .btn:pressed {
-    -fx-background-color: linear-gradient(to right, rgba(60, 50, 170, 0.95), rgba(40, 20, 210, 0.8));
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary-dark 0%, -fx-color-primary 100%);
     -fx-translate-y: 1.5;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0.3, 0, 1);
 }
 
 .line{
-    -fx-background-color: linear-gradient(to right, rgba(70, 60, 177, 0.94), rgba(46, 29, 236, 0.6));
-    -fx-border-color:  transparent;
+    -fx-border-color: linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary-light 0%, -fx-color-secondary-dark 100%);
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary-light 0%, -fx-color-secondary-dark 100%);
 }
 .Field{
-    -fx-border-color: linear-gradient(to right, rgba(70, 60, 177, 0.94), rgba(46, 29, 236, 0.6));
-    -fx-background-color: white;
+    -fx-border-color: linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary-light 0%, -fx-color-secondary-light 100%);
+    -fx-background-color: -fx-color-background;
     -fx-border-width: 2;
     -fx-background-radius: 20;
     -fx-border-radius: 20;
 }
 .combo-box:editable{
-    -fx-background-color: white;
+    -fx-background-color: -fx-color-background;
     -fx-background-radius: 20;
     -fx-border-radius: 20;
     -fx-border-width: 2px;
 }
 .combo-box:editable .text-field{
     -fx-background-radius: 12 0 0 12;
-    -fx-background-color: white;
+    -fx-background-color: -fx-color-background;
     -fx-prompt-text-fill: #b3b3b3;
 }
 .combo-box:editable .arrow-button{
     -fx-background-radius: 12 12 12 12;
-    -fx-background-color: white;
+    -fx-background-color: -fx-color-background;
 }
+.combo-box:editable .list-cell{
+    -fx-background-color: -fx-color-background;
+}
+
 .date-picker .text-field{
-    -fx-background-color: white;
+    -fx-background-color:-fx-color-background;
+    -fx-text-fill: -fx-color-text-primary;
     -fx-background-radius: 12 0 0 12;
     -fx-border-radius: 12 0 0 12;
 }
 
 .date-picker .arrow-button{
-    -fx-background-color: white;
+    -fx-background-color: -fx-color-background;
+    -fx-border-color: -fx-color-background;
     -fx-background-radius: 12 12 12 12;
     -fx-border-radius: 12 12 12 12;
+}
+
+
+.date-picker-popup{
+    -fx-background-color: -fx-color-background;
+}
+
+.date-picker-popup .month-year-pane{
+    -fx-background-color: -fx-color-background;
+}
+.date-picker-popup .calendar-grid .day-cell:hover{
+    -fx-background-color: #0d8acd;
+}
+
+.date-picker-popup .calendar-grid .day-name-cell{
+    -fx-background-color: -fx-color-background;
+}
+.date-picker-popup .calendar-grid .day-cell{
+    -fx-background-color: -fx-color-background;
 }
 .frameShowLocker{
     -fx-border-width: 2;
     -fx-border-color:  linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%);
     -fx-border-radius: 20;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 16, 0.25, 0, 6);
+}
+.errorLabel{
+   -fx-text-fill : red;
 }
