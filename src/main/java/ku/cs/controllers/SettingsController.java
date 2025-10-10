@@ -209,6 +209,28 @@ public class SettingsController {
         }
     }
 
+
+    @FXML protected void onRemoveProfile() {
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Confirm Remove");
+        confirm.setContentText("This will replace your current image with your default image.");
+        confirm.setHeaderText("Are you sure?");
+        var  userSelection = confirm.showAndWait();
+        if (userSelection.isPresent() && userSelection.get() == ButtonType.OK) {
+            String oldPath = loginSession.getCurrentAccount().getProfilePicturePath();
+            if (!oldPath.equals("/images/defaultPfp.jpg")) {
+                File oldFile = new File(oldPath);
+                if (oldFile.exists()) {
+                    oldFile.delete();
+                }
+            }
+            loginSession.getCurrentAccount().changeProfilePicture("/images/defaultPfp.jpg");
+            account.changeProfilePicture("/images/defaultPfp.jpg");
+            accountListDataSource.writeData(accountList);
+            profileImage.setImage(new Image(getClass().getResource("/images/defaultPfp.jpg").toExternalForm()));
+        }
+    }
+
     @FXML protected void onChangeProfile(ActionEvent event) {
         FileChooser chooser = new FileChooser();
         chooser.setInitialDirectory(new File(System.getProperty("user.dir")));

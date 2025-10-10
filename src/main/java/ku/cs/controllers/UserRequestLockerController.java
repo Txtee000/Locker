@@ -2,6 +2,7 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 import ku.cs.models.*;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
@@ -23,6 +24,7 @@ public class UserRequestLockerController {
     @FXML private ComboBox<String> endHour;
     @FXML private ComboBox<String> startMinute;
     @FXML private ComboBox<String> endMinute;
+    @FXML private HBox rootPane;
     @FXML private Label usernameLabel;
     @FXML private Label DateStartLabel;
     @FXML private Label zoneLabel;
@@ -57,6 +59,7 @@ public class UserRequestLockerController {
         hourEndLabel.setText("");
         minuteEndLabel.setText("");
         lockerDetails = (HashMap<String,String>) data;
+        loadPersonalSetting();
         datasourceRequest = new RequestListFileDatasource("request-list.json");
         requestList = datasourceRequest.readData();
         zoneLabel.setText(lockerDetails.get("zone"));
@@ -82,6 +85,19 @@ public class UserRequestLockerController {
         errorEndDate.setText("");
         errorStartTime.setText("");
         errorEndTime.setText("");
+    }
+
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
     }
 
     @FXML

@@ -36,7 +36,7 @@
     -fx-font-size: 17px;
 }
 .selectZone{
-    -fx-background-color: None;
+    -fx-background-color: transparent;
     -fx-border-color: #bababa;
     -fx-border-radius: 10 10 10 10;
 }
@@ -45,14 +45,16 @@
     -fx-background-radius: 10;
     -fx-border-radius: 10;
 }
-#selectZone:showing{
+.selectZone:showing{
     -fx-border-radius: 10 10 0 0;
+    -fx-background-radius: 10 10 0 0;
 }
-#selectZone .list-view{
-    -fx-background-color: white;
+.selectZone .list-view{
+    -fx-background-color: -fx-color-background;
+    -fx-control-inner-background: -fx-color-background;
 }
-#selectZone .list-view:hover{
-    -fx-background-color: #bababa;
+.selectZone .list-view:hover{
+    -fx-background-color:linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary 0%, -fx-color-secondary 100%);
 }
 #selectZone .list-cell{
     -fx-padding: 10;
@@ -60,6 +62,7 @@
 
 .lockerScrollPanel{
     -fx-background-color: transparent;
+    -fx-background : transparent;
     -fx-border-color:  linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%) ;
     -fx-background-insets: 0;
     -fx-border-radius: 20;

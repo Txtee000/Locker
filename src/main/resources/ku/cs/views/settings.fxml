@@ -59,7 +59,7 @@
                                                 <Insets bottom="6.0" left="10.0" right="10.0" top="6.0" />
                                              </padding>
                                           </Button>
-                                          <Button mnemonicParsing="false" styleClass="secondBtn" text="Remove">
+                                          <Button mnemonicParsing="false" onAction="#onRemoveProfile" styleClass="secondBtn" text="Remove">
                                              <padding>
                                                 <Insets bottom="6.0" left="10.0" right="10.0" top="6.0" />
                                              </padding>

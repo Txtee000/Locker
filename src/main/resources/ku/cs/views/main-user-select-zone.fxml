@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
@@ -165,12 +166,15 @@
                      <padding>
                         <Insets left="50.0" />
                      </padding>
+                     <HBox.margin>
+                        <Insets bottom="5.0" />
+                     </HBox.margin>
                   </VBox>
                </children>
                 </HBox>
-            <HBox alignment="CENTER_LEFT" minHeight="19.0" prefHeight="19.0" prefWidth="861.0">
+            <HBox alignment="CENTER" minHeight="19.0" prefHeight="19.0" prefWidth="861.0">
                <VBox.margin>
-                  <Insets left="40.0" right="40.0" />
+                  <Insets bottom="5.0" left="40.0" right="40.0" />
                </VBox.margin>
                <children>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
@@ -234,10 +238,14 @@
                     <children>
                         <VBox prefHeight="510.0" prefWidth="875.0" HBox.hgrow="ALWAYS">
                             <children>
-                                <ScrollPane fx:id="lockerListScrollPane" prefHeight="570.0" prefWidth="825.0" styleClass="lockerScrollPanel" VBox.vgrow="ALWAYS">
+                                <ScrollPane fx:id="lockerListScrollPane" prefHeight="570.0" prefWidth="825.0" VBox.vgrow="ALWAYS">
                                     <VBox.margin>
                                         <Insets bottom="15.0" left="40.0" right="40.0" />
                                     </VBox.margin>
+                           <styleClass>
+                              <String fx:value="container" />
+                              <String fx:value="lockerScrollPanel" />
+                           </styleClass>
                                 </ScrollPane>
                             </children>
                         </VBox>
