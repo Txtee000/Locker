@@ -5,6 +5,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
+import ku.cs.models.Account;
 import ku.cs.models.AccountList;
 import ku.cs.models.User;
 import ku.cs.services.AccountListDataSource;
@@ -86,6 +87,30 @@ public class RegisterController {
             }
         }
     }
+
+    private boolean isEmailTaken(String emailString){
+        for(Account account: accountList.getAccountList()){
+           if(account instanceof User user){
+               if(emailString.equals(user.getEmail())){
+                   return true;
+               }
+           }
+        }
+        return false;
+    }
+
+    private boolean isPhoneNumberTaken(String phoneNumberString){
+        for(Account account: accountList.getAccountList()){
+            if(account instanceof User user){
+                if (user.getPhoneNumber().equals(phoneNumberString)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+
     private boolean checkEmailFormat(String emailString){
         if(emailString.isEmpty()){
             errorEmailLabel.setText("Please enter your email address.");
@@ -93,6 +118,10 @@ public class RegisterController {
         }
         if(!Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}$").matcher(emailString).matches()){
             errorEmailLabel.setText("Enter a valid email address.");
+            return false;
+        }
+        if(isEmailTaken(emailString)){
+            errorEmailLabel.setText("This email address is already taken.");
             return false;
         }
         return true;
@@ -104,6 +133,10 @@ public class RegisterController {
         }
         if(!Pattern.compile("^0[0-9]{9}$").matcher(phoneNumberString).matches()){
             errorPhoneLabel.setText("Enter a valid 10-digit number.");
+            return false;
+        }
+        if(isPhoneNumberTaken(phoneNumberString)){
+            errorPhoneLabel.setText("This phone number is already taken.");
             return false;
         }
         return true;
