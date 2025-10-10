@@ -23,7 +23,7 @@
             {
                 "type": "ManualLocker",
                 "id": 2,
-                "status": 1,
+                "status": 0,
                 "size": 3,
                 "typeLocker": "Manual",
                 "passKey": "",

@@ -17,9 +17,17 @@
     -fx-text-fill: -fx-color-text-primary;
     -fx-font-size: 40;
 }
-.scrollView{
+.scroll-pane{
     -fx-background-color: -fx-color-border;
 }
-.scrollView .viewport{
+.scroll-pane .viewport{
     -fx-background-color: -fx-color-surface2;
+}
+.scroll-pane .scroll-bar {
+    -fx-background-color: transparent;
+}
+.scroll-pane .scroll-bar .thumb {
+    -fx-background-color: -fx-color-primary-dark;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 3px;
 }

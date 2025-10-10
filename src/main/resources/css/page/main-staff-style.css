@@ -119,11 +119,19 @@
 #maintain{
     -fx-background-color: linear-gradient(to right, #8E86F0, #6E63E5);
 }
-.scrollView{
+.scroll-pane{
     -fx-background-color: -fx-color-surface2;
 }
-.scrollView .viewport{
+.scroll-pane .viewport{
     -fx-background-color: -fx-color-surface2;
+}
+.scroll-pane .scroll-bar {
+    -fx-background-color: transparent;
+}
+.scroll-pane .scroll-bar .thumb {
+    -fx-background-color: -fx-color-primary-dark;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 3px;
 }
 #table-head-tab{
     -fx-border-color: transparent transparent -fx-color-border transparent;
