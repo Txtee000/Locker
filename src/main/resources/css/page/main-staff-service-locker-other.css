@@ -8,6 +8,7 @@
     -fx-background-color: #f28bbe;
     -fx-text-fill: white;
     -fx-background-radius: 10;
+    -fx-font-size: 16;
 }
 .btn:hover{
     -fx-background-color: #c24a84;
@@ -16,6 +17,9 @@
 #title{
     -fx-text-fill: -fx-color-text-primary;
     -fx-font-size: 40;
+}
+#errorLabel{
+    -fx-text-fill: -fx-color-text-status1;
 }
 .scroll-pane{
     -fx-background-color: -fx-color-border;

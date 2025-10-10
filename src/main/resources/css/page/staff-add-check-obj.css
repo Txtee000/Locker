@@ -17,10 +17,10 @@
 }
 #errorLabel{
     -fx-font-size: 16;
+    -fx-text-fill: -fx-color-text-status1;
 }
 #title{
     -fx-font-size: 40;
-
 }
 #backBtn{
     -fx-background-color: #9c92f4;
