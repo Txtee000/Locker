@@ -155,7 +155,7 @@
     },
     {
         "endDate": "2025-10-12 00:00",
-        "expired": false,
+        "expired": true,
         "lockerRequestId": 1,
         "lockerRequestZone": "ฟาร์มไก่",
         "passUsed": "",
@@ -166,7 +166,7 @@
     },
     {
         "endDate": "2025-10-12 00:00",
-        "expired": false,
+        "expired": true,
         "lockerRequestId": 2,
         "lockerRequestZone": "ฟาร์มไก่",
         "passUsed": "",

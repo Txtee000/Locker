@@ -61,7 +61,7 @@
         "authentication": {
             "username": "admin",
             "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
-            "lastLoginDateTime": "2025-10-11T21:40:02",
+            "lastLoginDateTime": "2025-10-12T04:14:42",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
@@ -354,5 +354,27 @@
             "c"
         ],
         "currentZone": "c"
+    },
+    {
+        "type": "staff",
+        "authentication": {
+            "username": "aa",
+            "password": "a",
+            "lastLoginDateTime": "2025-10-12T04:14:54",
+            "isDefaultPassword": true
+        },
+        "firstname": "a",
+        "lastname": "a",
+        "role": "staff",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
+        },
+        "zoneList": [
+        ],
+        "currentZone": ""
     }
 ]
