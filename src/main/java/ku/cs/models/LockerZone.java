@@ -117,6 +117,37 @@ public class LockerZone {
         this.keyList = keyList;
     }
 
+    public ArrayList<Locker> filterLockerSize(ArrayList<Locker> lockers,int lockerSize){
+        ArrayList<Locker> filteredLocker = new  ArrayList<>();
+        for(Locker locker : lockers){
+            if(locker.getSize() == lockerSize){
+                filteredLocker.add(locker);
+            }
+        }
+        return filteredLocker;
+    }
+
+    public ArrayList<Locker> filterLockerType(ArrayList<Locker> lockers,String lockerType){
+        ArrayList<Locker> filteredLocker = new  ArrayList<>();
+        for(Locker locker : lockers){
+            if(locker.getTypeLocker().equals(lockerType)){
+                filteredLocker.add(locker);
+            }
+        }
+        return filteredLocker;
+    }
+
+    public ArrayList<Locker> filterLockerKeyType(ArrayList<Locker> lockers,String lockerKey){
+        ArrayList<Locker> filteredLocker = new  ArrayList<>();
+        for(Locker locker : lockers){
+            if(locker instanceof ManualLocker manualLocker){
+                if(manualLocker.getTypeKey().equals(lockerKey)){
+                    filteredLocker.add(locker);
+                }
+            }
+        }
+        return filteredLocker;
+    }
 
     public ArrayList<Locker> getLockerList() {return lockerList;}
     public ArrayList<Key> getKeyList() {return keyList;}

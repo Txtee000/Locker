@@ -140,7 +140,7 @@
                         <Insets bottom="15.0" />
                     </VBox.margin>
                <children>
-                  <VBox prefHeight="21.0" prefWidth="622.0">
+                  <VBox prefHeight="90.0" prefWidth="997.0">
                      <children>
                         <VBox prefHeight="14.0" prefWidth="622.0">
                            <children>
@@ -157,11 +157,30 @@
                               <Insets bottom="10.0" />
                            </padding>
                         </VBox>
-                        <ComboBox fx:id="selectZone" onAction="#OnSearchZone" prefHeight="25.0" prefWidth="294.0" promptText="Select a Zone" styleClass="selectZone">
-                           <VBox.margin>
-                              <Insets left="10.0" />
-                           </VBox.margin>
-                        </ComboBox>
+                        <HBox prefHeight="39.0" prefWidth="705.0">
+                           <children>
+                              <ComboBox fx:id="selectZone" onAction="#OnSearchZone" prefHeight="25.0" prefWidth="294.0" promptText="Select a Zone" styleClass="selectZone" />
+                              <Label fx:id="filterLabel" prefHeight="39.0" prefWidth="55.0" text="Filter : ">
+                                 <font>
+                                    <Font size="17.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets left="15.0" right="15.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <ComboBox fx:id="lockerSizeCombo" prefHeight="95.0" prefWidth="119.0" promptText="Size" styleClass="selectZone">
+                                 <HBox.margin>
+                                    <Insets right="15.0" />
+                                 </HBox.margin>
+                              </ComboBox>
+                              <ComboBox fx:id="lockerTypeCombo" prefHeight="84.0" prefWidth="150.0" promptText="Locker Type" styleClass="selectZone">
+                                 <HBox.margin>
+                                    <Insets right="15.0" />
+                                 </HBox.margin>
+                              </ComboBox>
+                              <ComboBox fx:id="keyTypeCombo" prefHeight="59.0" prefWidth="150.0" promptText="Key Type" styleClass="selectZone" />
+                           </children>
+                        </HBox>
                      </children>
                      <padding>
                         <Insets left="50.0" />
