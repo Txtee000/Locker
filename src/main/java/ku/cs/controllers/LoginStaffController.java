@@ -3,10 +3,9 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
-import ku.cs.models.AccountList;
-import ku.cs.models.Authentication;
-import ku.cs.models.LoginSession;
-import ku.cs.models.Staff;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.StackPane;
+import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
@@ -17,19 +16,31 @@ public class LoginStaffController {
     @FXML private TextField giveNewPasswordTextField;
     @FXML private TextField giveConfirmPasswordTextField;
     @FXML private Label errorLabel;
+    @FXML private StackPane rootPane;
 
     private Datasource<AccountList> datasourceAccount;
     private AccountList accountList;
-    private String username;
     private LoginSession loginSession;
 
     @FXML public void initialize(){
         loginSession = LoginSession.getLoginSession();
-
+        loadPersonalSetting();
         errorLabel.setText("");
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
 
+    }
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
     }
 
     @FXML protected void enterChangeNewPassword(){
@@ -38,15 +49,15 @@ public class LoginStaffController {
         String confirmPassword = giveConfirmPasswordTextField.getText();
 
         if(currentPassword.equals("") || newPassword.equals("") || confirmPassword.equals("")){
-            errorLabel.setText("กรุณากรอกรหัสผ่านให้ครบทุกช่อง");
+            errorLabel.setText("Enter your password");
             return;
         }
         else if(!newPassword.equals(confirmPassword)){
-            errorLabel.setText("รหัสผ่านใหม่ไม่ตรงกัน");
+            errorLabel.setText("New passwords don't match");
             return;
         }
         else if(newPassword.equals(currentPassword)){
-            errorLabel.setText("รหัสผ่านต้องไม่เหมือนรหัสผ่านปัจจุบัน");
+            errorLabel.setText("New password must not match the current password.");
             return;
         }
 

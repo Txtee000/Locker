@@ -61,7 +61,7 @@
         "authentication": {
             "username": "admin",
             "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
-            "lastLoginDateTime": "2025-10-11T19:48:06",
+            "lastLoginDateTime": "2025-10-11T21:40:02",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
@@ -80,7 +80,7 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-11T19:50:54",
+            "lastLoginDateTime": "2025-10-11T21:43:12",
             "isDefaultPassword": false
         },
         "firstname": "ณัฐพล",
@@ -331,5 +331,28 @@
         "zoneList": [
         ],
         "currentZone": ""
+    },
+    {
+        "type": "staff",
+        "authentication": {
+            "username": "t",
+            "password": "jjXCzTv2ZBvbDiBQt2kyy7LmA0oN2swdm+qCprpX988=",
+            "lastLoginDateTime": "2025-10-11T21:43:15",
+            "isDefaultPassword": false
+        },
+        "firstname": "t",
+        "lastname": "t",
+        "role": "staff",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontSize": "medium",
+            "fontStyle": "Prompt",
+            "theme": "light"
+        },
+        "zoneList": [
+            "c"
+        ],
+        "currentZone": "c"
     }
 ]

@@ -1,0 +1,39 @@
+*{
+    -fx-text-fill: -fx-color-text-primary;
+}
+.body{
+    -fx-background-color: #434343;
+}
+.container{
+    -fx-background-color: rgba(255, 255, 255, 0.8);
+    -fx-background-radius: 20;
+    -fx-border-color: linear-gradient(to left,#6E63E5, #8E86F0, #F28BBE,#E568A0);
+    -fx-font-size: 14;
+    -fx-border-radius: 10;
+    -fx-border-width: 3;
+    -fx-padding: 12;
+}
+#title{
+    -fx-font-size:60;
+}
+#errorLabel{
+    -fx-text-fill: red;
+    -fx-font-size: 14;
+}
+#backBtn{
+    -fx-background-color: #9c92f4;
+    -fx-background-radius: 50;
+}
+#backBtn:hover{
+    -fx-background-color: rgb(97, 84, 255);
+}
+#confirmBtn{
+    -fx-font-size: 24;
+    -fx-background-color: linear-gradient(to right, rgba(110, 99, 229, 0.84), rgba(253, 32, 117, 0.76));
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+}
+#confirmBtn:hover{
+    -fx-text-fill: linear-gradient(to right, rgba(110, 99, 229, 0.84), rgba(253, 32, 117, 0.76));
+    -fx-background-color: linear-gradient(to right, rgba(110, 99, 229, 0.28), rgba(253, 32, 117, 0.3));
+}
