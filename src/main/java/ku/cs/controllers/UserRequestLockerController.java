@@ -39,6 +39,10 @@ public class UserRequestLockerController {
     @FXML private Label errorEndDate;
     @FXML private Label errorStartTime;
     @FXML private Label errorEndTime;
+    @FXML private Label timeStartLabel;
+    @FXML private Label spiltStart;
+    @FXML private Label spiltEnd;
+    @FXML private Label timeEndLabel;
     private  boolean checkInputError;
     private RequestList requestList;
     private Datasource<RequestList> datasourceRequest;
@@ -52,6 +56,10 @@ public class UserRequestLockerController {
         loginSession = LoginSession.getLoginSession();
         Object data = FXRouter.getData();
         usernameLabel.setText(loginSession.getCurrentUsername());
+        timeStartLabel.setVisible(false);
+        timeEndLabel.setVisible(false);
+        spiltStart.setVisible(false);
+        spiltEnd.setVisible(false);
         DateStartLabel.setText("");
         hourStartLabel.setText("");
         minuteStartLabel.setText("");
@@ -141,15 +149,48 @@ public class UserRequestLockerController {
     }
     @FXML void startLockerDateDatePicker(){DateStartLabel.setText(startLockerDate.getValue().toString());}
 
-    @FXML void startHourComboBox(){hourStartLabel.setText(startHour.getValue());}
+    @FXML void startHourComboBox(){
+        if(startHour.getValue() != null) {
+            hourStartLabel.setText(startHour.getValue());
+            spiltStart.setVisible(true);
+            timeStartLabel.setVisible(true);
+        }else{
+            hourStartLabel.setText("");
+        }
+    }
 
     @FXML void endLockerDateDatePicker(){dateEndLabel.setText(endLockerDate.getValue().toString());}
 
-    @FXML void endHourComboBox(){hourEndLabel.setText(endHour.getValue());}
+    @FXML void endHourComboBox() {
+        if (endHour.getValue() != null) {
+            hourEndLabel.setText(endHour.getValue());
+            spiltEnd.setVisible(true);
+            timeEndLabel.setVisible(true);
+        }else{
+            hourEndLabel.setText("");
+        }
+    }
 
-    @FXML void endMinuteComboBox(){minuteEndLabel.setText(endMinute.getValue());}
+    @FXML void endMinuteComboBox() {
+        if (endMinute.getValue() != null) {
+            minuteEndLabel.setText(endMinute.getValue());
+            spiltEnd.setVisible(true);
+            timeEndLabel.setVisible(true);
+        }else{
+            minuteEndLabel.setText("");
+        }
+    }
 
-    @FXML void startMinuteComboBox(){minuteStartLabel.setText(startMinute.getValue());}
+    @FXML void startMinuteComboBox(){
+        if (startMinute.getValue() != null) {
+            minuteStartLabel.setText(startMinute.getValue());
+            startHour.setVisible(true);
+            timeStartLabel.setVisible(true);
+        }else{
+            minuteStartLabel.setText("");
+        }
+
+    }
 
 
     @FXML
