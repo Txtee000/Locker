@@ -8,6 +8,7 @@
 }
 .logoName{
     -fx-padding: 0 0 0 40;
+    -fx-font-size: 32px;
 }
 .navBar{
     -fx-background-color: -fx-color-surface;

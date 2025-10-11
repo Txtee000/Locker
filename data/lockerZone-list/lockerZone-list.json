@@ -50,14 +50,14 @@
             {
                 "type": "ManualLocker",
                 "id": 4,
-                "status": 1,
+                "status": 0,
                 "size": 3,
                 "typeLocker": "Manual",
                 "passKey": "1234",
-                "requester": "user",
+                "requester": "",
                 "inRequest": false,
-                "startDate": "2025-10-11 03:02",
-                "endDate": "2025-10-11 06:07",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Master Key"
             },
@@ -120,8 +120,8 @@
             {
                 "TYPEKEY": "Master Key",
                 "passKey": "1234",
-                "available": false,
-                "lockerId": 4
+                "available": true,
+                "lockerId": 0
             },
             {
                 "TYPEKEY": "Cable Key",
@@ -179,14 +179,14 @@
             {
                 "type": "ManualLocker",
                 "id": 2,
-                "status": 1,
+                "status": 0,
                 "size": 3,
                 "typeLocker": "Manual",
                 "passKey": "",
                 "requester": "",
                 "inRequest": false,
-                "startDate": "2025-10-11 12:12",
-                "endDate": "2025-10-11 13:11",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Master Key"
             },
@@ -207,14 +207,14 @@
             {
                 "type": "Locker",
                 "id": 4,
-                "status": 1,
+                "status": 0,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "4432",
-                "requester": "user",
+                "requester": "",
                 "inRequest": false,
-                "startDate": "2025-10-11 11:11",
-                "endDate": "2025-10-11 12:12",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
