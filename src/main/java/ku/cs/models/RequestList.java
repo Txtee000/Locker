@@ -54,5 +54,25 @@ public class RequestList {
         }
     }
 
+    public ArrayList<Request> filterRequestStatus(ArrayList<Request> requests,int status) {
+        ArrayList<Request> filteredRequests = new ArrayList<>();
+        if(status == -2){
+            for (Request request : requests) {
+                if(request.isExpired()){
+                    filteredRequests.add(request);
+                }
+            }
+        }
+        else {
+            for (Request request : requests) {
+                if (!request.isExpired() && request.getStatus() == status) {
+                    filteredRequests.add(request);
+                }
+            }
+        }
+        return filteredRequests;
+    }
+
+
     public ArrayList<Request> getRequestList() {return requestList;}
 }
