@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
@@ -28,9 +29,9 @@ import java.util.Collections;
 import java.util.HashMap;
 
 public class MainUserInfoLockerController {
-    @FXML
-    private ScrollPane LockerListScrollPane;
+    @FXML private ScrollPane LockerListScrollPane;
     @FXML private Label usernameLabel;
+    @FXML private ComboBox<String> zoneCombo;
     private Datasource<LockerZoneList>  lockerZoneListDatasource;
     private LockerZoneList lockerZoneList;
     @FXML private Circle profileCircle;
@@ -45,7 +46,8 @@ public class MainUserInfoLockerController {
         loadPersonalSetting();
         lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = lockerZoneListDatasource.readData();
-        showGrid();
+        setupZoneCombo();
+        showGrid("ALL");
     }
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
@@ -64,28 +66,65 @@ public class MainUserInfoLockerController {
         rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
     }
 
-    private void showGrid(){
-        try{
+    private void setupZoneCombo(){
+        zoneCombo.getItems().addAll("ALL");
+       for(LockerZone zone:lockerZoneList.getZoneList()){
+           zoneCombo.getItems().add(zone.getZoneName());
+       }
+       zoneCombo.setValue("ALL");
+       zoneCombo.getSelectionModel().selectedItemProperty().addListener(
+               (obs, oldVal, newVal) -> {
+                   if(newVal==null){
+                       return;
+                   }
+                   showGrid(newVal);
+               });
+    }
+
+    private void showGrid(String selectedZone){
+        try {
             VBox vBox = new VBox();
             vBox.setSpacing(10);
             vBox.setPadding(new Insets(10, 15, 10, 15));
-            for(LockerZone zone: lockerZoneList.getZoneList()){
-              ArrayList<Locker> ownLocker = zone.getOwnLockerList(loginSession.getCurrentUsername());
-              Collections.sort(ownLocker);
-              for(Locker locker : ownLocker){
-                  if(approveShowLocker(locker)) {
-                      HashMap<String,String> lockerDetails = new HashMap<>();
-                      lockerDetails.put("zone",zone.getZoneName());
-                      lockerDetails.put("id",String.valueOf(locker.getId()));
-                      lockerDetails.put("typeLocker",locker.getTypeLocker());
-                      lockerDetails.put("sizeLocker",String.valueOf(locker.getSize()));
-                      lockerDetails.put("itemsPicturePath",locker.getItemsPicturePath());
-                      if(locker instanceof ManualLocker ml) {
-                          lockerDetails.put("typeKey", ml.getTypeKey());
-                      }
-                      FXComponent.addTo(vBox,"user-own-locker-component",lockerDetails);
-                  }
-              }
+            if (selectedZone.equals("ALL")) {
+                for (LockerZone zone : lockerZoneList.getZoneList()) {
+                    ArrayList<Locker> ownLocker = zone.getOwnLockerList(loginSession.getCurrentUsername());
+                    Collections.sort(ownLocker);
+                    for (Locker locker : ownLocker) {
+                        if (approveShowLocker(locker)) {
+                            HashMap<String, String> lockerDetails = new HashMap<>();
+                            lockerDetails.put("zone", zone.getZoneName());
+                            lockerDetails.put("id", String.valueOf(locker.getId()));
+                            lockerDetails.put("typeLocker", locker.getTypeLocker());
+                            lockerDetails.put("sizeLocker", String.valueOf(locker.getSize()));
+                            lockerDetails.put("itemsPicturePath", locker.getItemsPicturePath());
+                            if (locker instanceof ManualLocker ml) {
+                                lockerDetails.put("typeKey", ml.getTypeKey());
+                            }
+                            FXComponent.addTo(vBox, "user-own-locker-component", lockerDetails);
+                        }
+                    }
+                }
+            }else{
+                LockerZone zone = lockerZoneList.findZoneByName(selectedZone);
+                if (zone != null) {
+                    ArrayList<Locker> ownLocker = zone.getOwnLockerList(loginSession.getCurrentUsername());
+                    Collections.sort(ownLocker);
+                    for (Locker locker : ownLocker) {
+                        if (approveShowLocker(locker)) {
+                            HashMap<String, String> lockerDetails = new HashMap<>();
+                            lockerDetails.put("zone", zone.getZoneName());
+                            lockerDetails.put("id", String.valueOf(locker.getId()));
+                            lockerDetails.put("typeLocker", locker.getTypeLocker());
+                            lockerDetails.put("sizeLocker", String.valueOf(locker.getSize()));
+                            lockerDetails.put("itemsPicturePath", locker.getItemsPicturePath());
+                            if (locker instanceof ManualLocker ml) {
+                                lockerDetails.put("typeKey", ml.getTypeKey());
+                            }
+                            FXComponent.addTo(vBox, "user-own-locker-component", lockerDetails);
+                        }
+                    }
+                }
             }
             LockerListScrollPane.setContent(vBox);
             LockerListScrollPane.setFitToWidth(true);

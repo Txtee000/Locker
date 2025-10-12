@@ -91,7 +91,7 @@
             if (locker instanceof ManualLocker manualLocker) {
                 typeKeyLabel.setText(manualLocker.getTypeKey());
             } else {
-                typeKeyLabel.setText("-");
+                typeKeyLabel.setText("N/A");
             }
             lockerPasswordLabel.setText(locker.getPassKey());
             lockerSizeLabel.setText(String.valueOf(locker.getSize()));
