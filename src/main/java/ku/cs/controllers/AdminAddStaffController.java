@@ -190,6 +190,11 @@ public class AdminAddStaffController {
         }
     }
 
+    @FXML protected void onRemoveProfile() {
+        pendingProfilePicture = null;
+        profileCircle.setFill(new ImagePattern(new Image(getClass().getResource("/images/defaultPfp.jpg").toExternalForm())));
+    }
+
     @FXML protected void onConfirmCreateStaff() {
 
         hideErrors();

@@ -29,6 +29,14 @@
 
 }
 
+#username {
+    -fx-font-size: 20px;
+}
+
+#role {
+    -fx-font-size: 12px;
+}
+
 #selectedBtn {
     -fx-padding: 5 0 5 20;
     -fx-background-color: linear-gradient(to right, -fx-color-primary-dark, -fx-color-primary-light);

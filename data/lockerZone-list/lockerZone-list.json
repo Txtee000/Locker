@@ -166,14 +166,14 @@
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 1,
+                "status": 0,
                 "size": 3,
                 "typeLocker": "Digital",
                 "passKey": "1234",
-                "requester": "user",
+                "requester": "",
                 "inRequest": false,
-                "startDate": "2025-10-12 02:01",
-                "endDate": "2025-10-13 02:02",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
@@ -265,14 +265,14 @@
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 1,
+                "status": 0,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "123123123",
-                "requester": "user",
+                "requester": "",
                 "inRequest": false,
-                "startDate": "2025-10-12 00:00",
-                "endDate": "2025-10-13 00:00",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
             }
         ],

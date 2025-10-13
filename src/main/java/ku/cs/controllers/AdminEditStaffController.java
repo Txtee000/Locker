@@ -62,10 +62,13 @@ public class AdminEditStaffController {
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
         hideErrors();
+
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
+
         datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = datasourceLockerZoneList.readData();
+
         account = (Staff) accountList.findAccountByUsername(staff.getAuthentication().getUsername());
 
         profileCircle.setFill(new ImagePattern(account.getProfileImage()));
@@ -138,6 +141,13 @@ public class AdminEditStaffController {
         }catch (Exception e){
             e.printStackTrace();
         }
+    }
+
+    @FXML void onRemoveProfile() {
+        pendingProfilePicture = null;
+        account.changeProfilePicture("/images/defaultPfp.jpg");
+        profileCircle.setFill(new ImagePattern(new Image(getClass().getResource("/images/defaultPfp.jpg").toExternalForm())));
+
     }
 
     private void hideErrors() {
