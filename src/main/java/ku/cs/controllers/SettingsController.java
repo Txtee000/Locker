@@ -213,7 +213,7 @@ public class SettingsController {
     @FXML protected void onRemoveProfile() {
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("Confirm Remove");
-        confirm.setContentText("This will replace your current image with your default image.");
+        confirm.setContentText("This will replace your current image with the default image.");
         confirm.setHeaderText("Are you sure?");
         var  userSelection = confirm.showAndWait();
         if (userSelection.isPresent() && userSelection.get() == ButtonType.OK) {

@@ -32,13 +32,13 @@
             </HBox>
             <HBox alignment="TOP_CENTER" fillHeight="false" prefHeight="660.0" prefWidth="1280.0">
                <children>
-                  <VBox prefHeight="490.0" prefWidth="362.0" styleClass="textFieldPane">
+                  <VBox prefHeight="490.0" prefWidth="420.0" styleClass="textFieldPane">
                      <children>
                         <HBox alignment="CENTER" prefHeight="96.0" prefWidth="640.0" spacing="10.0">
                            <children>
                               <Circle fx:id="profileCircle" fill="DODGERBLUE" radius="46.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
                               <Button id="choose-profile" mnemonicParsing="false" onAction="#onChangeProfile" prefHeight="30.0" text="choose profile" />
-                              <Button id="remove-profile" mnemonicParsing="false" onAction="#onChangeProfile" prefHeight="32.0" prefWidth="37.0" />
+                              <Button id="remove-profile" mnemonicParsing="false" onAction="#onRemoveProfile" prefHeight="32.0" prefWidth="37.0" />
                            </children>
                            <VBox.margin>
                               <Insets bottom="10.0" />
@@ -56,9 +56,9 @@
                         </HBox>
                         <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="640.0" spacing="20.0">
                            <children>
-                              <TextField fx:id="usernameTextField" prefHeight="30.0" prefWidth="343.0" styleClass="new-field">
+                              <TextField fx:id="usernameTextField" prefHeight="30.0" prefWidth="405.0" styleClass="new-field">
                                  <padding>
-                                    <Insets left="10.0" />
+                                    <Insets left="10.0" right="10.0" />
                                  </padding></TextField>
                            </children>
                         </HBox>
@@ -82,9 +82,9 @@
                         </HBox>
                         <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="601.0" spacing="20.0">
                            <children>
-                              <TextField fx:id="firstnameTextField" prefHeight="30.0" prefWidth="349.0" styleClass="new-field">
+                              <TextField fx:id="firstnameTextField" prefHeight="30.0" prefWidth="399.0" styleClass="new-field">
                                  <padding>
-                                    <Insets left="10.0" />
+                                    <Insets left="10.0" right="10.0" />
                                  </padding></TextField>
                            </children>
                         </HBox>
@@ -108,9 +108,9 @@
                         </HBox>
                         <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="640.0" spacing="20.0">
                            <children>
-                              <TextField fx:id="lastnameTextField" prefHeight="30.0" prefWidth="345.0" styleClass="new-field">
+                              <TextField fx:id="lastnameTextField" prefHeight="30.0" prefWidth="400.0" styleClass="new-field">
                                  <padding>
-                                    <Insets left="10.0" />
+                                    <Insets left="10.0" right="10.0" />
                                  </padding></TextField>
                            </children>
                         </HBox>
@@ -134,9 +134,9 @@
                         </HBox>
                         <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="640.0" spacing="20.0">
                            <children>
-                              <PasswordField fx:id="passwordTextField" prefHeight="30.0" prefWidth="351.0" styleClass="new-field">
+                              <PasswordField fx:id="passwordTextField" prefHeight="30.0" prefWidth="401.0" styleClass="new-field">
                                  <padding>
-                                    <Insets left="10.0" />
+                                    <Insets left="10.0" right="10.0" />
                                  </padding>
                               </PasswordField>
                            </children>
@@ -161,9 +161,9 @@
                         </HBox>
                         <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="640.0" spacing="20.0">
                            <children>
-                              <PasswordField fx:id="confirmPwTextField" prefHeight="30.0" prefWidth="347.0" styleClass="new-field">
+                              <PasswordField fx:id="confirmPwTextField" prefHeight="30.0" prefWidth="402.0" styleClass="new-field">
                                  <padding>
-                                    <Insets left="10.0" />
+                                    <Insets left="10.0" right="10.0" />
                                  </padding>
                               </PasswordField>
                            </children>

@@ -56,7 +56,7 @@
 }
 
 .table-head {
-    -fx-font-size: 14px;
+    -fx-font-size: 13px;
 }
 
 .scroll-pane, .scroll-pane .viewport {
@@ -90,6 +90,14 @@
     -fx-border-color: transparent transparent -fx-color-border transparent;
 }
 
+
+#username {
+    -fx-font-size: 20px;
+}
+
+#role {
+    -fx-font-size: 12px;
+}
 
 .combo-box {
     -fx-background-color: -fx-color-surface;

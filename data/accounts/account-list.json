@@ -61,7 +61,7 @@
         "authentication": {
             "username": "admin",
             "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
-            "lastLoginDateTime": "2025-10-12T04:14:42",
+            "lastLoginDateTime": "2025-10-14T00:07:36",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
@@ -70,9 +70,9 @@
         "accountStatus": true,
         "profilePicturePath": "data/profile/2025-10-05_1759671716183.png",
         "setting": {
-            "fontSize": "medium",
+            "fontSize": "large",
             "fontStyle": "prompt",
-            "theme": "dark"
+            "theme": "light"
         }
     },
     {
@@ -80,7 +80,7 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-11T21:43:12",
+            "lastLoginDateTime": "2025-10-13T22:17:36",
             "isDefaultPassword": false
         },
         "firstname": "ณัฐพล",
@@ -125,7 +125,7 @@
         "authentication": {
             "username": "user",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-11T19:49:54",
+            "lastLoginDateTime": "2025-10-13T22:17:41",
             "isDefaultPassword": false
         },
         "firstname": "น้อย",
@@ -172,7 +172,7 @@
         "lastname": "รัตนา",
         "role": "staff",
         "accountStatus": true,
-        "profilePicturePath": "data/profile/2025-09-25_1758812075890.jpg",
+        "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
             "fontSize": "medium",
             "fontStyle": "prompt",
@@ -212,7 +212,7 @@
         "lastname": "เป็น",
         "role": "staff",
         "accountStatus": true,
-        "profilePicturePath": "data/profile/2025-09-25_1758812037133.png",
+        "profilePicturePath": "/images/defaultPfp.jpg",
         "setting": {
             "fontSize": "medium",
             "fontStyle": "prompt",
@@ -359,11 +359,11 @@
         "type": "staff",
         "authentication": {
             "username": "aa",
-            "password": "a",
-            "lastLoginDateTime": "2025-10-12T04:14:54",
-            "isDefaultPassword": true
+            "password": "PiPoFgA5WUoziU9lZOGxNIu9egCI1CxKy3PurtWcAJ0=",
+            "lastLoginDateTime": "2025-10-13T21:56:33",
+            "isDefaultPassword": false
         },
-        "firstname": "a",
+        "firstname": "AS",
         "lastname": "a",
         "role": "staff",
         "accountStatus": true,
