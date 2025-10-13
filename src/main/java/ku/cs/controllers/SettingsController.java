@@ -73,6 +73,8 @@ public class SettingsController {
 
         setUpAppearance();
         loadPersonalSetting();
+
+        changePwErrorLabel.setText("");
     }
 
     private void setUpAppearance() {
@@ -162,7 +164,7 @@ public class SettingsController {
         changePwPane.setVisible(true);
         changePwPane.setManaged(true);
 
-        changePwErrorLabel.setText("");
+
     }
 
     @FXML protected void onChangePwCancel() {
@@ -182,11 +184,17 @@ public class SettingsController {
         if (!account.getAuthentication().checkPassword(currentPwField.getText())) {
             changePwErrorLabel.setText("Wrong password!");
             return;
-        } else if (!newPwField.getText().equals(confirmNewPwField.getText())) {
-            changePwErrorLabel.setText("Passwords don't match!");
-            return;
         } else if (newPwField.getText().isEmpty() ||  confirmNewPwField.getText().isEmpty()) {
             changePwErrorLabel.setText("Please fill all the fields!");
+            return;
+        } else if (newPwField.getText().length() > 64) {
+            changePwErrorLabel.setText("New password can be up to 64 characters.");
+            return;
+        } else if (newPwField.getText().length() < 8) {
+            changePwErrorLabel.setText("New password must be at least 8 characters.");
+            return;
+        } else if (!newPwField.getText().equals(confirmNewPwField.getText())) {
+            changePwErrorLabel.setText("Passwords don't match!");
             return;
         }
 

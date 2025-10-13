@@ -91,6 +91,11 @@
     -fx-font-size: 32px;
 }
 
+#pw-error {
+    -fx-font-size: 12px;
+    -fx-text-fill: red;
+}
+
 .password-field {
     -fx-background-color: -fx-color-surface;
     -fx-border-color: -fx-color-border;

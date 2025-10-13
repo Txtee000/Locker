@@ -164,16 +164,13 @@
                                                       <Button mnemonicParsing="false" onAction="#onChangePw" styleClass="primaryBtn" text="Change" />
                                                    </children>
                                                 </HBox>
-                                                <HBox fx:id="changePwPane" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                                                <Label id="pw-error" fx:id="changePwErrorLabel" text="Error" textFill="RED" />
+                                                <HBox fx:id="changePwPane" alignment="CENTER_LEFT" maxHeight="-Infinity" prefHeight="40.0" prefWidth="820.0" spacing="10.0" VBox.vgrow="ALWAYS">
                                                    <children>
-                                                      <VBox alignment="TOP_CENTER" maxHeight="-Infinity" prefHeight="86.0" prefWidth="206.0">
+                                                      <VBox alignment="CENTER" maxHeight="-Infinity" prefHeight="86.0" prefWidth="206.0">
                                                          <children>
-                                                            <Label fx:id="changePwErrorLabel" prefHeight="20.0" prefWidth="206.0" text="Error" textFill="RED" />
                                                             <PasswordField fx:id="currentPwField" prefHeight="35.0" prefWidth="206.0" promptText="current password" />
                                                          </children>
-                                                         <padding>
-                                                            <Insets top="5.0" />
-                                                         </padding>
                                                       </VBox>
                                                       <PasswordField fx:id="newPwField" prefHeight="35.0" prefWidth="206.0" promptText="new password" />
                                                       <PasswordField fx:id="confirmNewPwField" prefHeight="35.0" prefWidth="206.0" promptText="confirm password" />
