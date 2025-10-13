@@ -1,0 +1,51 @@
+.root{
+    -fx-background-color: white;
+}
+.profileFrame :hover{
+    -fx-border-color: linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%);
+    -fx-border-width: 3px;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 12, 0, 0, 6);
+    -fx-translate-y: -3;
+    -fx-translate-x: 2;
+}
+.profileFrame{
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(186, 156, 255, 0.44) 0%, rgba(250, 127, 216, 0.34) 100%);
+    -fx-background-radius: 30;
+}
+
+.text-area{
+    -fx-border-color: linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%); ;
+    -fx-border-width: 2;
+    -fx-background-color: white;
+    -fx-border-radius: 20;
+    -fx-padding: 5,5,5,5;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+}
+
+.button {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #6E63E5 0%, #f28bbd 100%);
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-padding: 5 10 5 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 6, 0, 0, 4);
+    -fx-border-color: transparent;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #bca7ff 0%, #f8a8d5 100%);
+    -fx-translate-y: -2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0.4, 0, 4);
+}
+
+.button:pressed {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #8e6fe8 0%, #e67dbf 100%);
+    -fx-translate-y: 1;
+}
+
+
+
