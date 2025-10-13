@@ -61,7 +61,7 @@
         "authentication": {
             "username": "admin",
             "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
-            "lastLoginDateTime": "2025-10-13T22:23:23",
+            "lastLoginDateTime": "2025-10-14T00:07:36",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
@@ -70,7 +70,7 @@
         "accountStatus": true,
         "profilePicturePath": "data/profile/2025-10-05_1759671716183.png",
         "setting": {
-            "fontSize": "medium",
+            "fontSize": "large",
             "fontStyle": "prompt",
             "theme": "light"
         }
@@ -363,7 +363,7 @@
             "lastLoginDateTime": "2025-10-13T21:56:33",
             "isDefaultPassword": false
         },
-        "firstname": "a",
+        "firstname": "AS",
         "lastname": "a",
         "role": "staff",
         "accountStatus": true,

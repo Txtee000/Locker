@@ -128,36 +128,58 @@ public class AdminAddStaffController {
 
     private boolean inputValidation() {
         boolean valid = true;
-        if (usernameTextField.getText().isEmpty()) {
-            usernameError.setText("Please enter username");
+        if (usernameTextField.getText().trim().isEmpty()) {
+            usernameError.setText("Please enter username.");
             valid = false;
         } else if (accountList.findAccountByUsername(usernameTextField.getText().trim()) != null  ) {
-            usernameError.setText("username already exists");
+            usernameError.setText("Username already exists.");
+            valid = false;
+        } else if (usernameTextField.getText().trim().length() < 4) {
+            usernameError.setText("Username must be at least 4 characters.");
+            valid = false;
+        } else if (usernameTextField.getText().trim().length() > 20) {
+            usernameError.setText("Username must be 20 characters or fewer.");
             valid = false;
         }
-        if (firstnameTextField.getText().isEmpty()) {
-            firstnameError.setText("Please enter firstname");
+
+        if (firstnameTextField.getText().trim().isEmpty()) {
+            firstnameError.setText("Please enter firstname.");
             valid = false;
         } else if (accountList.findAccountByFirstname(firstnameTextField.getText().trim()) != null  ) {
-            firstnameError.setText("firstname already exists");
+            firstnameError.setText("Firstname already exists.");
+            valid = false;
+        } else if (firstnameTextField.getText().trim().length() > 30) {
+            firstnameError.setText("First name must be 30 characters or fewer.");
             valid = false;
         }
-        if (lastnameTextField.getText().isEmpty()) {
-            lastnameError.setText("Please enter lastname");
+
+        if (lastnameTextField.getText().trim().isEmpty()) {
+            lastnameError.setText("Please enter lastname.");
             valid = false;
         } else if (accountList.findAccountByLastname(lastnameTextField.getText().trim()) != null  ) {
-            lastnameError.setText("lastname already exists");
+            lastnameError.setText("Lastname already exists.");
+            valid = false;
+        } else if (lastnameTextField.getText().trim().length() > 30) {
+            lastnameError.setText("Last name must be 30 characters or fewer.");
             valid = false;
         }
-        if (passwordTextField.getText().isEmpty()) {
-            pwError.setText("Please enter password");
+
+        if (passwordTextField.getText().isEmpty() || passwordTextField.getText().isBlank()) {
+            pwError.setText("Please enter password.");
+            valid = false;
+        } else if (passwordTextField.getText().length() < 8) {
+            pwError.setText("Password must be at least 8 characters.");
+            valid = false;
+        } else if (passwordTextField.getText().length() > 64) {
+            pwError.setText("Password can be up to 64 characters.");
             valid = false;
         }
-        if (confirmPwTextField.getText().isEmpty()) {
-            confirmPwError.setText("Please confirm password");
+
+        if (confirmPwTextField.getText().isEmpty() || confirmPwTextField.getText().isBlank()) {
+            confirmPwError.setText("Please confirm password.");
             valid = false;
         } else if (!passwordTextField.getText().equals(confirmPwTextField.getText())) {
-            confirmPwError.setText("password not match");
+            confirmPwError.setText("Password not match.");
             valid = false;
         }
 

@@ -45,13 +45,13 @@ public class ZoneComponentController implements FXComponent.ComponentController 
         LockerZoneList zoneList = datasource.readData();
 
         if (zoneNameTextField.getText().equals("")) {
-            changeNameErrorLabel.setText("Please enter the zone name");
+            changeNameErrorLabel.setText("Please enter the zone name.");
             return false;
         } else if (zoneList.findZoneByName(zoneNameTextField.getText()) != null) {
-            changeNameErrorLabel.setText("This zone already exists");
+            changeNameErrorLabel.setText("This zone already exists.");
             return false;
-        } else if (zoneNameTextField.getText().trim().length() > 22) {
-            changeNameErrorLabel.setText("Zone name too long.");
+        } else if (zoneNameTextField.getText().trim().length() > 30) {
+            changeNameErrorLabel.setText("Name must be 30 characters or fewer.");
             return false;
         }
 

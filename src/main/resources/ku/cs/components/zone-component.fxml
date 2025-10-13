@@ -64,13 +64,13 @@
       </HBox>
       <HBox fx:id="editZoneDialog" alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="200.0" spacing="10.0" styleClass="dialog" visible="false">
          <children>
-            <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0">
+            <VBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="255.0">
                <children>
                   <Label id="error" fx:id="changeNameErrorLabel" text="changeNameError" textFill="RED" />
                   <TextField fx:id="zoneNameTextField" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="228.0" text="ZoneName" />
                </children>
                <padding>
-                  <Insets bottom="20.0" />
+                  <Insets bottom="15.0" />
                </padding>
             </VBox>
             <Button mnemonicParsing="false" onAction="#onCancel" styleClass="cancel-btn" text="cancel" />

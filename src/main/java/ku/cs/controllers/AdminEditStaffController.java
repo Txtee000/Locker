@@ -169,34 +169,57 @@ public class AdminEditStaffController {
         Account account = accountList.findAccountByUsername(usernameTextField.getText());
 
         if (usernameTextField.getText().isEmpty()) {
-            usernameError.setText("Please enter username");
+            usernameError.setText("Please enter username.");
             valid = false;
         } else if (account != null) {
             if (!account.getAuthentication().getUsername().equals(usernameTextField.getText().trim())) {
-                usernameError.setText("username already exists");
+                usernameError.setText("Username already exists.");
                 valid = false;
             }
             valid = true;
 
+        } else if (usernameTextField.getText().trim().length() < 4) {
+            usernameError.setText("Username should be at least 4 characters.");
+            valid = false;
+        } else if (usernameTextField.getText().trim().length() > 20) {
+            usernameError.setText("Username must be 20 characters or fewer.");
         }
+
+
         if (staff.getFirstname().equals(firstnameTextField.getText().trim())) {
             valid = true;
         } else if (firstnameTextField.getText().isEmpty()) {
-            firstnameError.setText("Please enter firstname");
+            firstnameError.setText("Please enter first name.");
             valid = false;
         } else if (accountList.findAccountByFirstname(firstnameTextField.getText().trim()) != null) {
-            firstnameError.setText("firstname already exists");
+            firstnameError.setText("First name already exists.");
+            valid = false;
+        } else if (firstnameTextField.getText().trim().length() > 30) {
+            firstnameError.setText("First name must be 30 characters or fewer.");
             valid = false;
         }
 
         if (staff.getLastname().equals(lastnameTextField.getText().trim())) {
             valid = true;
         } else if (lastnameTextField.getText().isEmpty()) {
-            lastnameError.setText("Please enter lastname");
+            lastnameError.setText("Please enter last name.");
             valid = false;
         } else if (accountList.findAccountByLastname(lastnameTextField.getText().trim()) != null) {
-            lastnameError.setText("lastname already exists");
+            lastnameError.setText("Last name already exists.");
             valid = false;
+        } else if (lastnameTextField.getText().trim().length() > 30) {
+            lastnameError.setText("Last name must be 30 characters or fewer.");
+            valid = false;
+        }
+
+        if (!passwordTextField.getText().isEmpty() && !passwordTextField.getText().isBlank()) {
+            if (passwordTextField.getText().length() < 8) {
+                pwError.setText("Password must be at least 8 characters.");
+                valid = false;
+            } else if (passwordTextField.getText().length() > 64) {
+                pwError.setText("Password can be up to 64 characters.");
+                valid = false;
+            }
         }
 
         return valid;
@@ -209,8 +232,8 @@ public class AdminEditStaffController {
         if (!inputValidation()) {return;}
 
         account.getAuthentication().changeUsername(usernameTextField.getText().trim());
-        if (!passwordTextField.getText().isEmpty()) {
-            account.getAuthentication().changePassword(passwordTextField.getText());
+        if (!passwordTextField.getText().isEmpty() && !passwordTextField.getText().isBlank()) {
+            account.getAuthentication().changePassword(passwordTextField.getText().trim());
             if (account.getAuthentication().getIsDefaultPassword()) {
                 account.getAuthentication().setIsDefaultPassword(false);
             }

@@ -139,8 +139,8 @@ public class MainAdminManageZoneController {
         } else if (lockerZoneList.findZoneByName(newZoneTextField.getText()) != null) {
             newZoneErrorLabel.setText("This zone already exists");
             return false;
-        } else if (newZoneTextField.getText().trim().length() > 22) {
-            newZoneErrorLabel.setText("Zone name too long.");
+        } else if (newZoneTextField.getText().trim().length() > 30) {
+            newZoneErrorLabel.setText("Name must be 30 characters or fewer.");
             return false;
         }
 
