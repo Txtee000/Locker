@@ -19,7 +19,7 @@ public class StaffComponentController implements FXComponent.ComponentController
 
     @FXML private Circle profileCircle;
 
-    Staff staff;
+    private Staff staff;
 
     @Override
     public void receiveData(Object data) {

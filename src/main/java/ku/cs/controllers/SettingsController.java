@@ -48,10 +48,10 @@ public class SettingsController {
     @FXML private RadioButton largeFontRadioBtn;
 
     private LoginSession loginSession;
-    Datasource<AccountList>  accountListDataSource;
-    AccountList accountList;
+    private Datasource<AccountList>  accountListDataSource;
+    private AccountList accountList;
     @FXML private ImageView profileImage;
-    Account account;
+    private Account account;
 
 
     @FXML public void initialize() {

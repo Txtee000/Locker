@@ -22,7 +22,7 @@ public class ZoneComponentController implements FXComponent.ComponentController 
     @FXML private Label changeNameErrorLabel;
     @FXML private Label deleteZoneLabel;
 
-    LockerZone lockerZone;
+    private LockerZone lockerZone;
 
     @Override
     public void receiveData(Object data) {
