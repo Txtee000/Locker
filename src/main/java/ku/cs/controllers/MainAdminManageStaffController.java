@@ -57,14 +57,17 @@ public class MainAdminManageStaffController {
     private void loadPersonalSetting() {
         Setting setting = loginSession.getCurrentAccount().getSetting();
 
-        rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
-        rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+        if (setting != null) {
+            rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
 
-        rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
-        rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
 
-        rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
-        rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
+        }
+
     }
 
     private void showGrid(ArrayList<Account> staffs) {
