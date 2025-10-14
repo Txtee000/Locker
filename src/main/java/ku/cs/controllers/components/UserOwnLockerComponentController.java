@@ -26,13 +26,13 @@ import java.util.HashMap;
 import java.util.HashSet;
 
 public class UserOwnLockerComponentController implements FXComponent.ComponentController {
+
     @FXML private Label idLabel;
     @FXML private Label lockerTypeLabel;
     @FXML private Label typekeyLabel;
     @FXML private Label zoneLabel;
     @FXML private Label sizeLabel;
-    private Locker locker;
-    private ManualLocker manualLocker;
+
     private HashMap<String, String> lockerDetails;
 
     @Override
@@ -49,6 +49,7 @@ public class UserOwnLockerComponentController implements FXComponent.ComponentCo
         sizeLabel.setText("");
         zoneLabel.setText("");
     }
+
     private void showLocker(){
         if(lockerDetails != null){
             idLabel.setText(lockerDetails.get("id"));
@@ -63,6 +64,7 @@ public class UserOwnLockerComponentController implements FXComponent.ComponentCo
             }
         }
     }
+
     @FXML
     public void onShowLockerButton(){
         try {

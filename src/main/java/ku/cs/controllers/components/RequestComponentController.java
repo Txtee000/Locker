@@ -7,21 +7,15 @@ import ku.cs.models.Request;
 import ku.cs.services.FXComponent;
 
 public class RequestComponentController implements FXComponent.ComponentController {
-        @FXML
-        private Label endDateLabel;
+        @FXML private Label endDateLabel;
 
-        @FXML
-        private Label lockerIDLabel;
+        @FXML private Label lockerIDLabel;
 
-        @FXML
-        private Label startDateLabel;
+        @FXML private Label startDateLabel;
 
-        @FXML
-        private Label statusLabel;
+        @FXML private Label statusLabel;
 
-        @FXML
-        private Label zoneNameLabel;
-
+        @FXML private Label zoneNameLabel;
 
     @Override
     public void receiveData(Object data) {
@@ -48,4 +42,5 @@ public class RequestComponentController implements FXComponent.ComponentControll
             }
         }
     }
+
 }
