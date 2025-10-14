@@ -9,7 +9,6 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
 <HBox alignment="CENTER" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/credit.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.CreditController">
@@ -91,14 +90,17 @@
                      <children>
                         <HBox prefHeight="479.0" prefWidth="675.0">
                            <children>
-                              <HBox prefHeight="184.0" prefWidth="211.0">
+                              <HBox prefHeight="150.0" prefWidth="207.0">
                                  <children>
-                                    <Circle fill="DODGERBLUE" radius="50.0" stroke="BLACK" strokeType="INSIDE">
-                                       <HBox.margin>
-                                          <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                                       </HBox.margin>
-                                    </Circle>
+                                    <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../images/profileTee.png" />
+                                       </image>
+                                    </ImageView>
                                  </children>
+                                 <HBox.margin>
+                                    <Insets left="25.0" right="20.0" />
+                                 </HBox.margin>
                               </HBox>
                               <VBox prefHeight="200.0" prefWidth="485.0">
                                  <children>
@@ -155,11 +157,14 @@
                            <children>
                               <HBox prefHeight="184.0" prefWidth="211.0">
                                  <children>
-                                    <Circle fill="DODGERBLUE" radius="50.0" stroke="BLACK" strokeType="INSIDE">
+                                    <ImageView fitHeight="150.0" fitWidth="210.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../images/profileKong.png" />
+                                       </image>
                                        <HBox.margin>
-                                          <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                          <Insets left="50.0" right="45.0" />
                                        </HBox.margin>
-                                    </Circle>
+                                    </ImageView>
                                  </children>
                               </HBox>
                               <VBox prefHeight="200.0" prefWidth="485.0">
@@ -214,11 +219,11 @@
                            <children>
                               <HBox prefHeight="184.0" prefWidth="211.0">
                                  <children>
-                                    <Circle fill="DODGERBLUE" radius="50.0" stroke="BLACK" strokeType="INSIDE">
-                                       <HBox.margin>
-                                          <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                                       </HBox.margin>
-                                    </Circle>
+                                    <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../../../images/profileGeng.png" />
+                                       </image>
+                                    </ImageView>
                                  </children>
                               </HBox>
                               <VBox prefHeight="200.0" prefWidth="485.0">

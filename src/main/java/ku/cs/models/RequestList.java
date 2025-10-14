@@ -37,9 +37,9 @@ public class RequestList {
         }
         return null;
     }
-    public Request findRequestByLockerId(int lockerReqestId) {
+    public Request findRequestByLockerId(int lockerRequestId) {
         for (Request request : requestList) {
-            if (request.getLockerRequestId() == lockerReqestId) {
+            if (request.getLockerRequestId() == lockerRequestId) {
                 return request;
             }
         }

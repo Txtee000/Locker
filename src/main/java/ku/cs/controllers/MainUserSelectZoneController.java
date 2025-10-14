@@ -22,18 +22,20 @@ import java.util.HashMap;
 
 public class MainUserSelectZoneController {
     @FXML private Label usernameLabel;
+    @FXML private Label filterLabel;
+
     @FXML private ScrollPane lockerListScrollPane;
     @FXML private Circle profileCircle;
+
     @FXML private ComboBox<String> selectZone;
     @FXML private ComboBox<String> lockerSizeCombo;
     @FXML private ComboBox<String> lockerTypeCombo;
     @FXML private ComboBox<String> keyTypeCombo;
+
     @FXML private HBox rootPane;
-    @FXML private Label filterLabel;
-    private HashMap<String,String> SelectedLocker = new HashMap<>();
+
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private LockerZoneList lockerZoneList;
-    private ArrayList<Locker> lockerList;
     private LoginSession loginSession;
 
 
@@ -57,6 +59,7 @@ public class MainUserSelectZoneController {
             selectZone.getItems().add(zone.getZoneName());
         }
     }
+
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
     }
@@ -99,9 +102,10 @@ public class MainUserSelectZoneController {
                     if(newVal==null){
                         return;
                     }
+
                     if(newVal.equals("Manual")){
                         keyTypeCombo.setVisible(true);
-                    }else{
+                    } else{
                         keyTypeCombo.setVisible(false);
                         keyTypeCombo.setValue("ALL");
                     }
@@ -129,6 +133,7 @@ public class MainUserSelectZoneController {
                     showGrid(filtered, selectedZone);
                 });
     }
+
     private void setupLockerSizeCombo() {
         lockerSizeCombo.getItems().addAll("ALL","1","2","3");
         lockerSizeCombo.getSelectionModel().selectedItemProperty().addListener(
@@ -178,7 +183,7 @@ public class MainUserSelectZoneController {
 
 
     @FXML
-    void OnInfoRequestButton() {
+    public void OnInfoRequestButton() {
         try {
             FXRouter.goTo("main-user-view-request");
         }catch(IOException e){
@@ -186,7 +191,7 @@ public class MainUserSelectZoneController {
         }
     }
     @FXML
-    protected  void onBackButton(){
+    public  void onBackButton(){
         try{
             loginSession.removeLoginSession();
             FXRouter.goTo("login");
@@ -194,8 +199,10 @@ public class MainUserSelectZoneController {
             throw new RuntimeException(e);
         }
     }
+
+
     @FXML
-    protected void OnSearchZone(){
+    public void OnSearchZone(){
         String selectedName = selectZone.getValue();
         if(selectedName==null){
             return;
@@ -212,6 +219,8 @@ public class MainUserSelectZoneController {
             showGrid(lockers, selectedZone.getZoneName());
         }
     }
+
+
     private void showGrid(ArrayList<Locker> lockers,String selectedZoneName){
         try {
             VBox vBox = new VBox();
@@ -242,8 +251,10 @@ public class MainUserSelectZoneController {
                     e.printStackTrace();
         }
     }
+
+
     @FXML
-    protected  void onLockerInfoButton(){
+    public  void onLockerInfoButton(){
         try {
             FXRouter.goTo("main-user-info-locker");
         }catch(IOException e){
@@ -251,11 +262,13 @@ public class MainUserSelectZoneController {
         }
     }
 
-    @FXML protected void onSetting() {
+    @FXML
+    public void onSetting() {
         try {
             FXRouter.goTo("settings", "main-user-zone");
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
+
 }

@@ -8,9 +8,11 @@ public class Request implements Comparable<Request> {
     private String requester;
     private String startDate;
     private String endDate;
-    private int status; //0=รอ 1=อนุมัติ -1= ไม่อนุมัติ
+    private int status;
     private boolean expired;
+
     public Request() {}
+
     public Request(int requestId, int lockerRequestId, String lockerRequestZone, String passUsed, String requester, String startDate, String endDate) {
         this.lockerRequestId = lockerRequestId;
         this.lockerRequestZone = lockerRequestZone;

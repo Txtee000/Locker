@@ -22,29 +22,26 @@
     import java.util.HashMap;
 
     public class UserViewLockerDetailController {
-        @FXML
-        private Label usernameLabel;
-        @FXML
-        private Label zoneNameLabel;
-        @FXML
-        private Label lockerIDLabel, lockerTypeLabel, lockerPasswordLabel, lockerSizeLabel;
-        @FXML
-        private Label startDateLabel, startTimeLabel;
+        @FXML private Label usernameLabel;
+        @FXML private Label zoneNameLabel;
+        @FXML private Label lockerIDLabel, lockerTypeLabel, lockerPasswordLabel, lockerSizeLabel;
+        @FXML private Label startDateLabel, startTimeLabel;
         @FXML private Label typeKeyLabel;
-        @FXML
-        private Label endDateLabel, endTimeLabel;
-        @FXML
-        private ImageView lockerImageView;
+        @FXML private Label endDateLabel, endTimeLabel;
+
+        @FXML HBox rootPane;
+
+        @FXML private ImageView lockerImageView;
+
         private HashMap<String, String> lockerDetails;
         private LockerZoneListFileDatasource lockerZoneListFileDatasource;
         private LockerZoneList lockerZoneList;
         private Locker locker;
         private LockerZone zone;
-        private File pendingProfilePicture;
         private LoginSession loginSession;
         private boolean pendingDefaultImage = false;
 
-        @FXML HBox rootPane;
+        private File pendingProfilePicture;
 
         public void initialize() {
             loginSession = LoginSession.getLoginSession();
@@ -59,7 +56,7 @@
         }
 
         @FXML
-        void onBackButton() {
+        public void onBackButton() {
             try {
                 FXRouter.goTo("main-user-info-locker");
             } catch (IOException e) {
@@ -107,14 +104,14 @@
         }
 
         @FXML
-        void onDefault() {
+        public void onDefault() {
             pendingDefaultImage = true;
             pendingProfilePicture = null;
             lockerImageView.setImage(new Image(getClass().getResource("/images/defaultImageLocker.png").toExternalForm()));
         }
 
         @FXML
-        void onUpload(ActionEvent event) {
+        public void onUpload(ActionEvent event) {
             try {
                 FileChooser chooser = new FileChooser();
                 chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
@@ -132,7 +129,7 @@
         }
 
         @FXML
-        private void onConfirm() {
+        public void onConfirm() {
             try {
                 if (pendingDefaultImage) {
                     Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);

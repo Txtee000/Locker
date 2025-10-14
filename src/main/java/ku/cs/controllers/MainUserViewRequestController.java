@@ -19,9 +19,10 @@ public class MainUserViewRequestController {
     @FXML private ScrollPane RequestListScrollPane;
     @FXML private Label usernameLabel;
     @FXML private ComboBox<String> setupStatus;
+    @FXML private Circle profileCircle;
+
     private Datasource<RequestList> requestListDatasource;
     private RequestList requestList;
-    @FXML private Circle profileCircle;
     private LoginSession loginSession;
 
     @FXML private HBox rootPane;
@@ -38,6 +39,7 @@ public class MainUserViewRequestController {
         setupStatusCombo();
         showGrid(getAllUserRequests());
     }
+
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
     }

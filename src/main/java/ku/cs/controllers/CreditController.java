@@ -8,7 +8,7 @@ import java.io.IOException;
 public class CreditController {
 
     @FXML
-    protected void onBackLoginButton(){
+    public void onBackLoginButton(){
         try {
             FXRouter.goTo("login");
         }catch (IOException e){

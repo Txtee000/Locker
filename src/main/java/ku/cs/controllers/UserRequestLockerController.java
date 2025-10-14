@@ -18,12 +18,15 @@ import java.util.HashMap;
 
 
 public class UserRequestLockerController {
+
     @FXML private DatePicker startLockerDate;
     @FXML private DatePicker endLockerDate;
+
     @FXML private ComboBox<String> startHour;
     @FXML private ComboBox<String> endHour;
     @FXML private ComboBox<String> startMinute;
     @FXML private ComboBox<String> endMinute;
+
     @FXML private HBox rootPane;
     @FXML private Label usernameLabel;
     @FXML private Label DateStartLabel;
@@ -43,11 +46,10 @@ public class UserRequestLockerController {
     @FXML private Label spiltStart;
     @FXML private Label spiltEnd;
     @FXML private Label timeEndLabel;
-    private  boolean checkInputError;
+
+    private boolean checkInputError;
     private RequestList requestList;
     private Datasource<RequestList> datasourceRequest;
-    private Locker locker;
-    private ManualLocker manualLocker;
     private HashMap<String,String> lockerDetails;
 
     private LoginSession loginSession;
@@ -130,6 +132,7 @@ public class UserRequestLockerController {
             }
         }
     }
+
     private  void updateLocker(){
         LockerZoneListFileDatasource lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
         LockerZoneList zoneList = lockerZoneListFileDatasource.readData();
@@ -147,9 +150,10 @@ public class UserRequestLockerController {
         }
 
     }
-    @FXML void startLockerDateDatePicker(){DateStartLabel.setText(startLockerDate.getValue().toString());}
 
-    @FXML void startHourComboBox(){
+    @FXML private void startLockerDateDatePicker(){DateStartLabel.setText(startLockerDate.getValue().toString());}
+
+    @FXML private void startHourComboBox(){
         if(startHour.getValue() != null) {
             hourStartLabel.setText(startHour.getValue());
             spiltStart.setVisible(true);
@@ -159,9 +163,9 @@ public class UserRequestLockerController {
         }
     }
 
-    @FXML void endLockerDateDatePicker(){dateEndLabel.setText(endLockerDate.getValue().toString());}
+    @FXML private void endLockerDateDatePicker(){dateEndLabel.setText(endLockerDate.getValue().toString());}
 
-    @FXML void endHourComboBox() {
+    @FXML private void endHourComboBox() {
         if (endHour.getValue() != null) {
             hourEndLabel.setText(endHour.getValue());
             spiltEnd.setVisible(true);
@@ -171,7 +175,7 @@ public class UserRequestLockerController {
         }
     }
 
-    @FXML void endMinuteComboBox() {
+    @FXML private void endMinuteComboBox() {
         if (endMinute.getValue() != null) {
             minuteEndLabel.setText(endMinute.getValue());
             spiltEnd.setVisible(true);
@@ -181,7 +185,7 @@ public class UserRequestLockerController {
         }
     }
 
-    @FXML void startMinuteComboBox(){
+    @FXML private  void startMinuteComboBox(){
         if (startMinute.getValue() != null) {
             minuteStartLabel.setText(startMinute.getValue());
             startHour.setVisible(true);
@@ -194,7 +198,7 @@ public class UserRequestLockerController {
 
 
     @FXML
-    void OnCancel(){
+    public  void OnCancel(){
         try {
             FXRouter.goTo("main-user-zone");
         }catch(IOException e){
@@ -238,4 +242,5 @@ public class UserRequestLockerController {
 
         return checkInput;
     }
+
 }

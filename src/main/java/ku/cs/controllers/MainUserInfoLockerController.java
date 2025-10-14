@@ -1,16 +1,11 @@
 package ku.cs.controllers;
 
-import javafx.application.Platform;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
@@ -21,7 +16,6 @@ import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDatasource;
 
 import java.io.IOException;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -49,6 +43,7 @@ public class MainUserInfoLockerController {
         setupZoneCombo();
         showGrid("ALL");
     }
+
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
     }
@@ -134,6 +129,7 @@ public class MainUserInfoLockerController {
             e.printStackTrace();
         }
     }
+
     private boolean approveShowLocker(Locker locker){
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         String s = locker.getStartDate();
@@ -149,7 +145,7 @@ public class MainUserInfoLockerController {
     }
 
     @FXML
-    void OnInfoRequestButton() {
+    public void OnInfoRequestButton() {
         try {
             FXRouter.goTo("main-user-view-request");
         }catch(IOException e){
@@ -158,7 +154,7 @@ public class MainUserInfoLockerController {
     }
 
     @FXML
-    void onBackButton() {
+    public void onBackButton() {
         try{
             loginSession.removeLoginSession();
             FXRouter.goTo("login");
@@ -168,14 +164,16 @@ public class MainUserInfoLockerController {
     }
 
     @FXML
-    void onServicePointButton() {
+    public void onServicePointButton() {
         try {
             FXRouter.goTo("main-user-zone");
         }catch(IOException e){
             throw new RuntimeException(e);
         }
     }
-    @FXML protected void onSetting() {
+
+    @FXML
+    public void onSetting() {
         try {
             FXRouter.goTo("settings", "main-user-zone");
         } catch (Exception e) {
