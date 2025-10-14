@@ -8,6 +8,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import ku.cs.models.*;
@@ -47,10 +48,10 @@ public class SettingsController {
     @FXML private RadioButton mediumFontRadioBtn;
     @FXML private RadioButton largeFontRadioBtn;
 
+    @FXML private Circle profileImage;
     private LoginSession loginSession;
     private Datasource<AccountList>  accountListDataSource;
     private AccountList accountList;
-    @FXML private ImageView profileImage;
     private Account account;
 
 
@@ -149,12 +150,7 @@ public class SettingsController {
     }
 
     private void displayProfileImage() {
-        profileImage.setFitHeight(120);
-        profileImage.setFitWidth(120);
-        profileImage.setPreserveRatio(false);
-        Circle circle = new Circle(60, 60, 60);
-        profileImage.setClip(circle);
-        profileImage.setImage(account.getProfileImage());
+        profileImage.setFill(new ImagePattern(account.getProfileImage()));
     }
 
     @FXML protected void onChangePw() {
@@ -235,7 +231,7 @@ public class SettingsController {
             loginSession.getCurrentAccount().changeProfilePicture("/images/defaultPfp.jpg");
             account.changeProfilePicture("/images/defaultPfp.jpg");
             accountListDataSource.writeData(accountList);
-            profileImage.setImage(new Image(getClass().getResource("/images/defaultPfp.jpg").toExternalForm()));
+            profileImage.setFill(new ImagePattern(account.getProfileImage()));
         }
     }
 
@@ -263,7 +259,7 @@ public class SettingsController {
                     }
                 }
                 Files.copy(file.toPath(), target, StandardCopyOption.REPLACE_EXISTING );
-                profileImage.setImage(new Image(target.toUri().toString()));
+                profileImage.setFill(new ImagePattern(new Image(target.toUri().toString())));
                 loginSession.getCurrentAccount().changeProfilePicture("data/profile/"+filename);
                 account.changeProfilePicture("data/profile/" + filename);
                 accountListDataSource.writeData(accountList);

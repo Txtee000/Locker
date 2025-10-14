@@ -61,14 +61,14 @@
         "authentication": {
             "username": "admin",
             "password": "1HNeOiZeFu7gP1lxi5tdAwGcB9i2xR+Q2jpmbuwTqzU=",
-            "lastLoginDateTime": "2025-10-14T00:57:16",
+            "lastLoginDateTime": "2025-10-14T22:22:31",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
         "lastname": "พงศ์พิพัฒน์",
         "role": "admin",
         "accountStatus": true,
-        "profilePicturePath": "data/profile/2025-10-05_1759671716183.png",
+        "profilePicturePath": "data/profile/2025-10-14_1760455376318.jpg",
         "setting": {
             "fontSize": "large",
             "fontStyle": "prompt",
