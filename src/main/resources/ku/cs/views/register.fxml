@@ -210,7 +210,7 @@
                                                                      <children>
                                                                         <HBox prefHeight="27.0" prefWidth="283.0">
                                                                            <children>
-                                                                              <TextField fx:id="firstNameTextField" prefHeight="27.0" prefWidth="283.0" promptText="First Name" />
+                                                                              <TextField fx:id="firstNameTextField" prefHeight="31.0" prefWidth="240.0" promptText="First Name" />
                                                                            </children>
                                                                         </HBox>
                                                                         <HBox prefHeight="25.0" prefWidth="76.0" />
@@ -223,20 +223,23 @@
                                                                   </HBox>
                                                                </children>
                                                             </VBox>
-                                                            <VBox prefHeight="0.0" prefWidth="369.0">
+                                                            <VBox prefHeight="21.0" prefWidth="585.0">
                                                                <children>
-                                                                  <HBox prefHeight="17.0" prefWidth="493.0">
+                                                                  <HBox prefHeight="21.0" prefWidth="542.0">
                                                                      <children>
-                                                                        <HBox prefHeight="17.0" prefWidth="276.0">
+                                                                        <HBox prefHeight="21.0" prefWidth="304.0">
                                                                            <children>
-                                                                              <Label fx:id="errorFirstNameLabel" prefHeight="17.0" prefWidth="214.0" text="errorFirstName" textFill="RED">
+                                                                              <Label fx:id="errorFirstNameLabel" prefHeight="21.0" prefWidth="251.0" text="errorFirstName" textFill="RED">
                                                                                  <HBox.margin>
-                                                                                    <Insets left="20.0" />
+                                                                                    <Insets />
                                                                                  </HBox.margin>
+                                                                                 <padding>
+                                                                                    <Insets left="20.0" />
+                                                                                 </padding>
                                                                               </Label>
                                                                            </children>
                                                                         </HBox>
-                                                                        <Label fx:id="errorLastNameLabel" prefHeight="17.0" prefWidth="283.0" text="errorLastName" textFill="RED">
+                                                                        <Label fx:id="errorLastNameLabel" prefHeight="21.0" prefWidth="300.0" text="errorLastName" textFill="RED">
                                                                            <HBox.margin>
                                                                               <Insets left="30.0" />
                                                                            </HBox.margin>
@@ -249,10 +252,10 @@
                                                       </VBox>
                                                    </children>
                                                    <padding>
-                                                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                                      <Insets bottom="10.0" left="10.0" right="25.0" top="10.0" />
                                                    </padding>
                                                    <VBox.margin>
-                                                      <Insets left="15.0" right="15.0" />
+                                                      <Insets left="15.0" />
                                                    </VBox.margin>
                                                 </HBox>
                                                 <HBox prefHeight="2.0" prefWidth="423.0" VBox.vgrow="ALWAYS">

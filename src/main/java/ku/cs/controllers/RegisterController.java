@@ -163,16 +163,26 @@ public class RegisterController {
             errorPasswordLabel.setText("Please enter a password.");
             return false;
         }
-        if(!(passwordString.length() >= 8 && passwordString.length() <= 25)){
-            errorPasswordLabel.setText("Password must be 8–25 characters.");
+
+        if(!(passwordString.length() >= 8 && passwordString.length() <= 64)){
+            errorPasswordLabel.setText("Password must be 8–64 characters.");
             return false;
         }
+
+
+
         return true;
     }
     private boolean checkUsernameFormat(String usernameString){
         if(usernameString.isEmpty()){
             errorUsernameLabel.setText("Please enter a username.");
+            return false;
         }
+        if(usernameString.length() < 4 || usernameString.length() > 20){
+            errorUsernameLabel.setText("Username must be 4–20 characters.");
+            return false;
+        }
+
         if(accountList.findAccountByUsername(usernameString) != null){
             errorUsernameLabel.setText("Username is already taken.");
             return false;
@@ -194,6 +204,11 @@ public class RegisterController {
             errorFirstNameLabel.setText("Please enter your first name.");
             return false;
         }
+
+        if(firstNameString.length() > 30){
+            errorFirstNameLabel.setText("First name must be less than 30 characters.");
+        }
+
         if(Pattern.compile("[0-9]").matcher(firstNameString).find()){
             errorFirstNameLabel.setText("First name cannot contain numbers.");
             return false;
@@ -210,6 +225,11 @@ public class RegisterController {
             errorLastNameLabel.setText("Please enter your last name.");
             return false;
         }
+
+        if(lastNameString.length() > 30){
+            errorLastNameLabel.setText("Last name must be less than 30 characters.");
+        }
+
         if(Pattern.compile("[0-9]").matcher(lastNameString).find()){
             errorLastNameLabel.setText("Last name cannot contain numbers.");
             return false;

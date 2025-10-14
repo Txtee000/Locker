@@ -12,18 +12,18 @@
 }
 
 .btn{
-    -fx-background-color:  -fx-color-primary;
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(186, 156, 255, 0.44) 0%, rgba(250, 127, 216, 0.34) 100%);
     -fx-border-color:  None;
 }
 .btn:hover{
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary-light 0%, -fx-color-primary 100%);
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #b29bff 0%, #f28bd7 100%);
     -fx-effect: dropshadow(gaussian, rgba(70, 60, 177, 0.4), 10, 0.3, 0, 3);
     -fx-scale-x: 1.04;
     -fx-scale-y: 1.04;
     -fx-cursor: hand;
 }
 .btn:pressed {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary-dark 0%, -fx-color-primary 100%);
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #6E63E5 0%, #8E7CFF 100%);
     -fx-translate-y: 1.5;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0.3, 0, 1);
 }
