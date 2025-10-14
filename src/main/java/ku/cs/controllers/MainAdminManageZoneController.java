@@ -27,6 +27,7 @@ public class MainAdminManageZoneController {
     @FXML private StackPane newZoneDialog;
     @FXML private Circle profileCircle;
     @FXML private TextField nameFilterTextField;
+    @FXML private Label totalZonesLabel;
 
     @FXML private StackPane rootPane;
 
@@ -48,6 +49,7 @@ public class MainAdminManageZoneController {
 
 
         newZoneErrorLabel.setText("");
+        totalZonesLabel.setText(String.valueOf(lockerZoneList.getZoneList().size()));
         showGrid(lockerZoneList.getZoneList());
 
         nameFilterTextField.textProperty().addListener((obs, oldText, newText) -> {
@@ -134,10 +136,10 @@ public class MainAdminManageZoneController {
     private boolean inputValidation() {
 
         if (newZoneTextField.getText().equals("")) {
-            newZoneErrorLabel.setText("Please enter the new zone name");
+            newZoneErrorLabel.setText("Please enter the new zone name.");
             return false;
         } else if (lockerZoneList.findZoneByName(newZoneTextField.getText()) != null) {
-            newZoneErrorLabel.setText("This zone already exists");
+            newZoneErrorLabel.setText("This zone already exists.");
             return false;
         } else if (newZoneTextField.getText().trim().length() > 30) {
             newZoneErrorLabel.setText("Name must be 30 characters or fewer.");

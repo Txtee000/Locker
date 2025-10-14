@@ -182,6 +182,22 @@
                         </StackPane>
                      </children>
                         </HBox>
+                  <HBox maxHeight="-Infinity" prefHeight="90.0" prefWidth="200.0">
+                     <padding>
+                        <Insets left="15.0" />
+                     </padding>
+                     <children>
+                        <VBox prefHeight="83.0" prefWidth="178.0" spacing="5.0" styleClass="stat-card">
+                           <children>
+                              <Label styleClass="stat-card-header" text="Total Zones" />
+                              <Label fx:id="totalZonesLabel" styleClass="stat-card-number" text="000" />
+                           </children>
+                           <padding>
+                              <Insets left="12.0" top="10.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                  </HBox>
                         <VBox id="table" prefHeight="570.0" prefWidth="1024.0" VBox.vgrow="ALWAYS">
                             <children>
                                 <HBox id="table-head-tab" minHeight="-Infinity" prefHeight="26.0" prefWidth="1024.0">

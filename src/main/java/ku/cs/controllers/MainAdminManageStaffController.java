@@ -28,8 +28,8 @@ public class MainAdminManageStaffController {
 
     @FXML private TextField nameFilterTextField;
 
-    Datasource<AccountList> datasourceAccount;
-    AccountList accountList;
+    private Datasource<AccountList> datasourceAccount;
+    private AccountList accountList;
 
     private LoginSession loginSession;
 

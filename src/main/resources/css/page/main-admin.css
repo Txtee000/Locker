@@ -167,3 +167,25 @@
 .search-bar:focused {
     -fx-border-color: -fx-color-primary;
 }
+
+.stat-card {
+    -fx-background-color: linear-gradient(to bottom right,-fx-color-secondary, -fx-color-primary);
+    -fx-background-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-border-color: -fx-color-border;
+
+
+}
+
+.stat-card-header {
+    -fx-font-size: 16px;
+    -fx-text-fill: white;
+}
+
+.stat-card-number {
+    -fx-font-size: 20px;
+    -fx-font-fill: -fx-color-primary;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
