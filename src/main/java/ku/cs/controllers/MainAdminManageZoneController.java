@@ -134,10 +134,10 @@ public class MainAdminManageZoneController {
     private boolean inputValidation() {
 
         if (newZoneTextField.getText().equals("")) {
-            newZoneErrorLabel.setText("Please enter the new zone name");
+            newZoneErrorLabel.setText("Please enter the new zone name.");
             return false;
         } else if (lockerZoneList.findZoneByName(newZoneTextField.getText()) != null) {
-            newZoneErrorLabel.setText("This zone already exists");
+            newZoneErrorLabel.setText("This zone already exists.");
             return false;
         } else if (newZoneTextField.getText().trim().length() > 30) {
             newZoneErrorLabel.setText("Name must be 30 characters or fewer.");
