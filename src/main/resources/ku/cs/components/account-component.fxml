@@ -20,7 +20,7 @@
             <Insets bottom="15.0" left="10.0" right="15.0" top="15.0" />
          </HBox.margin>
       </Label>
-      <VBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="58.0" prefWidth="85.0">
+      <VBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="58.0" prefWidth="80.0">
          <children>
             <Label id="roleLabel" fx:id="roleLabel" alignment="CENTER" text="role">
                <font>
@@ -51,7 +51,7 @@
             <Insets bottom="15.0" left="10.0" right="15.0" top="15.0" />
          </HBox.margin>
       </Label>
-      <Label fx:id="statusLabel" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="47.0" text="status" HBox.hgrow="ALWAYS" />
+      <Label fx:id="statusLabel" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="52.0" text="status" HBox.hgrow="ALWAYS" />
       <Button id="banBtn" fx:id="banButton" minHeight="30.0" minWidth="60.0" mnemonicParsing="false" onAction="#onBan" text="ban" HBox.hgrow="ALWAYS">
          <HBox.margin>
             <Insets bottom="10.0" left="10.0" top="10.0" />
