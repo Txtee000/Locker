@@ -27,6 +27,7 @@ public class MainAdminManageZoneController {
     @FXML private StackPane newZoneDialog;
     @FXML private Circle profileCircle;
     @FXML private TextField nameFilterTextField;
+    @FXML private Label totalZonesLabel;
 
     @FXML private StackPane rootPane;
 
@@ -48,6 +49,7 @@ public class MainAdminManageZoneController {
 
 
         newZoneErrorLabel.setText("");
+        totalZonesLabel.setText(String.valueOf(lockerZoneList.getZoneList().size()));
         showGrid(lockerZoneList.getZoneList());
 
         nameFilterTextField.textProperty().addListener((obs, oldText, newText) -> {

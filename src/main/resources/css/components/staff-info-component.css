@@ -7,8 +7,8 @@
 }
 
 #topPane:hover {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(186, 156, 255, 0.44) 0%, rgba(250, 127, 216, 0.34) 100%);
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.5, 0, 3);
+    -fx-background-color: -fx-color-surface2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.07), 3, 0, 0, 3);
     -fx-scale-y: 1.06;
     -fx-scale-x: 1.01;
 }
