@@ -42,9 +42,7 @@ public class Staff extends Account{
 
 
     }
-    public void setZoneList(ArrayList<String> zoneList){
-        this.zoneList = zoneList;
-    }
+
     public void setCurrentZone(String currentZone){
         this.currentZone = currentZone;
     }

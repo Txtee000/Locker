@@ -7,12 +7,11 @@ import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDatasource;
+import ku.cs.services.LockerZoneListFileDataSource;
 
 
 public class StaffAddLockerController {
     @FXML private Label idLabel;
-    @FXML private Label usernameLabel;
     @FXML private RadioButton digitalRadio;
     @FXML private RadioButton manualRadio;
     @FXML private RadioButton smallSizeRadio;
@@ -29,7 +28,6 @@ public class StaffAddLockerController {
     @FXML private RadioButton masterKeyRadio;
     @FXML private RadioButton cableKeyRadio;
     private LockerZone lockerZone;
-    private Locker locker;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private Datasource<AccountList>  accountDataSource;
     private LockerZoneList lockerZoneList;
@@ -42,7 +40,7 @@ public class StaffAddLockerController {
 
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource();
+        lockerZoneListDatasource = new LockerZoneListFileDataSource();
         accountDataSource = new AccountListDataSource();
         lockerZoneList = lockerZoneListDatasource.readData();
         accountList = accountDataSource.readData();

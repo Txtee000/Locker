@@ -10,10 +10,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 
-public class RequestListFileDatasource implements Datasource<RequestList> {
+public class RequestListFileDataSource implements Datasource<RequestList> {
     private final String DIRECTORYNAME;
     private final String FILENAME;
-    public RequestListFileDatasource() {
+    public RequestListFileDataSource() {
         this.DIRECTORYNAME = "data";
         this.FILENAME = "request-list.json";
         checkFileExist();

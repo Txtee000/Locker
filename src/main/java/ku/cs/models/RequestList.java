@@ -40,15 +40,6 @@ public class RequestList {
         return null;
     }
 
-    public Request findRequestByLockerId(int lockerRequestId) {
-        for (Request request : requestList) {
-            if (request.getLockerRequestId() == lockerRequestId) {
-                return request;
-            }
-        }
-        return null;
-    }
-
     public void rejectAllPendingRequests(String zoneName) {
         for (Request request : requestList) {
             if (request.getLockerRequestZone().equals(zoneName) && request.getStatus() == 0 && !request.isExpired()) {

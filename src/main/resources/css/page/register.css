@@ -100,6 +100,17 @@
 #LoginBtn:pressed{
     -fx-translate-y: 0;
 }
+
+#register-form-label {
+    -fx-font-size: 16px;
+}
+
+#registerFrame {
+    -fx-border-color: transparent;
+    -fx-border-width: 3px;
+    -fx-border-radius: 20px;
+}
+
 #registerFrame:hover{
     -fx-border-color: linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%);
     -fx-border-width: 3px;

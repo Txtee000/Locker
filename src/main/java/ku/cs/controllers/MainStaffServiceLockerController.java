@@ -2,8 +2,6 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
@@ -46,7 +44,7 @@ public class MainStaffServiceLockerController   {
 
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        datasourceLockerZoneList = new LockerZoneListFileDatasource();
+        datasourceLockerZoneList = new LockerZoneListFileDataSource();
         lockerZoneList = datasourceLockerZoneList.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());

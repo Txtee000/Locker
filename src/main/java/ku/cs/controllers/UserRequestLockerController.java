@@ -6,14 +6,11 @@ import javafx.scene.layout.HBox;
 import ku.cs.models.*;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDatasource;
-import ku.cs.services.RequestListFileDatasource;
+import ku.cs.services.LockerZoneListFileDataSource;
+import ku.cs.services.RequestListFileDataSource;
 
 import java.io.IOException;
-import java.time.Duration;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.HashMap;
 
 
@@ -29,7 +26,7 @@ public class UserRequestLockerController {
 
     @FXML private HBox rootPane;
     @FXML private Label usernameLabel;
-    @FXML private Label DateStartLabel;
+    @FXML private Label dateStartLabel;
     @FXML private Label zoneLabel;
     @FXML private Label lockerIDLabel;
     @FXML private Label lockerTypeLabel;
@@ -62,7 +59,7 @@ public class UserRequestLockerController {
         timeEndLabel.setVisible(false);
         spiltStart.setVisible(false);
         spiltEnd.setVisible(false);
-        DateStartLabel.setText("");
+        dateStartLabel.setText("");
         hourStartLabel.setText("");
         minuteStartLabel.setText("");
         dateEndLabel.setText("");
@@ -70,7 +67,7 @@ public class UserRequestLockerController {
         minuteEndLabel.setText("");
         lockerDetails = (HashMap<String,String>) data;
         loadPersonalSetting();
-        datasourceRequest = new RequestListFileDatasource();
+        datasourceRequest = new RequestListFileDataSource();
         requestList = datasourceRequest.readData();
         zoneLabel.setText(lockerDetails.get("zone"));
         lockerIDLabel.setText(lockerDetails.get("id"));
@@ -137,7 +134,7 @@ public class UserRequestLockerController {
     }
 
     private  void updateLocker(){
-        LockerZoneListFileDatasource lockerZoneListFileDatasource = new LockerZoneListFileDatasource();
+        LockerZoneListFileDataSource lockerZoneListFileDatasource = new LockerZoneListFileDataSource();
         LockerZoneList zoneList = lockerZoneListFileDatasource.readData();
         LockerZone selectZone = zoneList.findZoneByName(lockerDetails.get("zone"));
         if(selectZone!=null){
@@ -154,7 +151,8 @@ public class UserRequestLockerController {
 
     }
 
-    @FXML private void startLockerDateDatePicker(){DateStartLabel.setText(startLockerDate.getValue().toString());}
+    @FXML private void startLockerDateDatePicker(){
+        dateStartLabel.setText(startLockerDate.getValue().toString());}
 
     @FXML private void startHourComboBox(){
         if(startHour.getValue() != null) {

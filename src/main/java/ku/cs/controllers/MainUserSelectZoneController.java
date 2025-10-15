@@ -13,7 +13,7 @@ import ku.cs.models.*;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDatasource;
+import ku.cs.services.LockerZoneListFileDataSource;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -52,7 +52,7 @@ public class MainUserSelectZoneController {
         setupLockerSizeCombo();
         setupLockerTypeCombo();
         setupKeyTypeCombo();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource();
+        lockerZoneListDatasource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDatasource.readData();
         for(LockerZone zone:lockerZoneList.getZoneList()){
             selectZone.getItems().add(zone.getZoneName());

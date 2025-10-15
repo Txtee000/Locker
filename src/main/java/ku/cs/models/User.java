@@ -36,13 +36,6 @@ public class User extends Account {
         this.phoneNumber=phoneNumber;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
 
     @JsonbProperty("email")
     public String getEmail() {

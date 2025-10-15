@@ -9,9 +9,7 @@
     import ku.cs.services.AccountListDataSource;
     import ku.cs.services.Datasource;
     import ku.cs.services.FXComponent;
-    import ku.cs.services.LockerZoneListFileDatasource;
-
-    import java.util.ArrayList;
+    import ku.cs.services.LockerZoneListFileDataSource;
 
     public class StaffServiceLockerHistoryComponentController implements FXComponent.ComponentController {
         @FXML private Label idLockerLabel;
@@ -36,7 +34,7 @@
         @Override
         public void receiveData(Object data){
             loginSession = LoginSession.getLoginSession();
-            lockerZoneListDatasource = new LockerZoneListFileDatasource();
+            lockerZoneListDatasource = new LockerZoneListFileDataSource();
             lockerZoneList = lockerZoneListDatasource.readData();
             accountDataSource = new AccountListDataSource();
             accountList = accountDataSource.readData();

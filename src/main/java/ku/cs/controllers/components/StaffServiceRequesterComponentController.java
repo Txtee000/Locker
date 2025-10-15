@@ -21,7 +21,6 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
 
 
     private Locker locker;
-    private ManualLocker manualLocker;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private Datasource<AccountList> accountDataSource;
     private Datasource<RequestList> requestListDatasource;
@@ -35,7 +34,6 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
     private LoginSession loginSession;
 
     private MainStaffServiceLockerRequestController mainController;
-    private SelectedRequest selectedRequest;
 
 
     @Override
@@ -47,11 +45,11 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
             request = (Request) arr[1];
         }
 
-        lockerZoneListDatasource = new LockerZoneListFileDatasource();
+        lockerZoneListDatasource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDatasource.readData();
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        requestListDatasource = new RequestListFileDatasource();
+        requestListDatasource = new RequestListFileDataSource();
         requestList = requestListDatasource.readData();
 
         staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());

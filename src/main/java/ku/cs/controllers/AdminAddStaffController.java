@@ -1,17 +1,11 @@
 package ku.cs.controllers;
 
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
@@ -28,7 +22,6 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 
 public class AdminAddStaffController {
@@ -55,7 +48,6 @@ public class AdminAddStaffController {
     private LockerZoneList lockerZoneList;
     private AccountList accountList;
     private ArrayList<String> staffZones;
-    private Account account;
     private File pendingProfilePicture;
 
     private LoginSession loginSession;
@@ -69,7 +61,7 @@ public class AdminAddStaffController {
 
         datasourceAccount = new AccountListDataSource();
         accountList = datasourceAccount.readData();
-        datasourceLockerZoneList = new LockerZoneListFileDatasource();
+        datasourceLockerZoneList = new LockerZoneListFileDataSource();
         lockerZoneList = datasourceLockerZoneList.readData();
 
         showGrid(lockerZoneList.getZoneList());
