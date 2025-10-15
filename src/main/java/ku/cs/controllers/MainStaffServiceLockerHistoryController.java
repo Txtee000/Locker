@@ -17,9 +17,9 @@ public class MainStaffServiceLockerHistoryController {
     @FXML private VBox rootPane;
 
 
-    private Datasource<AccountList> accountDataSource;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<RequestList> requestListDatasource;
+    private DataSource<AccountList> accountDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<RequestList> requestListDataSource;
     private RequestList requestList;
     private AccountList accountList;
     private LockerZoneList lockerZoneList;
@@ -33,10 +33,10 @@ public class MainStaffServiceLockerHistoryController {
         loadPersonalSetting();
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        lockerZoneListDatasource = new LockerZoneListFileDataSource();
-        lockerZoneList = lockerZoneListDatasource.readData();
-        requestListDatasource = new RequestListFileDataSource();
-        requestList = requestListDatasource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
+        requestListDataSource = new RequestListFileDataSource();
+        requestList = requestListDataSource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();

@@ -43,8 +43,8 @@ public class AdminAddStaffController {
 
     @FXML StackPane rootPane;
 
-    private Datasource<AccountList> datasourceAccount;
-    private Datasource<LockerZoneList> datasourceLockerZoneList;
+    private DataSource<AccountList> dataSourceAccount;
+    private DataSource<LockerZoneList> dataSourceLockerZoneList;
     private LockerZoneList lockerZoneList;
     private AccountList accountList;
     private ArrayList<String> staffZones;
@@ -59,10 +59,10 @@ public class AdminAddStaffController {
         loadPersonalSetting();
 
 
-        datasourceAccount = new AccountListDataSource();
-        accountList = datasourceAccount.readData();
-        datasourceLockerZoneList = new LockerZoneListFileDataSource();
-        lockerZoneList = datasourceLockerZoneList.readData();
+        dataSourceAccount = new AccountListDataSource();
+        accountList = dataSourceAccount.readData();
+        dataSourceLockerZoneList = new LockerZoneListFileDataSource();
+        lockerZoneList = dataSourceLockerZoneList.readData();
 
         showGrid(lockerZoneList.getZoneList());
         hideErrors();
@@ -240,7 +240,7 @@ public class AdminAddStaffController {
             }
         }
         accountList.addAccount(staff);
-        datasourceAccount.writeData(accountList);
+        dataSourceAccount.writeData(accountList);
 
         try {
             FXRouter.goTo("main-admin-manage-staff");

@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 
-public class AccountListDataSource implements Datasource<AccountList> {
+public class AccountListDataSource implements DataSource<AccountList> {
     private final String DIRECTORYNAME;
     private final String FILENAME;
 

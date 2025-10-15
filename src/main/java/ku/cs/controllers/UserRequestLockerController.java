@@ -4,13 +4,16 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import ku.cs.models.*;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDataSource;
 import ku.cs.services.RequestListFileDataSource;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.HashMap;
 
 
@@ -46,7 +49,7 @@ public class UserRequestLockerController {
 
     private boolean checkInputError;
     private RequestList requestList;
-    private Datasource<RequestList> datasourceRequest;
+    private DataSource<RequestList> dataSourceRequest;
     private HashMap<String,String> lockerDetails;
 
     private LoginSession loginSession;
@@ -67,8 +70,8 @@ public class UserRequestLockerController {
         minuteEndLabel.setText("");
         lockerDetails = (HashMap<String,String>) data;
         loadPersonalSetting();
-        datasourceRequest = new RequestListFileDataSource();
-        requestList = datasourceRequest.readData();
+        dataSourceRequest = new RequestListFileDataSource();
+        requestList = dataSourceRequest.readData();
         zoneLabel.setText(lockerDetails.get("zone"));
         lockerIDLabel.setText(lockerDetails.get("id"));
         lockerTypeLabel.setText(lockerDetails.get("typeLocker"));
@@ -123,7 +126,7 @@ public class UserRequestLockerController {
         checkInputError = checkInputTextField(startDate, endDate, startHourValue, endHourValue, startMinuteValue, endMinuteValue);
         if(checkInputError){
             requestList.addRequest(Integer.parseInt(lockerDetails.get("id")),lockerDetails.get("zone"),loginSession.getCurrentUsername(),start,end);
-            datasourceRequest.writeData(requestList);
+            dataSourceRequest.writeData(requestList);
             updateLocker();
             try{
                 FXRouter.goTo("main-user-view-request");
@@ -237,7 +240,7 @@ public class UserRequestLockerController {
 
         if(!checkInput){return false;}
 
-        LocalDateTime startDateTime = LocalDateTime.of(startDate,LocalTime.of(Integer.parseInt(startHourValue),Integer.parseInt(startMinuteValue)));
+        LocalDateTime startDateTime = LocalDateTime.of(startDate, LocalTime.of(Integer.parseInt(startHourValue),Integer.parseInt(startMinuteValue)));
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime endDateTime = LocalDateTime.of(endDate, LocalTime.of(Integer.parseInt(endHourValue),Integer.parseInt(endMinuteValue)));
 

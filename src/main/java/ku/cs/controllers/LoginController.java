@@ -21,11 +21,11 @@ public class LoginController {
     @FXML private Label passwordError;
     @FXML private Label error;
 
-    private Datasource<AccountList> datasourceAccount;
+    private DataSource<AccountList> dataSourceAccount;
     private AccountList accountList;
-    private Datasource<LockerZoneList> datasourceLockerZone;
+    private DataSource<LockerZoneList> dataSourceLockerZone;
     private LockerZoneList lockerZoneList;
-    private Datasource<RequestList> datasourceRequest;
+    private DataSource<RequestList> dataSourceRequest;
     private RequestList requestList;
     private LoginSession loginSession;
 
@@ -34,12 +34,12 @@ public class LoginController {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         LocalDateTime now = LocalDateTime.now();
         loginSession = LoginSession.getLoginSession();
-        datasourceLockerZone = new LockerZoneListFileDataSource();
-        lockerZoneList = datasourceLockerZone.readData();
-        datasourceRequest = new RequestListFileDataSource();
-        requestList = datasourceRequest.readData();
-        datasourceAccount = new AccountListDataSource();
-        accountList = datasourceAccount.readData();
+        dataSourceLockerZone = new LockerZoneListFileDataSource();
+        lockerZoneList = dataSourceLockerZone.readData();
+        dataSourceRequest = new RequestListFileDataSource();
+        requestList = dataSourceRequest.readData();
+        dataSourceAccount = new AccountListDataSource();
+        accountList = dataSourceAccount.readData();
         checkExpireRequest(now,formatter);
         checkExpireLockerZoneList(now,formatter);
         passwordTextField.textProperty().bindBidirectional(passwordPwField.textProperty());
@@ -77,14 +77,14 @@ public class LoginController {
     private void checkExpireRequest(LocalDateTime now, DateTimeFormatter formatter) {
         boolean isExpire = requestList.expireOverdueRequests(now, formatter);
         if(isExpire){
-            datasourceRequest.writeData(requestList);
+            dataSourceRequest.writeData(requestList);
         }
     }
 
     private void checkExpireLockerZoneList(LocalDateTime now, DateTimeFormatter formatter) {
         boolean isExpire = lockerZoneList.resetExpiredLockerAllZones(now, formatter);
         if(isExpire){
-            datasourceLockerZone.writeData(lockerZoneList);
+            dataSourceLockerZone.writeData(lockerZoneList);
         }
     }
     @FXML
@@ -113,7 +113,7 @@ public class LoginController {
             Account account = accountList.findAccountByUsername(username);
             loginSession.setLoginSession(account);
             String role = accountList.findAccountByUsername(username).getRole();
-            datasourceAccount.writeData(accountList);
+            dataSourceAccount.writeData(accountList);
 
 
             if (role.equals("admin")) {

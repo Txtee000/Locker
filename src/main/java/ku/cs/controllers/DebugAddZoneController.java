@@ -5,7 +5,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import ku.cs.models.LockerZone;
 import ku.cs.models.LockerZoneList;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDataSource;
 
@@ -14,7 +14,7 @@ public class DebugAddZoneController {
     @FXML private ListView<LockerZone> zoneListView;
     @FXML private TextField zoneTextField;
 
-    private Datasource<LockerZoneList> datasource;
+    private DataSource<LockerZoneList> datasource;
     private LockerZoneList lockerZoneList;
     // staff set ไว้ใช้เเค่ c and z ถ้าเเอดอันอื่นมาจะยังไม่ขึ้น
     public void initialize(){

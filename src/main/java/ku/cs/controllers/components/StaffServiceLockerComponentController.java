@@ -20,8 +20,8 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
     @FXML private Button disableButton;
 
     private Locker locker;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<AccountList> accountDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<AccountList> accountDataSource;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
     private Staff staff;
@@ -40,8 +40,8 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
         clearLocker();
         showLocker();
 
-        lockerZoneListDatasource = new LockerZoneListFileDataSource();
-        lockerZoneList = lockerZoneListDatasource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
 
@@ -124,7 +124,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
             key.setLockerId(0);
             key.setAvailable(true);
             try{
-                lockerZoneListDatasource.writeData(lockerZoneList);
+                lockerZoneListDataSource.writeData(lockerZoneList);
                 FXRouter.goTo("main-staff-service-locker");
             }catch (Exception e){
                 throw new RuntimeException(e);
@@ -132,7 +132,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
         }
         else if(locker instanceof Locker l){
             try{
-                lockerZoneListDatasource.writeData(lockerZoneList);
+                lockerZoneListDataSource.writeData(lockerZoneList);
                 FXRouter.goTo("main-staff-service-locker", locker);
             }catch (Exception e){
                 throw new RuntimeException(e);

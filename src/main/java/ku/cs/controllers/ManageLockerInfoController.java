@@ -8,7 +8,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDataSource;
 
@@ -30,8 +30,8 @@ public class ManageLockerInfoController {
     @FXML private StackPane rootPane;
 
     private Locker locker;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<AccountList> accountDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<AccountList> accountDataSource;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
     private AccountList accountList;
@@ -44,8 +44,8 @@ public class ManageLockerInfoController {
 
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
-        lockerZoneListDatasource = new LockerZoneListFileDataSource();
-        lockerZoneList = lockerZoneListDatasource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
 
@@ -166,6 +166,6 @@ public class ManageLockerInfoController {
             resume();
         }
         lockerZone.updateCountLockerList();
-        lockerZoneListDatasource.writeData(lockerZoneList);
+        lockerZoneListDataSource.writeData(lockerZoneList);
     }
 }

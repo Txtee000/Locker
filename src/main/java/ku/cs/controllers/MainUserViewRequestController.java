@@ -22,7 +22,7 @@ public class MainUserViewRequestController {
     @FXML private ComboBox<String> setupStatus;
     @FXML private Circle profileCircle;
 
-    private Datasource<RequestList> requestListDatasource;
+    private DataSource<RequestList> requestListDataSource;
     private RequestList requestList;
     private LoginSession loginSession;
 
@@ -34,8 +34,8 @@ public class MainUserViewRequestController {
         usernameLabel.setText(loginSession.getCurrentUsername());
         displayProfileImage();
         loadPersonalSetting();
-        requestListDatasource = new RequestListFileDataSource();
-        requestList = requestListDatasource.readData();
+        requestListDataSource = new RequestListFileDataSource();
+        requestList = requestListDataSource.readData();
         setupStatusCombo();
         showGrid(getAllUserRequests());
     }

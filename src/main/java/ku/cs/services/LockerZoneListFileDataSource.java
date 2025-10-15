@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 
-public class LockerZoneListFileDataSource implements Datasource<LockerZoneList> {
+public class LockerZoneListFileDataSource implements DataSource<LockerZoneList> {
     private final String DIRECTORYNAME;
     private final String FILENAME;
 

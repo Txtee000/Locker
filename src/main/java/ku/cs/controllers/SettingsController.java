@@ -5,7 +5,6 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.ImagePattern;
@@ -13,7 +12,7 @@ import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
 
 import java.io.File;
@@ -50,7 +49,7 @@ public class SettingsController {
 
     @FXML private Circle profileImage;
     private LoginSession loginSession;
-    private Datasource<AccountList>  accountListDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private AccountList accountList;
     private Account account;
 

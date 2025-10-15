@@ -10,7 +10,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDataSource;
@@ -26,7 +26,7 @@ public class MainUserInfoLockerController {
     @FXML private ScrollPane lockerListScrollPane;
     @FXML private Label usernameLabel;
     @FXML private ComboBox<String> zoneCombo;
-    private Datasource<LockerZoneList>  lockerZoneListDatasource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
     private LockerZoneList lockerZoneList;
     @FXML private Circle profileCircle;
     private LoginSession loginSession;
@@ -38,8 +38,8 @@ public class MainUserInfoLockerController {
         usernameLabel.setText(loginSession.getCurrentUsername());
         displayProfileImage();
         loadPersonalSetting();
-        lockerZoneListDatasource = new LockerZoneListFileDataSource();
-        lockerZoneList = lockerZoneListDatasource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
         setupZoneCombo();
         showGrid("ALL");
     }

@@ -10,7 +10,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDataSource;
@@ -31,7 +31,7 @@ public class MainAdminManageZoneController {
     @FXML private StackPane rootPane;
 
 
-    private Datasource<LockerZoneList> datasourceLockerZoneList;
+    private DataSource<LockerZoneList> dataSourceLockerZoneList;
     private LockerZoneList lockerZoneList;
 
     private LoginSession loginSession;
@@ -43,8 +43,8 @@ public class MainAdminManageZoneController {
         loadPersonalSetting();
         displayProfileImage();
 
-        datasourceLockerZoneList = new LockerZoneListFileDataSource();
-        lockerZoneList = datasourceLockerZoneList.readData();
+        dataSourceLockerZoneList = new LockerZoneListFileDataSource();
+        lockerZoneList = dataSourceLockerZoneList.readData();
 
 
         newZoneErrorLabel.setText("");
@@ -157,7 +157,7 @@ public class MainAdminManageZoneController {
         if (inputValidation()) {
             newZoneErrorLabel.setText("");
             lockerZoneList.addZone(newZoneTextField.getText().trim());
-            datasourceLockerZoneList.writeData(lockerZoneList);
+            dataSourceLockerZoneList.writeData(lockerZoneList);
             showGrid(lockerZoneList.getZoneList());
             newZoneDialog.setVisible(false);
         }

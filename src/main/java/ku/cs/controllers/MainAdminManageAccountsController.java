@@ -27,7 +27,7 @@ public class MainAdminManageAccountsController {
     @FXML private Label staffLabel;
     @FXML private Label userLabel;
 
-    private Datasource<AccountList> datasourceAccount;
+    private DataSource<AccountList> dataSourceAccount;
     private AccountList accountList;
     private String currentNameSearch;
 
@@ -40,8 +40,8 @@ public class MainAdminManageAccountsController {
 
         displayProfileImage();
         loadPersonalSetting();
-        datasourceAccount = new AccountListDataSource();
-        accountList = datasourceAccount.readData();
+        dataSourceAccount = new AccountListDataSource();
+        accountList = dataSourceAccount.readData();
 
         showGrid(accountList.getAccountList());
 

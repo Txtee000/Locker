@@ -17,8 +17,8 @@
 
 
         private Locker locker;
-        private Datasource<LockerZoneList> lockerZoneListDatasource;
-        private Datasource<AccountList> accountDataSource;
+        private DataSource<LockerZoneList> lockerZoneListDataSource;
+        private DataSource<AccountList> accountDataSource;
         private LockerZoneList lockerZoneList;
         private LockerZone lockerZone;
         private Staff staff;
@@ -36,8 +36,8 @@
             loginSession = LoginSession.getLoginSession();
             selectedRequest = SelectedRequest.getSelectRequest();
 
-            lockerZoneListDatasource = new LockerZoneListFileDataSource();
-            lockerZoneList = lockerZoneListDatasource.readData();
+            lockerZoneListDataSource = new LockerZoneListFileDataSource();
+            lockerZoneList = lockerZoneListDataSource.readData();
             accountDataSource = new AccountListDataSource();
             accountList = accountDataSource.readData();
 

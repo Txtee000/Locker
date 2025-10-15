@@ -7,7 +7,7 @@
     import ku.cs.controllers.MainStaffServiceLockerHistoryController;
     import ku.cs.models.*;
     import ku.cs.services.AccountListDataSource;
-    import ku.cs.services.Datasource;
+    import ku.cs.services.DataSource;
     import ku.cs.services.FXComponent;
     import ku.cs.services.LockerZoneListFileDataSource;
 
@@ -20,8 +20,8 @@
 
 
         private Locker locker;
-        private Datasource<LockerZoneList> lockerZoneListDatasource;
-        private Datasource<AccountList> accountDataSource;
+        private DataSource<LockerZoneList> lockerZoneListDataSource;
+        private DataSource<AccountList> accountDataSource;
         private LockerZoneList lockerZoneList;
         private LockerZone lockerZone;
         private Staff staff;
@@ -34,8 +34,8 @@
         @Override
         public void receiveData(Object data){
             loginSession = LoginSession.getLoginSession();
-            lockerZoneListDatasource = new LockerZoneListFileDataSource();
-            lockerZoneList = lockerZoneListDatasource.readData();
+            lockerZoneListDataSource = new LockerZoneListFileDataSource();
+            lockerZoneList = lockerZoneListDataSource.readData();
             accountDataSource = new AccountListDataSource();
             accountList = accountDataSource.readData();
 

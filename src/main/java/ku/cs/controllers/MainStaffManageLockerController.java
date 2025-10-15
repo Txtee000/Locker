@@ -25,8 +25,8 @@ public class MainStaffManageLockerController {
     @FXML private HBox rootPane;
 
 
-    private Datasource<AccountList>  accountDataSource;
-    private Datasource<LockerZoneList> datasourceLockerZoneList;
+    private DataSource<AccountList> accountDataSource;
+    private DataSource<LockerZoneList> dataSourceLockerZoneList;
     private AccountList accountList;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
@@ -42,8 +42,8 @@ public class MainStaffManageLockerController {
         loadPersonalSetting();
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        datasourceLockerZoneList = new LockerZoneListFileDataSource();
-        lockerZoneList = datasourceLockerZoneList.readData();
+        dataSourceLockerZoneList = new LockerZoneListFileDataSource();
+        lockerZoneList = dataSourceLockerZoneList.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
 

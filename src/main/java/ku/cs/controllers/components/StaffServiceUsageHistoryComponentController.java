@@ -15,9 +15,9 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
     @FXML private Label passKeyLabel;
 
 
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<AccountList> accountDataSource;
-    private Datasource<RequestList> requestListDatasource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<AccountList> accountDataSource;
+    private DataSource<RequestList> requestListDataSource;
     private RequestList requestList;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
@@ -30,12 +30,12 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
     @Override
     public void receiveData(Object data){
         loginSession = LoginSession.getLoginSession();
-        lockerZoneListDatasource = new LockerZoneListFileDataSource();
-        lockerZoneList = lockerZoneListDatasource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        requestListDatasource = new RequestListFileDataSource();
-        requestList = requestListDatasource.readData();
+        requestListDataSource = new RequestListFileDataSource();
+        requestList = requestListDataSource.readData();
 
         staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();

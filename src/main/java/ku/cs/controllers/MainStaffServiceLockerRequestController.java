@@ -20,9 +20,9 @@ public class MainStaffServiceLockerRequestController {
     @FXML private VBox rootPane;
 
 
-    private Datasource<AccountList> accountDataSource;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<RequestList> requestListDatasource;
+    private DataSource<AccountList> accountDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<RequestList> requestListDataSource;
     private AccountList accountList;
     private RequestList requestList;
     private LockerZoneList lockerZoneList;
@@ -47,10 +47,10 @@ public class MainStaffServiceLockerRequestController {
 
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        lockerZoneListDatasource = new LockerZoneListFileDataSource();
-        lockerZoneList = lockerZoneListDatasource.readData();
-        requestListDatasource = new RequestListFileDataSource();
-        requestList = requestListDatasource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
+        requestListDataSource = new RequestListFileDataSource();
+        requestList = requestListDataSource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
@@ -107,7 +107,7 @@ public class MainStaffServiceLockerRequestController {
                 }
                 else if(request.getStatus() == 0 && request.isExpired()){
                     lockerZone.findLockerById(request.getLockerRequestId()).setInRequest(false);
-                    lockerZoneListDatasource.writeData(lockerZoneList);
+                    lockerZoneListDataSource.writeData(lockerZoneList);
                 }
 
             }
@@ -191,8 +191,8 @@ public class MainStaffServiceLockerRequestController {
             locker.setPassKey(key.getPassKey());
         }
         request.setPassUsed(locker.getPassKey());
-        requestListDatasource.writeData(requestList);
-        lockerZoneListDatasource.writeData(lockerZoneList);
+        requestListDataSource.writeData(requestList);
+        lockerZoneListDataSource.writeData(lockerZoneList);
         selectedRequest.setKey(null);
         selectedRequest.setRequest(null);
 
@@ -220,8 +220,8 @@ public class MainStaffServiceLockerRequestController {
         selectedRequest.setKey(null);
         selectedRequest.setRequest(null);
         try{
-            requestListDatasource.writeData(requestList);
-            lockerZoneListDatasource.writeData(lockerZoneList);
+            requestListDataSource.writeData(requestList);
+            lockerZoneListDataSource.writeData(lockerZoneList);
             FXRouter.goTo("main-staff-service-locker-request");
         }catch (Exception e){
             throw new RuntimeException(e);

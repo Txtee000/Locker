@@ -11,13 +11,12 @@ import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 
 public class MainAdminManageStaffController {
     @FXML private Label usernameLabel;
@@ -28,7 +27,7 @@ public class MainAdminManageStaffController {
 
     @FXML private TextField nameFilterTextField;
 
-    private Datasource<AccountList> datasourceAccount;
+    private DataSource<AccountList> dataSourceAccount;
     private AccountList accountList;
 
     private LoginSession loginSession;
@@ -40,8 +39,8 @@ public class MainAdminManageStaffController {
         loadPersonalSetting();
         displayProfileImage();
 
-        datasourceAccount = new AccountListDataSource();
-        accountList = datasourceAccount.readData();
+        dataSourceAccount = new AccountListDataSource();
+        accountList = dataSourceAccount.readData();
 
         showGrid(accountList.filterByNameAndRole("","staff"));
 

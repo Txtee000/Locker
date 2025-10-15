@@ -10,7 +10,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDataSource;
@@ -35,7 +35,7 @@ public class MainUserSelectZoneController {
 
     @FXML private HBox rootPane;
 
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
     private LockerZoneList lockerZoneList;
     private LoginSession loginSession;
 
@@ -52,8 +52,8 @@ public class MainUserSelectZoneController {
         setupLockerSizeCombo();
         setupLockerTypeCombo();
         setupKeyTypeCombo();
-        lockerZoneListDatasource = new LockerZoneListFileDataSource();
-        lockerZoneList = lockerZoneListDatasource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
         for(LockerZone zone:lockerZoneList.getZoneList()){
             selectZone.getItems().add(zone.getZoneName());
         }

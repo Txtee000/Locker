@@ -25,8 +25,8 @@ public class MainStaffServiceLockerController   {
     @FXML private StackPane rootPane;
 
 
-    private Datasource<AccountList> accountDataSource;
-    private Datasource<LockerZoneList> datasourceLockerZoneList;
+    private DataSource<AccountList> accountDataSource;
+    private DataSource<LockerZoneList> dataSourceLockerZoneList;
     private AccountList accountList;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
@@ -44,8 +44,8 @@ public class MainStaffServiceLockerController   {
 
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        datasourceLockerZoneList = new LockerZoneListFileDataSource();
-        lockerZoneList = datasourceLockerZoneList.readData();
+        dataSourceLockerZoneList = new LockerZoneListFileDataSource();
+        lockerZoneList = dataSourceLockerZoneList.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
 
@@ -146,7 +146,7 @@ public class MainStaffServiceLockerController   {
         }
         else{
             locker.setPassKey(newPassKey);
-            datasourceLockerZoneList.writeData(lockerZoneList);
+            dataSourceLockerZoneList.writeData(lockerZoneList);
             changePassKeyContent.setVisible(false);
 
         }

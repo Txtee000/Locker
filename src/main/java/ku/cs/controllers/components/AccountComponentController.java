@@ -3,23 +3,12 @@ package ku.cs.controllers.components;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXComponent;
-
-
-import java.io.File;
-import java.io.InputStream;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Objects;
 
 public class AccountComponentController implements FXComponent.ComponentController {
 
@@ -87,13 +76,13 @@ public class AccountComponentController implements FXComponent.ComponentControll
 
     @FXML
     protected void onBan() {
-        Datasource<AccountList> datasourceAccount = new AccountListDataSource();
-        AccountList accountList = datasourceAccount.readData();
+        DataSource<AccountList> dataSourceAccount = new AccountListDataSource();
+        AccountList accountList = dataSourceAccount.readData();
         if (accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername()).getAccountStatus()) { // check that account status is true
             Account account = accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername());
             if (account != null) {
                 account.setAccountStatus(false);
-                datasourceAccount.writeData(accountList);
+                dataSourceAccount.writeData(accountList);
             }
             statusLabel.setText("banned");
             banButton.setDisable(true);
@@ -103,13 +92,13 @@ public class AccountComponentController implements FXComponent.ComponentControll
 
     @FXML
     protected void onUnban() {
-        Datasource<AccountList> datasourceAccount = new AccountListDataSource();
-        AccountList accountList = datasourceAccount.readData();
+        DataSource<AccountList> dataSourceAccount = new AccountListDataSource();
+        AccountList accountList = dataSourceAccount.readData();
         if (!accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername()).getAccountStatus()) { // check that account status is false
             Account account = accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername());
             if (account != null) {
                 account.setAccountStatus(true);
-                datasourceAccount.writeData(accountList);
+                dataSourceAccount.writeData(accountList);
             }
 
             statusLabel.setText("normal");

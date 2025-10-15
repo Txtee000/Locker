@@ -42,7 +42,7 @@ public class ZoneComponentController implements FXComponent.ComponentController 
 
 
     private boolean inputValidation() {
-        Datasource<LockerZoneList> datasource = new LockerZoneListFileDataSource();
+        DataSource<LockerZoneList> datasource = new LockerZoneListFileDataSource();
         LockerZoneList zoneList = datasource.readData();
 
         if (zoneNameTextField.getText().equals("")) {
@@ -61,7 +61,7 @@ public class ZoneComponentController implements FXComponent.ComponentController 
 
     @FXML
     protected void onSaveName() {
-        Datasource<LockerZoneList> datasource = new LockerZoneListFileDataSource();
+        DataSource<LockerZoneList> datasource = new LockerZoneListFileDataSource();
         LockerZoneList zoneList = datasource.readData();
 
 
@@ -101,19 +101,19 @@ public class ZoneComponentController implements FXComponent.ComponentController 
     protected void onDeleteConfirm() {
         try {
             if (lockerZone.getUnavailableLocker() == 0) {
-                Datasource<LockerZoneList> datasourceLockerZone = new LockerZoneListFileDataSource();
-                Datasource<RequestList> datasourceRequestList = new RequestListFileDataSource();
-                Datasource<AccountList> datasourceAccountList = new AccountListDataSource();
-                RequestList requestList = datasourceRequestList.readData();
-                LockerZoneList zoneList = datasourceLockerZone.readData();
+                DataSource<LockerZoneList> dataSourceLockerZone = new LockerZoneListFileDataSource();
+                DataSource<RequestList> dataSourceRequestList = new RequestListFileDataSource();
+                DataSource<AccountList> datasourceAccountList = new AccountListDataSource();
+                RequestList requestList = dataSourceRequestList.readData();
+                LockerZoneList zoneList = dataSourceLockerZone.readData();
                 AccountList accountList = datasourceAccountList.readData();
 
                 requestList.rejectAllPendingRequests(lockerZone.getZoneName());
                 zoneList.removeZoneByName(lockerZone.getZoneName());
                 accountList.clearStaffCurrentZoneByZoneName(lockerZone.getZoneName());
 
-                datasourceRequestList.writeData(requestList);
-                datasourceLockerZone.writeData(zoneList);
+                dataSourceRequestList.writeData(requestList);
+                dataSourceLockerZone.writeData(zoneList);
                 FXRouter.goTo("main-admin-manage-zone");
             } else {
                 deleteZoneLabel.setText("Zone can’t be deleted while lockers are in use.");

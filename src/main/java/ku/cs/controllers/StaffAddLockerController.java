@@ -5,7 +5,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDataSource;
 
@@ -28,8 +28,8 @@ public class StaffAddLockerController {
     @FXML private RadioButton masterKeyRadio;
     @FXML private RadioButton cableKeyRadio;
     private LockerZone lockerZone;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<AccountList>  accountDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<AccountList> accountDataSource;
     private LockerZoneList lockerZoneList;
     private AccountList accountList;
 
@@ -40,9 +40,9 @@ public class StaffAddLockerController {
 
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
-        lockerZoneListDatasource = new LockerZoneListFileDataSource();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
         accountDataSource = new AccountListDataSource();
-        lockerZoneList = lockerZoneListDatasource.readData();
+        lockerZoneList = lockerZoneListDataSource.readData();
         accountList = accountDataSource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
@@ -158,7 +158,7 @@ public class StaffAddLockerController {
                 lockerZone.addLocker(lockerSize,lockerType,typeKey);
             }
             lockerZone.updateCountLockerList();
-            lockerZoneListDatasource.writeData(lockerZoneList);
+            lockerZoneListDataSource.writeData(lockerZoneList);
 
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){

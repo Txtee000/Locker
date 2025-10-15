@@ -10,7 +10,7 @@ import ku.cs.models.AccountList;
 import ku.cs.models.LockerZoneList;
 import ku.cs.models.Staff;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
@@ -28,9 +28,9 @@ public class MainStaffManageKeyController {
     @FXML private Circle profileCircle;
     @FXML private HBox rootPane;
 
-    private Datasource<AccountList>  accountDataSource;
+    private DataSource<AccountList> accountDataSource;
     private AccountList accountList;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
 
@@ -45,8 +45,8 @@ public class MainStaffManageKeyController {
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
-        lockerZoneListDatasource = new LockerZoneListFileDataSource();
-        lockerZoneList = lockerZoneListDatasource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
 
         ArrayList<String> zoneList = staff.getZoneList();
         zoneListComboBox.getItems().addAll(zoneList);

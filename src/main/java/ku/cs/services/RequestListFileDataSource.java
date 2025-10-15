@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 
-public class RequestListFileDataSource implements Datasource<RequestList> {
+public class RequestListFileDataSource implements DataSource<RequestList> {
     private final String DIRECTORYNAME;
     private final String FILENAME;
     public RequestListFileDataSource() {

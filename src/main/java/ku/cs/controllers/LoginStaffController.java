@@ -3,11 +3,10 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
 
 
@@ -18,7 +17,7 @@ public class LoginStaffController {
     @FXML private Label errorLabel;
     @FXML private StackPane rootPane;
 
-    private Datasource<AccountList> datasourceAccount;
+    private DataSource<AccountList> dataSourceAccount;
     private AccountList accountList;
     private LoginSession loginSession;
 
@@ -26,8 +25,8 @@ public class LoginStaffController {
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
         errorLabel.setText("");
-        datasourceAccount = new AccountListDataSource();
-        accountList = datasourceAccount.readData();
+        dataSourceAccount = new AccountListDataSource();
+        accountList = dataSourceAccount.readData();
 
     }
     private void loadPersonalSetting() {
@@ -72,7 +71,7 @@ public class LoginStaffController {
             Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
             staff.getAuthentication().setIsDefaultPassword(false);
 
-            datasourceAccount.writeData(accountList);
+            dataSourceAccount.writeData(accountList);
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);

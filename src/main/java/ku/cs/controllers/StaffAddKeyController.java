@@ -7,7 +7,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
 import ku.cs.services.LockerZoneListFileDataSource;
 
@@ -20,8 +20,8 @@ public class StaffAddKeyController {
 
     @FXML private StackPane rootPane;
 
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<AccountList>  accountDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<AccountList> accountDataSource;
 
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
@@ -35,8 +35,8 @@ public class StaffAddKeyController {
 
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
-        lockerZoneListDatasource = new LockerZoneListFileDataSource();
-        lockerZoneList = lockerZoneListDatasource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
 
@@ -100,7 +100,7 @@ public class StaffAddKeyController {
         try{
 
             lockerZone.addKey(typeKey, passKey);
-            lockerZoneListDatasource.writeData(lockerZoneList);
+            lockerZoneListDataSource.writeData(lockerZoneList);
             FXRouter.goTo("main-staff-manage-key");
         }catch (Exception e){
             throw new RuntimeException(e);

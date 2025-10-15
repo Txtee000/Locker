@@ -8,7 +8,7 @@ import ku.cs.models.Account;
 import ku.cs.models.AccountList;
 import ku.cs.models.User;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
@@ -32,14 +32,14 @@ public class RegisterController {
     @FXML private TextField phoneNumberTextField;
 
     private boolean checkInputError;
-    private Datasource<AccountList> datasourceAccount;
+    private DataSource<AccountList> dataSourceAccount;
     private AccountList accountList;
 
     @FXML
     public void initialize() {
-        datasourceAccount = new AccountListDataSource();
+        dataSourceAccount = new AccountListDataSource();
         clearErrorLabel();
-        accountList = datasourceAccount.readData();
+        accountList = dataSourceAccount.readData();
     }
 
     @FXML
@@ -56,7 +56,7 @@ public class RegisterController {
                                               phoneNumberString);
         if(checkInputError){
             accountList.addAccount(new User(usernameString,passwordString,firstNameString,lastNameString,emailString,phoneNumberString));
-            datasourceAccount.writeData(accountList);
+            dataSourceAccount.writeData(accountList);
 
             try{
                 FXRouter.goTo("login");
