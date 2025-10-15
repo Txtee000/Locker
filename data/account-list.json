@@ -80,7 +80,7 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-15T20:48:45",
+            "lastLoginDateTime": "2025-10-15T22:33:12",
             "isDefaultPassword": false
         },
         "firstname": "ณัฐพล",
@@ -89,7 +89,7 @@
         "accountStatus": true,
         "profilePicturePath": "data/profile/2025-10-05_1759653771203.png",
         "setting": {
-            "fontSize": "medium",
+            "fontSize": "small",
             "fontStyle": "prompt",
             "theme": "light"
         },
