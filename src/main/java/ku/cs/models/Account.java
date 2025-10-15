@@ -96,17 +96,6 @@ public class Account implements Comparable<Account> {
 
     @JsonbProperty("setting")
     public Setting getSetting() {return setting;}
-    @Override
-    public String toString() {
-        return "Account{" +
-                "firstname='" + firstname + '\'' +
-                ", lastname='" + lastname + '\'' +
-                ", ROLE='" + ROLE + '\'' +
-                ", profilePicturePath='" + profilePicturePath + '\'' +
-                ", accountStatus=" + accountStatus +
-                ", authentication=" + authentication +
-                '}';
-    }
 
     @Override
     public int compareTo(Account o) {

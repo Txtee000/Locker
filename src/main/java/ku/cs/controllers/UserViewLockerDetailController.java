@@ -12,7 +12,7 @@
     import javafx.stage.FileChooser;
     import ku.cs.models.*;
     import ku.cs.services.FXRouter;
-    import ku.cs.services.LockerZoneListFileDatasource;
+    import ku.cs.services.LockerZoneListFileDataSource;
 
     import java.io.File;
     import java.nio.file.*;
@@ -34,7 +34,7 @@
         @FXML private ImageView lockerImageView;
 
         private HashMap<String, String> lockerDetails;
-        private LockerZoneListFileDatasource lockerZoneListFileDatasource;
+        private LockerZoneListFileDataSource lockerZoneListFileDatasource;
         private LockerZoneList lockerZoneList;
         private Locker locker;
         private LockerZone zone;
@@ -48,7 +48,7 @@
             Object data = FXRouter.getData();
             lockerDetails = (HashMap<String, String>) data;
             loadPersonalSetting();
-            lockerZoneListFileDatasource = new LockerZoneListFileDatasource();
+            lockerZoneListFileDatasource = new LockerZoneListFileDataSource();
             lockerZoneList = lockerZoneListFileDatasource.readData();
             zone = lockerZoneList.findZoneByName(lockerDetails.get("zone"));
             locker = zone.findLockerById(Integer.parseInt(lockerDetails.get("id")));

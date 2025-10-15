@@ -11,7 +11,7 @@ public class Request implements Comparable<Request> {
     private int status;
     private boolean expired;
 
-    public Request() {}
+//    public Request() {}
 
     public Request(int requestId, int lockerRequestId, String lockerRequestZone, String passUsed, String requester, String startDate, String endDate) {
         this.lockerRequestId = lockerRequestId;
@@ -26,58 +26,37 @@ public class Request implements Comparable<Request> {
     }
 
 
-
-    public void setRequestId(int requestId) {
-        this.requestId = requestId;
-    }
-
-    public void setLockerRequestId(int lockerRequestId) {
-        this.lockerRequestId = lockerRequestId;
-    }
     public void setPassUsed(String passUsed) {
         this.passUsed = passUsed;
     }
-    public void setLockerRequestZone(String lockerRequestZone) {
-        this.lockerRequestZone = lockerRequestZone;
-    }
-
-    public void setRequester(String requester) {
-        this.requester = requester;
-    }
-
-    public void setStartDate(String startDate) {
-        this.startDate = startDate;
-    }
-
     public void setEndDate(String endDate) {
         this.endDate = endDate;
     }
-
+    public void setStatus(int status) {
+        this.status = status;
+    }
+    public void setExpired(boolean expired) {
+        this.expired = expired;
+    }
 
     public String getLockerRequestZone() {
         return lockerRequestZone;
     }
-
     public int getStatus() {
         return status;
     }
     public String getPassUsed() {
         return passUsed;
     }
-    public void setStatus(int status) {
-        this.status = status;
-    }
     public boolean isExpired() {
         return expired;
-    }
-    public void setExpired(boolean expired) {
-        this.expired = expired;
     }
     public int getRequestId() {return requestId;}
     public int getLockerRequestId() {return lockerRequestId;}
     public String getRequester() {return requester;}
     public String getStartDate() {return startDate;}
     public String getEndDate() {return endDate;}
+
     @Override
     public int compareTo(Request o) {
         if(this.requestId < o.requestId){

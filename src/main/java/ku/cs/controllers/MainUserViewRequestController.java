@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class MainUserViewRequestController {
-    @FXML private ScrollPane RequestListScrollPane;
+    @FXML private ScrollPane requestListScrollPane;
     @FXML private Label usernameLabel;
     @FXML private ComboBox<String> setupStatus;
     @FXML private Circle profileCircle;
@@ -33,7 +33,7 @@ public class MainUserViewRequestController {
         usernameLabel.setText(loginSession.getCurrentUsername());
         displayProfileImage();
         loadPersonalSetting();
-        requestListDatasource = new RequestListFileDatasource();
+        requestListDatasource = new RequestListFileDataSource();
         requestList = requestListDatasource.readData();
 
         setupStatusCombo();
@@ -102,10 +102,10 @@ public class MainUserViewRequestController {
             for(Request request : requests){
                     FXComponent.addTo(vBox,"request-component",request);
             }
-            RequestListScrollPane.setContent(vBox);
-            RequestListScrollPane.setFitToWidth(true);
-            RequestListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-            RequestListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            requestListScrollPane.setContent(vBox);
+            requestListScrollPane.setFitToWidth(true);
+            requestListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            requestListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         }
         catch(Exception e){
             e.printStackTrace();

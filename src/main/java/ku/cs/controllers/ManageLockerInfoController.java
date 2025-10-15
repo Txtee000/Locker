@@ -10,7 +10,7 @@ import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDatasource;
+import ku.cs.services.LockerZoneListFileDataSource;
 
 import java.io.IOException;
 
@@ -45,7 +45,7 @@ public class ManageLockerInfoController {
 
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource();
+        lockerZoneListDatasource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDatasource.readData();
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();

@@ -480,7 +480,7 @@
                                                                   <Font size="12.0" />
                                                                </font>
                                                             </Label>
-                                                            <Label fx:id="DateStartLabel" text="DateStartLabel">
+                                                            <Label fx:id="dateStartLabel" text="DateStartLabel">
                                                                <font>
                                                                   <Font size="12.0" />
                                                                </font>

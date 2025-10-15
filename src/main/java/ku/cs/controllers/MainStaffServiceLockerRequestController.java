@@ -3,7 +3,6 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import ku.cs.controllers.components.StaffServiceRequestKeyComponentController;
 import ku.cs.controllers.components.StaffServiceRequesterComponentController;
@@ -48,9 +47,9 @@ public class MainStaffServiceLockerRequestController {
 
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource();
+        lockerZoneListDatasource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDatasource.readData();
-        requestListDatasource = new RequestListFileDatasource();
+        requestListDatasource = new RequestListFileDataSource();
         requestList = requestListDatasource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());

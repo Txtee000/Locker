@@ -20,7 +20,6 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
     @FXML private Button disableButton;
 
     private Locker locker;
-    private ManualLocker manualLocker;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private Datasource<AccountList> accountDataSource;
     private LockerZoneList lockerZoneList;
@@ -41,7 +40,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
         clearLocker();
         showLocker();
 
-        lockerZoneListDatasource = new LockerZoneListFileDatasource();
+        lockerZoneListDatasource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDatasource.readData();
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();

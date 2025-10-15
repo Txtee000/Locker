@@ -7,11 +7,13 @@ public class Setting {
     private String fontSize;
     private String fontStyle;
     private String theme;
+
     public Setting(){
         fontSize="medium";
         theme="light";
         fontStyle="Prompt";
     }
+
     @JsonbCreator
     public Setting(@JsonbProperty("fontSize") String fontSize,
                    @JsonbProperty("fontStyle") String fontStyle,
@@ -41,17 +43,8 @@ public class Setting {
         return fontStyle;
     }
 
-
-
     public String getTheme() {
         return theme;
-    }
-
-
-    public void changeToDefault(){
-       fontSize="medium";
-       theme="light";
-       fontStyle="Prompt";
     }
 
 }

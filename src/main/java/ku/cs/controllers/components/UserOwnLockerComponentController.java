@@ -1,29 +1,11 @@
 package ku.cs.controllers.components;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.Label;
-import javafx.stage.FileChooser;
-import ku.cs.controllers.MainUserInfoLockerController;
-import ku.cs.models.Locker;
-import ku.cs.models.LockerZone;
-import ku.cs.models.LockerZoneList;
-import ku.cs.models.ManualLocker;
-import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDatasource;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.FileSystems;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-import java.time.LocalDate;
 import java.util.HashMap;
-import java.util.HashSet;
 
 public class UserOwnLockerComponentController implements FXComponent.ComponentController {
 

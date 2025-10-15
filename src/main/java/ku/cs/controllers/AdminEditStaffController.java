@@ -8,7 +8,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
@@ -19,7 +18,6 @@ import ku.cs.services.*;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Field;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -66,7 +64,7 @@ public class AdminEditStaffController {
         datasourceAccount = new AccountListDataSource();
         accountList = datasourceAccount.readData();
 
-        datasourceLockerZoneList = new LockerZoneListFileDatasource();
+        datasourceLockerZoneList = new LockerZoneListFileDataSource();
         lockerZoneList = datasourceLockerZoneList.readData();
 
         account = (Staff) accountList.findAccountByUsername(staff.getAuthentication().getUsername());

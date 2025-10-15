@@ -1,28 +1,16 @@
 package ku.cs.controllers;
 
-import jakarta.json.Json;
-import jakarta.json.bind.Jsonb;
-import jakarta.json.bind.JsonbBuilder;
-import jakarta.json.bind.JsonbConfig;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
-import javafx.scene.layout.VBox;
-import javafx.scene.shape.Rectangle;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.*;
-import java.lang.reflect.Array;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Arrays;
 
 public class LoginController {
     @FXML private TextField usernameTextField;
@@ -46,9 +34,9 @@ public class LoginController {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         LocalDateTime now = LocalDateTime.now();
         loginSession = LoginSession.getLoginSession();
-        datasourceLockerZone = new LockerZoneListFileDatasource();
+        datasourceLockerZone = new LockerZoneListFileDataSource();
         lockerZoneList = datasourceLockerZone.readData();
-        datasourceRequest = new RequestListFileDatasource();
+        datasourceRequest = new RequestListFileDataSource();
         requestList = datasourceRequest.readData();
         datasourceAccount = new AccountListDataSource();
         accountList = datasourceAccount.readData();

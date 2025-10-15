@@ -5,7 +5,6 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
@@ -14,7 +13,7 @@ import ku.cs.models.*;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDatasource;
+import ku.cs.services.LockerZoneListFileDataSource;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -44,7 +43,7 @@ public class MainAdminManageZoneController {
         loadPersonalSetting();
         displayProfileImage();
 
-        datasourceLockerZoneList = new LockerZoneListFileDatasource();
+        datasourceLockerZoneList = new LockerZoneListFileDataSource();
         lockerZoneList = datasourceLockerZoneList.readData();
 
 

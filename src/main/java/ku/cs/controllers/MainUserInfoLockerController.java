@@ -13,7 +13,7 @@ import ku.cs.models.*;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDatasource;
+import ku.cs.services.LockerZoneListFileDataSource;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -23,7 +23,7 @@ import java.util.Collections;
 import java.util.HashMap;
 
 public class MainUserInfoLockerController {
-    @FXML private ScrollPane LockerListScrollPane;
+    @FXML private ScrollPane lockerListScrollPane;
     @FXML private Label usernameLabel;
     @FXML private ComboBox<String> zoneCombo;
     private Datasource<LockerZoneList>  lockerZoneListDatasource;
@@ -38,7 +38,7 @@ public class MainUserInfoLockerController {
         usernameLabel.setText(loginSession.getCurrentUsername());
         displayProfileImage();
         loadPersonalSetting();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource();
+        lockerZoneListDatasource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDatasource.readData();
         setupZoneCombo();
         showGrid("ALL");
@@ -118,10 +118,10 @@ public class MainUserInfoLockerController {
                     addZoneLockersToVBox(vBox,zone);
                 }
             }
-            LockerListScrollPane.setContent(vBox);
-            LockerListScrollPane.setFitToWidth(true);
-            LockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-            LockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            lockerListScrollPane.setContent(vBox);
+            lockerListScrollPane.setFitToWidth(true);
+            lockerListScrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            lockerListScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         }catch (Exception e){
             e.printStackTrace();
         }

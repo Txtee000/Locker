@@ -97,12 +97,4 @@ public class Authentication{
     @JsonbProperty("isDefaultPassword")
     public boolean getIsDefaultPassword() {return isDefaultPassword;}
 
-    @Override
-    public String toString() {
-        return "Authentication{" +
-                "USERNAME='" + username + '\'' +
-                ", password='" + password + '\'' +
-                ", lastLoginDateTime='" + lastLoginDateTime + '\'' +
-                '}';
-    }
 }

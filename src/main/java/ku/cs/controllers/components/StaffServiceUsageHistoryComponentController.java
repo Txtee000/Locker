@@ -2,16 +2,11 @@ package ku.cs.controllers.components;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
-import ku.cs.controllers.MainStaffServiceLockerHistoryController;
-import ku.cs.controllers.MainStaffServiceLockerRequestController;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 
 public class StaffServiceUsageHistoryComponentController implements FXComponent.ComponentController {
     @FXML private Label nameUserLabel;
@@ -20,7 +15,6 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
     @FXML private Label passKeyLabel;
 
 
-    private Locker locker;
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private Datasource<AccountList> accountDataSource;
     private Datasource<RequestList> requestListDatasource;
@@ -36,11 +30,11 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
     @Override
     public void receiveData(Object data){
         loginSession = LoginSession.getLoginSession();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource();
+        lockerZoneListDatasource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDatasource.readData();
         accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        requestListDatasource = new RequestListFileDatasource();
+        requestListDatasource = new RequestListFileDataSource();
         requestList = requestListDatasource.readData();
 
         staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());

@@ -1,7 +1,6 @@
     package ku.cs.controllers.components;
 
     import javafx.fxml.FXML;
-    import javafx.scene.control.Button;
     import javafx.scene.control.Label;
     import javafx.scene.input.MouseEvent;
     import javafx.scene.layout.HBox;
@@ -9,9 +8,6 @@
     import ku.cs.models.*;
     import ku.cs.services.*;
 
-    import java.time.LocalDateTime;
-    import java.time.format.DateTimeFormatter;
-    import java.time.temporal.ChronoUnit;
     import java.util.ArrayList;
 
     public class StaffServiceRequestKeyComponentController implements FXComponent.ComponentController {
@@ -21,7 +17,6 @@
 
 
         private Locker locker;
-        private ManualLocker manualLocker;
         private Datasource<LockerZoneList> lockerZoneListDatasource;
         private Datasource<AccountList> accountDataSource;
         private LockerZoneList lockerZoneList;
@@ -41,7 +36,7 @@
             loginSession = LoginSession.getLoginSession();
             selectedRequest = SelectedRequest.getSelectRequest();
 
-            lockerZoneListDatasource = new LockerZoneListFileDatasource();
+            lockerZoneListDatasource = new LockerZoneListFileDataSource();
             lockerZoneList = lockerZoneListDatasource.readData();
             accountDataSource = new AccountListDataSource();
             accountList = accountDataSource.readData();
