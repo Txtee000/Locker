@@ -31,8 +31,7 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        LocalDateTime now = LocalDateTime.now();
+
         loginSession = LoginSession.getLoginSession();
         dataSourceLockerZone = new LockerZoneListFileDataSource();
         lockerZoneList = dataSourceLockerZone.readData();
@@ -40,8 +39,7 @@ public class LoginController {
         requestList = dataSourceRequest.readData();
         dataSourceAccount = new AccountListDataSource();
         accountList = dataSourceAccount.readData();
-        checkExpireRequest(now,formatter);
-        checkExpireLockerZoneList(now,formatter);
+        checkExpireRequest();
         passwordTextField.textProperty().bindBidirectional(passwordPwField.textProperty());
         passwordTextField.setVisible(false);
         passwordTextField.setManaged(false);
@@ -74,25 +72,19 @@ public class LoginController {
         error.setText("");
     }
 
-    private void checkExpireRequest(LocalDateTime now, DateTimeFormatter formatter) {
-        boolean isExpire = requestList.expireOverdueRequests(now, formatter);
+    private void checkExpireRequest() {
+        boolean isExpire = requestList.expireOverdueRequests(lockerZoneList);
         if(isExpire){
             dataSourceRequest.writeData(requestList);
         }
     }
 
-    private void checkExpireLockerZoneList(LocalDateTime now, DateTimeFormatter formatter) {
-        boolean isExpire = lockerZoneList.resetExpiredLockerAllZones(now, formatter);
-        if(isExpire){
-            dataSourceLockerZone.writeData(lockerZoneList);
-        }
-    }
     @FXML
     protected void onLogin() {
         String username = usernameTextField.getText();
         String password = passwordTextField.getText();
-        error.setText("");
-        error.setText("");
+        usernameError.setText("");
+        passwordError.setText("");
         error.setText("");
 
         if (username.equals("") || accountList.findAccountByUsername(username) == null) {

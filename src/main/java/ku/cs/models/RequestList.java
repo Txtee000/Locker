@@ -78,7 +78,9 @@ public class RequestList {
         return requests;
     }
 
-    public boolean expireOverdueRequests(LocalDateTime now, DateTimeFormatter formatter) {
+    public boolean expireOverdueRequests(LockerZoneList lockerZoneList) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        LocalDateTime now = LocalDateTime.now();
         boolean overdue = false;
         for(Request request : requestList){
             if(!request.isExpired()){
@@ -87,6 +89,9 @@ public class RequestList {
                     LocalDateTime endDateTime = LocalDateTime.parse(endDate, formatter);
                     if(now.isAfter(endDateTime)){
                         request.setExpired(true);
+                        LockerZone zone = lockerZoneList.findZoneByName(request.getLockerRequestZone());
+                        Locker locker = zone.findLockerById(request.getLockerRequestId());
+                        locker.clearLocker();
                         overdue = true;
                     }
                 }

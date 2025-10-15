@@ -62,14 +62,12 @@ public class LockerZoneList {
         return filteredZoneList;
     }
 
-    public boolean resetExpiredLockerAllZones(LocalDateTime now, DateTimeFormatter formatter) {
-        boolean check = false;
-        for (LockerZone lockerZone : lockerZoneList) {
-            if(lockerZone.resetExpiredLocker(now, formatter)) {
-                check = true;
-            }
+
+    public void freeExpiredRequestLocker(RequestList requestList){
+        ArrayList<Request> requests = requestList.getRequestList();
+        for (Request request : requests) {
+            if (request.isExpired()) {}
         }
-        return check;
     }
 
 }

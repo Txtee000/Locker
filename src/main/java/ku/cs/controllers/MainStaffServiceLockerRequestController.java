@@ -105,7 +105,7 @@ public class MainStaffServiceLockerRequestController {
                 if(request.getStatus() == 0 && !request.isExpired() &&request.getLockerRequestZone().equals(lockerZone.getZoneName())){
                     FXComponent.addTo(vBox, "staff-service-requester-component", new Object[]{this, request});
                 }
-                else if(request.getStatus() == 0 && request.isExpired()){
+                else if(request.getStatus() == 0 && request.isExpired() && request.getLockerRequestZone().equals(lockerZone.getZoneName())){
                     lockerZone.findLockerById(request.getLockerRequestId()).setInRequest(false);
                     lockerZoneListDataSource.writeData(lockerZoneList);
                 }

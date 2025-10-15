@@ -24,10 +24,11 @@ public class MainStaffManageLockerController {
 
     @FXML private HBox rootPane;
 
-
-    private DataSource<AccountList> accountDataSource;
-    private DataSource<LockerZoneList> dataSourceLockerZoneList;
+    private DataSource<RequestList> requestListDataSource;
+    private DataSource<AccountList> accountListDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
     private AccountList accountList;
+    private RequestList requestList;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
 
@@ -40,10 +41,10 @@ public class MainStaffManageLockerController {
 
         usernameLabel.setText(loginSession.getCurrentUsername());
         loadPersonalSetting();
-        accountDataSource = new AccountListDataSource();
-        accountList = accountDataSource.readData();
-        dataSourceLockerZoneList = new LockerZoneListFileDataSource();
-        lockerZoneList = dataSourceLockerZoneList.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
 
@@ -60,7 +61,7 @@ public class MainStaffManageLockerController {
         zoneListComboBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
                     staff.setCurrentZone(newVal);
-                    accountDataSource.writeData(accountList);
+                    accountListDataSource.writeData(accountList);
 
                     lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
                     if(lockerZone != null){
@@ -70,10 +71,18 @@ public class MainStaffManageLockerController {
                 });
 
         displayProfileImage();
+        checkExpireRequest();
 
     }
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
+    }
+
+    private void checkExpireRequest() {
+        boolean isExpire = requestList.expireOverdueRequests(lockerZoneList);
+        if(isExpire){
+            requestListDataSource.writeData(requestList);
+        }
     }
 
     private void loadPersonalSetting() {

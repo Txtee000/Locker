@@ -10,10 +10,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import ku.cs.models.*;
-import ku.cs.services.DataSource;
-import ku.cs.services.FXComponent;
-import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDataSource;
+import ku.cs.services.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -35,14 +32,21 @@ public class MainUserSelectZoneController {
 
     @FXML private HBox rootPane;
 
+    private DataSource<RequestList> requestListDataSource;
     private DataSource<LockerZoneList> lockerZoneListDataSource;
     private LockerZoneList lockerZoneList;
+    private RequestList requestList;
     private LoginSession loginSession;
 
     @FXML
     public void initialize() {
         loginSession = LoginSession.getLoginSession();
         usernameLabel.setText(loginSession.getCurrentUsername());
+
+        requestListDataSource = new RequestListFileDataSource();
+        requestList = requestListDataSource.readData();
+        checkExpireRequest();
+
         keyTypeCombo.setVisible(false);
         lockerSizeCombo.setVisible(false);
         lockerTypeCombo.setVisible(false);
@@ -61,6 +65,13 @@ public class MainUserSelectZoneController {
 
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
+    }
+
+    private void checkExpireRequest() {
+        boolean isExpire = requestList.expireOverdueRequests(lockerZoneList);
+        if(isExpire){
+            requestListDataSource.writeData(requestList);
+        }
     }
 
     private void setupKeyTypeCombo(){

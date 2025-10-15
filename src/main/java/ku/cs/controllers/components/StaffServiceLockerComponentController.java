@@ -112,10 +112,12 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
                 key = k;
             }
         }
-        locker.setRequester("");
-        locker.setStartDate("");
-        locker.setEndDate("");
-        locker.setStatus(0);
+            locker.setRequester("");
+            locker.setStartDate("");
+            locker.setEndDate("");
+            locker.setStatus(0);
+
+            locker.clearLocker();
 
 
         if(locker instanceof ManualLocker ml){

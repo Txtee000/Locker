@@ -57,12 +57,78 @@
     {
         "requestId": 6,
         "requester": "user",
-        "status": 0,
+        "status": 1,
         "expired": false,
-        "passUsed": "",
+        "passUsed": "3",
         "lockerRequestZone": "c",
         "lockerRequestId": 2,
         "startDate": "2025-10-19 00:00",
         "endDate": "2025-10-24 00:00"
+    },
+    {
+        "requestId": 7,
+        "requester": "user11",
+        "status": 1,
+        "expired": false,
+        "passUsed": "12324",
+        "lockerRequestZone": "d",
+        "lockerRequestId": 2,
+        "startDate": "2025-10-16 00:23",
+        "endDate": "2025-10-17 00:00"
+    },
+    {
+        "requestId": 8,
+        "requester": "user11",
+        "status": -1,
+        "expired": false,
+        "passUsed": "",
+        "lockerRequestZone": "d",
+        "lockerRequestId": 4,
+        "startDate": "2025-10-17 00:00",
+        "endDate": "2025-10-18 00:00"
+    },
+    {
+        "requestId": 9,
+        "requester": "user11",
+        "status": 1,
+        "expired": true,
+        "passUsed": "3",
+        "lockerRequestZone": "c",
+        "lockerRequestId": 2,
+        "startDate": "2025-10-16 00:27",
+        "endDate": "2025-10-16 00:30"
+    },
+    {
+        "requestId": 10,
+        "requester": "user11",
+        "status": 1,
+        "expired": true,
+        "passUsed": "",
+        "lockerRequestZone": "ฟาร์มไก่",
+        "lockerRequestId": 1,
+        "startDate": "2025-10-16 00:35",
+        "endDate": "2025-10-16 00:45"
+    },
+    {
+        "requestId": 11,
+        "requester": "user11",
+        "status": 1,
+        "expired": true,
+        "passUsed": "3",
+        "lockerRequestZone": "c",
+        "lockerRequestId": 2,
+        "startDate": "2025-10-16 00:51",
+        "endDate": "2025-10-16 00:55"
+    },
+    {
+        "requestId": 12,
+        "requester": "user11",
+        "status": 1,
+        "expired": true,
+        "passUsed": "123",
+        "lockerRequestZone": "c",
+        "lockerRequestId": 3,
+        "startDate": "2025-10-16 01:05",
+        "endDate": "2025-10-16 01:07"
     }
 ]

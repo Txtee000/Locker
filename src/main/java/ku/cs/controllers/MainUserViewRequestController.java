@@ -22,8 +22,10 @@ public class MainUserViewRequestController {
     @FXML private ComboBox<String> setupStatus;
     @FXML private Circle profileCircle;
 
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
     private DataSource<RequestList> requestListDataSource;
     private RequestList requestList;
+    private LockerZoneList lockerZoneList;
     private LoginSession loginSession;
 
     @FXML private HBox rootPane;
@@ -36,6 +38,9 @@ public class MainUserViewRequestController {
         loadPersonalSetting();
         requestListDataSource = new RequestListFileDataSource();
         requestList = requestListDataSource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
+        checkExpireRequest();
         setupStatusCombo();
         showGrid(getAllUserRequests());
     }
@@ -46,6 +51,13 @@ public class MainUserViewRequestController {
 
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
+    }
+
+    private void checkExpireRequest() {
+        boolean isExpire = requestList.expireOverdueRequests(lockerZoneList);
+        if(isExpire){
+            requestListDataSource.writeData(requestList);
+        }
     }
 
     private void loadPersonalSetting() {
