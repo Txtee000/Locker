@@ -93,6 +93,17 @@ public class AccountList {
         return filteredList;
     }
 
+    public void clearStaffCurrentZoneByZoneName(String zoneName) {
+        for (Account account : accountList) {
+            if (account.getRole().equals("staff")) {
+                Staff staff = (Staff) account;
+                if (staff.getCurrentZone().equals(zoneName)) {
+                    staff.setCurrentZone("");
+                }
+            }
+        }
+    }
+
     public void addAccount(Account account) {
         accountList.add(account);
     }

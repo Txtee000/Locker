@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
+import ku.cs.models.AccountList;
 import ku.cs.models.LockerZone;
 import ku.cs.models.LockerZoneList;
 import ku.cs.models.RequestList;
@@ -102,11 +103,14 @@ public class ZoneComponentController implements FXComponent.ComponentController 
             if (lockerZone.getUnavailableLocker() == 0) {
                 Datasource<LockerZoneList> datasourceLockerZone = new LockerZoneListFileDataSource();
                 Datasource<RequestList> datasourceRequestList = new RequestListFileDataSource();
+                Datasource<AccountList> datasourceAccountList = new AccountListDataSource();
                 RequestList requestList = datasourceRequestList.readData();
                 LockerZoneList zoneList = datasourceLockerZone.readData();
+                AccountList accountList = datasourceAccountList.readData();
 
                 requestList.rejectAllPendingRequests(lockerZone.getZoneName());
                 zoneList.removeZoneByName(lockerZone.getZoneName());
+                accountList.clearStaffCurrentZoneByZoneName(lockerZone.getZoneName());
 
                 datasourceRequestList.writeData(requestList);
                 datasourceLockerZone.writeData(zoneList);
