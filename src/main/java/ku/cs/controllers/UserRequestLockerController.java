@@ -215,32 +215,56 @@ public class UserRequestLockerController {
         errorEndDate.setText("");
         errorStartTime.setText("");
         errorEndTime.setText("");
-        if(startDate==null){errorStartDate.setText("Please select the start date.");checkInput = false;}
-        else if(startDate.isBefore(LocalDate.now())){errorStartDate.setText("The start date cannot be in the past.");checkInput = false;}
-
-        if(endDate==null){errorEndDate.setText("Please select the end date.");checkInput = false;}
-        else if(endDate.isBefore(LocalDate.now())){errorEndDate.setText("The end date cannot be in the past.");checkInput = false;}
-
-        if(startDate!=null && endDate !=null){
-            if(startDate.isEqual(endDate)){
-                int startHour = Integer.parseInt(startHourValue);
-                int endHour = Integer.parseInt(endHourValue);
-                int startMinute = Integer.parseInt(startMinuteValue);
-                int endMinute = Integer.parseInt(endMinuteValue);
-                if(endHour < startHour || (endHour == startHour && endMinute < startMinute)){
-                    errorEndTime.setText("The end time must be later than the start time.");
-                    checkInput = false;
-                }
-            }
-            if(startDate.isAfter(endDate)){
-                errorStartDate.setText("The start date must not be later than the end date.");
-                checkInput = false;
-            }
+        if(startDate==null){
+            errorStartDate.setText("Please select the start date.");
+            checkInput = false;
         }
 
-        if(startHourValue==null || startMinuteValue==null){errorStartTime.setText("Please select the start time.");checkInput = false;}
-        if(endHourValue==null || endMinuteValue==null){errorEndTime.setText("Please select the end time.");checkInput = false;}
+        if(endDate==null){
+            errorEndDate.setText("Please select the end date.");
+            checkInput = false;
+        }
 
+        if(startHourValue==null || startMinuteValue==null){
+            errorStartTime.setText("Please select the start time.");
+            checkInput = false;
+        }
+
+        if(endHourValue==null || endMinuteValue==null){
+            errorEndTime.setText("Please select the end time.");
+            checkInput = false;
+        }
+
+        if(!checkInput){return false;}
+
+        LocalDateTime startDateTime = LocalDateTime.of(startDate,LocalTime.of(Integer.parseInt(startHourValue),Integer.parseInt(startMinuteValue)));
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime endDateTime = LocalDateTime.of(endDate, LocalTime.of(Integer.parseInt(endHourValue),Integer.parseInt(endMinuteValue)));
+
+        if (endDateTime.isBefore(now)) {
+            errorEndTime.setText("The end time cannot be in the past.");
+            errorEndDate.setText("The end date cannot be in the past.");
+            checkInput = false;
+        }
+
+        if(startDateTime.isBefore(now)){
+            errorStartTime.setText("The start time cannot be in the past.");
+            errorStartDate.setText("The start date cannot be in the past.");
+            checkInput = false;
+        }
+
+        if(endDateTime.isBefore(startDateTime) || startDateTime.isAfter(endDateTime)){
+            errorEndTime.setText("The end time must be later than the start time.");
+            errorEndDate.setText("The end date must be later than the start date.");
+            checkInput = false;
+        }
+
+        Duration duration = Duration.between(now, startDateTime);
+        long days =  duration.toDays();
+        if(days > 3){
+            errorStartDate.setText("Cannot book more than 3 days in advance.");
+            checkInput = false;
+        }
         return checkInput;
     }
 

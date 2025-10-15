@@ -36,7 +36,6 @@ public class MainUserViewRequestController {
         loadPersonalSetting();
         requestListDatasource = new RequestListFileDataSource();
         requestList = requestListDatasource.readData();
-
         setupStatusCombo();
         showGrid(getAllUserRequests());
     }

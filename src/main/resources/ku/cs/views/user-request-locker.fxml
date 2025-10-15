@@ -304,8 +304,8 @@
                                                 </VBox>
                                                 <VBox prefHeight="45.0" prefWidth="442.0">
                                                    <children>
-                                                      <DatePicker fx:id="startLockerDate" onAction="#startLockerDateDatePicker" prefHeight="29.0" prefWidth="335.0" promptText="Select the date you begin using the locker" styleClass="Field" />
-                                                      <Label fx:id="errorStartDate" prefHeight="17.0" prefWidth="257.0" styleClass="errorLabel" text="errorStartDate" textFill="RED">
+                                                      <DatePicker fx:id="startLockerDate" onAction="#startLockerDateDatePicker" prefHeight="29.0" prefWidth="347.0" promptText="Select the date you begin using the locker" styleClass="Field" />
+                                                      <Label fx:id="errorStartDate" prefHeight="17.0" prefWidth="442.0" styleClass="errorLabel" text="errorStartDate" textFill="RED">
                                                          <VBox.margin>
                                                             <Insets left="15.0" top="5.0" />
                                                          </VBox.margin>
@@ -333,7 +333,7 @@
                                                                   <Insets left="15.0" right="15.0" />
                                                                </HBox.margin>
                                                             </Label>
-                                                            <ComboBox fx:id="startMinute" editable="true" onAction="#startMinuteComboBox" prefWidth="150.0" promptText="Minute" styleClass="Field" />
+                                                            <ComboBox fx:id="startMinute" editable="true" onAction="#startMinuteComboBox" prefHeight="29.0" prefWidth="159.0" promptText="Minute" styleClass="Field" />
                                                          </children>
                                                          <VBox.margin>
                                                             <Insets top="10.0" />
@@ -358,6 +358,9 @@
                                                                <VBox.margin>
                                                                   <Insets bottom="10.0" top="10.0" />
                                                                </VBox.margin>
+                                                               <padding>
+                                                                  <Insets right="70.0" />
+                                                               </padding>
                                                             </Separator>
                                                             <Label opacity="0.5" text="Service End Date">
                                                                <VBox.margin>
@@ -371,8 +374,8 @@
                                                       </VBox>
                                                       <VBox prefHeight="45.0" prefWidth="528.0">
                                                          <children>
-                                                            <DatePicker fx:id="endLockerDate" onAction="#endLockerDateDatePicker" prefHeight="25.0" prefWidth="275.0" promptText="Select the date you begin using the locker" styleClass="Field" />
-                                                            <Label fx:id="errorEndDate" prefHeight="17.0" prefWidth="276.0" styleClass="errorLabel" text="errorEndDate" textFill="RED">
+                                                            <DatePicker fx:id="endLockerDate" onAction="#endLockerDateDatePicker" prefHeight="29.0" prefWidth="339.0" promptText="Select the date you begin using the locker" styleClass="Field" />
+                                                            <Label fx:id="errorEndDate" prefHeight="17.0" prefWidth="461.0" styleClass="errorLabel" text="errorEndDate" textFill="RED">
                                                                <VBox.margin>
                                                                   <Insets left="15.0" top="5.0" />
                                                                </VBox.margin>
@@ -400,7 +403,7 @@
                                                                         <Insets left="15.0" right="15.0" />
                                                                      </HBox.margin>
                                                                   </Label>
-                                                                  <ComboBox fx:id="endMinute" editable="true" onAction="#endMinuteComboBox" prefWidth="150.0" promptText="minute" styleClass="Field" />
+                                                                  <ComboBox fx:id="endMinute" editable="true" onAction="#endMinuteComboBox" prefHeight="29.0" prefWidth="155.0" promptText="minute" styleClass="Field" />
                                                                </children>
                                                                <VBox.margin>
                                                                   <Insets top="10.0" />
