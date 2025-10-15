@@ -42,12 +42,12 @@
                   <Font name="Arial" size="20.0" />
                </font>
             </Text>
-            <Text id="title" layoutX="325.0" layoutY="101.0" strokeType="OUTSIDE" strokeWidth="0.0" text="เจ้าหน้าที่">
+            <Text id="title" layoutX="345.0" layoutY="101.0" strokeType="OUTSIDE" strokeWidth="0.0" text="STAFF">
                <font>
                   <Font size="60.0" />
                </font>
             </Text>
-            <Button id="confirmBtn" layoutX="233.0" layoutY="498.0" mnemonicParsing="false" onAction="#enterChangeNewPassword" prefHeight="49.0" prefWidth="417.0" text="ยืนยัน">
+            <Button id="confirmBtn" layoutX="233.0" layoutY="498.0" mnemonicParsing="false" onAction="#enterChangeNewPassword" prefHeight="49.0" prefWidth="417.0" text="Confirm">
                <font>
                   <Font size="20.0" />
                </font>
