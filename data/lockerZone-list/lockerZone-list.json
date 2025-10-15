@@ -5,7 +5,7 @@
         "totalLocker": 8,
         "availableLocker": 6,
         "unavailableLocker": 1,
-        "maintainLocker": 1,
+        "maintainLocker": 0,
         "lockerList": [
             {
                 "type": "Locker",
@@ -64,14 +64,14 @@
             {
                 "type": "Locker",
                 "id": 5,
-                "status": 1,
+                "status": 0,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "3333",
-                "requester": "user",
+                "requester": "",
                 "inRequest": false,
-                "startDate": "2025-10-10 03:02",
-                "endDate": "2025-10-31 01:02",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
@@ -220,14 +220,14 @@
             {
                 "type": "ManualLocker",
                 "id": 5,
-                "status": 1,
+                "status": 0,
                 "size": 1,
                 "typeLocker": "Manual",
                 "passKey": "12324",
-                "requester": "user",
+                "requester": "",
                 "inRequest": false,
-                "startDate": "2025-10-25 00:00",
-                "endDate": "2025-10-25 05:06",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Master Key"
             },
@@ -249,8 +249,8 @@
             {
                 "TYPEKEY": "Master Key",
                 "passKey": "12324",
-                "available": false,
-                "lockerId": 5
+                "available": true,
+                "lockerId": 0
             }
         ]
     },

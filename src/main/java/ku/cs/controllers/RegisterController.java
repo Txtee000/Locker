@@ -29,13 +29,11 @@ public class RegisterController {
     @FXML private Label errorPasswordConfirmLabel;
     @FXML private Label errorEmailLabel;
     @FXML private Label errorPhoneLabel;
-    @FXML private Label hashPasswo;
     @FXML private TextField usernameTextField;
     @FXML private PasswordField passwordPasswordField;
     @FXML private PasswordField passwordConfirmPasswordField;
     @FXML private TextField firstNameTextField;
     @FXML private TextField lastNameTextField;
-    @FXML private TextField teas;
     @FXML private TextField emailTextField;
     @FXML private TextField phoneNumberTextField;
     private boolean checkInputError;
@@ -48,22 +46,7 @@ public class RegisterController {
         clearErrorLabel();
         accountList = datasourceAccount.readData();
     }
-    private String hashPassword(String password) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] encodedhash = digest.digest(password.getBytes(StandardCharsets.UTF_8));
-            String hashedPassword = Base64.getEncoder().encodeToString(encodedhash);
-            password = hashedPassword;
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
-        }
-        return  password;
-    }
-    @FXML
-    private void testHash(){
-        System.out.println(hashPassword(teas.getText()));
-        hashPasswo.setText(hashPassword(teas.getText()));
-    }
+
     @FXML
     public void RegisterButton(){
         String usernameString = usernameTextField.getText();
@@ -87,6 +70,7 @@ public class RegisterController {
             }
         }
     }
+
     private boolean isFirstNameTaken(String firstNameString){
         for(Account account :accountList.getAccountList()){
             if(account.getFirstname().equals(firstNameString)){
@@ -207,6 +191,7 @@ public class RegisterController {
 
         if(firstNameString.length() > 30){
             errorFirstNameLabel.setText("First name must be less than 30 characters.");
+            return false;
         }
 
         if(Pattern.compile("[0-9]").matcher(firstNameString).find()){
@@ -228,6 +213,7 @@ public class RegisterController {
 
         if(lastNameString.length() > 30){
             errorLastNameLabel.setText("Last name must be less than 30 characters.");
+            return false;
         }
 
         if(Pattern.compile("[0-9]").matcher(lastNameString).find()){

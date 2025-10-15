@@ -1,5 +1,7 @@
 package ku.cs.models;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class LockerZoneList {
@@ -58,6 +60,16 @@ public class LockerZoneList {
         }
 
         return filteredZoneList;
+    }
+
+    public boolean resetExpiredLockerAllZones(LocalDateTime now, DateTimeFormatter formatter) {
+        boolean check = false;
+        for (LockerZone lockerZone : lockerZoneList) {
+            if(lockerZone.resetExpiredLocker(now, formatter)) {
+                check = true;
+            }
+        }
+        return check;
     }
 
 }

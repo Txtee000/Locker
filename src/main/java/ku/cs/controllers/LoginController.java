@@ -43,6 +43,8 @@ public class LoginController {
 
     @FXML
     public void initialize() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        LocalDateTime now = LocalDateTime.now();
         loginSession = LoginSession.getLoginSession();
         datasourceLockerZone = new LockerZoneListFileDatasource("lockerZone-list.json");
         lockerZoneList = datasourceLockerZone.readData();
@@ -50,8 +52,8 @@ public class LoginController {
         requestList = datasourceRequest.readData();
         datasourceAccount = new AccountListDataSource("account-list.json");
         accountList = datasourceAccount.readData();
-        expireRequest();
-        expireLockersAndReset();
+        checkExpireRequest(now,formatter);
+        checkExpireLockerZoneList(now,formatter);
         passwordTextField.textProperty().bindBidirectional(passwordPwField.textProperty());
         passwordTextField.setVisible(false);
         passwordTextField.setManaged(false);
@@ -83,57 +85,18 @@ public class LoginController {
         passwordError.setText("");
         error.setText("");
     }
-    private void expireLockersAndReset() {
-        boolean check=false;
-        LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        for(LockerZone zone : lockerZoneList.getZoneList()){
-            for(Locker locker : zone.getLockerList()) {
-                if (locker.getEndDate()!=null   && !locker.getEndDate().isEmpty()) {
-                    if (now.isAfter(LocalDateTime.parse(locker.getEndDate(), formatter))) {
-                        resetLockerToDefault(zone, locker);
-                        check = true;
-                    }
-                }
-            }
-        }
-        if(check){
-            datasourceLockerZone.writeData(lockerZoneList);
-        }
-    }
-    private void resetLockerToDefault(LockerZone zone, Locker locker){
-        if(locker instanceof ManualLocker manualLocker){
-            String password = manualLocker.getPassKey();
-            String typeKey =  manualLocker.getTypeKey();
-            for(Key key : zone.getKeyList()){
-                if(key.getTYPEKEY().equals(typeKey) && key.getPassKey().equals(password)){
-                    key.setLockerId(0);
-                    key.setAvailable(true);
-                }
-            }
-        }
-        locker.setStatus(0);
-        locker.setRequester("");
-        locker.setInRequest(false);
-        locker.setStartDate("");
-        locker.setEndDate("");
-        locker.changeItemsPicturePath("/images/defaultImageLocker.png");
-    }
-    private void expireRequest(){
-        boolean check=false;
-        LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        for(Request request : requestList.getRequestList()){
-            if(request.isExpired())continue;
-            String endDate = request.getEndDate();
-            LocalDateTime endDateTime = LocalDateTime.parse(endDate, formatter);
-            if(now.isAfter(endDateTime)){
-                request.setExpired(true);
-                check=true;
-            }
-        }
-        if(check) {
+
+    private void checkExpireRequest(LocalDateTime now, DateTimeFormatter formatter) {
+        boolean isExpire = requestList.expireOverdueRequests(now, formatter);
+        if(isExpire){
             datasourceRequest.writeData(requestList);
+        }
+    }
+
+    private void checkExpireLockerZoneList(LocalDateTime now, DateTimeFormatter formatter) {
+        boolean isExpire = lockerZoneList.resetExpiredLockerAllZones(now, formatter);
+        if(isExpire){
+            datasourceLockerZone.writeData(lockerZoneList);
         }
     }
     @FXML

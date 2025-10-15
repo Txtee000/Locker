@@ -1,5 +1,8 @@
 package ku.cs.models;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class RequestList {
@@ -73,6 +76,22 @@ public class RequestList {
         return filteredRequests;
     }
 
+    public boolean expireOverdueRequests(LocalDateTime now, DateTimeFormatter formatter) {
+        boolean overdue = false;
+        for(Request request : requestList){
+            if(!request.isExpired()){
+                String endDate = request.getEndDate();
+                if(endDate != null){
+                    LocalDateTime endDateTime = LocalDateTime.parse(endDate, formatter);
+                    if(now.isAfter(endDateTime)){
+                        request.setExpired(true);
+                        overdue = true;
+                    }
+                }
+            }
+        }
+        return overdue;
+    }
 
     public ArrayList<Request> getRequestList() {return requestList;}
 }

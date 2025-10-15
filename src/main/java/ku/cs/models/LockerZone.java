@@ -2,6 +2,9 @@ package ku.cs.models;
 
 import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 
@@ -167,6 +170,42 @@ public class LockerZone {
         }
         return ownLocker;
     }
+
+    public boolean resetExpiredLocker(LocalDateTime now, DateTimeFormatter formatter){
+        boolean check = false;
+        for (Locker locker : lockerList) {
+            String endDate =  locker.getEndDate();
+            if(endDate != null && !endDate.isEmpty()){
+                LocalDateTime endDateTime = LocalDateTime.parse(endDate, formatter);
+                if(endDateTime.isAfter(now)){
+                    resetLockerToDefault(locker);
+                    check = true;
+                }
+            }
+        }
+        return check;
+    }
+
+    public void resetLockerToDefault(Locker locker){
+        if(locker instanceof ManualLocker manualLocker){
+            String password = manualLocker.getPassKey();
+            String typeKey =  manualLocker.getTypeKey();
+            for(Key key : keyList){
+                if(key.getTYPEKEY().equals(typeKey) && key.getPassKey().equals(password)){
+                    key.setLockerId(0);
+                    key.setAvailable(true);
+                }
+            }
+        }
+        locker.setStatus(0);
+        locker.setRequester("");
+        locker.setInRequest(false);
+        locker.setStartDate("");
+        locker.setEndDate("");
+        locker.changeItemsPicturePath("/images/defaultImageLocker.png");
+    }
+
+
     @Override
     public String toString() {
         return zoneName;
