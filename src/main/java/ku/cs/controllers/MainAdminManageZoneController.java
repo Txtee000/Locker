@@ -44,7 +44,7 @@ public class MainAdminManageZoneController {
         loadPersonalSetting();
         displayProfileImage();
 
-        datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
+        datasourceLockerZoneList = new LockerZoneListFileDatasource();
         lockerZoneList = datasourceLockerZoneList.readData();
 
 

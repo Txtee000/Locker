@@ -26,7 +26,7 @@ public class LoginStaffController {
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
         errorLabel.setText("");
-        datasourceAccount = new AccountListDataSource("account-list.json");
+        datasourceAccount = new AccountListDataSource();
         accountList = datasourceAccount.readData();
 
     }

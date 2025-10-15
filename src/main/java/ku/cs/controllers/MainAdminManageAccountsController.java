@@ -40,7 +40,7 @@ public class MainAdminManageAccountsController {
 
         displayProfileImage();
         loadPersonalSetting();
-        datasourceAccount = new AccountListDataSource("account-list.json");
+        datasourceAccount = new AccountListDataSource();
         accountList = datasourceAccount.readData();
 
         showGrid(accountList.getAccountList());

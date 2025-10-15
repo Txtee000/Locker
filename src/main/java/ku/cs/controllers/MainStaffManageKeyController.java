@@ -44,10 +44,10 @@ public class MainStaffManageKeyController {
         loadPersonalSetting();
 
         usernameLabel.setText(loginSession.getCurrentUsername());
-        accountDataSource = new AccountListDataSource("account-list.json");
+        accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneListDatasource = new LockerZoneListFileDatasource();
         lockerZoneList = lockerZoneListDatasource.readData();
 
         ArrayList<String> zoneList = staff.getZoneList();

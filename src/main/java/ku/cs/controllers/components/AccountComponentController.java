@@ -87,7 +87,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
 
     @FXML
     protected void onBan() {
-        Datasource<AccountList> datasourceAccount = new AccountListDataSource("account-list.json");
+        Datasource<AccountList> datasourceAccount = new AccountListDataSource();
         AccountList accountList = datasourceAccount.readData();
         if (accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername()).getAccountStatus()) { // check that account status is true
             Account account = accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername());
@@ -103,7 +103,7 @@ public class AccountComponentController implements FXComponent.ComponentControll
 
     @FXML
     protected void onUnban() {
-        Datasource<AccountList> datasourceAccount = new AccountListDataSource("account-list.json");
+        Datasource<AccountList> datasourceAccount = new AccountListDataSource();
         AccountList accountList = datasourceAccount.readData();
         if (!accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername()).getAccountStatus()) { // check that account status is false
             Account account = accountList.findAccountByUsername(accountDetails.getAuthentication().getUsername());

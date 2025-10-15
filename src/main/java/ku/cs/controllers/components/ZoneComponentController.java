@@ -41,7 +41,7 @@ public class ZoneComponentController implements FXComponent.ComponentController 
 
 
     private boolean inputValidation() {
-        Datasource<LockerZoneList> datasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        Datasource<LockerZoneList> datasource = new LockerZoneListFileDatasource();
         LockerZoneList zoneList = datasource.readData();
 
         if (zoneNameTextField.getText().equals("")) {
@@ -60,7 +60,7 @@ public class ZoneComponentController implements FXComponent.ComponentController 
 
     @FXML
     protected void onSaveName() {
-        Datasource<LockerZoneList> datasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        Datasource<LockerZoneList> datasource = new LockerZoneListFileDatasource();
         LockerZoneList zoneList = datasource.readData();
 
 
@@ -100,8 +100,8 @@ public class ZoneComponentController implements FXComponent.ComponentController 
     protected void onDeleteConfirm() {
         try {
             if (lockerZone.getUnavailableLocker() == 0) {
-                Datasource<LockerZoneList> datasourceLockerZone = new LockerZoneListFileDatasource("lockerZone-list.json");
-                Datasource<RequestList> datasourceRequestList = new RequestListFileDatasource("request-list.json");
+                Datasource<LockerZoneList> datasourceLockerZone = new LockerZoneListFileDatasource();
+                Datasource<RequestList> datasourceRequestList = new RequestListFileDatasource();
                 RequestList requestList = datasourceRequestList.readData();
                 LockerZoneList zoneList = datasourceLockerZone.readData();
 

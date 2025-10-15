@@ -12,11 +12,12 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 
 public class LockerZoneListFileDatasource implements Datasource<LockerZoneList> {
-    private static final String DIRECTORYNAME = "data/lockerZone-list";
+    private final String DIRECTORYNAME;
     private final String FILENAME;
 
-    public LockerZoneListFileDatasource(String FILENAME) {
-        this.FILENAME = FILENAME;
+    public LockerZoneListFileDatasource() {
+        this.DIRECTORYNAME = "data";
+        this.FILENAME = "locker-zone-list.json";
         checkFileExist();
     }
     @Override

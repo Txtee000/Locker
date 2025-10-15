@@ -42,8 +42,8 @@ public class StaffAddLockerController {
 
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-        accountDataSource = new AccountListDataSource("account-list.json");
+        lockerZoneListDatasource = new LockerZoneListFileDatasource();
+        accountDataSource = new AccountListDataSource();
         lockerZoneList = lockerZoneListDatasource.readData();
         accountList = accountDataSource.readData();
 

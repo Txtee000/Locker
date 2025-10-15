@@ -48,7 +48,7 @@
             Object data = FXRouter.getData();
             lockerDetails = (HashMap<String, String>) data;
             loadPersonalSetting();
-            lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+            lockerZoneListFileDatasource = new LockerZoneListFileDatasource();
             lockerZoneList = lockerZoneListFileDatasource.readData();
             zone = lockerZoneList.findZoneByName(lockerDetails.get("zone"));
             locker = zone.findLockerById(Integer.parseInt(lockerDetails.get("id")));

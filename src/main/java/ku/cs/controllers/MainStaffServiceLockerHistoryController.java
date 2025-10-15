@@ -33,11 +33,11 @@ public class MainStaffServiceLockerHistoryController {
     @FXML public void initialize() {
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
-        accountDataSource = new AccountListDataSource("account-list.json");
+        accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneListDatasource = new LockerZoneListFileDatasource();
         lockerZoneList = lockerZoneListDatasource.readData();
-        requestListDatasource = new RequestListFileDatasource("request-list.json");
+        requestListDatasource = new RequestListFileDatasource();
         requestList = requestListDatasource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());

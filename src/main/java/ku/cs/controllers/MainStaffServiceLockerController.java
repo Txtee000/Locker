@@ -44,9 +44,9 @@ public class MainStaffServiceLockerController   {
         loadPersonalSetting();
         usernameLabel.setText(loginSession.getCurrentUsername());
 
-        accountDataSource = new AccountListDataSource("account-list.json");
+        accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
-        datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
+        datasourceLockerZoneList = new LockerZoneListFileDatasource();
         lockerZoneList = datasourceLockerZoneList.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());

@@ -37,7 +37,7 @@ public class RegisterController {
 
     @FXML
     public void initialize() {
-        datasourceAccount = new AccountListDataSource("account-list.json");
+        datasourceAccount = new AccountListDataSource();
         clearErrorLabel();
         accountList = datasourceAccount.readData();
     }

@@ -35,9 +35,9 @@ public class StaffAddKeyController {
 
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneListDatasource = new LockerZoneListFileDatasource();
         lockerZoneList = lockerZoneListDatasource.readData();
-        accountDataSource = new AccountListDataSource("account-list.json");
+        accountDataSource = new AccountListDataSource();
         accountList = accountDataSource.readData();
 
         staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());

@@ -52,7 +52,7 @@ public class MainUserSelectZoneController {
         setupLockerSizeCombo();
         setupLockerTypeCombo();
         setupKeyTypeCombo();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneListDatasource = new LockerZoneListFileDatasource();
         lockerZoneList = lockerZoneListDatasource.readData();
         for(LockerZone zone:lockerZoneList.getZoneList()){
             selectZone.getItems().add(zone.getZoneName());

@@ -59,7 +59,7 @@ public class SettingsController {
 
         prevPage = (String) FXRouter.getData();
         loginSession = LoginSession.getLoginSession();
-        accountListDataSource = new AccountListDataSource("account-list.json");
+        accountListDataSource = new AccountListDataSource();
         accountList = accountListDataSource.readData();
         account = accountList.findAccountByUsername(loginSession.getCurrentUsername());
         displayProfileImage();

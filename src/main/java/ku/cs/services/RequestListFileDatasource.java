@@ -11,10 +11,11 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 
 public class RequestListFileDatasource implements Datasource<RequestList> {
-    private static final String DIRECTORYNAME = "data/request-list";
+    private final String DIRECTORYNAME;
     private final String FILENAME;
-    public RequestListFileDatasource(String FILENAME) {
-        this.FILENAME = FILENAME;
+    public RequestListFileDatasource() {
+        this.DIRECTORYNAME = "data";
+        this.FILENAME = "request-list.json";
         checkFileExist();
     }
     @Override

@@ -18,7 +18,7 @@ public class DebugAddZoneController {
     private LockerZoneList lockerZoneList;
     // staff set ไว้ใช้เเค่ c and z ถ้าเเอดอันอื่นมาจะยังไม่ขึ้น
     public void initialize(){
-        datasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        datasource = new LockerZoneListFileDatasource();
         lockerZoneList = datasource.readData();
         showLockerZoneList(lockerZoneList);
         System.out.println("Zones loaded:");

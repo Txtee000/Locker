@@ -46,11 +46,11 @@ public class LoginController {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         LocalDateTime now = LocalDateTime.now();
         loginSession = LoginSession.getLoginSession();
-        datasourceLockerZone = new LockerZoneListFileDatasource("lockerZone-list.json");
+        datasourceLockerZone = new LockerZoneListFileDatasource();
         lockerZoneList = datasourceLockerZone.readData();
-        datasourceRequest = new RequestListFileDatasource("request-list.json");
+        datasourceRequest = new RequestListFileDatasource();
         requestList = datasourceRequest.readData();
-        datasourceAccount = new AccountListDataSource("account-list.json");
+        datasourceAccount = new AccountListDataSource();
         accountList = datasourceAccount.readData();
         checkExpireRequest(now,formatter);
         checkExpireLockerZoneList(now,formatter);

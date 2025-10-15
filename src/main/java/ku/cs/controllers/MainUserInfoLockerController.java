@@ -38,7 +38,7 @@ public class MainUserInfoLockerController {
         usernameLabel.setText(loginSession.getCurrentUsername());
         displayProfileImage();
         loadPersonalSetting();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        lockerZoneListDatasource = new LockerZoneListFileDatasource();
         lockerZoneList = lockerZoneListDatasource.readData();
         setupZoneCombo();
         showGrid("ALL");

@@ -63,10 +63,10 @@ public class AdminEditStaffController {
         loadPersonalSetting();
         hideErrors();
 
-        datasourceAccount = new AccountListDataSource("account-list.json");
+        datasourceAccount = new AccountListDataSource();
         accountList = datasourceAccount.readData();
 
-        datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
+        datasourceLockerZoneList = new LockerZoneListFileDatasource();
         lockerZoneList = datasourceLockerZoneList.readData();
 
         account = (Staff) accountList.findAccountByUsername(staff.getAuthentication().getUsername());

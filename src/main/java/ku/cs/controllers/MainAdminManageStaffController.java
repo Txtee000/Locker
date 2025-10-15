@@ -40,7 +40,7 @@ public class MainAdminManageStaffController {
         loadPersonalSetting();
         displayProfileImage();
 
-        datasourceAccount = new AccountListDataSource("account-list.json");
+        datasourceAccount = new AccountListDataSource();
         accountList = datasourceAccount.readData();
 
         showGrid(accountList.filterByNameAndRole("","staff"));

@@ -12,12 +12,13 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 
 public class AccountListDataSource implements Datasource<AccountList> {
-    private static final String DIRECTORYNAME = "data/accounts";
+    private final String DIRECTORYNAME;
     private final String FILENAME;
 
 
-    public AccountListDataSource(String FILENAME) {
-        this.FILENAME = FILENAME;
+    public AccountListDataSource() {
+        this.FILENAME = "account-list.json";
+        this.DIRECTORYNAME = "data";
         checkFileExist();
     }
 

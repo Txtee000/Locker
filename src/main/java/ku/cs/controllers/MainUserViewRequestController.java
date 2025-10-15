@@ -33,7 +33,7 @@ public class MainUserViewRequestController {
         usernameLabel.setText(loginSession.getCurrentUsername());
         displayProfileImage();
         loadPersonalSetting();
-        requestListDatasource = new RequestListFileDatasource("request-list.json");
+        requestListDatasource = new RequestListFileDatasource();
         requestList = requestListDatasource.readData();
 
         setupStatusCombo();

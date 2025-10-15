@@ -70,7 +70,7 @@ public class UserRequestLockerController {
         minuteEndLabel.setText("");
         lockerDetails = (HashMap<String,String>) data;
         loadPersonalSetting();
-        datasourceRequest = new RequestListFileDatasource("request-list.json");
+        datasourceRequest = new RequestListFileDatasource();
         requestList = datasourceRequest.readData();
         zoneLabel.setText(lockerDetails.get("zone"));
         lockerIDLabel.setText(lockerDetails.get("id"));
@@ -137,7 +137,7 @@ public class UserRequestLockerController {
     }
 
     private  void updateLocker(){
-        LockerZoneListFileDatasource lockerZoneListFileDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
+        LockerZoneListFileDatasource lockerZoneListFileDatasource = new LockerZoneListFileDatasource();
         LockerZoneList zoneList = lockerZoneListFileDatasource.readData();
         LockerZone selectZone = zoneList.findZoneByName(lockerDetails.get("zone"));
         if(selectZone!=null){
