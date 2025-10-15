@@ -14,6 +14,7 @@ import ku.cs.services.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class MainUserViewRequestController {
     @FXML private ScrollPane requestListScrollPane;
@@ -99,6 +100,9 @@ public class MainUserViewRequestController {
             VBox vBox = new VBox();
             vBox.setSpacing(10);
             vBox.setPadding(new Insets(10, 15, 10, 15));
+
+            Collections.sort(requests);
+
             for(Request request : requests){
                     FXComponent.addTo(vBox,"request-component",request);
             }

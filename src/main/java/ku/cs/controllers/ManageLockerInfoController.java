@@ -34,7 +34,6 @@ public class ManageLockerInfoController {
     private Datasource<AccountList> accountDataSource;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
-    private Locker l;
     private AccountList accountList;
     private Staff staff;
 

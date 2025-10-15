@@ -57,8 +57,8 @@ public class Authentication{
     private String hashPassword(String password) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] encodedhash = digest.digest(password.getBytes(StandardCharsets.UTF_8));
-            String hashedPassword = Base64.getEncoder().encodeToString(encodedhash);
+            byte[] encodedHash = digest.digest(password.getBytes(StandardCharsets.UTF_8));
+            String hashedPassword = Base64.getEncoder().encodeToString(encodedHash);
             password = hashedPassword;
         } catch (NoSuchAlgorithmException e) {
             e.printStackTrace();

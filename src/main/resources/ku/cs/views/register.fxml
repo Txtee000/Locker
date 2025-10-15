@@ -55,7 +55,7 @@
                                        <children>
                                           <VBox prefHeight="25.0" prefWidth="423.0">
                                              <children>
-                                                <Label text="Account details">
+                                                <Label id="register-form-label" text="Account details">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
@@ -332,16 +332,13 @@
                                                 </HBox>
                                              </children>
                                           </VBox>
-                                          <HBox prefHeight="235.0" prefWidth="350.0" VBox.vgrow="ALWAYS">
+                                          <HBox alignment="CENTER_RIGHT" prefHeight="235.0" prefWidth="350.0" spacing="5.0" VBox.vgrow="ALWAYS">
                                              <children>
+                                                <Label text="Already have an account?" />
+                                                <Label id="registerButton" onMouseClicked="#CancelButton" text="Log in" />
                                                 <Button fx:id="RegisterBtn" mnemonicParsing="false" onAction="#RegisterButton" prefHeight="25.0" prefWidth="180.0" text="Register" HBox.hgrow="ALWAYS">
                                                    <HBox.margin>
-                                                      <Insets bottom="15.0" left="65.0" right="65.0" top="15.0" />
-                                                   </HBox.margin>
-                                                </Button>
-                                                <Button fx:id="LoginBtn" mnemonicParsing="false" onAction="#CancelButton" prefHeight="25.0" prefWidth="178.0" text="Login" HBox.hgrow="ALWAYS">
-                                                   <HBox.margin>
-                                                      <Insets bottom="15.0" left="50.0" top="15.0" />
+                                                      <Insets left="40.0" right="25.0" />
                                                    </HBox.margin>
                                                 </Button>
                                              </children>

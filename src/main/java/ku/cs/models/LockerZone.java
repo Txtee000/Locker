@@ -1,7 +1,9 @@
 package ku.cs.models;
 
+import jakarta.json.bind.annotation.JsonbCreator;
 import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
+import javafx.fxml.FXML;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -19,18 +21,36 @@ public class LockerZone {
     private ArrayList<Locker> lockerList;
     private ArrayList<Key> keyList;
 
-    public LockerZone(@JsonbProperty("zoneName") String zoneName){
-        this.zoneName = zoneName;
-        this.lockerIdCount = 1;
-        this.totalLocker = 0;
-        this.availableLocker = 0;
-        this.unavailableLocker = 0;
-        this.maintainLocker = 0;
-        this.lockerList = new ArrayList<Locker>();
-        this.keyList = new ArrayList<Key>();
+
+
+    public LockerZone(String zoneName){
+        this(zoneName,
+                1,
+                0,
+                0,
+                0,
+                0,
+                new ArrayList<Locker>(),
+                new ArrayList<Key>());
     }
-    public LockerZone(){
-        this("");
+
+    @JsonbCreator
+    public LockerZone(@JsonbProperty("zoneName") String zoneName,
+                      @JsonbProperty("lockerIdCount") int lockerIdCount,
+                      @JsonbProperty("totalLocker") int totalLocker,
+                      @JsonbProperty("availableLocker") int availableLocker,
+                      @JsonbProperty("unavailableLocker") int unavailableLocker,
+                      @JsonbProperty("maintainLocker") int maintainLocker,
+                      @JsonbProperty("lockerList") ArrayList<Locker> lockerList,
+                      @JsonbProperty("keyList") ArrayList<Key> keyList){
+        this.zoneName = zoneName;
+        this.lockerIdCount = lockerIdCount;
+        this.totalLocker = totalLocker;
+        this.availableLocker = availableLocker;
+        this.unavailableLocker = unavailableLocker;
+        this.maintainLocker = maintainLocker;
+        this.lockerList = lockerList;
+        this.keyList = keyList;
     }
 
     public void addLocker(int lockerSize, String lockerType, String key) {
@@ -96,30 +116,6 @@ public class LockerZone {
         this.zoneName = zoneName;
     }
 
-    public void setLockerIdCount(int lockerIdCount) {
-        this.lockerIdCount = lockerIdCount;
-    }
-
-    public void setTotalLocker(int totalLocker) {
-        this.totalLocker = totalLocker;
-    }
-
-    public void setAvailableLocker(int availableLocker) {
-        this.availableLocker = availableLocker;
-    }
-
-    public void setUnavailableLocker(int unavailableLocker) {
-        this.unavailableLocker = unavailableLocker;
-    }
-    public void setMaintainLocker(int maintainLocker) {}
-    public void setLockerList(ArrayList<Locker> lockerList) {
-        this.lockerList = lockerList;
-    }
-
-    public void setKeyList(ArrayList<Key> keyList) {
-        this.keyList = keyList;
-    }
-
     public ArrayList<Locker> filterLockerSize(ArrayList<Locker> lockers,int lockerSize){
         ArrayList<Locker> filteredLocker = new  ArrayList<>();
         for(Locker locker : lockers){
@@ -152,13 +148,28 @@ public class LockerZone {
         return filteredLocker;
     }
 
+    @JsonbProperty("lockerList")
     public ArrayList<Locker> getLockerList() {return lockerList;}
+
+    @JsonbProperty("keyList")
     public ArrayList<Key> getKeyList() {return keyList;}
+
+    @JsonbProperty("zoneName")
     public String getZoneName() {return zoneName;}
+
+    @JsonbProperty("availableLocker")
     public int getAvailableLocker() {return availableLocker;}
+
+    @JsonbProperty("unavailableLocker")
     public int getUnavailableLocker() {return unavailableLocker;}
+
+    @JsonbProperty("maintainLocker")
     public int getMaintainLocker() {return maintainLocker;}
+
+    @JsonbProperty("totalLocker")
     public int getTotalLocker() {return totalLocker;}
+
+    @JsonbProperty("lockerIdCount")
     public int getLockerIdCount() {return lockerIdCount;}
 
     public ArrayList<Locker> getOwnLockerList(String username) {
