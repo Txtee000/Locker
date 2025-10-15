@@ -116,7 +116,7 @@
                                           <Font name="Arial Rounded MT Bold" size="24.0" />
                                        </font>
                                     </TextField>
-                                    <RadioButton fx:id="masterKeyRadio" layoutY="-8.0" mnemonicParsing="false" prefWidth="179.0" styleClass="radioBtn" text="Master Key">
+                                    <RadioButton fx:id="masterKeyRadio" layoutY="-8.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="261.0" styleClass="radioBtn" text="Master Key">
                                        <toggleGroup>
                                           <ToggleGroup fx:id="typeKey" />
                                        </toggleGroup>
@@ -124,7 +124,7 @@
                                           <Font name="Arial Rounded MT Bold" size="20.0" />
                                        </font>
                                     </RadioButton>
-                                    <RadioButton fx:id="cableKeyRadio" layoutX="1.0" layoutY="39.0" mnemonicParsing="false" styleClass="radioBtn" text="Cable Key" toggleGroup="$typeKey">
+                                    <RadioButton fx:id="cableKeyRadio" layoutX="1.0" layoutY="39.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="276.0" styleClass="radioBtn" text="Cable Key" toggleGroup="$typeKey">
                                        <font>
                                           <Font name="Arial Rounded MT Bold" size="20.0" />
                                        </font>
