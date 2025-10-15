@@ -46,7 +46,7 @@
                         <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="101.0" styleClass="table-head" text="SIZE" />
                      </children>
                   </HBox>
-                  <ScrollPane id="box1" fx:id="requestListScrollPane" prefHeight="450.0" prefWidth="834.0" styleClass="scrollView" />
+                  <ScrollPane id="box1" fx:id="requestListScrollPane" prefHeight="450.0" prefWidth="834.0" styleClass="scrollView" VBox.vgrow="ALWAYS" />
                </children>
             </VBox>
             <VBox HBox.hgrow="ALWAYS">
@@ -64,7 +64,7 @@
                         <Label contentDisplay="TOP" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="20.0" prefWidth="160.0" styleClass="table-head" text="PASSKEY" />
                      </children>
                   </HBox>
-                  <ScrollPane id="box2" fx:id="keyListScrollPane" prefHeight="479.0" prefWidth="520.0" styleClass="scrollView" />
+                  <ScrollPane id="box2" fx:id="keyListScrollPane" prefHeight="479.0" prefWidth="520.0" styleClass="scrollView" VBox.vgrow="ALWAYS" />
                </children>
                <HBox.margin>
                   <Insets top="20.0" />

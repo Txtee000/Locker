@@ -3,9 +3,9 @@
         "zoneName": "c",
         "lockerIdCount": 9,
         "totalLocker": 8,
-        "availableLocker": 4,
-        "unavailableLocker": 3,
-        "maintainLocker": 0,
+        "availableLocker": 6,
+        "unavailableLocker": 1,
+        "maintainLocker": 1,
         "lockerList": [
             {
                 "type": "Locker",

@@ -163,7 +163,7 @@
                         </Button>
                      </children>
                   </HBox>
-                  <VBox prefHeight="695.0" prefWidth="889.0" styleClass="img">
+                  <VBox prefHeight="695.0" prefWidth="889.0" styleClass="img" VBox.vgrow="ALWAYS">
                      <children>
                         <HBox id="table-head-tab" minHeight="-Infinity" prefHeight="26.0" prefWidth="1024.0" spacing="5.0" VBox.vgrow="ALWAYS">
                            <padding>
