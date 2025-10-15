@@ -4,7 +4,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.paint.Color;
 import ku.cs.models.Account;
 import ku.cs.models.AccountList;
 import ku.cs.models.User;
@@ -12,12 +11,7 @@ import ku.cs.services.AccountListDataSource;
 import ku.cs.services.Datasource;
 import ku.cs.services.FXRouter;
 
-
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.Base64;
 import java.util.regex.Pattern;
 
 
@@ -36,6 +30,7 @@ public class RegisterController {
     @FXML private TextField lastNameTextField;
     @FXML private TextField emailTextField;
     @FXML private TextField phoneNumberTextField;
+
     private boolean checkInputError;
     private Datasource<AccountList> datasourceAccount;
     private AccountList accountList;
@@ -142,6 +137,7 @@ public class RegisterController {
         }
         return true;
     }
+
     private boolean checkPasswordFormat(String passwordString){
         if(passwordString.isEmpty()){
             errorPasswordLabel.setText("Please enter a password.");
@@ -152,11 +148,10 @@ public class RegisterController {
             errorPasswordLabel.setText("Password must be 8–64 characters.");
             return false;
         }
-
-
-
         return true;
     }
+
+
     private boolean checkUsernameFormat(String usernameString){
         if(usernameString.isEmpty()){
             errorUsernameLabel.setText("Please enter a username.");
@@ -173,9 +168,11 @@ public class RegisterController {
         }
         return true;
     }
+
     private boolean checkPasswordConfirmFormat(String passwordConfirmString,String passwordString){
         if(passwordConfirmString.isEmpty()){
             errorPasswordConfirmLabel.setText("Please confirm your password.");
+            return false;
         }
         if(!passwordConfirmString.equals(passwordString)){
             errorPasswordConfirmLabel.setText("Passwords do not match.");
@@ -183,6 +180,7 @@ public class RegisterController {
         }
         return true;
     }
+
     private boolean checkFirstNameFormat(String firstNameString){
         if(firstNameString.isEmpty()){
             errorFirstNameLabel.setText("Please enter your first name.");
@@ -254,6 +252,8 @@ public class RegisterController {
        }
        return checkFormat;
     }
+
+
     private void clearErrorLabel(){
         errorUsernameLabel.setText("");
         errorPasswordLabel.setText("");
@@ -272,4 +272,6 @@ public class RegisterController {
             throw new RuntimeException(e);
         }
     }
+
+
 }

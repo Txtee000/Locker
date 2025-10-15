@@ -21,6 +21,7 @@ import java.util.Collections;
 import java.util.HashMap;
 
 public class MainUserSelectZoneController {
+
     @FXML private Label usernameLabel;
     @FXML private Label filterLabel;
 
@@ -37,8 +38,6 @@ public class MainUserSelectZoneController {
     private Datasource<LockerZoneList> lockerZoneListDatasource;
     private LockerZoneList lockerZoneList;
     private LoginSession loginSession;
-
-
 
     @FXML
     public void initialize() {
