@@ -27,7 +27,7 @@ public class MainAdminManageStaffController {
 
     @FXML private TextField nameFilterTextField;
 
-    private DataSource<AccountList> dataSourceAccount;
+    private DataSource<AccountList> accountListDataSource;
     private AccountList accountList;
 
     private LoginSession loginSession;
@@ -39,8 +39,8 @@ public class MainAdminManageStaffController {
         loadPersonalSetting();
         displayProfileImage();
 
-        dataSourceAccount = new AccountListDataSource();
-        accountList = dataSourceAccount.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
 
         showGrid(accountList.filterByNameAndRole("","staff"));
 

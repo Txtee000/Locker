@@ -45,6 +45,8 @@ public class MainStaffManageLockerController {
         accountList = accountListDataSource.readData();
         lockerZoneListDataSource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDataSource.readData();
+        requestListDataSource = new RequestListFileDataSource();
+        requestList = requestListDataSource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
 

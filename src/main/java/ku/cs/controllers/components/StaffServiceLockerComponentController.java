@@ -21,7 +21,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
 
     private Locker locker;
     private DataSource<LockerZoneList> lockerZoneListDataSource;
-    private DataSource<AccountList> accountDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
     private Staff staff;
@@ -42,8 +42,8 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
 
         lockerZoneListDataSource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDataSource.readData();
-        accountDataSource = new AccountListDataSource();
-        accountList = accountDataSource.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
 
         staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();

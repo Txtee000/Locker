@@ -17,7 +17,7 @@ public class MainStaffServiceLockerHistoryController {
     @FXML private VBox rootPane;
 
 
-    private DataSource<AccountList> accountDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private DataSource<LockerZoneList> lockerZoneListDataSource;
     private DataSource<RequestList> requestListDataSource;
     private RequestList requestList;
@@ -31,8 +31,8 @@ public class MainStaffServiceLockerHistoryController {
     @FXML public void initialize() {
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
-        accountDataSource = new AccountListDataSource();
-        accountList = accountDataSource.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
         lockerZoneListDataSource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDataSource.readData();
         requestListDataSource = new RequestListFileDataSource();

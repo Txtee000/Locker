@@ -11,6 +11,7 @@
     import javafx.scene.layout.HBox;
     import javafx.stage.FileChooser;
     import ku.cs.models.*;
+    import ku.cs.services.DataSource;
     import ku.cs.services.FXRouter;
     import ku.cs.services.LockerZoneListFileDataSource;
 
@@ -34,7 +35,7 @@
         @FXML private ImageView lockerImageView;
 
         private HashMap<String, String> lockerDetails;
-        private LockerZoneListFileDataSource lockerZoneListFileDatasource;
+        private DataSource<LockerZoneList> lockerZoneListFileDatasource;
         private LockerZoneList lockerZoneList;
         private Locker locker;
         private LockerZone zone;

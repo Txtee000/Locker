@@ -22,7 +22,7 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
 
     private Locker locker;
     private DataSource<LockerZoneList> lockerZoneListDataSource;
-    private DataSource<AccountList> accountDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private DataSource<RequestList> requestListDataSource;
     private LockerZoneList lockerZoneList;
     private RequestList requestList;
@@ -47,8 +47,8 @@ public class StaffServiceRequesterComponentController implements FXComponent.Com
 
         lockerZoneListDataSource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDataSource.readData();
-        accountDataSource = new AccountListDataSource();
-        accountList = accountDataSource.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
         requestListDataSource = new RequestListFileDataSource();
         requestList = requestListDataSource.readData();
 

@@ -29,7 +29,7 @@ public class StaffAddLockerController {
     @FXML private RadioButton cableKeyRadio;
     private LockerZone lockerZone;
     private DataSource<LockerZoneList> lockerZoneListDataSource;
-    private DataSource<AccountList> accountDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private LockerZoneList lockerZoneList;
     private AccountList accountList;
 
@@ -41,9 +41,9 @@ public class StaffAddLockerController {
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
         lockerZoneListDataSource = new LockerZoneListFileDataSource();
-        accountDataSource = new AccountListDataSource();
+        accountListDataSource = new AccountListDataSource();
         lockerZoneList = lockerZoneListDataSource.readData();
-        accountList = accountDataSource.readData();
+        accountList = accountListDataSource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();

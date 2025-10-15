@@ -25,8 +25,8 @@ public class MainStaffServiceLockerController   {
     @FXML private StackPane rootPane;
 
 
-    private DataSource<AccountList> accountDataSource;
-    private DataSource<LockerZoneList> dataSourceLockerZoneList;
+    private DataSource<AccountList> accountListDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
     private AccountList accountList;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
@@ -42,10 +42,10 @@ public class MainStaffServiceLockerController   {
         loadPersonalSetting();
         usernameLabel.setText(loginSession.getCurrentUsername());
 
-        accountDataSource = new AccountListDataSource();
-        accountList = accountDataSource.readData();
-        dataSourceLockerZoneList = new LockerZoneListFileDataSource();
-        lockerZoneList = dataSourceLockerZoneList.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
 
@@ -62,7 +62,7 @@ public class MainStaffServiceLockerController   {
         zoneListComboBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
                     staff.setCurrentZone(newVal);
-                    accountDataSource.writeData(accountList);
+                    accountListDataSource.writeData(accountList);
 
                     lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
                     if(lockerZone != null){
@@ -146,7 +146,7 @@ public class MainStaffServiceLockerController   {
         }
         else{
             locker.setPassKey(newPassKey);
-            dataSourceLockerZoneList.writeData(lockerZoneList);
+            lockerZoneListDataSource.writeData(lockerZoneList);
             changePassKeyContent.setVisible(false);
 
         }

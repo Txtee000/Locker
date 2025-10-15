@@ -17,7 +17,7 @@ public class LoginStaffController {
     @FXML private Label errorLabel;
     @FXML private StackPane rootPane;
 
-    private DataSource<AccountList> dataSourceAccount;
+    private DataSource<AccountList> accountListDataSource;
     private AccountList accountList;
     private LoginSession loginSession;
 
@@ -25,8 +25,8 @@ public class LoginStaffController {
         loginSession = LoginSession.getLoginSession();
         loadPersonalSetting();
         errorLabel.setText("");
-        dataSourceAccount = new AccountListDataSource();
-        accountList = dataSourceAccount.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
 
     }
     private void loadPersonalSetting() {
@@ -71,7 +71,7 @@ public class LoginStaffController {
             Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
             staff.getAuthentication().setIsDefaultPassword(false);
 
-            dataSourceAccount.writeData(accountList);
+            accountListDataSource.writeData(accountList);
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){
             throw new RuntimeException(e);

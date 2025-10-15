@@ -16,7 +16,7 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
 
 
     private DataSource<LockerZoneList> lockerZoneListDataSource;
-    private DataSource<AccountList> accountDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private DataSource<RequestList> requestListDataSource;
     private RequestList requestList;
     private LockerZoneList lockerZoneList;
@@ -32,8 +32,8 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
         loginSession = LoginSession.getLoginSession();
         lockerZoneListDataSource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDataSource.readData();
-        accountDataSource = new AccountListDataSource();
-        accountList = accountDataSource.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
         requestListDataSource = new RequestListFileDataSource();
         requestList = requestListDataSource.readData();
 

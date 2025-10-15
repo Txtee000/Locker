@@ -49,7 +49,7 @@ public class UserRequestLockerController {
 
     private boolean checkInputError;
     private RequestList requestList;
-    private DataSource<RequestList> dataSourceRequest;
+    private DataSource<RequestList> requestListDataSource;
     private HashMap<String,String> lockerDetails;
 
     private LoginSession loginSession;
@@ -70,8 +70,8 @@ public class UserRequestLockerController {
         minuteEndLabel.setText("");
         lockerDetails = (HashMap<String,String>) data;
         loadPersonalSetting();
-        dataSourceRequest = new RequestListFileDataSource();
-        requestList = dataSourceRequest.readData();
+        requestListDataSource = new RequestListFileDataSource();
+        requestList = requestListDataSource.readData();
         zoneLabel.setText(lockerDetails.get("zone"));
         lockerIDLabel.setText(lockerDetails.get("id"));
         lockerTypeLabel.setText(lockerDetails.get("typeLocker"));
@@ -126,7 +126,7 @@ public class UserRequestLockerController {
         checkInputError = checkInputTextField(startDate, endDate, startHourValue, endHourValue, startMinuteValue, endMinuteValue);
         if(checkInputError){
             requestList.addRequest(Integer.parseInt(lockerDetails.get("id")),lockerDetails.get("zone"),loginSession.getCurrentUsername(),start,end);
-            dataSourceRequest.writeData(requestList);
+            requestListDataSource.writeData(requestList);
             updateLocker();
             try{
                 FXRouter.goTo("main-user-view-request");

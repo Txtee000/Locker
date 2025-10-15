@@ -28,7 +28,7 @@ public class MainStaffManageKeyController {
     @FXML private Circle profileCircle;
     @FXML private HBox rootPane;
 
-    private DataSource<AccountList> accountDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private AccountList accountList;
     private DataSource<LockerZoneList> lockerZoneListDataSource;
     private LockerZoneList lockerZoneList;
@@ -42,8 +42,8 @@ public class MainStaffManageKeyController {
         loadPersonalSetting();
 
         usernameLabel.setText(loginSession.getCurrentUsername());
-        accountDataSource = new AccountListDataSource();
-        accountList = accountDataSource.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         lockerZoneListDataSource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDataSource.readData();
@@ -63,7 +63,7 @@ public class MainStaffManageKeyController {
         zoneListComboBox.getSelectionModel().selectedItemProperty()
                 .addListener((obs, oldVal, newVal) -> {
                     staff.setCurrentZone(newVal);
-                    accountDataSource.writeData(accountList);
+                    accountListDataSource.writeData(accountList);
 
                     lockerZone = lockerZoneList.findZoneByName(staff.getCurrentZone());
                     if(lockerZone != null){

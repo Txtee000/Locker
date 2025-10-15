@@ -31,7 +31,7 @@ public class MainAdminManageZoneController {
     @FXML private StackPane rootPane;
 
 
-    private DataSource<LockerZoneList> dataSourceLockerZoneList;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
     private LockerZoneList lockerZoneList;
 
     private LoginSession loginSession;
@@ -43,8 +43,8 @@ public class MainAdminManageZoneController {
         loadPersonalSetting();
         displayProfileImage();
 
-        dataSourceLockerZoneList = new LockerZoneListFileDataSource();
-        lockerZoneList = dataSourceLockerZoneList.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
 
 
         newZoneErrorLabel.setText("");
@@ -157,7 +157,7 @@ public class MainAdminManageZoneController {
         if (inputValidation()) {
             newZoneErrorLabel.setText("");
             lockerZoneList.addZone(newZoneTextField.getText().trim());
-            dataSourceLockerZoneList.writeData(lockerZoneList);
+            lockerZoneListDataSource.writeData(lockerZoneList);
             showGrid(lockerZoneList.getZoneList());
             newZoneDialog.setVisible(false);
         }

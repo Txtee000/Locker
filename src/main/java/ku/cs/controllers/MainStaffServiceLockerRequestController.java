@@ -20,7 +20,7 @@ public class MainStaffServiceLockerRequestController {
     @FXML private VBox rootPane;
 
 
-    private DataSource<AccountList> accountDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private DataSource<LockerZoneList> lockerZoneListDataSource;
     private DataSource<RequestList> requestListDataSource;
     private AccountList accountList;
@@ -45,8 +45,8 @@ public class MainStaffServiceLockerRequestController {
         loadPersonalSetting();
         selectedRequest = SelectedRequest.getSelectRequest();
 
-        accountDataSource = new AccountListDataSource();
-        accountList = accountDataSource.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
         lockerZoneListDataSource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDataSource.readData();
         requestListDataSource = new RequestListFileDataSource();

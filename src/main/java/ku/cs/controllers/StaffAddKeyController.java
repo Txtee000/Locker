@@ -21,7 +21,7 @@ public class StaffAddKeyController {
     @FXML private StackPane rootPane;
 
     private DataSource<LockerZoneList> lockerZoneListDataSource;
-    private DataSource<AccountList> accountDataSource;
+    private DataSource<AccountList> accountListDataSource;
 
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
@@ -37,8 +37,8 @@ public class StaffAddKeyController {
         loadPersonalSetting();
         lockerZoneListDataSource = new LockerZoneListFileDataSource();
         lockerZoneList = lockerZoneListDataSource.readData();
-        accountDataSource = new AccountListDataSource();
-        accountList = accountDataSource.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
 
         staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();

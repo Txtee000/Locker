@@ -13,8 +13,6 @@ public class StaffManageKeyComponentController implements FXComponent.ComponentC
     @FXML private Label useLockerLabel;
     @FXML private Label statusLockerLabel;
 
-    private Locker locker;
-    private ManualLocker manualLocker;
     private Key key;
 
     @Override

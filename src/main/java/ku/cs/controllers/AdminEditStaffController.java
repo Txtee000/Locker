@@ -43,9 +43,9 @@ public class AdminEditStaffController {
     @FXML StackPane rootPane;
 
     private File pendingProfilePicture;
-    private DataSource<AccountList> dataSourceAccount;
+    private DataSource<AccountList> accountListDataSource;
     private AccountList accountList;
-    private DataSource<LockerZoneList> dataSourceLockerZoneList;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
     private LockerZoneList lockerZoneList;
     private Staff staff;
     private ArrayList<String> staffZones;
@@ -61,11 +61,11 @@ public class AdminEditStaffController {
         loadPersonalSetting();
         hideErrors();
 
-        dataSourceAccount = new AccountListDataSource();
-        accountList = dataSourceAccount.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
 
-        dataSourceLockerZoneList = new LockerZoneListFileDataSource();
-        lockerZoneList = dataSourceLockerZoneList.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
 
         account = (Staff) accountList.findAccountByUsername(staff.getAuthentication().getUsername());
 
@@ -268,7 +268,7 @@ public class AdminEditStaffController {
                 e.printStackTrace();
             }
         }
-        dataSourceAccount.writeData(accountList);
+        accountListDataSource.writeData(accountList);
 
         try{
             FXRouter.goTo("main-admin-manage-staff");

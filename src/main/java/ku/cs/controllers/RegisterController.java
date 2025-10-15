@@ -32,14 +32,14 @@ public class RegisterController {
     @FXML private TextField phoneNumberTextField;
 
     private boolean checkInputError;
-    private DataSource<AccountList> dataSourceAccount;
+    private DataSource<AccountList> accountListDataSource;
     private AccountList accountList;
 
     @FXML
     public void initialize() {
-        dataSourceAccount = new AccountListDataSource();
+        accountListDataSource = new AccountListDataSource();
         clearErrorLabel();
-        accountList = dataSourceAccount.readData();
+        accountList = accountListDataSource.readData();
     }
 
     @FXML
@@ -56,7 +56,7 @@ public class RegisterController {
                                               phoneNumberString);
         if(checkInputError){
             accountList.addAccount(new User(usernameString,passwordString,firstNameString,lastNameString,emailString,phoneNumberString));
-            dataSourceAccount.writeData(accountList);
+            accountListDataSource.writeData(accountList);
 
             try{
                 FXRouter.goTo("login");

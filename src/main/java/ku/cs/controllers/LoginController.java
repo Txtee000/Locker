@@ -9,8 +9,6 @@ import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.io.*;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 public class LoginController {
     @FXML private TextField usernameTextField;
@@ -21,9 +19,9 @@ public class LoginController {
     @FXML private Label passwordError;
     @FXML private Label error;
 
-    private DataSource<AccountList> dataSourceAccount;
+    private DataSource<AccountList> accountListDataSource;
     private AccountList accountList;
-    private DataSource<LockerZoneList> dataSourceLockerZone;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
     private LockerZoneList lockerZoneList;
     private DataSource<RequestList> dataSourceRequest;
     private RequestList requestList;
@@ -33,12 +31,12 @@ public class LoginController {
     public void initialize() {
 
         loginSession = LoginSession.getLoginSession();
-        dataSourceLockerZone = new LockerZoneListFileDataSource();
-        lockerZoneList = dataSourceLockerZone.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
         dataSourceRequest = new RequestListFileDataSource();
         requestList = dataSourceRequest.readData();
-        dataSourceAccount = new AccountListDataSource();
-        accountList = dataSourceAccount.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
         checkExpireRequest();
         passwordTextField.textProperty().bindBidirectional(passwordPwField.textProperty());
         passwordTextField.setVisible(false);
@@ -105,7 +103,7 @@ public class LoginController {
             Account account = accountList.findAccountByUsername(username);
             loginSession.setLoginSession(account);
             String role = accountList.findAccountByUsername(username).getRole();
-            dataSourceAccount.writeData(accountList);
+            accountListDataSource.writeData(accountList);
 
 
             if (role.equals("admin")) {
