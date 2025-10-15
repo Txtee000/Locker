@@ -11,7 +11,7 @@ public class Setting {
     public Setting(){
         fontSize="medium";
         theme="light";
-        fontStyle="Prompt";
+        fontStyle="prompt";
     }
 
     @JsonbCreator
