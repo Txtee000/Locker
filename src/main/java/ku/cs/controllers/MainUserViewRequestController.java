@@ -40,6 +40,10 @@ public class MainUserViewRequestController {
         showGrid(getAllUserRequests());
     }
 
+    private ArrayList<Request> getAllUserRequests() {
+        return requestList.filterRequester(loginSession.getCurrentUsername());
+    }
+
     private void displayProfileImage() {
         profileCircle.setFill(new ImagePattern(loginSession.getCurrentAccount().getProfileImage()));
     }
@@ -58,16 +62,6 @@ public class MainUserViewRequestController {
             rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
         }
 
-    }
-
-    private ArrayList<Request> getAllUserRequests() {
-        ArrayList<Request> requests = new ArrayList<>();
-        for(Request request : requestList.getRequestList()){
-            if(request.getRequester().equals(loginSession.getCurrentUsername())){
-                requests.add(request);
-            }
-        }
-        return requests;
     }
 
     private void setupStatusCombo(){

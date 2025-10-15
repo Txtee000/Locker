@@ -1,6 +1,5 @@
 package ku.cs.models;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -40,6 +39,7 @@ public class RequestList {
         }
         return null;
     }
+
     public Request findRequestByLockerId(int lockerRequestId) {
         for (Request request : requestList) {
             if (request.getLockerRequestId() == lockerRequestId) {
@@ -74,6 +74,17 @@ public class RequestList {
             }
         }
         return filteredRequests;
+    }
+
+    public ArrayList<Request> filterRequester(String username) {
+        ArrayList<Request> requests = new ArrayList<>();
+        if (username == null) return requests;
+        for(Request request : requestList){
+            if(request.getRequester()!=null && request.getRequester().equals(username)){
+                requests.add(request);
+            }
+        }
+        return requests;
     }
 
     public boolean expireOverdueRequests(LocalDateTime now, DateTimeFormatter formatter) {
