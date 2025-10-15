@@ -32,6 +32,7 @@ public class UserOwnLockerComponentController implements FXComponent.ComponentCo
     @FXML private Label typekeyLabel;
     @FXML private Label zoneLabel;
     @FXML private Label sizeLabel;
+    @FXML private Label passKeyLabel;
 
     private HashMap<String, String> lockerDetails;
 
@@ -48,6 +49,7 @@ public class UserOwnLockerComponentController implements FXComponent.ComponentCo
         typekeyLabel.setText("");
         sizeLabel.setText("");
         zoneLabel.setText("");
+        passKeyLabel.setText("");
     }
 
     private void showLocker(){
@@ -56,6 +58,7 @@ public class UserOwnLockerComponentController implements FXComponent.ComponentCo
             lockerTypeLabel.setText(lockerDetails.get("typeLocker"));
             sizeLabel.setText(lockerDetails.get("sizeLocker"));
             zoneLabel.setText(lockerDetails.get("zone"));
+            passKeyLabel.setText(lockerDetails.get("passKey"));
             if (lockerDetails.get("typeLocker").equals("Manual")) {
                 typekeyLabel.setText(lockerDetails.get("typeKey"));
             }

@@ -79,6 +79,30 @@ public class MainUserInfoLockerController {
                });
     }
 
+    private void addZoneLockersToVBox(VBox vBox,LockerZone zone){
+        ArrayList<Locker> ownLocker = zone.getOwnLockerList(loginSession.getCurrentUsername());
+        Collections.sort(ownLocker);
+        for (Locker locker : ownLocker) {
+            if (approveShowLocker(locker)) {
+                HashMap<String, String> lockerDetails = new HashMap<>();
+                lockerDetails.put("zone", zone.getZoneName());
+                lockerDetails.put("id", String.valueOf(locker.getId()));
+                lockerDetails.put("typeLocker", locker.getTypeLocker());
+                lockerDetails.put("sizeLocker", String.valueOf(locker.getSize()));
+                lockerDetails.put("itemsPicturePath", locker.getItemsPicturePath());
+                lockerDetails.put("passKey",locker.getPassKey());
+                if (locker instanceof ManualLocker ml) {
+                    lockerDetails.put("typeKey", ml.getTypeKey());
+                }
+                try {
+                    FXComponent.addTo(vBox, "user-own-locker-component", lockerDetails);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        }
+    }
+
     private void showGrid(String selectedZone){
         try {
             VBox vBox = new VBox();
@@ -86,42 +110,12 @@ public class MainUserInfoLockerController {
             vBox.setPadding(new Insets(10, 15, 10, 15));
             if (selectedZone.equals("ALL")) {
                 for (LockerZone zone : lockerZoneList.getZoneList()) {
-                    ArrayList<Locker> ownLocker = zone.getOwnLockerList(loginSession.getCurrentUsername());
-                    Collections.sort(ownLocker);
-                    for (Locker locker : ownLocker) {
-                        if (approveShowLocker(locker)) {
-                            HashMap<String, String> lockerDetails = new HashMap<>();
-                            lockerDetails.put("zone", zone.getZoneName());
-                            lockerDetails.put("id", String.valueOf(locker.getId()));
-                            lockerDetails.put("typeLocker", locker.getTypeLocker());
-                            lockerDetails.put("sizeLocker", String.valueOf(locker.getSize()));
-                            lockerDetails.put("itemsPicturePath", locker.getItemsPicturePath());
-                            if (locker instanceof ManualLocker ml) {
-                                lockerDetails.put("typeKey", ml.getTypeKey());
-                            }
-                            FXComponent.addTo(vBox, "user-own-locker-component", lockerDetails);
-                        }
-                    }
+                    addZoneLockersToVBox(vBox, zone);
                 }
             }else{
                 LockerZone zone = lockerZoneList.findZoneByName(selectedZone);
                 if (zone != null) {
-                    ArrayList<Locker> ownLocker = zone.getOwnLockerList(loginSession.getCurrentUsername());
-                    Collections.sort(ownLocker);
-                    for (Locker locker : ownLocker) {
-                        if (approveShowLocker(locker)) {
-                            HashMap<String, String> lockerDetails = new HashMap<>();
-                            lockerDetails.put("zone", zone.getZoneName());
-                            lockerDetails.put("id", String.valueOf(locker.getId()));
-                            lockerDetails.put("typeLocker", locker.getTypeLocker());
-                            lockerDetails.put("sizeLocker", String.valueOf(locker.getSize()));
-                            lockerDetails.put("itemsPicturePath", locker.getItemsPicturePath());
-                            if (locker instanceof ManualLocker ml) {
-                                lockerDetails.put("typeKey", ml.getTypeKey());
-                            }
-                            FXComponent.addTo(vBox, "user-own-locker-component", lockerDetails);
-                        }
-                    }
+                    addZoneLockersToVBox(vBox,zone);
                 }
             }
             LockerListScrollPane.setContent(vBox);

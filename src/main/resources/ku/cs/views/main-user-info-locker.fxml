@@ -227,12 +227,12 @@
                                 <Insets right="15.0" />
                             </padding>
                         </HBox>
-                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                             <children>
-                                <Label text="Key Type" />
+                                <Label text="Key" />
                             </children>
                             <padding>
-                                <Insets right="15.0" />
+                                <Insets left="45.0" right="15.0" />
                             </padding>
                         </HBox>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
