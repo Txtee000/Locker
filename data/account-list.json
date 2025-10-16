@@ -61,7 +61,7 @@
         "authentication": {
             "username": "admin",
             "password": "7nmXbJOA1eM3/BwJXs6MjyL5HzBs7rFh+lH+zt4sS6E=",
-            "lastLoginDateTime": "2025-10-16T19:28:49",
+            "lastLoginDateTime": "2025-10-16T21:12:35",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
@@ -80,7 +80,7 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-16T19:23:05",
+            "lastLoginDateTime": "2025-10-16T21:12:53",
             "isDefaultPassword": false
         },
         "firstname": "ณัฐพล",
@@ -96,9 +96,9 @@
         "zoneList": [
             "c",
             "d",
-            "ฟาร์มไก่"
+            "test22"
         ],
-        "currentZone": "c"
+        "currentZone": "test22"
     },
     {
         "type": "user",

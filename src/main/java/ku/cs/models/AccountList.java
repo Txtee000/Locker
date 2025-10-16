@@ -1,8 +1,5 @@
 package ku.cs.models;
 
-import jakarta.json.bind.annotation.JsonbSubtype;
-import jakarta.json.bind.annotation.JsonbTypeInfo;
-
 import java.util.ArrayList;
 
 
@@ -93,15 +90,23 @@ public class AccountList {
         return filteredList;
     }
 
-    public void clearStaffCurrentZoneByZoneName(String zoneName) {
+    public void removeZoneFromStaff(String zoneName) {
         for (Account account : accountList) {
             if (account.getRole().equals("staff")) {
                 Staff staff = (Staff) account;
-                if (staff.getCurrentZone().equals(zoneName)) {
-                    staff.setCurrentZone("");
-                }
+                staff.removeZone(zoneName);
             }
         }
+    }
+
+    public void updateStaffServiceZone(String oldZoneName, String newZoneName) {
+        for (Account account : accountList) {
+            if (account.getRole().equals("staff")) {
+                Staff staff = (Staff) account;
+                staff.updateZoneName(oldZoneName, newZoneName);
+            }
+        }
+
     }
 
     public void addAccount(Account account) {

@@ -61,17 +61,21 @@ public class ZoneComponentController implements FXComponent.ComponentController 
 
     @FXML
     protected void onSaveName() {
-        DataSource<LockerZoneList> datasource = new LockerZoneListFileDataSource();
-        LockerZoneList zoneList = datasource.readData();
+        DataSource<LockerZoneList> lockerZoneListFileDataSource = new LockerZoneListFileDataSource();
+        DataSource<AccountList> datasourceAccountList = new AccountListDataSource();
+        LockerZoneList zoneList = lockerZoneListFileDataSource.readData();
+        AccountList accountList = datasourceAccountList.readData();
 
 
         if (zoneNameTextField.getText().trim().equals(lockerZone.getZoneName())) {
             editZoneDialog.setVisible(false);
         } else if (inputValidation() && zoneList.changeZoneName(lockerZone.getZoneName(), zoneNameTextField.getText().trim())) {
-            lockerZone.setZoneName(zoneNameTextField.getText());
+            accountList.updateStaffServiceZone(lockerZone.getZoneName(),  zoneNameTextField.getText().trim());
+            lockerZone.setZoneName(zoneNameTextField.getText().trim());
             displayZone();
             editZoneDialog.setVisible(false);
-            datasource.writeData(zoneList);
+            lockerZoneListFileDataSource.writeData(zoneList);
+            datasourceAccountList.writeData(accountList);
         }
     }
 
@@ -110,10 +114,11 @@ public class ZoneComponentController implements FXComponent.ComponentController 
 
                 requestList.rejectAllPendingRequests(lockerZone.getZoneName());
                 zoneList.removeZoneByName(lockerZone.getZoneName());
-                accountList.clearStaffCurrentZoneByZoneName(lockerZone.getZoneName());
+                accountList.removeZoneFromStaff(lockerZone.getZoneName());
 
                 dataSourceRequestList.writeData(requestList);
                 dataSourceLockerZone.writeData(zoneList);
+                datasourceAccountList.writeData(accountList);
                 FXRouter.goTo("main-admin-manage-zone");
             } else {
                 deleteZoneLabel.setText("Zone can’t be deleted while lockers are in use.");
