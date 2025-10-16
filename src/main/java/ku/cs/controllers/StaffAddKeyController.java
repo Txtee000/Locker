@@ -86,6 +86,11 @@ public class StaffAddKeyController {
             errorLabel.setText("Password must be 1-4 characters.");
             return;
         }
+        if (!givePassKeyTextField.getText().matches("\\d+")) {
+            errorLabel.setText("Password must contain digits only.");
+            return;
+        }
+
         String typeKey= "";
         String passKey = "";
         if (masterKeyRadio.isSelected()) {
