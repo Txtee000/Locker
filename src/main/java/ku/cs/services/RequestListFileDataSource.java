@@ -18,6 +18,7 @@ public class RequestListFileDataSource implements DataSource<RequestList> {
         this.FILENAME = "request-list.json";
         checkFileExist();
     }
+
     @Override
     public void checkFileExist() {
         File file = new File(DIRECTORYNAME);
@@ -56,7 +57,7 @@ public class RequestListFileDataSource implements DataSource<RequestList> {
         BufferedReader buffer = new BufferedReader(inputStreamReader);
 
 
-        try {  // check Is file empty or not
+        try {
             if (Files.size(file.toPath()) == 0) {
                 return requestList;
             }

@@ -3,10 +3,6 @@ package ku.cs.models;
 import jakarta.json.bind.annotation.JsonbCreator;
 import jakarta.json.bind.annotation.JsonbProperty;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
-import javafx.fxml.FXML;
-
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 
@@ -54,7 +50,7 @@ public class LockerZone {
     }
 
     public void addLocker(int lockerSize, String lockerType, String key) {
-        if(lockerType == "Digital"){
+        if("Digital".equals(lockerType)){
             lockerList.add(new Locker(lockerIdCount, lockerSize, lockerType, key));
         }
         else{

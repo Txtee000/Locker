@@ -62,7 +62,7 @@ public class AccountListDataSource implements DataSource<AccountList> {
         BufferedReader buffer = new BufferedReader(inputStreamReader);
 
 
-        try {  // check Is file empty or not
+        try {
             if (Files.size(file.toPath()) == 0) {
                 return accountList;
             }

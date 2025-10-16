@@ -1,7 +1,6 @@
 package ku.cs.models;
 import jakarta.json.bind.annotation.*;
 
-import java.io.Serializable;
 
 @JsonbPropertyOrder({
         "id",
