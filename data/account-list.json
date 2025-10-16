@@ -80,7 +80,7 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-16T22:53:54",
+            "lastLoginDateTime": "2025-10-17T03:19:55",
             "isDefaultPassword": false
         },
         "firstname": "ณัฐพล",
@@ -100,7 +100,7 @@
             "หอพักนิสิต",
             "ศร.1"
         ],
-        "currentZone": "ศร.1"
+        "currentZone": "อาคาร 6"
     },
     {
         "type": "user",
@@ -128,7 +128,7 @@
         "authentication": {
             "username": "user",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-16T22:55:27",
+            "lastLoginDateTime": "2025-10-17T03:18:13",
             "isDefaultPassword": false
         },
         "firstname": "น้อย",

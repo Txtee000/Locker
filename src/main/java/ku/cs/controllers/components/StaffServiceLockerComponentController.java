@@ -118,6 +118,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
             locker.setStatus(0);
 
             locker.clearLocker();
+            lockerZone.updateCountLockerList();
 
 
         if(locker instanceof ManualLocker ml){

@@ -190,6 +190,7 @@ public class MainStaffServiceLockerRequestController {
             locker.setPassKey(key.getPassKey());
         }
         request.setPassUsed(locker.getPassKey());
+        lockerZone.updateCountLockerList();
         requestListDataSource.writeData(requestList);
         lockerZoneListDataSource.writeData(lockerZoneList);
         selectedRequest.setKey(null);

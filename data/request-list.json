@@ -146,9 +146,9 @@
         "requestId": 14,
         "requester": "upo12d",
         "status": -1,
-        "expired": false,
+        "expired": true,
         "passUsed": "4432",
-        "lockerRequestZone":  "โรงอาหารกลาง",
+        "lockerRequestZone": "โรงอาหารกลาง",
         "lockerRequestId": 4,
         "startDate": "2025-10-16 00:00",
         "endDate": "2025-10-17 00:00"
@@ -159,7 +159,7 @@
         "status": 0,
         "expired": true,
         "passUsed": "",
-        "lockerRequestZone":  "โรงอาหารกลาง",
+        "lockerRequestZone": "โรงอาหารกลาง",
         "lockerRequestId": 2,
         "startDate": "2025-10-15 10:15",
         "endDate": "2025-10-15 11:00"
@@ -192,7 +192,7 @@
         "status": 1,
         "expired": false,
         "passUsed": "3",
-        "lockerRequestZone":  "ฟาร์มไก่",
+        "lockerRequestZone": "ฟาร์มไก่",
         "lockerRequestId": 2,
         "startDate": "2025-10-19 00:00",
         "endDate": "2025-10-24 00:00"
@@ -201,9 +201,9 @@
         "requestId": 19,
         "requester": "opeemata",
         "status": 1,
-        "expired": false,
+        "expired": true,
         "passUsed": "12324",
-        "lockerRequestZone":  "ฟาร์มไก่",
+        "lockerRequestZone": "ฟาร์มไก่",
         "lockerRequestId": 2,
         "startDate": "2025-10-16 00:23",
         "endDate": "2025-10-17 00:00"
@@ -247,7 +247,7 @@
         "status": 1,
         "expired": true,
         "passUsed": "3",
-        "lockerRequestZone":  "อาคาร 6",
+        "lockerRequestZone": "อาคาร 6",
         "lockerRequestId": 2,
         "startDate": "2025-10-16 00:51",
         "endDate": "2025-10-16 00:55"
@@ -273,5 +273,16 @@
         "lockerRequestId": 2,
         "startDate": "2025-10-16 17:15",
         "endDate": "2025-10-18 12:09"
+    },
+    {
+        "requestId": 26,
+        "requester": "user",
+        "status": 1,
+        "expired": false,
+        "passUsed": "A1Z9",
+        "lockerRequestZone": "อาคาร 6",
+        "lockerRequestId": 1,
+        "startDate": "2025-10-19 11:11",
+        "endDate": "2025-10-19 12:12"
     }
 ]

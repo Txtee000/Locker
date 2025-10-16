@@ -3,21 +3,21 @@
         "zoneName": "อาคาร 6",
         "lockerIdCount": 14,
         "totalLocker": 13,
-        "availableLocker": 12,
-        "unavailableLocker": 0,
+        "availableLocker": 11,
+        "unavailableLocker": 1,
         "maintainLocker": 1,
         "lockerList": [
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "A1Z9",
-                "requester": "",
+                "requester": "user",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
+                "startDate": "2025-10-18 11:11",
+                "endDate": "2025-10-18 12:12",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
