@@ -62,7 +62,4 @@ public class Staff extends Account{
     public String getCurrentZone(){
         return this.currentZone;
     }
-    public void removeZone(String zone){
-        this.zoneList.remove(zone);
-    }
 }

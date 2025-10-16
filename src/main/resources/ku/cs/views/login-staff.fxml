@@ -67,6 +67,6 @@
    <stylesheets>
       <URL value="@../../../css/theme/light.css" />
       <URL value="@../../../css/page/login-staff.css" />
-      <URL value="@../../../css/fontStyle/prompt.css" />
+      <URL value="@../../../css/fontFamily/prompt.css" />
    </stylesheets>
 </StackPane>

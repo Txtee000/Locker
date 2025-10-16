@@ -5,21 +5,21 @@ import jakarta.json.bind.annotation.JsonbProperty;
 
 public class Setting {
     private String fontSize;
-    private String fontStyle;
+    private String fontFamily;
     private String theme;
 
     public Setting(){
         fontSize="medium";
         theme="light";
-        fontStyle="prompt";
+        fontFamily ="prompt";
     }
 
     @JsonbCreator
     public Setting(@JsonbProperty("fontSize") String fontSize,
-                   @JsonbProperty("fontStyle") String fontStyle,
+                   @JsonbProperty("fontFamily") String fontFamily,
                    @JsonbProperty("theme") String theme) {
         this.fontSize=fontSize;
-        this.fontStyle=fontStyle;
+        this.fontFamily = fontFamily;
         this.theme=theme;
     }
 
@@ -27,8 +27,8 @@ public class Setting {
         this.fontSize = fontSize;
     }
 
-    public void setFontStyle(String fontStyle) {
-        this.fontStyle = fontStyle;
+    public void setFontFamily(String fontFamily) {
+        this.fontFamily = fontFamily;
     }
 
     public void setTheme(String theme) {
@@ -39,8 +39,8 @@ public class Setting {
         return fontSize;
     }
 
-    public String getFontStyle() {
-        return fontStyle;
+    public String getFontFamily() {
+        return fontFamily;
     }
 
     public String getTheme() {

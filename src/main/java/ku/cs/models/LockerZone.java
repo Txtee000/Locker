@@ -183,11 +183,6 @@ public class LockerZone {
     }
 
 
-    @Override
-    public String toString() {
-        return zoneName;
-    }
-
 
 
 }

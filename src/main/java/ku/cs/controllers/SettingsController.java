@@ -95,12 +95,12 @@ public class SettingsController {
         });
 
         fontStyleComboBox.getItems().addAll("prompt", "sarabun");
-        fontStyleComboBox.setValue(setting.getFontStyle());
+        fontStyleComboBox.setValue(setting.getFontFamily());
         fontStyleComboBox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue.equals("prompt")) {
-                setting.setFontStyle("prompt");
+                setting.setFontFamily("prompt");
             } else if (newValue.equals("sarabun")) {
-                setting.setFontStyle("sarabun");
+                setting.setFontFamily("sarabun");
             }
             accountListDataSource.writeData(accountList);
             loginSession.setLoginSession(account);
@@ -145,8 +145,8 @@ public class SettingsController {
             rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
             rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
 
-            rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
-            rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontFamily/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontFamily/" + setting.getFontFamily() +".css").toExternalForm());
         }
 
     }

@@ -63,11 +63,5 @@ public class LockerZoneList {
     }
 
 
-    public void freeExpiredRequestLocker(RequestList requestList){
-        ArrayList<Request> requests = requestList.getRequestList();
-        for (Request request : requests) {
-            if (request.isExpired()) {}
-        }
-    }
 
 }

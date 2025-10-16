@@ -111,6 +111,6 @@
    </children>
    <stylesheets>
       <URL value="@../../../css/page/login.css" />
-      <URL value="@../../../css/fontStyle/prompt.css" />
+      <URL value="@../../../css/fontFamily/prompt.css" />
    </stylesheets>
 </HBox>

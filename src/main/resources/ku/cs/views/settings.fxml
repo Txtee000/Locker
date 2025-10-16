@@ -255,7 +255,7 @@
                                           <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="75.0" HBox.hgrow="ALWAYS" />
                                           <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                                              <children>
-                                                <Label text="Font size" />
+                                                <Label styleClass="header-text" text="Font size" />
                                                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="102.0">
                                                    <children>
                                                       <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="100.0" spacing="10.0" styleClass="fontSizePane">
@@ -294,7 +294,7 @@
                                           </VBox>
                                           <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
                                              <children>
-                                                <Label text="Font family" />
+                                                <Label styleClass="header-text" text="Font family" />
                                                 <ComboBox fx:id="fontStyleComboBox" minWidth="-Infinity" prefHeight="40.0" prefWidth="180.0" />
                                              </children>
                                              <HBox.margin>

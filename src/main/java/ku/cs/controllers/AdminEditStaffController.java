@@ -89,8 +89,8 @@ public class AdminEditStaffController {
             rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
             rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
 
-            rootPane.getStylesheets().removeIf(s -> s.contains("fontStyle/"));
-            rootPane.getStylesheets().add(getClass().getResource("/css/fontStyle/"+ setting.getFontStyle() +".css").toExternalForm());
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontFamily/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontFamily/" + setting.getFontFamily() +".css").toExternalForm());
         }
 
     }
@@ -105,7 +105,7 @@ public class AdminEditStaffController {
 
 
             staffZones = staff.getZoneList();
-            HashMap<String, Object> data = new HashMap<>(); // data for component sent multiple object
+            HashMap<String, Object> data = new HashMap<>();
             data.put("staffZones", staffZones);
 
             for (LockerZone zone : zones) {

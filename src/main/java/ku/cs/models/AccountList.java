@@ -67,7 +67,7 @@ public class AccountList {
     }
 
 
-    public ArrayList<Account> filterByNameAndRole(String name, String role) { // filter by role first and then name
+    public ArrayList<Account> filterByNameAndRole(String name, String role) {
         ArrayList<Account> filteredRole = new ArrayList<>();
         ArrayList<Account> filteredList = new ArrayList<>();
 
