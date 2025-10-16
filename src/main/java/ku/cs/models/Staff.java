@@ -56,6 +56,25 @@ public class Staff extends Account{
     public void replaceZone(ArrayList<String> zones){
         this.zoneList.clear();
         this.zoneList.addAll(zones);
+        if (!zones.contains(this.currentZone)){
+            this.currentZone = "";
+        }
+    }
+    public void removeZone(String zoneName){
+        this.zoneList.remove(zoneName);
+        if (this.currentZone.equals(zoneName)) {
+            this.currentZone = "";
+        }
+    }
+
+    public void updateZoneName(String oldZoneName, String newZoneName) {
+        int index = this.zoneList.indexOf(oldZoneName);
+        if (index != -1) {
+            this.zoneList.set(index, newZoneName);
+            if (this.currentZone.equals(oldZoneName)) {
+                this.currentZone = newZoneName;
+            }
+        }
     }
 
     @JsonbProperty("currentZone")
