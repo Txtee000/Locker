@@ -253,13 +253,13 @@
     {
         "type": "staff",
         "authentication": {
-            "username": "staff_test1",
+            "username": "punpun84",
             "password": "SdGA7PVhMoGVcb852bezQlIqKsbSPBQY0zOCUb/kacg=",
             "lastLoginDateTime": "2025-07-08T02:04:27",
             "isDefaultPassword": false
         },
-        "firstname": "staff",
-        "lastname": "1",
+        "firstname": "ปัญญา",
+        "lastname": "สูง",
         "role": "staff",
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
@@ -278,13 +278,13 @@
     {
         "type": "staff",
         "authentication": {
-            "username": "test11",
+            "username": "tangmo88",
             "password": "eF8+x+sy8wuQzQ/PNlfTiLX/Qpfy+XFv9m6bacBd3Qk=",
             "lastLoginDateTime": "2025-05-09T21:27:55",
             "isDefaultPassword": false
         },
-        "firstname": "11",
-        "lastname": "11",
+        "firstname": "แตงโม",
+        "lastname": "จินตหรา",
         "role": "staff",
         "accountStatus": true,
         "profilePicturePath": "/images/defaultPfp.jpg",
