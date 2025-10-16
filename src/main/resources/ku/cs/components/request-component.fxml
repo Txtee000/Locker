@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
 <HBox id="locker" alignment="CENTER_LEFT" minHeight="19.0" prefHeight="81.0" prefWidth="861.0" stylesheets="@../../../css/components/locker-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.RequestComponentController">
    <children>
@@ -23,7 +24,7 @@
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Label fx:id="lockerIDLabel" alignment="CENTER" text="Locker ID">
+            <Label fx:id="lockerIDLabel" alignment="CENTER" prefHeight="17.0" prefWidth="105.0" text="LockerIDLabel">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
@@ -38,7 +39,12 @@
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Label fx:id="startDateLabel" text="Start Date" />
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="startDateLabel" text="StartDateLabel" />
+                  <Label fx:id="startTimeLabel" text="StartTimeLabel" />
+               </children>
+            </VBox>
          </children>
          <HBox.margin>
             <Insets />
@@ -49,7 +55,12 @@
       </HBox>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Label fx:id="endDateLabel" text="End Date" />
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="endDateLabel" text="EndDateLabel" />
+                  <Label fx:id="endTimeLabel" text="EndTimeLabel" />
+               </children>
+            </VBox>
          </children>
          <padding>
             <Insets left="25.0" right="25.0" />

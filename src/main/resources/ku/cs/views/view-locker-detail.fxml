@@ -184,52 +184,7 @@
                                                                <Font size="20.0" />
                                                             </font>
                                                          </Label>
-                                                         <Label>
-                                                            <font>
-                                                               <Font size="20.0" />
-                                                            </font>
-                                                         </Label>
                                                          <Label fx:id="lockerTypeLabel" alignment="TOP_LEFT" prefHeight="26.0" prefWidth="200.0" text="lockerTypeLabel">
-                                                            <font>
-                                                               <Font size="20.0" />
-                                                            </font>
-                                                         </Label>
-                                                      </children>
-                                                      <padding>
-                                                         <Insets left="60.0" right="40.0" />
-                                                      </padding>
-                                                      <VBox.margin>
-                                                         <Insets top="10.0" />
-                                                      </VBox.margin>
-                                                   </HBox>
-                                                   <HBox prefHeight="26.0" prefWidth="425.0">
-                                                      <children>
-                                                         <Label prefHeight="26.0" prefWidth="190.0" text="Locker Password : ">
-                                                            <font>
-                                                               <Font size="20.0" />
-                                                            </font>
-                                                         </Label>
-                                                         <Label fx:id="lockerPasswordLabel" alignment="TOP_LEFT" prefHeight="26.0" prefWidth="200.0" text="lockerPasswordLabel">
-                                                            <font>
-                                                               <Font size="20.0" />
-                                                            </font>
-                                                         </Label>
-                                                      </children>
-                                                      <padding>
-                                                         <Insets left="60.0" right="40.0" />
-                                                      </padding>
-                                                      <VBox.margin>
-                                                         <Insets top="10.0" />
-                                                      </VBox.margin>
-                                                   </HBox>
-                                                   <HBox prefHeight="26.0" prefWidth="425.0">
-                                                      <children>
-                                                         <Label prefHeight="26.0" prefWidth="92.0" text="Key Type :">
-                                                            <font>
-                                                               <Font size="20.0" />
-                                                            </font>
-                                                         </Label>
-                                                         <Label fx:id="typeKeyLabel" alignment="TOP_LEFT" prefHeight="26.0" prefWidth="200.0" text="typeKeyLabel">
                                                             <font>
                                                                <Font size="20.0" />
                                                             </font>
@@ -262,6 +217,46 @@
                                                          <Insets top="10.0" />
                                                       </VBox.margin>
                                                    </HBox>
+                                                <HBox prefHeight="23.0" prefWidth="765.0">
+                                                   <children>
+                                                      <Label text="Key Type : ">
+                                                         <font>
+                                                            <Font size="20.0" />
+                                                         </font>
+                                                      </Label>
+                                                      <Label fx:id="typeKeyLabel" alignment="TOP_LEFT" prefHeight="40.0" prefWidth="204.0" text="typeKeyLabel">
+                                                         <font>
+                                                            <Font size="20.0" />
+                                                         </font>
+                                                      </Label>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets left="60.0" right="40.0" />
+                                                   </padding>
+                                                   <VBox.margin>
+                                                      <Insets top="10.0" />
+                                                   </VBox.margin>
+                                                </HBox>
+                                                <HBox maxWidth="-Infinity" minHeight="-Infinity">
+                                                   <children>
+                                                      <Label text="Key Password : ">
+                                                         <font>
+                                                            <Font size="20.0" />
+                                                         </font>
+                                                      </Label>
+                                                      <Label fx:id="keyPasswordLabel" alignment="TOP_LEFT" text="keyPasswordLabel" wrapText="true">
+                                                         <font>
+                                                            <Font size="20.0" />
+                                                         </font>
+                                                      </Label>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets left="60.0" right="40.0" />
+                                                   </padding>
+                                                   <VBox.margin>
+                                                      <Insets top="10.0" />
+                                                   </VBox.margin>
+                                                </HBox>
                                                    <HBox prefHeight="23.0" prefWidth="765.0">
                                                       <children>
                                                          <Label text="Start Date : ">

@@ -25,7 +25,7 @@
     public class UserViewLockerDetailController {
         @FXML private Label usernameLabel;
         @FXML private Label zoneNameLabel;
-        @FXML private Label lockerIDLabel, lockerTypeLabel, lockerPasswordLabel, lockerSizeLabel;
+        @FXML private Label lockerIDLabel, lockerTypeLabel, keyPasswordLabel, lockerSizeLabel;
         @FXML private Label startDateLabel, startTimeLabel;
         @FXML private Label typeKeyLabel;
         @FXML private Label endDateLabel, endTimeLabel;
@@ -92,13 +92,13 @@
             if (locker instanceof ManualLocker manualLocker) {
                 typeKeyLabel.setText(manualLocker.getTypeKey());
             } else {
-                typeKeyLabel.setText("N/A");
+                typeKeyLabel.setText("Digital key");
             }
-            lockerPasswordLabel.setText(locker.getPassKey());
+            keyPasswordLabel.setText(locker.getPassKey());
             lockerSizeLabel.setText(String.valueOf(locker.getSize()));
-            String[] dateString = locker.getStartDate().split(" ");
-            startDateLabel.setText(dateString[0]);
-            startTimeLabel.setText(dateString[1]);
+            String[] startDateString = locker.getStartDate().split(" ");
+            startDateLabel.setText(startDateString[0]);
+            startTimeLabel.setText(startDateString[1]);
             String[] endDateString = locker.getEndDate().split(" ");
             endDateLabel.setText(endDateString[0]);
             endTimeLabel.setText(endDateString[1]);

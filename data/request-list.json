@@ -13,7 +13,7 @@
     {
         "requestId": 2,
         "requester": "user",
-        "status": 1,
+        "status": -1,
         "expired": false,
         "passUsed": "4432",
         "lockerRequestZone": "d",
@@ -130,5 +130,16 @@
         "lockerRequestId": 3,
         "startDate": "2025-10-16 01:05",
         "endDate": "2025-10-16 01:07"
+    },
+    {
+        "requestId": 13,
+        "requester": "user",
+        "status": 1,
+        "expired": false,
+        "passUsed": "55",
+        "lockerRequestZone": "c",
+        "lockerRequestId": 2,
+        "startDate": "2025-10-16 17:15",
+        "endDate": "2025-10-18 12:09"
     }
 ]

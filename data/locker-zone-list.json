@@ -23,28 +23,28 @@
             {
                 "type": "ManualLocker",
                 "id": 2,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
+                "passKey": "55",
+                "requester": "user",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "data/locker/2025-10-16_1760549375015.png",
+                "startDate": "2025-10-16 17:15",
+                "endDate": "2025-10-18 12:09",
+                "itemsPicturePath": "/images/defaultImageLocker.png",
                 "typeKey": "Cable Key"
             },
             {
                 "type": "Locker",
                 "id": 3,
-                "status": 1,
+                "status": 0,
                 "size": 3,
                 "typeLocker": "Digital",
-                "passKey": "123",
-                "requester": "user11",
+                "passKey": "123123",
+                "requester": "",
                 "inRequest": false,
-                "startDate": "2025-10-16 01:05",
-                "endDate": "2025-10-16 01:07",
+                "startDate": "",
+                "endDate": "",
                 "itemsPicturePath": "/images/defaultImageLocker.png"
             },
             {
@@ -177,8 +177,8 @@
             {
                 "TYPEKEY": "Cable Key",
                 "passKey": "55",
-                "available": true,
-                "lockerId": 0
+                "available": false,
+                "lockerId": 2
             }
         ]
     },
@@ -296,10 +296,10 @@
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "123123123",
-                "requester": "user11",
+                "requester": "user",
                 "inRequest": true,
                 "startDate": "2025-10-16 00:35",
-                "endDate": "2025-10-16 00:45",
+                "endDate": "2025-10-19 00:45",
                 "itemsPicturePath": "data/locker/2025-10-16_1760550057183.jpg"
             }
         ],

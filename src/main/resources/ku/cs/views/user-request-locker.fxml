@@ -121,7 +121,7 @@
                         <Insets right="15.0" />
                      </padding>
                      <children>
-                        <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
+                        <HBox alignment="CENTER" prefHeight="69.0" prefWidth="249.0">
                            <children>
                               <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                                  <children>
@@ -154,7 +154,7 @@
                      <children>
                         <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
                            <children>
-                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                              <VBox alignment="CENTER" prefHeight="69.0" prefWidth="178.0">
                                  <children>
                                     <Label text="Locker Type">
                                        <padding>
@@ -185,7 +185,7 @@
                      <children>
                         <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
                            <children>
-                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                              <VBox alignment="CENTER" prefHeight="69.0" prefWidth="174.0">
                                  <children>
                                     <Label text="Key Type">
                                        <padding>
