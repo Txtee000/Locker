@@ -37,3 +37,8 @@
     -fx-text-fill: linear-gradient(to right, rgba(110, 99, 229, 0.84), rgba(253, 32, 117, 0.76));
     -fx-background-color: linear-gradient(to right, rgba(110, 99, 229, 0.28), rgba(253, 32, 117, 0.3));
 }
+#togglePw {
+    -fx-background-color: transparent;
+    -fx-opacity: 0.7;
+    -fx-graphic: url("../../images/eye-line.png");
+}
