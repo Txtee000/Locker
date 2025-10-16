@@ -82,6 +82,10 @@ public class StaffAddKeyController {
             errorLabel.setText("Please fill in all the required information.\n");
             return;
         }
+        if(!(givePassKeyTextField.getText().length() <= 4 )){
+            errorLabel.setText("Password must be 1-4 characters.");
+            return;
+        }
         String typeKey= "";
         String passKey = "";
         if (masterKeyRadio.isSelected()) {
@@ -98,7 +102,6 @@ public class StaffAddKeyController {
             return;
         }
         try{
-
             lockerZone.addKey(typeKey, passKey);
             lockerZoneListDataSource.writeData(lockerZoneList);
             FXRouter.goTo("main-staff-manage-key");
