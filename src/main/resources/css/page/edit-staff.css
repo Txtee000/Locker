@@ -62,6 +62,10 @@ ScrollPane:focused {
     -fx-text-fill: -fx-color-text-secondary;
 }
 
+#table-header {
+    -fx-font-size: 27px;
+}
+
 #page-label {
     -fx-text-fill: linear-gradient(to bottom right, -fx-color-primary, -fx-color-primary-light, -fx-color-primary-dark, -fx-color-primary-light, -fx-color-primary-dark);
     -fx-font-size: 48px;

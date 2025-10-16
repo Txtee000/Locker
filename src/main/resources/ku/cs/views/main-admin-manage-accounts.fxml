@@ -89,7 +89,7 @@
                         </Label>
                         <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
                             <children>
-                                <Button fx:id="settingBtn" alignment="BASELINE_LEFT" ellipsisString="" mnemonicParsing="false" onAction="#onSettingButton" prefHeight="41.0" prefWidth="238.0" styleClass="setting" text="Setting">
+                                <Button fx:id="settingBtn" alignment="BASELINE_LEFT" ellipsisString="" mnemonicParsing="false" onAction="#onSettingButton" prefHeight="41.0" prefWidth="238.0" styleClass="setting" text="Settings">
                                     <HBox.margin>
                                         <Insets />
                                     </HBox.margin>

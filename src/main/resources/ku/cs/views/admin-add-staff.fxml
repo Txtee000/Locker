@@ -46,7 +46,7 @@
                         </HBox>
                         <HBox prefHeight="20.0" prefWidth="342.0" spacing="5.0">
                            <children>
-                              <Label minWidth="-Infinity" styleClass="field-message" text="username" />
+                              <Label minWidth="-Infinity" styleClass="field-message" text="Username" />
                               <Pane prefHeight="0.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
                               <Label fx:id="usernameError" prefHeight="20.0" styleClass="error-message" text="usernameError" textFill="RED" />
                            </children>
@@ -69,7 +69,7 @@
                         </Separator>
                         <HBox prefHeight="20.0" prefWidth="200.0" spacing="5.0">
                            <children>
-                              <Label minWidth="-Infinity" styleClass="field-message" text="firstname" />
+                              <Label minWidth="-Infinity" styleClass="field-message" text="First Name" />
                               <Pane prefHeight="0.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
                               <Label fx:id="firstnameError" prefHeight="20.0" styleClass="error-message" text="nameError" textFill="RED" />
                            </children>
@@ -95,7 +95,7 @@
                         </Separator>
                         <HBox prefHeight="20.0" prefWidth="200.0" spacing="5.0">
                            <children>
-                              <Label minWidth="-Infinity" styleClass="field-message" text="lastname" />
+                              <Label minWidth="-Infinity" styleClass="field-message" text="Last Name" />
                               <Pane prefHeight="0.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
                               <Label fx:id="lastnameError" prefHeight="20.0" styleClass="error-message" text="lastnameError" textFill="RED" />
                            </children>
@@ -121,7 +121,7 @@
                         </Separator>
                         <HBox prefHeight="20.0" prefWidth="200.0" spacing="5.0">
                            <children>
-                              <Label minWidth="-Infinity" styleClass="field-message" text="password" />
+                              <Label minWidth="-Infinity" styleClass="field-message" text="Password" />
                               <Pane prefHeight="0.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
                               <Label fx:id="pwError" prefHeight="20.0" styleClass="error-message" text="passwordError" textFill="RED" />
                            </children>
@@ -148,7 +148,7 @@
                         </Separator>
                         <HBox prefHeight="20.0" prefWidth="200.0" spacing="5.0">
                            <children>
-                              <Label minWidth="-Infinity" styleClass="field-message" text="comfirm password" />
+                              <Label minWidth="-Infinity" styleClass="field-message" text="Comfirm Password" />
                               <Pane prefHeight="0.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
                               <Label fx:id="confirmPwError" prefHeight="20.0" styleClass="error-message" text="passwordError" textFill="RED" />
                            </children>
@@ -188,7 +188,7 @@
                   </VBox>
                   <VBox alignment="CENTER_LEFT" prefHeight="490.0" prefWidth="667.0" styleClass="textFieldPane">
                      <children>
-                        <Label alignment="CENTER" prefHeight="39.0" prefWidth="646.0" text="Select Service Area">
+                        <Label id="table-header" alignment="CENTER" prefHeight="39.0" prefWidth="646.0" text="Select Service Area">
                            <font>
                               <Font size="27.0" />
                            </font>
