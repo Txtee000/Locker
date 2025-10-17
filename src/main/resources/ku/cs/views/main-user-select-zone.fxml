@@ -1,179 +1,283 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-page.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainUserSelectZoneController">
+<HBox fx:id="rootPane" prefHeight="720.0" prefWidth="1280.0" styleClass="container" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.MainUserSelectZoneController">
     <children>
-        <VBox id="leftPanel" prefHeight="200.0" prefWidth="300.0" spacing="10.0">
+        <VBox minWidth="-Infinity" prefHeight="720.0" prefWidth="300.0" styleClass="navBar">
             <children>
-                <HBox alignment="CENTER_LEFT" prefHeight="102.0" prefWidth="250.0" spacing="10.0">
+                <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                     <children>
-                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
-                            <image>
-                                <Image url="@../../../images/cat.png" />
-                            </image></ImageView>
-                        <VBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="118.0" spacing="5.0" HBox.hgrow="ALWAYS">
-                            <children>
-                                <Label id="usernameLabel" fx:id="usernameLabel" text="username">
-                                    <font>
-                                        <Font size="17.0" />
-                                    </font>
-                                </Label>
-                                <Label id="roleLabel" text="ผู้ใช้บริการ">
-                                    <padding>
-                                        <Insets left="10.0" right="10.0" />
-                                    </padding>
-                                </Label>
-                            </children>
-                            <padding>
-                                <Insets left="5.0" />
-                            </padding>
-                        </VBox>
-                        <Button mnemonicParsing="false" onAction="#onBackButton" prefHeight="30.0" prefWidth="38.0" />
-                    </children>
-                    <padding>
-                        <Insets bottom="10.0" left="25.0" right="10.0" top="10.0" />
-                    </padding>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="250.0" spacing="15.0" style="-fx-background-color: A8A8A8;" styleClass="buttons">
-                    <children>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
-                        <Label prefHeight="30.0" prefWidth="205.0" text="จุดให้บริการ">
+                        <Label prefHeight="78.0" prefWidth="376.0" styleClass="logoName" text="LockerLockJai">
                             <font>
-                                <Font size="20.0" />
+                                <Font name="DIN Alternate Bold" size="32.0" />
                             </font>
                         </Label>
                     </children>
                     <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        <Insets top="32.0" />
                     </VBox.margin>
                 </HBox>
-                <HBox alignment="CENTER_LEFT" onMouseClicked="#OnInfoRequestButton" prefHeight="50.0" prefWidth="250.0" spacing="15.0" styleClass="buttons">
-                    <children>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
-                        <Label onMouseClicked="#OnInfoRequestButton" prefHeight="30.0" prefWidth="205.0" text="ประวัติการยื่นคำร้อง">
-                            <font>
-                                <Font size="20.0" />
-                            </font>
-                        </Label>
-                    </children>
+                <Button id="selectedBtn" alignment="BASELINE_LEFT" contentDisplay="CENTER" graphicTextGap="10.0" lineSpacing="5.0" minHeight="-Infinity" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="50.0" prefWidth="379.0" text="Locker Selection" textAlignment="CENTER">
+                    <font>
+                        <Font name="Arial Rounded MT Bold" size="20.0" />
+                    </font>
                     <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" />
+                        <Insets top="32.0" />
                     </VBox.margin>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" onMouseClicked="#onLockerInfoButton" prefHeight="50.0" prefWidth="250.0" spacing="15.0" styleClass="buttons">
-                    <children>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
-                        <Label prefHeight="30.0" prefWidth="205.0" text="ข้อมูลตู้ล็อกเกอร์">
-                            <font>
-                                <Font size="20.0" />
-                            </font>
-                        </Label>
-                    </children>
-                    <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" />
-                    </VBox.margin>
-                </HBox>
-            <VBox alignment="BOTTOM_LEFT" prefHeight="388.0" prefWidth="298.0">
-               <children>
-                  <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#onSetting" text="ตั้งค่า">
-                     <VBox.margin>
-                        <Insets bottom="20.0" left="20.0" />
-                     </VBox.margin>
-                  </Button>
-               </children>
-            </VBox>
-            </children>
-        </VBox>
-        <VBox prefHeight="720.0" prefWidth="984.0" HBox.hgrow="ALWAYS">
-            <children>
-                <HBox alignment="BOTTOM_LEFT" prefHeight="117.0" prefWidth="982.0">
+                </Button>
+                <Button alignment="BASELINE_LEFT" minHeight="-Infinity" mnemonicParsing="false" onAction="#OnInfoRequestButton" prefHeight="50.0" prefWidth="410.0" styleClass="btn" text="Request History">
+                    <font>
+                        <Font name="Arial Rounded MT Bold" size="20.0" />
+                    </font>
                     <VBox.margin>
                         <Insets />
                     </VBox.margin>
+                </Button>
+                <Button alignment="BASELINE_LEFT" minHeight="-Infinity" mnemonicParsing="false" onAction="#onLockerInfoButton" prefHeight="50.0" prefWidth="300.0" styleClass="btn" text="My  Lockers">
+                    <font>
+                        <Font name="Arial Rounded MT Bold" size="20.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets />
+                    </VBox.margin>
+                </Button>
+                <Pane prefHeight="6.0" prefWidth="339.0" VBox.vgrow="ALWAYS">
+                    <VBox.margin>
+                        <Insets bottom="20.0" />
+                    </VBox.margin>
+                </Pane>
+                <VBox alignment="CENTER" prefHeight="30.0">
                     <children>
-                  <VBox prefHeight="77.0" prefWidth="402.0">
-                     <children>
-                              <Label prefHeight="19.0" prefWidth="102.0" text="จุดให้บริการ">
-                                  <font>
-                                      <Font size="20.0" />
-                                  </font>
-                              </Label>
-                        <ComboBox fx:id="selectZone" onAction="#OnSearchZone" prefHeight="26.0" prefWidth="285.0">
-                           <VBox.margin>
-                              <Insets top="15.0" />
-                           </VBox.margin>
-                        </ComboBox>
-                     </children>
-                  </VBox>
+                        <Line endX="164.74681091308594" endY="0.0853084921836853" startX="-134.54608154296875" startY="0.08578646183013916" stroke="#bababa" />
                     </children>
+                </VBox>
+                <Label prefHeight="20.0" prefWidth="91.0" text="SETTINGS" textFill="#979696">
+                    <font>
+                        <Font name="Arial Unicode MS" size="16.0" />
+                    </font>
+                    <VBox.margin>
+                        <Insets left="20.0" top="10.0" />
+                    </VBox.margin>
+                </Label>
+                <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
+                    <children>
+                        <Button alignment="BASELINE_LEFT" ellipsisString="" mnemonicParsing="false" onAction="#onSetting" prefHeight="30.0" prefWidth="131.0" styleClass="setting" text="Settings">
+                            <HBox.margin>
+                                <Insets />
+                            </HBox.margin>
+                        </Button>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="4.0" left="10.0" top="10.0" />
+                    </VBox.margin>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" prefHeight="41.0" prefWidth="128.0" styleClass="btn2">
+                    <children>
+                        <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#onBackButton" prefHeight="30.0" prefWidth="149.0" styleClass="logout" text="Logout">
+                            <HBox.margin>
+                                <Insets />
+                            </HBox.margin>
+                        </Button>
+                    </children>
+                    <VBox.margin>
+                        <Insets left="10.0" />
+                    </VBox.margin>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="320.0">
+                    <children>
+                        <Circle fx:id="profileCircle" fill="DODGERBLUE" radius="35.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0">
+                            <HBox.margin>
+                                <Insets right="20.0" />
+                            </HBox.margin>
+                        </Circle>
+                        <VBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="224.0">
+                            <children>
+                                <Label id="username" fx:id="usernameLabel" text="ชื่อผู้ใช้">
+                                    <font>
+                                        <Font size="20.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets />
+                                    </VBox.margin>
+                                </Label>
+                                <Label id="role" text="User">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                            <HBox.margin>
+                                <Insets right="10.0" />
+                            </HBox.margin>
+                        </VBox>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
                <padding>
-                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                  <Insets bottom="20.0" left="15.0" top="15.0" />
                </padding>
                 </HBox>
-            <VBox prefHeight="700.0" prefWidth="982.0">
+            </children>
+        </VBox>
+        <VBox minHeight="-Infinity" prefHeight="720.0" prefWidth="943.0" styleClass="container" HBox.hgrow="ALWAYS">
+            <children>
+                <HBox alignment="CENTER_LEFT" minHeight="72.0" prefHeight="72.0" prefWidth="942.0">
+                    <VBox.margin>
+                        <Insets bottom="15.0" />
+                    </VBox.margin>
                <children>
-                  <VBox prefHeight="200.0" prefWidth="100.0">
+                  <VBox prefHeight="90.0" prefWidth="997.0">
                      <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
+                        <VBox prefHeight="14.0" prefWidth="622.0">
                            <children>
-                              <HBox prefHeight="48.0" prefWidth="151.0">
-                                 <children>
-                                    <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="122.0" prefWidth="346.0" text="รหัสล็อกเกอร์">
-                                       <font>
-                                          <Font size="20.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="100.0" prefWidth="200.0">
-                                 <children>
-                                    <Label alignment="CENTER" prefHeight="48.0" prefWidth="183.0" text="ขนาดล็อกเกอร์">
-                                       <font>
-                                          <Font size="20.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="100.0" prefWidth="200.0">
-                                 <children>
-                                    <Label alignment="CENTER" prefHeight="48.0" prefWidth="162.0" text="ประเภทล็อกเกอร์">
-                                       <font>
-                                          <Font size="20.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                              </HBox>
-                              <HBox prefHeight="100.0" prefWidth="200.0">
-                                 <children>
-                                    <Label alignment="CENTER" prefHeight="48.0" prefWidth="160.0" text="ประเภทกุญแจ">
-                                       <font>
-                                          <Font size="20.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                              </HBox>
+                              <Label text="Locker Zone Selection">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets top="15.0" />
+                                 </VBox.margin>
+                              </Label>
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" />
+                           </padding>
+                        </VBox>
+                        <HBox prefHeight="39.0" prefWidth="705.0">
+                           <children>
+                              <ComboBox fx:id="selectZone" onAction="#OnSearchZone" prefHeight="25.0" prefWidth="294.0" promptText="Select a Zone" styleClass="selectZone" />
+                              <Label fx:id="filterLabel" prefHeight="39.0" prefWidth="55.0" text="Filter : ">
+                                 <font>
+                                    <Font size="17.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets left="15.0" right="15.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <ComboBox fx:id="lockerSizeCombo" prefHeight="95.0" prefWidth="119.0" promptText="Size" styleClass="selectZone">
+                                 <HBox.margin>
+                                    <Insets right="15.0" />
+                                 </HBox.margin>
+                              </ComboBox>
+                              <ComboBox fx:id="lockerTypeCombo" prefHeight="84.0" prefWidth="150.0" promptText="Locker Type" styleClass="selectZone">
+                                 <HBox.margin>
+                                    <Insets right="15.0" />
+                                 </HBox.margin>
+                              </ComboBox>
+                              <ComboBox fx:id="keyTypeCombo" prefHeight="59.0" prefWidth="150.0" promptText="Key Type" styleClass="selectZone" />
                            </children>
                         </HBox>
                      </children>
+                     <padding>
+                        <Insets left="50.0" />
+                     </padding>
+                     <HBox.margin>
+                        <Insets bottom="5.0" />
+                     </HBox.margin>
                   </VBox>
-                      <ScrollPane fx:id="lockerListScrollPane" prefHeight="712.0" prefWidth="952.0" VBox.vgrow="ALWAYS">
-                          <VBox.margin>
-                              <Insets bottom="15.0" left="15.0" right="15.0" />
-                          </VBox.margin>
-                      </ScrollPane>
                </children>
-            </VBox>
+                </HBox>
+            <HBox alignment="CENTER" minHeight="19.0" prefHeight="19.0" prefWidth="861.0">
+               <VBox.margin>
+                  <Insets bottom="5.0" left="40.0" right="40.0" />
+               </VBox.margin>
+               <children>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Locker ID">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding></Label>
+                     </children>
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Locker Size">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding></Label>
+                     </children>
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Locker Type">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding></Label>
+                     </children>
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Key Type">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding></Label>
+                     </children>
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Select Locker">
+                           <padding>
+                              <Insets left="10.0" right="10.0" />
+                           </padding></Label>
+                     </children>
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </HBox>
+                <HBox prefHeight="568.0" prefWidth="942.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox prefHeight="510.0" prefWidth="875.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <ScrollPane fx:id="lockerListScrollPane" prefHeight="570.0" prefWidth="825.0" VBox.vgrow="ALWAYS">
+                                    <VBox.margin>
+                                        <Insets bottom="15.0" left="40.0" right="40.0" />
+                                    </VBox.margin>
+                           <styleClass>
+                              <String fx:value="container" />
+                              <String fx:value="lockerScrollPanel" />
+                           </styleClass>
+                                </ScrollPane>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
             </children>
+            <HBox.margin>
+                <Insets />
+            </HBox.margin>
         </VBox>
     </children>
+   <stylesheets>
+      <URL value="@../../../css/page/main-user-select-zone.css" />
+      <URL value="@../../../css/theme/light.css" />
+   </stylesheets>
 </HBox>

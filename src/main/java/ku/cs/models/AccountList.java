@@ -1,8 +1,5 @@
 package ku.cs.models;
 
-import jakarta.json.bind.annotation.JsonbSubtype;
-import jakarta.json.bind.annotation.JsonbTypeInfo;
-
 import java.util.ArrayList;
 
 
@@ -48,19 +45,26 @@ public class AccountList {
         return null;
     }
 
-    public ArrayList<Account> filterByName(String name) {
-        ArrayList<Account> filteredList = new ArrayList<>();
-
+    public Account findAccountByFirstname(String firstname) {
         for (Account account : accountList) {
-            String fullName = account.getFirstname() + " " + account.getLastname();
-            if (fullName.toLowerCase().contains(name.toLowerCase())) {
-                filteredList.add(account);
+            if (account.getFirstname().equals(firstname)) {
+                return account;
             }
         }
-        return filteredList;
+        return null;
     }
 
-    public ArrayList<Account> filterByNameAndRole(String name, String role) { // filter by role first and then name
+    public Account findAccountByLastname(String lastname) {
+        for (Account account : accountList) {
+            if (account.getLastname().equals(lastname)) {
+                return account;
+            }
+        }
+        return null;
+    }
+
+
+    public ArrayList<Account> filterByNameAndRole(String name, String role) {
         ArrayList<Account> filteredRole = new ArrayList<>();
         ArrayList<Account> filteredList = new ArrayList<>();
 
@@ -85,8 +89,24 @@ public class AccountList {
 
         return filteredList;
     }
-    public void addAccount(String username, String password, String firstname, String lastname, String role) {
-        accountList.add(new Account(username, password, firstname, lastname, role));
+
+    public void removeZoneFromStaff(String zoneName) {
+        for (Account account : accountList) {
+            if (account.getRole().equals("staff")) {
+                Staff staff = (Staff) account;
+                staff.removeZone(zoneName);
+            }
+        }
+    }
+
+    public void updateStaffServiceZone(String oldZoneName, String newZoneName) {
+        for (Account account : accountList) {
+            if (account.getRole().equals("staff")) {
+                Staff staff = (Staff) account;
+                staff.updateZoneName(oldZoneName, newZoneName);
+            }
+        }
+
     }
 
     public void addAccount(Account account) {
@@ -98,25 +118,6 @@ public class AccountList {
         return accountList;
     }
 
-    public ArrayList<Staff> getStaffList() {
-        ArrayList<Staff> staffList = new ArrayList<>();
-        for (Account account : accountList) {
-            if (account instanceof  Staff) {
-                staffList.add((Staff) account);
-            }
-        }
-        return staffList;
-    }
 
-    public ArrayList<User> getUserList() {
-        ArrayList<User> userList = new ArrayList<>();
-        for (Account account : accountList) {
-            if (account instanceof  User) {
-                userList.add((User) account);
-            }
-        }
-        return userList;
-    }
-
-
+    public int getTotalAccounts() {return accountList.size();}
 }

@@ -1,0 +1,92 @@
+#rightPane {
+    -fx-background-color: white;
+}
+
+#loginForm {
+    -fx-background-color: #fafafa;
+}
+#backgroundImageFrame {
+    -fx-background-image: url("../../images/login-background.png");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-border-color: white;
+    -fx-border-radius: 20px;
+    -fx-border-insets: -8px;
+    -fx-border-width: 20px;
+}
+
+
+#usernameTextField {
+    -fx-border-color: #e0e0e0;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-background-color: transparent;
+}
+
+#usernameTextField:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: #6E63E5;
+}
+
+.passwordTextField {
+    -fx-border-color: #e0e0e0;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-background-color: transparent;
+}
+
+.passwordTextField:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: #6E63E5;
+}
+
+#loginButton {
+    -fx-background-radius: 10px;
+    -fx-background-color: linear-gradient(from 0px 0px to 100px 100px, #6E63E5 0%, #E568A0 100%);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 6, 0, 0, 4);
+    -fx-border-radius: 10px;
+    -fx-text-fill: white;
+
+}
+
+#loginButton:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #7E73F0 0%, #F28BBE 100%);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 12, 0, 0, 6);
+    -fx-translate-y: -1;
+}
+
+#loginButton:pressed {
+    -fx-translate-y: 0;
+}
+
+#registerButton {
+    -fx-text-fill: #6E63E5;
+}
+
+#registerButton:hover {
+    -fx-text-fill: #A39CF2;
+}
+
+#togglePw {
+    -fx-background-color: transparent;
+    -fx-opacity: 0.7;
+    -fx-graphic: url("../../images/eye-line.png");
+}
+
+#infoButton {
+    -fx-background-color: #E568A0;
+    -fx-graphic: url("../../images/team-line.png");
+}
+
+#infoButton:hover {
+    -fx-background-color: #f28bbd;
+}
+
+#infoButton:pressed {
+    -fx-translate-y: 1;
+}
+
+.separator .line {
+    -fx-border-color: #e8e6ef;
+    -fx-border-width: 0.7px;
+}

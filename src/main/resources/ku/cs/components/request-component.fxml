@@ -3,45 +3,77 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.VBox?>
 
-<HBox id="topPane" alignment="CENTER_LEFT" minHeight="-Infinity" minWidth="-Infinity" prefHeight="81.0" prefWidth="891.0" spacing="5.0" stylesheets="@../../../css/components/account-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.RequestComponentController">
-    <children>
-        <Label id="-" fx:id="zoneNameLabel" prefHeight="21.0" prefWidth="118.0" text="zoneName" HBox.hgrow="ALWAYS">
-            <font>
-                <Font size="15.0" />
-            </font>
-            <HBox.margin>
-                <Insets left="40.0" right="40.0" top="5.0" />
-            </HBox.margin>
-        </Label>
-        <Label fx:id="lockerIdLabel" prefHeight="20.0" prefWidth="65.0" text="LockerId" HBox.hgrow="ALWAYS">
+<HBox id="locker" alignment="CENTER_LEFT" minHeight="19.0" prefHeight="81.0" prefWidth="861.0" stylesheets="@../../../css/components/locker-component.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.RequestComponentController">
+   <children>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Label fx:id="zoneNameLabel" text="zoneNameLabel">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
+            </Label>
+         </children>
+         <padding>
+            <Insets right="40.0" />
+         </padding>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Label fx:id="lockerIDLabel" alignment="CENTER" prefHeight="17.0" prefWidth="105.0" text="LockerIDLabel">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
+            </Label>
+         </children>
+         <padding>
+            <Insets left="25.0" right="50.0" />
+         </padding>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="startDateLabel" text="StartDateLabel" />
+                  <Label fx:id="startTimeLabel" text="StartTimeLabel" />
+               </children>
+            </VBox>
+         </children>
          <HBox.margin>
-            <Insets left="40.0" right="40.0" top="5.0" />
-         </HBox.margin></Label>
-      <Label id="-" fx:id="startDateLabel" prefHeight="21.0" prefWidth="150.0" text="startDate">
-         <font>
-            <Font size="15.0" />
-         </font>
-         <HBox.margin>
-            <Insets left="40.0" right="40.0" top="5.0" />
+            <Insets />
          </HBox.margin>
-      </Label>
-      <Label id="-" fx:id="EndDateLabel" prefHeight="21.0" prefWidth="150.0" text="EndDate">
-         <font>
-            <Font size="15.0" />
-         </font>
-         <HBox.margin>
-            <Insets left="40.0" right="40.0" top="5.0" />
-         </HBox.margin>
-      </Label>
-      <Label id="-" fx:id="statusLabel" prefHeight="21.0" prefWidth="106.0" text="status">
-         <font>
-            <Font size="15.0" />
-         </font>
-         <HBox.margin>
-            <Insets left="40.0" right="40.0" top="5.0" />
-         </HBox.margin>
-      </Label>
-    </children>
+         <padding>
+            <Insets left="25.0" right="25.0" />
+         </padding>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="endDateLabel" text="EndDateLabel" />
+                  <Label fx:id="endTimeLabel" text="EndTimeLabel" />
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets left="25.0" right="25.0" />
+         </padding>
+      </HBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+         <children>
+            <Label fx:id="statusLabel" text="Status" />
+            <Label fx:id="typekeyLabel1" />
+         </children>
+         <padding>
+            <Insets left="50.0" right="25.0" />
+         </padding>
+      </HBox>
+   </children>
 </HBox>

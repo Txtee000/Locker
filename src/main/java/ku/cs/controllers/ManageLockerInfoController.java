@@ -3,12 +3,14 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDatasource;
+import ku.cs.services.LockerZoneListFileDataSource;
 
 import java.io.IOException;
 
@@ -22,17 +24,16 @@ public class ManageLockerInfoController {
     @FXML private Label passKeyLabel;
     @FXML private Label sizeLabel;
     @FXML private Label statusLockerLabel;
-    @FXML private ImageView itemsView;
+    @FXML private ImageView lockerImageView;
     @FXML private Button suspendButton;
 
+    @FXML private StackPane rootPane;
 
     private Locker locker;
-    private ManualLocker manualLocker;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<AccountList> accountDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
-    private Locker l;
     private AccountList accountList;
     private Staff staff;
 
@@ -40,11 +41,13 @@ public class ManageLockerInfoController {
 
     @FXML
     public void initialize(){
+
         loginSession = LoginSession.getLoginSession();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-        lockerZoneList = lockerZoneListDatasource.readData();
-        accountDataSource = new AccountListDataSource("account-list.json");
-        accountList = accountDataSource.readData();
+        loadPersonalSetting();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
 
         staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
@@ -78,6 +81,21 @@ public class ManageLockerInfoController {
         }
         return null;
     }
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        if (setting != null) {
+            rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontFamily/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontFamily/" + setting.getFontFamily() +".css").toExternalForm());
+        }
+
+    }
 
     private void showLocker(){
         idLockerLabel.setText("Locker ID:   "+locker.getId());
@@ -103,30 +121,34 @@ public class ManageLockerInfoController {
         sizeLabel.setText(String.valueOf(locker.getSize()));
 
         if(locker.getStatus() == 0) {
-            statusLockerLabel.setStyle("-fx-text-fill: green;");
+            statusLockerLabel.setStyle("-fx-text-fill: -fx-color-text-status0;");
             statusLockerLabel.setText("Available");
         }
         else if(locker.getStatus() == 1) {
-            statusLockerLabel.setStyle("-fx-text-fill: red;");
+            statusLockerLabel.setStyle("-fx-text-fill: -fx-color-text-status1;");
             statusLockerLabel.setText("In Use");
         }
         else if(locker.getStatus() == -1) {
-            statusLockerLabel.setStyle("-fx-text-fill: #ffa800;");
-            statusLockerLabel.setText("Out of Order");
+            statusLockerLabel.setStyle("-fx-text-fill: -fx-color-text-status-1;");
+            statusLockerLabel.setText("Maintenance");
         }
 
-        itemsView.setImage(null);
+        if(locker.getItemsPicturePath().startsWith("/images/")){
+            lockerImageView.setImage(new Image(getClass().getResource(locker.getItemsPicturePath()).toExternalForm()));
+        }else{
+            lockerImageView.setImage(new Image("file:"+locker.getItemsPicturePath(),true));
+        }
     }
     private void suspend(){
         locker.setStatus(-1);
         suspendButton.setText("Resume");
-        statusLockerLabel.setStyle("-fx-text-fill: #ffa600;");
-        statusLockerLabel.setText("Out of Order");
+        statusLockerLabel.setStyle("-fx-text-fill: -fx-color-text-status-1;");
+        statusLockerLabel.setText("Maintenance");
     }
     private void resume(){
         locker.setStatus(0);
         suspendButton.setText("Suspend");
-        statusLockerLabel.setStyle("-fx-text-fill: green;");
+        statusLockerLabel.setStyle("-fx-text-fill: -fx-color-text-status0;");
         statusLockerLabel.setText("Available");
     }
     @FXML public void onBackButton(){
@@ -143,6 +165,7 @@ public class ManageLockerInfoController {
         else if(locker.getStatus() == -1){
             resume();
         }
-        lockerZoneListDatasource.writeData(lockerZoneList);
+        lockerZone.updateCountLockerList();
+        lockerZoneListDataSource.writeData(lockerZoneList);
     }
 }

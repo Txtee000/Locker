@@ -30,19 +30,12 @@ public class User extends Account {
                 @JsonbProperty("profilePicturePath") String profilePicturePath,
                 @JsonbProperty("email") String email,
                 @JsonbProperty("phoneNumber") String phoneNumber,
-                @JsonbProperty("Setting")Setting setting) {
+                @JsonbProperty("setting")Setting setting) {
         super(authentication, firstname, lastname, role, accountStatus, profilePicturePath,setting);
         this.email=email;
         this.phoneNumber=phoneNumber;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
 
     @JsonbProperty("email")
     public String getEmail() {
@@ -54,5 +47,12 @@ public class User extends Account {
         return phoneNumber;
     }
 
-
+    @Override
+    public String getInfo() {
+        return "Username : " + super.getAuthentication().getUsername() + "\n"
+                + "First Name : " + super.getFirstname() + "\n"
+                + "Last Name : " + super.getLastname() + "\n"
+                + "Email : " + this.email + "\n"
+                + "Phone Number : " + this.phoneNumber;
+    }
 }

@@ -3,6 +3,7 @@ package ku.cs.controllers;
 import javafx.fxml.FXML;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
+import ku.cs.controllers.components.StaffServiceLockerHistoryComponentController;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
@@ -13,33 +14,60 @@ public class MainStaffServiceLockerHistoryController {
     @FXML private ScrollPane selectLockerScrollPane;
     @FXML private ScrollPane historyScrollPane;
 
-    private Datasource<AccountList> accountDataSource;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<RequestList> requestListDatasource;
+    @FXML private VBox rootPane;
+
+
+    private DataSource<AccountList> accountListDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<RequestList> requestListDataSource;
     private RequestList requestList;
     private AccountList accountList;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
 
-    public static MainStaffServiceLockerHistoryController instance;
     private LoginSession loginSession;
+    private StaffServiceLockerHistoryComponentController lastSelectedLocker;
 
     @FXML public void initialize() {
         loginSession = LoginSession.getLoginSession();
-
-        accountDataSource = new AccountListDataSource("account-list.json");
-        accountList = accountDataSource.readData();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-        lockerZoneList = lockerZoneListDatasource.readData();
-        requestListDatasource = new RequestListFileDatasource("request-list.json");
-        requestList = requestListDatasource.readData();
+        loadPersonalSetting();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
+        requestListDataSource = new RequestListFileDataSource();
+        requestList = requestListDataSource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
         lockerZone = lockerZoneList.findZoneByName(zone);
 
         showGridLocker(lockerZone);
-        instance = this;
+    }
+    public void loadKeyForSelectedRequest(Locker locker){
+        showGridHistory(locker);
+    }
+    public void highlightSelectedRequester(StaffServiceLockerHistoryComponentController newSelected) {
+        if (lastSelectedLocker != null && lastSelectedLocker != newSelected) {
+            lastSelectedLocker.resetColor();
+        }
+
+        lastSelectedLocker = newSelected;
+    }
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        if (setting != null) {
+            rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontFamily/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontFamily/" + setting.getFontFamily() +".css").toExternalForm());
+        }
+
     }
 
     @FXML public void showGridHistory(Locker locker){
@@ -50,8 +78,10 @@ public class MainStaffServiceLockerHistoryController {
             requests.addAll(requestList.getRequestList());
             Collections.reverse(requests);
             for (Request r : requests) {
-                if (r.getLockerRequestId() == locker.getId() && r.getLockerRequestZone().equals(lockerZone.getZoneName()))
+                if (r.getLockerRequestId() == locker.getId() && r.getLockerRequestZone().equals(lockerZone.getZoneName()) && r.getStatus() == 1){
                     FXComponent.addTo(vBox, "staff-service-usage-history-component", r);
+
+                }
             }
 
             historyScrollPane.setContent(vBox);
@@ -70,7 +100,7 @@ public class MainStaffServiceLockerHistoryController {
             ArrayList<Locker> lockerList = new ArrayList();
             lockerList.addAll(lockerZone.getLockerList());
             for (Locker locker : lockerList) {
-                FXComponent.addTo(vBox, "staff-service-locker-history-component", locker);
+                FXComponent.addTo(vBox, "staff-service-locker-history-component", new Object[]{this, locker});
             }
 
             selectLockerScrollPane.setContent(vBox);

@@ -5,6 +5,7 @@ module ku.cs {
     requires jakarta.json.bind;
     requires javafx.graphics;
     requires jakarta.json;
+    requires jdk.jdi;
 
 
     opens ku.cs.project681 to javafx.fxml;

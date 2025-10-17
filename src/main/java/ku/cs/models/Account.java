@@ -96,16 +96,12 @@ public class Account implements Comparable<Account> {
 
     @JsonbProperty("setting")
     public Setting getSetting() {return setting;}
-    @Override
-    public String toString() {
-        return "Account{" +
-                "firstname='" + firstname + '\'' +
-                ", lastname='" + lastname + '\'' +
-                ", ROLE='" + ROLE + '\'' +
-                ", profilePicturePath='" + profilePicturePath + '\'' +
-                ", accountStatus=" + accountStatus +
-                ", authentication=" + authentication +
-                '}';
+
+    @JsonbTransient
+    public String getInfo() {
+        return "Username : " + authentication.getUsername() + "\n"
+                + "First Name : " + firstname + "\n"
+                + "Last Name : " + lastname + " ";
     }
 
     @Override

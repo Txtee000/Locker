@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="496.0" style="-fx-border-radius: 20; -fx-border-color: Gainsboro;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffServiceUsageHistoryComponentController">
+<HBox fx:id="usageBox" minHeight="-Infinity" minWidth="-Infinity" prefHeight="90.0" prefWidth="496.0" styleClass="body" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffServiceUsageHistoryComponentController">
    <children>
       <Label fx:id="nameUserLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="90.0" text="nameUser" HBox.hgrow="ALWAYS">
          <font>
-            <Font size="15.0" />
+            <Font size="16.0" />
          </font>
          <HBox.margin>
             <Insets />
@@ -17,7 +18,7 @@
       </Label>
       <Label fx:id="startDateLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" text="startDate" HBox.hgrow="ALWAYS">
          <font>
-            <Font size="15.0" />
+            <Font size="16.0" />
          </font>
          <HBox.margin>
             <Insets />
@@ -25,7 +26,7 @@
       </Label>
       <Label fx:id="endDateLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" text="endDate" HBox.hgrow="ALWAYS">
          <font>
-            <Font size="15.0" />
+            <Font size="16.0" />
          </font>
          <HBox.margin>
             <Insets />
@@ -33,11 +34,15 @@
       </Label>
       <Label fx:id="passKeyLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" text="passKeyLabel" HBox.hgrow="ALWAYS">
          <font>
-            <Font size="15.0" />
+            <Font size="16.0" />
          </font>
          <HBox.margin>
             <Insets />
          </HBox.margin>
       </Label>
    </children>
+    <stylesheets>
+        <URL value="@../../../css/components/staff-component.css" />
+        <URL value="@../../../css/theme/light.css" />
+    </stylesheets>
 </HBox>

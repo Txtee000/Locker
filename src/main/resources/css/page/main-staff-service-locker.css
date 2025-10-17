@@ -1,8 +1,47 @@
-    .backgroundChangePassword{
+.backgroundChangePassword{
     -fx-background-color: rgba(0, 0, 0, 0.6);
     -fx-alignment: center;
 }
 .content{
-    -fx-background-color: white;
+    -fx-background-color: -fx-color-surface;
     -fx-background-radius: 20px;
+}
+.content{
+    -fx-text-fill: -fx-color-text-primary;
+}
+.label{
+    -fx-font-size: 32;
+}
+#btn{
+    -fx-font-size: 24;
+}
+#title{
+    -fx-font-size: 40;
+    -fx-font-weight: Bold;
+}
+#lockerLabel{
+    -fx-font-size: 40px;
+}
+#changePassContainer{
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 300, 0, 0, 4);
+}
+#errorLabel{
+    -fx-text-fill: -fx-color-text-status1;
+    -fx-font-size: 12;
+}
+.text-field{
+    -fx-background-color: -fx-color-surface2;
+    -fx-background-radius: 10;
+    -fx-border-color: -fx-color-border;
+    -fx-border-radius: 10;
+}
+#confirmBtn{
+    -fx-background-color: #6E63E5;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+}
+#confirmBtn:hover{
+    -fx-background-color: #463cb1;
+    -fx-text-fill: white;
+    -fx-border-radius: 10;
 }

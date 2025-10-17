@@ -2,16 +2,11 @@ package ku.cs.controllers.components;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.HBox;
-import ku.cs.controllers.MainStaffServiceLockerHistoryController;
-import ku.cs.controllers.MainStaffServiceLockerRequestController;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 
 public class StaffServiceUsageHistoryComponentController implements FXComponent.ComponentController {
     @FXML private Label nameUserLabel;
@@ -20,10 +15,9 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
     @FXML private Label passKeyLabel;
 
 
-    private Locker locker;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<AccountList> accountDataSource;
-    private Datasource<RequestList> requestListDatasource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<AccountList> accountListDataSource;
+    private DataSource<RequestList> requestListDataSource;
     private RequestList requestList;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
@@ -31,18 +25,17 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
     private AccountList accountList;
     private Request request;
 
-    private static StaffServiceLockerHistoryComponentController selectedController;
     private LoginSession loginSession;
 
     @Override
     public void receiveData(Object data){
         loginSession = LoginSession.getLoginSession();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-        lockerZoneList = lockerZoneListDatasource.readData();
-        accountDataSource = new AccountListDataSource("account-list.json");
-        accountList = accountDataSource.readData();
-        requestListDatasource = new RequestListFileDatasource("request-list.json");
-        requestList = requestListDatasource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
+        requestListDataSource = new RequestListFileDataSource();
+        requestList = requestListDataSource.readData();
 
         staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
@@ -50,19 +43,8 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
 
         if(data instanceof Request r){
             request = r;
-            request = requestList.findRequest(r.getLockerRequestId());
         }
-
-        clearLocker();
         showLocker();
-    }
-
-
-    private void clearLocker(){
-        nameUserLabel.setText("");
-        startDateLabel.setText("");
-        endDateLabel.setText("");
-        passKeyLabel.setText("");
     }
 
     private void showLocker(){
@@ -78,7 +60,7 @@ public class StaffServiceUsageHistoryComponentController implements FXComponent.
         if (dateString == null || dateString.isEmpty()) return "-";
 
         DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n\tHH:mm");
+        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n    HH:mm");
 
         LocalDateTime dateTime = LocalDateTime.parse(dateString, inputFormatter);
         return dateTime.format(outputFormatter);

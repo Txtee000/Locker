@@ -1,8 +1,7 @@
 package ku.cs.project681;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import ku.cs.services.FXComponent;
 import ku.cs.services.FXRouter;
@@ -12,7 +11,8 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXRouter.bind(this, stage, "Project 2568/1", 1280, 720);
+        FXRouter.bind(this, stage, "LockerLockJai", 1280, 720);
+        stage.getIcons().add(new Image(getClass().getResource("/images/logo.png").toExternalForm()));
         configRoutes();
         registerComponents();
         FXRouter.goTo("login");
@@ -25,7 +25,7 @@ public class HelloApplication extends Application {
         FXRouter.when("login-staff", viewPath + "login-staff.fxml");
         FXRouter.when("staff-manage-locker", viewPath + "staff-manage-locker.fxml");
         FXRouter.when("main-user-zone", viewPath + "main-user-select-zone.fxml");
-        FXRouter.when("main-admin-manage-user", viewPath + "main-admin-manage-user.fxml");
+        FXRouter.when("main-admin-manage-accounts", viewPath + "main-admin-manage-accounts.fxml");
         FXRouter.when("main-admin-manage-zone", viewPath + "main-admin-manage-zone.fxml");
         FXRouter.when("main-admin-manage-staff", viewPath + "main-admin-manage-staff.fxml");
         FXRouter.when("admin-add-staff", viewPath + "admin-add-staff.fxml");
@@ -40,8 +40,6 @@ public class HelloApplication extends Application {
         FXRouter.when("main-user-info-locker", viewPath + "main-user-info-locker.fxml");
         FXRouter.when("credit", viewPath + "credit.fxml");
         FXRouter.when("settings", viewPath + "settings.fxml");
-        FXRouter.when("change-password", viewPath + "change-password.fxml");
-        FXRouter.when("debug", viewPath + "debug.fxml");
         FXRouter.when("debug-add-zone", viewPath + "debug-add-zone.fxml");
         FXRouter.when("main-user-view-request", viewPath + "main-user-view-request.fxml");
         FXRouter.when("user-request-locker", viewPath + "user-request-locker.fxml");

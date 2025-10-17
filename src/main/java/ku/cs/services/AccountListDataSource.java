@@ -11,13 +11,14 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 
-public class AccountListDataSource implements Datasource<AccountList> {
-    private static final String DIRECTORYNAME = "data/accounts";
+public class AccountListDataSource implements DataSource<AccountList> {
+    private final String DIRECTORYNAME;
     private final String FILENAME;
 
 
-    public AccountListDataSource(String FILENAME) {
-        this.FILENAME = FILENAME;
+    public AccountListDataSource() {
+        this.FILENAME = "account-list.json";
+        this.DIRECTORYNAME = "data";
         checkFileExist();
     }
 
@@ -61,7 +62,7 @@ public class AccountListDataSource implements Datasource<AccountList> {
         BufferedReader buffer = new BufferedReader(inputStreamReader);
 
 
-        try {  // check Is file empty or not
+        try {
             if (Files.size(file.toPath()) == 0) {
                 return accountList;
             }
@@ -69,7 +70,7 @@ public class AccountListDataSource implements Datasource<AccountList> {
             throw new RuntimeException(e);
         }
 
-        try (Jsonb jsonb = JsonbBuilder.create()) {  // read from json
+        try (Jsonb jsonb = JsonbBuilder.create()) {
             ArrayList<Account> accounts = jsonb.fromJson(buffer, new ArrayList<Account>() {}.getClass().getGenericSuperclass());
             accountList.setNewList(accounts);
         } catch (Exception e) {

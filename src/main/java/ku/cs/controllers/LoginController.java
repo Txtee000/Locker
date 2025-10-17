@@ -2,80 +2,123 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
 import ku.cs.models.*;
 import ku.cs.services.*;
 
-import java.io.IOException;
+import java.io.*;
 
 public class LoginController {
-    @FXML private TextField usernameField;
-    @FXML private TextField passwordField;
-    @FXML private Label errorUsername;
-    @FXML private Label errorPassword;
+    @FXML private TextField usernameTextField;
+    @FXML private TextField passwordTextField;
+    @FXML private PasswordField passwordPwField;
+    @FXML private ToggleButton passwordToggle;
+    @FXML private Label usernameError;
+    @FXML private Label passwordError;
     @FXML private Label error;
 
-    private Datasource<AccountList> datasourceAccount;
+    private DataSource<AccountList> accountListDataSource;
     private AccountList accountList;
-
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private LockerZoneList lockerZoneList;
+    private DataSource<RequestList> dataSourceRequest;
+    private RequestList requestList;
     private LoginSession loginSession;
 
     @FXML
     public void initialize() {
+
         loginSession = LoginSession.getLoginSession();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
+        dataSourceRequest = new RequestListFileDataSource();
+        requestList = dataSourceRequest.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
+        checkExpireRequest();
+        passwordTextField.textProperty().bindBidirectional(passwordPwField.textProperty());
+        passwordTextField.setVisible(false);
+        passwordTextField.setManaged(false);
+        passwordToggle.selectedProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal) {
+                passwordTextField.setVisible(true);
+                passwordTextField.setManaged(true);
 
-        datasourceAccount = new AccountListDataSource("account-list.json");
-        accountList = datasourceAccount.readData();
+                passwordPwField.setVisible(false);
+                passwordPwField.setManaged(false);
 
-        errorUsername.setText("");
-        errorPassword.setText("");
+                String imagePath = getClass().getResource("/images/eye-off-line.png").toExternalForm();
+                passwordToggle.setStyle("-fx-graphic: url('"+ imagePath +"');");
+            } else {
+                passwordPwField.setVisible(true);
+                passwordPwField.setManaged(true);
+
+                passwordTextField.setVisible(false);
+                passwordTextField.setManaged(false);
+
+                String imagePath = getClass().getResource("/images/eye-line.png").toExternalForm();
+                passwordToggle.setStyle("-fx-graphic: url('"+ imagePath +"');");
+            }
+        });
+
+
+
+        usernameError.setText("");
+        passwordError.setText("");
         error.setText("");
+    }
+
+    private void checkExpireRequest() {
+        boolean isExpire = requestList.expireOverdueRequests(lockerZoneList);
+        if(isExpire){
+            dataSourceRequest.writeData(requestList);
+        }
     }
 
     @FXML
     protected void onLogin() {
-        String username = usernameField.getText();
-        String password = passwordField.getText();
-
-        errorUsername.setText("");
-        errorPassword.setText("");
+        String username = usernameTextField.getText();
+        String password = passwordTextField.getText();
+        usernameError.setText("");
+        passwordError.setText("");
         error.setText("");
 
         if (username.equals("") || accountList.findAccountByUsername(username) == null) {
-            errorUsername.setText("ชื่อบัญชีผู้ใช้ไม่ถูกต้อง");
+            usernameError.setText("Invalid username. Please try again.");
             return;
         } else {
-            errorUsername.setText("");
+            usernameError.setText("");
         }
 
         if (password.equals("") || !accountList.findAccountByUsername(username).getAuthentication().checkPassword(password)) {
-            errorPassword.setText("รหัสผ่านไม่ถูกต้อง");
+            passwordError.setText("Incorrect password. Please try again.");
             return;
         } else {
-            errorPassword.setText("");
+            passwordError.setText("");
         }
 
         if (accountList.loginValidate(username,  password)) {
             Account account = accountList.findAccountByUsername(username);
-            loginSession.login(account);
+            loginSession.setLoginSession(account);
             String role = accountList.findAccountByUsername(username).getRole();
-            datasourceAccount.writeData(accountList);
+            accountListDataSource.writeData(accountList);
 
 
             if (role.equals("admin")) {
                 try {
-                    FXRouter.goTo("main-admin-manage-user");
+                    FXRouter.goTo("main-admin-manage-accounts");
                 } catch (IOException e) {
                     throw new RuntimeException();
                 }
             } else if (role.equals("staff")) {
                 Staff staff = (Staff) account;
                 try {
-                    if (!staff.getFirstTimeLogin()){
+                    if (!staff.getAuthentication().getIsDefaultPassword()){
                         FXRouter.goTo("main-staff-manage-locker");
                     }
                     else{
-                        System.out.println(staff.getFirstTimeLogin());
                         FXRouter.goTo("login-staff");
                     }
                 } catch (IOException e) {
@@ -85,45 +128,12 @@ public class LoginController {
                 try {
                     FXRouter.goTo("main-user-zone");
                 } catch (IOException e) {
-                    throw new RuntimeException();
+                    System.out.println(e);
                 }
             }
         } else {
-                error.setText("บัญชีของคุณถูกระงับการใช้งาน");
+                error.setText("This account is currently disabled.");
             }
-    }
-
-    @FXML protected void onDebug() {
-        try {
-            FXRouter.goTo("debug");
-        } catch (IOException e) {
-            throw new RuntimeException();
-        }
-    }
-
-
-    @FXML protected void loginAdmin() { // must remove on final version
-        try {
-            FXRouter.goTo("main-admin-manage-user");
-        } catch (IOException e) {
-            throw new RuntimeException();
-        }
-    }
-
-    @FXML protected void loginStaff() { // must remove on final version
-        try {
-            FXRouter.goTo("login-staff");
-        } catch (IOException e) {
-            throw new RuntimeException();
-        }
-    }
-
-    @FXML protected void loginUser() { // must remove on final version
-        try {
-            FXRouter.goTo("main-user-zone");
-        } catch (IOException e) {
-            throw new RuntimeException();
-        }
     }
 
     @FXML protected void registerButton() {

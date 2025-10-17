@@ -20,9 +20,8 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
     @FXML private Button disableButton;
 
     private Locker locker;
-    private ManualLocker manualLocker;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<AccountList> accountDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private LockerZoneList lockerZoneList;
     private LockerZone lockerZone;
     private Staff staff;
@@ -41,10 +40,10 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
         clearLocker();
         showLocker();
 
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-        lockerZoneList = lockerZoneListDatasource.readData();
-        accountDataSource = new AccountListDataSource("account-list.json");
-        accountList = accountDataSource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
 
         staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
@@ -85,12 +84,12 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
             LocalDateTime end = LocalDateTime.parse(locker.getEndDate(), formatter);
 
             if(end.isAfter(now) || end.isEqual(now)) {
-                durationStatusLabel.setStyle("-fx-text-fill: green;");
+                durationStatusLabel.setStyle("-fx-text-fill: -fx-color-text-status0;");
                 disableButton.disableProperty().set(true);
                 durationStatusLabel.setText("In time");
             }
             else {
-                durationStatusLabel.setStyle("-fx-text-fill: red;");
+                durationStatusLabel.setStyle("-fx-text-fill: -fx-color-text-status1;");
                 disableButton.disableProperty().set(false);
                 durationStatusLabel.setText("Expired");
             }
@@ -100,7 +99,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
         if (dateString == null || dateString.isEmpty()) return "-";
 
         DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n\tHH:mm");
+        DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy\n    HH:mm");
 
         LocalDateTime dateTime = LocalDateTime.parse(dateString, inputFormatter);
         return dateTime.format(outputFormatter);
@@ -113,10 +112,13 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
                 key = k;
             }
         }
-        locker.setRequester("");
-        locker.setStartDate("");
-        locker.setEndDate("");
-        locker.setStatus(0);
+            locker.setRequester("");
+            locker.setStartDate("");
+            locker.setEndDate("");
+            locker.setStatus(0);
+
+            locker.clearLocker();
+            lockerZone.updateCountLockerList();
 
 
         if(locker instanceof ManualLocker ml){
@@ -125,7 +127,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
             key.setLockerId(0);
             key.setAvailable(true);
             try{
-                lockerZoneListDatasource.writeData(lockerZoneList);
+                lockerZoneListDataSource.writeData(lockerZoneList);
                 FXRouter.goTo("main-staff-service-locker");
             }catch (Exception e){
                 throw new RuntimeException(e);
@@ -133,7 +135,7 @@ public class StaffServiceLockerComponentController implements FXComponent.Compon
         }
         else if(locker instanceof Locker l){
             try{
-                lockerZoneListDatasource.writeData(lockerZoneList);
+                lockerZoneListDataSource.writeData(lockerZoneList);
                 FXRouter.goTo("main-staff-service-locker", locker);
             }catch (Exception e){
                 throw new RuntimeException(e);

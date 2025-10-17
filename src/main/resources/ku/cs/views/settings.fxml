@@ -1,51 +1,320 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Slider?>
-<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.SettingsController">
+<StackPane fx:id="rootPane" alignment="TOP_RIGHT" prefHeight="720.0" prefWidth="1280.0" styleClass="topPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.SettingsController">
    <children>
-      <Button layoutX="678.0" layoutY="172.0" mnemonicParsing="false" onAction="#onChangeProfile" text="เปลี่ยนรูปโปรไฟล์" />
-      <Label layoutX="529.0" layoutY="307.0" text="ชื่อบัญชี">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Label>
-      <Label layoutX="576.0" layoutY="360.0" text="ชื่อ">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Label>
-      <Label fx:id="usernameLabel" layoutX="630.0" layoutY="307.0" text="userabc1">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Label>
-      <Label fx:id="nameLabel" layoutX="629.0" layoutY="360.0" text="ต้นกล้วย ล้ม">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Label>
-      <Button layoutX="629.0" layoutY="412.0" mnemonicParsing="false" onAction="#onChangePwd" text="เปลี่ยนรหัสผ่าน" />
-      <Slider layoutX="596.0" layoutY="505.0" />
-      <Label layoutX="459.0" layoutY="498.0" text="ปรับแต่งฟอนต์">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <ChoiceBox layoutX="750.0" layoutY="498.0" prefWidth="150.0" />
-      <ChoiceBox layoutX="591.0" layoutY="567.0" prefWidth="150.0" />
-      <Label layoutX="501.0" layoutY="567.0" text="เลือกธีม">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Button layoutX="14.0" layoutY="14.0" mnemonicParsing="false" onAction="#onBack" text="ย้อนกลับ" />
-      <ImageView fx:id="profileImage" fitHeight="120.0" fitWidth="120.0" layoutX="498.0" layoutY="126.0" pickOnBounds="true" preserveRatio="true" />
+      <VBox alignment="BOTTOM_LEFT" prefHeight="643.0" prefWidth="1280.0">
+         <children>
+            <HBox id="top" alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="1280.0">
+               <children>
+                  <Label id="head" text="Settings" textFill="WHITE">
+                     <font>
+                        <Font size="40.0" />
+                     </font>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets left="20.0" />
+               </padding>
+            </HBox>
+            <TabPane prefHeight="592.0" prefWidth="1280.0" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+              <tabs>
+                <Tab closable="false" text="Profile">
+                  <content>
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                           <children>
+                              <VBox layoutX="-6.0" prefHeight="686.0" prefWidth="1280.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="-6.0" AnchorPane.rightAnchor="6.0" AnchorPane.topAnchor="0.0">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="154.0" prefWidth="1280.0" spacing="30.0">
+                                       <children>
+                                          <Label prefHeight="20.0" prefWidth="215.0" styleClass="topicLabel" text="Account Image">
+                                             <font>
+                                                <Font size="16.0" />
+                                             </font>
+                                          </Label>
+                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="154.0" prefWidth="43.0" HBox.hgrow="ALWAYS" />
+                                          <Circle fx:id="profileImage" fill="DODGERBLUE" radius="60.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                                          <Button mnemonicParsing="false" onAction="#onChangeProfile" styleClass="primaryBtn" text="Upload An Image">
+                                             <padding>
+                                                <Insets bottom="6.0" left="10.0" right="10.0" top="6.0" />
+                                             </padding>
+                                          </Button>
+                                          <Button mnemonicParsing="false" onAction="#onRemoveProfile" styleClass="secondBtn" text="Remove">
+                                             <padding>
+                                                <Insets bottom="6.0" left="10.0" right="10.0" top="6.0" />
+                                             </padding>
+                                          </Button>
+                                          <Pane prefHeight="154.0" prefWidth="277.0" HBox.hgrow="ALWAYS" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="30.0" />
+                                       </padding>
+                                    </HBox>
+                                    <Separator prefWidth="200.0">
+                                       <opaqueInsets>
+                                          <Insets />
+                                       </opaqueInsets>
+                                       <VBox.margin>
+                                          <Insets left="30.0" right="30.0" />
+                                       </VBox.margin>
+                                    </Separator>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="157.0" prefWidth="1280.0" spacing="20.0">
+                                       <children>
+                                          <Label prefHeight="25.0" prefWidth="287.0" styleClass="topicLabel" text="Account Information">
+                                             <font>
+                                                <Font size="16.0" />
+                                             </font>
+                                          </Label>
+                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="157.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                                          <VBox alignment="CENTER_LEFT" prefHeight="157.0" prefWidth="618.0" spacing="10.0">
+                                             <children>
+                                                <Label fx:id="accountInfoLabel" prefHeight="157.0" prefWidth="548.0" styleClass="display-name" text="account info" wrapText="true">
+                                                   <font>
+                                                      <Font size="32.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="157.0" prefWidth="29.0" HBox.hgrow="ALWAYS" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="30.0" />
+                                       </padding>
+                                    </HBox>
+                                    <Separator prefWidth="200.0">
+                                       <opaqueInsets>
+                                          <Insets />
+                                       </opaqueInsets>
+                                       <VBox.margin>
+                                          <Insets left="30.0" right="30.0" />
+                                       </VBox.margin>
+                                    </Separator>
+                                 </children>
+                                 <padding>
+                                    <Insets top="50.0" />
+                                 </padding>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                  </content>
+                </Tab>
+                <Tab closable="false" text="Security">
+                  <content>
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                           <children>
+                              <VBox prefHeight="541.0" prefWidth="1240.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <padding>
+                                    <Insets top="50.0" />
+                                 </padding>
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="172.0" prefWidth="1240.0">
+                                       <children>
+                                          <Label prefHeight="25.0" prefWidth="205.0" styleClass="topicLabel" text="Password">
+                                             <font>
+                                                <Font size="16.0" />
+                                             </font>
+                                          </Label>
+                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="172.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                                          <VBox alignment="CENTER_LEFT" prefHeight="172.0" prefWidth="820.0">
+                                             <children>
+                                                <HBox fx:id="notChangePwPane" alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="15.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <PasswordField disable="true" editable="false" prefHeight="35.0" prefWidth="207.0" text="------------" />
+                                                      <Button mnemonicParsing="false" onAction="#onChangePw" styleClass="primaryBtn" text="Change" />
+                                                   </children>
+                                                </HBox>
+                                                <Label id="pw-error" fx:id="changePwErrorLabel" text="Error" textFill="RED" />
+                                                <HBox fx:id="changePwPane" alignment="CENTER_LEFT" maxHeight="-Infinity" prefHeight="40.0" prefWidth="820.0" spacing="10.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <VBox alignment="CENTER" maxHeight="-Infinity" prefHeight="86.0" prefWidth="206.0">
+                                                         <children>
+                                                            <PasswordField fx:id="currentPwField" prefHeight="35.0" prefWidth="206.0" promptText="current password" />
+                                                         </children>
+                                                      </VBox>
+                                                      <PasswordField fx:id="newPwField" prefHeight="35.0" prefWidth="206.0" promptText="new password" />
+                                                      <PasswordField fx:id="confirmNewPwField" prefHeight="35.0" prefWidth="206.0" promptText="confirm password" />
+                                                      <Button mnemonicParsing="false" onAction="#onChangePwCancel" styleClass="secondBtn" text="Cancel" />
+                                                      <Button mnemonicParsing="false" onAction="#onChangePwConfirm" styleClass="primaryBtn" text="Confirm" />
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                          </VBox>
+                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="172.0" prefWidth="129.0" HBox.hgrow="ALWAYS" />
+                                       </children>
+                                       <padding>
+                                          <Insets left="30.0" />
+                                       </padding>
+                                    </HBox>
+                                    <Separator prefWidth="200.0">
+                                       <opaqueInsets>
+                                          <Insets />
+                                       </opaqueInsets>
+                                       <VBox.margin>
+                                          <Insets left="30.0" right="30.0" />
+                                       </VBox.margin>
+                                    </Separator>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                  </content>
+                </Tab>
+                  <Tab closable="false" text="Appearance">
+                     <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                           <children>
+                              <VBox prefHeight="537.0" prefWidth="1240.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                 <padding>
+                                    <Insets top="50.0" />
+                                 </padding>
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                       <padding>
+                                          <Insets left="30.0" />
+                                       </padding>
+                                       <children>
+                                          <VBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="100.0" prefWidth="240.0">
+                                             <children>
+                                                <Label prefHeight="20.0" prefWidth="181.0" styleClass="topicLabel" text="Themes" />
+                                                <Label styleClass="helper-text" text="Choose light or dark to match your preference." wrapText="true">
+                                                   <font>
+                                                      <Font size="13.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                                          <ComboBox fx:id="themeComboBox" minWidth="-Infinity" prefHeight="40.0" prefWidth="180.0" />
+                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="552.0" HBox.hgrow="ALWAYS" />
+                                       </children>
+                                    </HBox>
+                                    <Separator prefWidth="200.0">
+                                       <opaqueInsets>
+                                          <Insets />
+                                       </opaqueInsets>
+                                       <VBox.margin>
+                                          <Insets left="30.0" right="30.0" />
+                                       </VBox.margin>
+                                    </Separator>
+                                    <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                       <padding>
+                                          <Insets left="30.0" />
+                                       </padding>
+                                       <children>
+                                          <VBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="100.0" prefWidth="240.0">
+                                             <children>
+                                                <Label prefHeight="20.0" prefWidth="181.0" styleClass="topicLabel" text="Fonts" />
+                                                <Label styleClass="helper-text" text="Customize your app’s appearance with font family and size." wrapText="true">
+                                                   <font>
+                                                      <Font size="13.0" />
+                                                   </font>
+                                                </Label>
+                                             </children>
+                                          </VBox>
+                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="75.0" HBox.hgrow="ALWAYS" />
+                                          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                                             <children>
+                                                <Label styleClass="header-text" text="Font size" />
+                                                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="102.0">
+                                                   <children>
+                                                      <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="100.0" spacing="10.0" styleClass="fontSizePane">
+                                                         <children>
+                                                            <Label id="small" text="Small">
+                                                               <font>
+                                                                  <Font size="13.0" />
+                                                               </font>
+                                                            </Label>
+                                                            <RadioButton fx:id="smallFontRadioBtn" mnemonicParsing="false" prefHeight="12.0" prefWidth="9.0" />
+                                                         </children>
+                                                      </VBox>
+                                                      <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="100.0" spacing="10.0" styleClass="fontSizePane">
+                                                         <children>
+                                                            <Label id="medium" text="Medium">
+                                                               <font>
+                                                                  <Font size="16.0" />
+                                                               </font>
+                                                            </Label>
+                                                            <RadioButton fx:id="mediumFontRadioBtn" mnemonicParsing="false" />
+                                                         </children>
+                                                      </VBox>
+                                                      <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="100.0" spacing="10.0" styleClass="fontSizePane">
+                                                         <children>
+                                                            <Label id="large" text="Large">
+                                                               <font>
+                                                                  <Font size="19.0" />
+                                                               </font>
+                                                            </Label>
+                                                            <RadioButton fx:id="largeFontRadioBtn" mnemonicParsing="false" />
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+                                             <children>
+                                                <Label styleClass="header-text" text="Font family" />
+                                                <ComboBox fx:id="fontStyleComboBox" minWidth="-Infinity" prefHeight="40.0" prefWidth="180.0" />
+                                             </children>
+                                             <HBox.margin>
+                                                <Insets left="25.0" />
+                                             </HBox.margin>
+                                          </VBox>
+                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="286.0" HBox.hgrow="ALWAYS" />
+                                       </children>
+                                    </HBox>
+                                    <Separator prefWidth="200.0">
+                                       <opaqueInsets>
+                                          <Insets />
+                                       </opaqueInsets>
+                                       <VBox.margin>
+                                          <Insets left="30.0" right="30.0" />
+                                       </VBox.margin>
+                                    </Separator>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                     </content>
+                  </Tab>
+              </tabs>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </TabPane>
+         </children>
+      </VBox>
+      <Button id="backBtn" mnemonicParsing="false" onAction="#onBack" prefHeight="32.0" prefWidth="67.0" text="back">
+         <StackPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </StackPane.margin>
+      </Button>
    </children>
-</AnchorPane>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   <stylesheets>
+      <URL value="@../../../css/page/settings.css" />
+      <URL value="@../../../css/theme/light.css" />
+   </stylesheets>
+</StackPane>

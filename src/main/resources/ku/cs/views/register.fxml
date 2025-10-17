@@ -1,104 +1,380 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.RegisterController">
-   <children>
-      <Label layoutX="307.0" layoutY="134.0" text="ชื่อบัญชีผู้ใช้">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label layoutX="426.0" layoutY="20.0" text="สร้างบัญชีผู้ใช้">
-         <font>
-            <Font size="60.0" />
-         </font>
-      </Label>
-      <TextField fx:id="usernameTextField" layoutX="496.0" layoutY="131.0" prefHeight="38.0" prefWidth="491.0" />
-      <Label layoutX="307.0" layoutY="206.0" text="รหัสผ่าน">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <TextField fx:id="passwordConfirmTextField" layoutX="496.0" layoutY="290.0" prefHeight="38.0" prefWidth="491.0" />
-      <Label layoutX="307.0" layoutY="287.0" text="ยืนยันรหัสผ่าน">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <TextField fx:id="passwordTextField" layoutX="496.0" layoutY="209.0" prefHeight="38.0" prefWidth="491.0" />
-      <Label layoutX="309.0" layoutY="368.0" text="ชื่อ">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <TextField fx:id="firstNameTextField" layoutX="395.0" layoutY="365.0" prefHeight="37.0" prefWidth="224.0" />
-      <Label layoutX="644.0" layoutY="368.0" text="นามสกุล">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <TextField fx:id="lastNameTextField" layoutX="749.0" layoutY="365.0" prefHeight="37.0" prefWidth="240.0" />
-      <Label layoutX="307.0" layoutY="449.0" text="อีเมล">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <TextField fx:id="emailTextField" layoutX="396.0" layoutY="454.0" prefHeight="37.0" prefWidth="595.0" />
-      <Label layoutX="307.0" layoutY="530.0" text="หมายเลขโทรศัพท์">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <TextField fx:id="phoneNumberTextField" layoutX="536.0" layoutY="527.0" prefHeight="38.0" prefWidth="454.0" />
-      <Button layoutX="650.0" layoutY="640.0" mnemonicParsing="false" onAction="#RegisterButton" prefHeight="49.0" prefWidth="140.0" text="ลงทะเบียน">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Button>
-      <Button layoutX="835.0" layoutY="639.0" mnemonicParsing="false" onAction="#CancelButton" prefHeight="49.0" prefWidth="140.0" text="ยกเลิก">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Button>
-      <Label fx:id="errorUsernameLabel" layoutX="510.0" layoutY="175.0" textFill="RED">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label fx:id="errorPasswordLabel" layoutX="517.0" layoutY="249.0" textFill="RED">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label fx:id="errorPasswordConfirmLabel" layoutX="511.0" layoutY="332.0" textFill="RED">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label fx:id="errorFirstNameLabel" layoutX="416.0" layoutY="410.0" textFill="RED">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label fx:id="errorLastNameLabel" layoutX="767.0" layoutY="408.0" textFill="RED">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label fx:id="errorEmailLabel" layoutX="413.0" layoutY="496.0" textFill="RED">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <Label fx:id="errorPhoneLabel" layoutX="567.0" layoutY="569.0" textFill="RED">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-   </children>
-</AnchorPane>
+<HBox fillHeight="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.RegisterController">
+    <children>
+        <VBox id="rightPane" alignment="CENTER" fillWidth="true" maxWidth="730.0" minWidth="0.0" prefHeight="720.0" prefWidth="730.0" spacing="12.0" HBox.hgrow="ALWAYS">
+         <children>
+            <VBox prefHeight="720.0" prefWidth="490.0">
+               <children>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <HBox prefHeight="100.0" prefWidth="200.0" />
+                        <HBox prefHeight="195.0" prefWidth="619.0">
+                           <children>
+                              <VBox prefHeight="100.0" prefWidth="558.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <VBox prefHeight="15.0" prefWidth="496.0" />
+                                    <Label text="Create An Account" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="50.0" />
+                                       </font>
+                                    </Label>
+                                    <Separator prefWidth="200.0" />
+                                    <Label opacity="0.5" text="Already have a ID? If not — what are you waiting for? ">
+                                       <VBox.margin>
+                                          <Insets left="20.0" top="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox prefHeight="100.0" prefWidth="200.0" />
+                     </children>
+                  </HBox>
+                  <VBox prefHeight="539.0" prefWidth="445.0" stylesheets="@../../../css/page/register.css">
+                     <children>
+                        <HBox prefHeight="596.0" prefWidth="709.0">
+                           <children>
+                              <HBox prefHeight="576.0" prefWidth="577.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <VBox fx:id="registerFrame" prefHeight="506.0" prefWidth="455.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <VBox prefHeight="25.0" prefWidth="423.0">
+                                             <children>
+                                                <Label id="register-form-label" text="Account details">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                   <padding>
+                                                      <Insets left="50.0" />
+                                                   </padding>
+                                                   <font>
+                                                      <Font size="16.0" />
+                                                   </font>
+                                                </Label>
+                                                <Separator prefWidth="200.0">
+                                                   <padding>
+                                                      <Insets left="50.0" />
+                                                   </padding>
+                                                </Separator>
+                                                <HBox prefHeight="2.0" prefWidth="465.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox prefHeight="3.0" prefWidth="28.0">
+                                                         <children>
+                                                            <ImageView fitHeight="25.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../../images/username.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </children>
+                                                      </HBox>
+                                                      <VBox prefHeight="44.0" prefWidth="532.0">
+                                                         <children>
+                                                            <VBox prefHeight="27.0" prefWidth="464.0">
+                                                               <children>
+                                                                  <TextField fx:id="usernameTextField" prefHeight="27.0" prefWidth="587.0" promptText="Username" stylesheets="@../../../css/page/register.css">
+                                                                     <VBox.margin>
+                                                                        <Insets />
+                                                                     </VBox.margin>
+                                                                  </TextField>
+                                                               </children>
+                                                               <VBox.margin>
+                                                                  <Insets left="10.0" />
+                                                               </VBox.margin>
+                                                            </VBox>
+                                                            <Label fx:id="errorUsernameLabel" text="errorUsernameLabel" textFill="RED">
+                                                               <VBox.margin>
+                                                                  <Insets left="20.0" />
+                                                               </VBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                                   </padding>
+                                                   <VBox.margin>
+                                                      <Insets left="15.0" right="15.0" top="10.0" />
+                                                   </VBox.margin>
+                                                </HBox>
+                                                <HBox prefHeight="2.0" prefWidth="423.0">
+                                                   <children>
+                                                      <HBox prefHeight="25.0" prefWidth="36.0" />
+                                                   </children>
+                                                </HBox>
+                                                <HBox prefHeight="193.0" prefWidth="450.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox prefHeight="3.0" prefWidth="28.0">
+                                                         <children>
+                                                            <ImageView fitHeight="25.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../../images/password.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </children>
+                                                      </HBox>
+                                                      <VBox prefHeight="44.0" prefWidth="679.0">
+                                                         <children>
+                                                            <VBox prefHeight="21.0" prefWidth="369.0">
+                                                               <VBox.margin>
+                                                                  <Insets left="10.0" />
+                                                               </VBox.margin>
+                                                               <children>
+                                                                  <PasswordField fx:id="passwordPasswordField" prefHeight="0.0" prefWidth="359.0" promptText="Password" />
+                                                               </children>
+                                                            </VBox>
+                                                            <Label fx:id="errorPasswordLabel" text="errorPasswordLabel" textFill="RED">
+                                                               <VBox.margin>
+                                                                  <Insets left="20.0" />
+                                                               </VBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                                   </padding>
+                                                   <VBox.margin>
+                                                      <Insets left="15.0" right="15.0" />
+                                                   </VBox.margin>
+                                                </HBox>
+                                                <HBox prefHeight="2.0" prefWidth="423.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox prefHeight="3.0" prefWidth="28.0">
+                                                         <children>
+                                                            <ImageView fitHeight="25.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../../images/password.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </children>
+                                                      </HBox>
+                                                      <VBox prefHeight="44.0" prefWidth="628.0">
+                                                         <children>
+                                                            <VBox prefHeight="21.0" prefWidth="369.0">
+                                                               <VBox.margin>
+                                                                  <Insets left="10.0" />
+                                                               </VBox.margin>
+                                                               <children>
+                                                                  <PasswordField fx:id="passwordConfirmPasswordField" promptText="Confirm Password" />
+                                                               </children>
+                                                            </VBox>
+                                                            <Label fx:id="errorPasswordConfirmLabel" text="errorConfirmPasswordLabel" textFill="RED">
+                                                               <VBox.margin>
+                                                                  <Insets left="20.0" />
+                                                               </VBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                                   </padding>
+                                                   <VBox.margin>
+                                                      <Insets left="15.0" right="15.0" />
+                                                   </VBox.margin>
+                                                </HBox>
+                                                <HBox prefHeight="2.0" prefWidth="520.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox prefHeight="3.0" prefWidth="28.0">
+                                                         <children>
+                                                            <ImageView fitHeight="25.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../../images/name.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </children>
+                                                      </HBox>
+                                                      <VBox prefWidth="501.0">
+                                                         <children>
+                                                            <VBox prefWidth="498.0">
+                                                               <VBox.margin>
+                                                                  <Insets left="10.0" />
+                                                               </VBox.margin>
+                                                               <children>
+                                                                  <HBox prefHeight="100.0" prefWidth="200.0">
+                                                                     <children>
+                                                                        <HBox prefHeight="27.0" prefWidth="283.0">
+                                                                           <children>
+                                                                              <TextField fx:id="firstNameTextField" prefHeight="31.0" prefWidth="240.0" promptText="First Name" />
+                                                                           </children>
+                                                                        </HBox>
+                                                                        <HBox prefHeight="25.0" prefWidth="76.0" />
+                                                                        <HBox prefHeight="27.0" prefWidth="306.0">
+                                                                           <children>
+                                                                              <TextField fx:id="lastNameTextField" prefHeight="27.0" prefWidth="283.0" promptText="Last Name" />
+                                                                           </children>
+                                                                        </HBox>
+                                                                     </children>
+                                                                  </HBox>
+                                                               </children>
+                                                            </VBox>
+                                                            <VBox>
+                                                               <children>
+                                                                  <HBox>
+                                                                     <children>
+                                                                        <VBox maxWidth="-Infinity" minHeight="-Infinity">
+                                                                           <children>
+                                                                              <Label fx:id="errorFirstNameLabel" prefWidth="225.0" text="errorFirstName" textFill="RED" wrapText="true">
+                                                                                 <padding>
+                                                                                    <Insets left="20.0" />
+                                                                                 </padding>
+                                                                              </Label>
+                                                                           </children>
+                                                                        </VBox>
+                                                                        <VBox maxHeight="-Infinity" minHeight="-Infinity">
+                                                                           <children>
+                                                                              <Label fx:id="errorLastNameLabel" prefWidth="243.0" text="errorLastName" textFill="RED" wrapText="true">
+                                                                                 <VBox.margin>
+                                                                                    <Insets left="30.0" />
+                                                                                 </VBox.margin>
+                                                                              </Label>
+                                                                           </children>
+                                                                        </VBox>
+                                                                     </children>
+                                                                  </HBox>
+                                                               </children>
+                                                            </VBox>
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets bottom="10.0" left="10.0" right="25.0" top="10.0" />
+                                                   </padding>
+                                                   <VBox.margin>
+                                                      <Insets left="15.0" />
+                                                   </VBox.margin>
+                                                </HBox>
+                                                <HBox prefHeight="2.0" prefWidth="423.0" VBox.vgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox prefHeight="3.0" prefWidth="28.0">
+                                                         <children>
+                                                            <ImageView fitHeight="25.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../../images/mail.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </children>
+                                                      </HBox>
+                                                      <VBox prefHeight="44.0" prefWidth="659.0">
+                                                         <children>
+                                                            <VBox prefHeight="21.0" prefWidth="369.0">
+                                                               <VBox.margin>
+                                                                  <Insets left="10.0" />
+                                                               </VBox.margin>
+                                                               <children>
+                                                                  <TextField fx:id="emailTextField" prefHeight="25.0" prefWidth="400.0" promptText="Email" />
+                                                               </children>
+                                                            </VBox>
+                                                            <Label fx:id="errorEmailLabel" text="errorEmailLabel" textFill="RED">
+                                                               <VBox.margin>
+                                                                  <Insets left="20.0" />
+                                                               </VBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                                   </padding>
+                                                   <VBox.margin>
+                                                      <Insets left="15.0" right="15.0" />
+                                                   </VBox.margin>
+                                                </HBox>
+                                                <HBox prefHeight="64.0" prefWidth="434.0">
+                                                   <children>
+                                                      <HBox prefHeight="3.0" prefWidth="28.0">
+                                                         <children>
+                                                            <ImageView fitHeight="25.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                                                               <image>
+                                                                  <Image url="@../../../images/telephone.png" />
+                                                               </image>
+                                                            </ImageView>
+                                                         </children>
+                                                      </HBox>
+                                                      <VBox prefHeight="44.0" prefWidth="594.0">
+                                                         <children>
+                                                            <VBox prefHeight="21.0" prefWidth="369.0">
+                                                               <VBox.margin>
+                                                                  <Insets left="10.0" />
+                                                               </VBox.margin>
+                                                               <children>
+                                                                  <TextField fx:id="phoneNumberTextField" prefHeight="25.0" prefWidth="400.0" promptText="Phone Number" />
+                                                               </children>
+                                                            </VBox>
+                                                            <Label fx:id="errorPhoneLabel" text="errorPhoneLabel" textFill="RED">
+                                                               <VBox.margin>
+                                                                  <Insets left="20.0" />
+                                                               </VBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                   <padding>
+                                                      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                                   </padding>
+                                                   <VBox.margin>
+                                                      <Insets left="15.0" right="15.0" />
+                                                   </VBox.margin>
+                                                </HBox>
+                                             </children>
+                                          </VBox>
+                                          <HBox alignment="CENTER_RIGHT" prefHeight="235.0" prefWidth="350.0" spacing="5.0" VBox.vgrow="ALWAYS">
+                                             <children>
+                                                <Label text="Already have an account?" />
+                                                <Label id="registerButton" onMouseClicked="#CancelButton" text="Log in" />
+                                                <Button fx:id="RegisterBtn" mnemonicParsing="false" onAction="#RegisterButton" prefHeight="25.0" prefWidth="180.0" text="Register" HBox.hgrow="ALWAYS">
+                                                   <HBox.margin>
+                                                      <Insets left="40.0" right="25.0" />
+                                                   </HBox.margin>
+                                                </Button>
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets bottom="20.0" top="20.0" />
+                                             </VBox.margin>
+                                          </HBox>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                       </padding>
+                                       <HBox.margin>
+                                          <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                       </HBox.margin>
+                                    </VBox>
+                                 </children>
+                                 <HBox.margin>
+                                    <Insets left="30.0" right="30.0" />
+                                 </HBox.margin>
+                              </HBox>
+                              <HBox prefHeight="602.0" prefWidth="0.0" />
+                           </children>
+                        </HBox>
+                     </children>
+                     <padding>
+                        <Insets left="25.0" right="25.0" />
+                     </padding>
+                  </VBox>
+               </children>
+            </VBox>
+         </children></VBox>
+      <VBox fx:id="backgroundImageFrame" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="720.0" prefWidth="494.0" stylesheets="@../../../css/page/register.css" HBox.hgrow="ALWAYS" />
+    </children>
+   <stylesheets>
+      <URL value="@../../../css/page/login.css" />
+      <URL value="@../../../css/fontFamily/prompt.css" />
+   </stylesheets>
+</HBox>

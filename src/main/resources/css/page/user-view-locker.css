@@ -1,0 +1,60 @@
+*{
+    -fx-text-fill: -fx-color-text-primary;
+}
+
+.container{
+    -fx-background-color: -fx-color-background;
+}
+
+.FrameRequestLocker{
+    -fx-background-color: -fx-color-background;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-border-color: linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary-dark 0%, -fx-color-secondary-dark 100%);
+}
+
+.line{
+    -fx-background-color: -fx-color-text-secondary;
+    -fx-border-width: None;
+}
+.lockerImageView{
+    -fx-border-radius: 10;
+    -fx-border-color: linear-gradient(from 0% 0% to 100% 100%,  -fx-color-secondary-light 0%, -fx-color-secondary-dark 100%);
+}
+.btnConfirm{
+    -fx-background-color: #476dea;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-background-radius: 20;
+    -fx-padding: 5 15 5 15;
+}
+.btnConfirm:hover{
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0.3, 0, 3);
+    -fx-translate-y: 0.2;
+    -fx-cursor: hand;
+}
+.btnCancel{
+    -fx-background-color: #ff5f5f;
+}
+.btnCancel:hover{
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0.3, 0, 3);
+    -fx-cursor: hand;
+}
+.warn{
+    -fx-text-fill: red;
+}
+.btn{
+    -fx-background-color : linear-gradient(from 0% 0% to 100% 100%,  -fx-color-secondary-light 0%, -fx-color-secondary-dark 100%);
+    -fx-background-radius: 20;
+    -fx-border-color: transparent;
+    -fx-padding: 5 15 5 15;
+}
+.btn:hover{
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0.3, 0, 3);
+    -fx-translate-y: 0.2;
+    -fx-cursor: hand;
+}
+.btn:pressed{
+    -fx-translate-y: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 6, 0.3, 0, 1);
+}

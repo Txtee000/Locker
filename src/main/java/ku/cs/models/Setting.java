@@ -4,56 +4,47 @@ import jakarta.json.bind.annotation.JsonbCreator;
 import jakarta.json.bind.annotation.JsonbProperty;
 
 public class Setting {
-    private int fontSize;
-    private String fontStyle;
+    private String fontSize;
+    private String fontFamily;
     private String theme;
+
     public Setting(){
-        fontSize=20;
-        theme="default";
-        fontStyle="default";
+        fontSize="medium";
+        theme="light";
+        fontFamily ="prompt";
     }
+
     @JsonbCreator
-    public Setting(@JsonbProperty("fontSize") int fontSize,
-                   @JsonbProperty("fontStyle") String fontStyle,
+    public Setting(@JsonbProperty("fontSize") String fontSize,
+                   @JsonbProperty("fontFamily") String fontFamily,
                    @JsonbProperty("theme") String theme) {
         this.fontSize=fontSize;
-        this.fontStyle=fontStyle;
+        this.fontFamily = fontFamily;
         this.theme=theme;
     }
-    public void setFontSize(int fontSize) {
+
+    public void setFontSize(String fontSize) {
         this.fontSize = fontSize;
     }
 
-    public void setFontStyle(String fontStyle) {
-        this.fontStyle = fontStyle;
+    public void setFontFamily(String fontFamily) {
+        this.fontFamily = fontFamily;
     }
 
     public void setTheme(String theme) {
         this.theme = theme;
     }
 
-    public int getFontSize() {
+    public String getFontSize() {
         return fontSize;
     }
 
-    public String getFontStyle() {
-        return fontStyle;
+    public String getFontFamily() {
+        return fontFamily;
     }
-
-    public void setFontSytle(String fontSytle) {
-        this.fontStyle = fontSytle;
-    }
-
 
     public String getTheme() {
         return theme;
-    }
-
-
-    public void changeToDefault(){
-       fontSize=20;
-       theme="default";
-       fontStyle="default";
     }
 
 }

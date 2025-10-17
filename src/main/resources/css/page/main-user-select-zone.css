@@ -1,0 +1,112 @@
+* {
+    -fx-text-fill: -fx-color-text-primary;
+}
+
+.container{
+    -fx-background-color: -fx-color-background;
+}
+.logoName{
+    -fx-padding: 0 0 0 40;
+    -fx-font-size: 32px;
+}
+.navBar{
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 0 16 16 0;
+}
+.btn{
+    -fx-background-color: -fx-color-surface;
+    -fx-border-color:  -fx-color-surface -fx-color-surface -fx-color-border -fx-color-surface ;
+    -fx-border-image-width: 2 0 2 0;
+    -fx-padding: 5 0 5 20;
+    -fx-font-size: 17px;
+
+}
+.btn:hover{
+    -fx-background-color: -fx-color-surface2;
+    -fx-background-radius: 0 16 16 0;
+    -fx-border-color:  transparent;
+
+}
+
+#username {
+    -fx-font-size: 20px;
+}
+
+#role {
+    -fx-font-size: 12px;
+}
+
+#selectedBtn {
+    -fx-padding: 5 0 5 20;
+    -fx-background-color: linear-gradient(to right, -fx-color-primary-dark, -fx-color-primary-light);
+    -fx-background-radius: 0 16 16 0;
+    -fx-text-fill: white;
+    -fx-border-color:  None;
+    -fx-font-size: 17px;
+}
+.selectZone{
+    -fx-background-color: transparent;
+    -fx-border-color: #bababa;
+    -fx-border-radius: 10 10 10 10;
+}
+.selectZone:hover{
+    -fx-border-color:  linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+.selectZone:showing{
+    -fx-border-radius: 10 10 0 0;
+    -fx-background-radius: 10 10 0 0;
+}
+.selectZone .list-view{
+    -fx-background-color: -fx-color-background;
+    -fx-control-inner-background: -fx-color-background;
+}
+.selectZone .list-view:hover{
+    -fx-background-color:linear-gradient(from 0% 0% to 100% 100%,  -fx-color-primary 0%, -fx-color-secondary 100%);
+}
+#selectZone .list-cell{
+    -fx-padding: 10;
+}
+.lockerScrollPanel .viewport{
+    -fx-padding: 10;
+}
+.lockerScrollPanel{
+    -fx-background-color: transparent;
+    -fx-background : transparent;
+    -fx-border-color:  linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%) ;
+    -fx-background-insets: 0;
+    -fx-border-radius: 20;
+    -fx-border-width: 1.75;
+    -fx-background-radius: 20;
+    -fx-padding: 5;
+}
+
+.addObj{
+    -fx-background-color: None;
+    -fx-border-color: #bababa;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+}
+.addObj:hover{
+    -fx-border-color: #5c5c5c;
+}
+.setting{
+    -fx-background-color: None;
+    -fx-font-size: 13px;
+}
+.setting:hover{
+    -fx-text-fill: -fx-color-primary;
+    -fx-graphic: url("../../images/settingOn.png");
+}
+.logout {
+    -fx-background-color: None;
+    -fx-font-size: 13px;
+}
+.logout:hover {
+    -fx-text-fill: -fx-color-primary;
+    -fx-graphic: url("../../images/logoutOn.png");
+}
+.btn2:hover .label {
+    -fx-text-fill: #6E63E5;
+}

@@ -1,435 +1,605 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../../../css/page/main-page.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.UserRequestLockerController">
+<HBox fx:id="rootPane" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.UserRequestLockerController">
     <children>
-        <VBox id="leftPanel" prefHeight="200.0" prefWidth="300.0" spacing="10.0">
+        <VBox minHeight="-Infinity" prefHeight="720.0" prefWidth="943.0" styleClass="container" HBox.hgrow="ALWAYS">
             <children>
-                <HBox alignment="CENTER_LEFT" prefHeight="102.0" prefWidth="250.0" spacing="10.0">
+                <HBox alignment="CENTER_LEFT" minHeight="72.0" prefHeight="72.0" prefWidth="942.0">
+                    <VBox.margin>
+                        <Insets bottom="15.0" />
+                    </VBox.margin>
                     <children>
-                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
-                            <image>
-                                <Image url="@../../../images/cat.png" />
-                            </image></ImageView>
-                        <VBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="118.0" spacing="5.0" HBox.hgrow="ALWAYS">
+                        <VBox prefHeight="21.0" prefWidth="622.0">
                             <children>
-                                <Label id="usernameLabel" fx:id="usernameLabel" text="username">
-                                    <font>
-                                        <Font size="17.0" />
-                                    </font>
-                                </Label>
-                                <Label id="roleLabel" text="ผู้ใช้บริการ">
+                                <VBox prefHeight="14.0" prefWidth="622.0">
+                                    <children>
+                                        <Label text="Locker Detail">
+                                            <font>
+                                                <Font size="20.0" />
+                                            </font>
+                                            <VBox.margin>
+                                                <Insets top="15.0" />
+                                            </VBox.margin>
+                                        </Label>
+                              <Separator prefWidth="572.0">
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Separator>
+                                    </children>
                                     <padding>
-                                        <Insets left="10.0" right="10.0" />
+                                        <Insets bottom="10.0" />
                                     </padding>
-                                </Label>
+                                </VBox>
                             </children>
                             <padding>
-                                <Insets left="5.0" />
+                                <Insets left="50.0" />
                             </padding>
                         </VBox>
-                        <Button mnemonicParsing="false" onAction="#onBackButton" prefHeight="30.0" prefWidth="38.0" />
                     </children>
-                    <padding>
-                        <Insets bottom="10.0" left="25.0" right="10.0" top="10.0" />
-                    </padding>
                 </HBox>
-                <HBox alignment="CENTER_LEFT" onMouseClicked="#onServicePointButton" prefHeight="50.0" prefWidth="250.0" spacing="15.0" styleClass="buttons">
-                    <children>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
-                        <Label prefHeight="30.0" prefWidth="205.0" text="จุดให้บริการ">
-                            <font>
-                                <Font size="20.0" />
-                            </font>
-                        </Label>
-                    </children>
+                <HBox alignment="CENTER_LEFT" minHeight="19.0" prefHeight="114.0" prefWidth="1200.0" styleClass="frameShowLocker">
                     <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                    </VBox.margin>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" onMouseClicked="#OnInfoRequestButton" prefHeight="50.0" prefWidth="250.0" spacing="15.0" styleClass="buttons">
-                    <children>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
-                        <Label onMouseClicked="#OnInfoRequestButton" prefHeight="30.0" prefWidth="205.0" text="ประวัติการยื่นคำร้อง">
-                            <font>
-                                <Font size="20.0" />
-                            </font>
-                        </Label>
-                    </children>
-                    <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" />
-                    </VBox.margin>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" onMouseClicked="#onLockerInfoButton" prefHeight="50.0" prefWidth="250.0" spacing="15.0" styleClass="buttons">
-                    <children>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS" />
-                        <Label onMouseClicked="#onLockerInfoButton" prefHeight="30.0" prefWidth="205.0" text="ข้อมูลตู้ล็อกเกอร์">
-                            <font>
-                                <Font size="20.0" />
-                            </font>
-                        </Label>
-                    </children>
-                    <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" />
-                    </VBox.margin>
-                </HBox>
-            </children>
-        </VBox>
-        <VBox prefHeight="720.0" prefWidth="984.0" HBox.hgrow="ALWAYS">
-            <children>
-                <HBox alignment="BOTTOM_LEFT" prefHeight="117.0" prefWidth="982.0">
-                    <VBox.margin>
-                        <Insets />
+                        <Insets left="40.0" right="40.0" />
                     </VBox.margin>
                     <children>
-                        <VBox prefHeight="77.0" prefWidth="402.0">
-                            <children>
-                                <Label prefHeight="167.0" prefWidth="197.0" text="ข้อมูลตู้ล็อกเกอร์" textAlignment="CENTER">
-                                    <font>
-                                        <Font size="20.0" />
-                                    </font>
-                           <VBox.margin>
-                              <Insets left="40.0" top="30.0" />
-                           </VBox.margin>
-                                </Label>
-                            </children>
-                        </VBox>
-                    </children>
-                    <padding>
-                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                    </padding>
-                </HBox>
-                <VBox prefHeight="375.0" prefWidth="982.0">
-                    <children>
-                        <VBox prefHeight="103.0" prefWidth="975.0">
-                            <children>
-                                <HBox prefHeight="100.0" prefWidth="200.0">
-                                    <children>
-                                        <HBox prefHeight="48.0" prefWidth="151.0">
-                                            <children>
-                                                <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="91.0" prefWidth="234.0" text="รหัสล็อกเกอร์" HBox.hgrow="ALWAYS">
-                                                    <font>
-                                                        <Font size="20.0" />
-                                                    </font>
-                                       <HBox.margin>
-                                          <Insets />
-                                       </HBox.margin>
-                                                </Label>
-                                            </children>
-                                        </HBox>
-                                        <HBox prefHeight="100.0" prefWidth="200.0">
-                                            <children>
-                                                <Label alignment="CENTER" prefHeight="111.0" prefWidth="207.0" text="ขนาดล็อกเกอร์">
-                                                    <font>
-                                                        <Font size="20.0" />
-                                                    </font>
-                                       <HBox.margin>
-                                          <Insets />
-                                       </HBox.margin>
-                                                </Label>
-                                            </children>
-                                        </HBox>
-                                        <HBox prefHeight="100.0" prefWidth="200.0">
-                                            <children>
-                                                <Label alignment="CENTER" prefHeight="100.0" prefWidth="215.0" text="ประเภทล็อกเกอร์">
-                                                    <font>
-                                                        <Font size="20.0" />
-                                                    </font>
-                                       <HBox.margin>
-                                          <Insets />
-                                       </HBox.margin>
-                                                </Label>
-                                            </children>
-                                        </HBox>
-                                        <HBox prefHeight="100.0" prefWidth="200.0">
-                                            <children>
-                                                <Label alignment="CENTER" prefHeight="91.0" prefWidth="339.0" text="ประเภทกุญแจ">
-                                                    <font>
-                                                        <Font size="20.0" />
-                                                    </font>
-                                       <HBox.margin>
-                                          <Insets />
-                                       </HBox.margin>
-                                                </Label>
-                                            </children>
-                                        </HBox>
-                                    </children>
-                           <VBox.margin>
-                              <Insets left="50.0" right="50.0" />
-                           </VBox.margin>
-                                </HBox>
-                            </children>
-                        </VBox>
-                  <VBox prefHeight="231.0" prefWidth="982.0">
+                        <HBox alignment="CENTER" prefHeight="19.0" prefWidth="393.0">
+                            <padding>
+                                <Insets right="15.0" />
+                            </padding>
                      <children>
-                        <VBox prefHeight="78.0" prefWidth="982.0">
+                        <HBox alignment="CENTER" prefHeight="12.0" prefWidth="225.0">
                            <children>
-                              <HBox prefHeight="78.0" prefWidth="948.0">
+                              <VBox alignment="CENTER" prefHeight="67.0" prefWidth="275.0">
                                  <children>
-                                    <HBox prefHeight="100.0" prefWidth="200.0">
-                                       <children>
-                                          <Label fx:id="idLabel" alignment="CENTER" prefHeight="49.0" prefWidth="203.0" text="idLabel">
-                                             <font>
-                                                <Font size="20.0" />
-                                             </font>
-                                             <HBox.margin>
-                                                <Insets left="40.0" />
-                                             </HBox.margin>
-                                          </Label>
-                                       </children>
-                                    </HBox>
-                                    <HBox prefHeight="100.0" prefWidth="200.0">
-                                       <children>
-                                          <Label fx:id="sizeLockerLabel" alignment="CENTER" prefHeight="252.0" prefWidth="390.0" text="sizeLockerLabel">
-                                             <font>
-                                                <Font size="20.0" />
-                                             </font>
-                                          </Label>
-                                       </children>
-                                    </HBox>
-                                    <HBox prefHeight="100.0" prefWidth="200.0">
-                                       <children>
-                                          <Label fx:id="typeLockerLabel" alignment="CENTER" prefHeight="129.0" prefWidth="297.0" text="typeLockerLabel">
-                                             <font>
-                                                <Font size="20.0" />
-                                             </font>
-                                          </Label>
-                                       </children>
-                                    </HBox>
-                                    <HBox prefHeight="100.0" prefWidth="200.0">
-                                       <children>
-                                          <Label fx:id="typekeyLabel" alignment="CENTER" prefHeight="286.0" prefWidth="469.0" text="typekeyLabel">
-                                             <font>
-                                                <Font size="20.0" />
-                                             </font>
-                                          </Label>
-                                       </children>
-                                    </HBox>
+                                    <Label alignment="CENTER" text="Zone">
+                                       <padding>
+                                          <Insets left="10.0" right="10.0" />
+                                       </padding>
+                                       <VBox.margin>
+                                          <Insets bottom="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="zoneLabel" text="Zone">
+                                       <padding>
+                                          <Insets left="10.0" right="10.0" />
+                                       </padding>
+                                    </Label>
                                  </children>
-                              </HBox>
+                              </VBox>
                            </children>
-                        </VBox>
-                        <VBox prefHeight="211.0" prefWidth="982.0">
+                           <padding>
+                              <Insets right="15.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                        </HBox>
+                  <HBox alignment="CENTER" prefHeight="19.0" prefWidth="393.0">
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
                            <children>
-                              <Label opacity="0.5" prefHeight="36.0" prefWidth="218.0" text="ระบุวันเริ่มต้นการใช้บริการ">
-                                 <font>
-                                    <Font size="20.0" />
-                                 </font>
-                                 <VBox.margin>
-                                    <Insets left="60.0" top="15.0" />
-                                 </VBox.margin>
-                              </Label>
-                              <HBox prefHeight="100.0" prefWidth="200.0">
+                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                                  <children>
-                                    <HBox prefHeight="100.0" prefWidth="200.0">
+                                    <Label text="Locker ID">
+                                       <padding>
+                                          <Insets left="10.0" right="10.0" />
+                                       </padding>
+                                       <VBox.margin>
+                                          <Insets bottom="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="lockerIDLabel" text="Locker ID">
+                                       <padding>
+                                          <Insets left="10.0" right="10.0" />
+                                       </padding>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets right="15.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="19.0" prefWidth="393.0">
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="69.0" prefWidth="249.0">
+                           <children>
+                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                                 <children>
+                                    <Label text="Locker Size">
+                                       <padding>
+                                          <Insets left="10.0" right="10.0" />
+                                       </padding>
+                                       <VBox.margin>
+                                          <Insets bottom="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="lockerSizeLabel" text="Locker Size">
+                                       <padding>
+                                          <Insets left="10.0" right="10.0" />
+                                       </padding>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets right="15.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="19.0" prefWidth="393.0">
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
+                           <children>
+                              <VBox alignment="CENTER" prefHeight="69.0" prefWidth="178.0">
+                                 <children>
+                                    <Label text="Locker Type">
+                                       <padding>
+                                          <Insets left="10.0" right="10.0" />
+                                       </padding>
+                                       <VBox.margin>
+                                          <Insets bottom="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="lockerTypeLabel" text="Locker Type">
+                                       <padding>
+                                          <Insets left="10.0" right="10.0" />
+                                       </padding>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets right="15.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="19.0" prefWidth="393.0">
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
+                           <children>
+                              <VBox alignment="CENTER" prefHeight="69.0" prefWidth="174.0">
+                                 <children>
+                                    <Label text="Key Type">
+                                       <padding>
+                                          <Insets left="10.0" right="10.0" />
+                                       </padding>
+                                       <VBox.margin>
+                                          <Insets bottom="10.0" />
+                                       </VBox.margin>
+                                    </Label>
+                                    <Label fx:id="keyTypeLabel" text="Key Type">
+                                       <padding>
+                                          <Insets left="10.0" right="10.0" />
+                                       </padding>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets right="15.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </HBox>
+                    </children>
+                </HBox>
+            <HBox alignment="CENTER_LEFT" minHeight="19.0" prefHeight="19.0" prefWidth="861.0">
+               <children>
+                  <HBox alignment="CENTER" prefHeight="19.0" prefWidth="393.0">
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
+                           <padding>
+                              <Insets right="15.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="19.0" prefWidth="393.0">
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
+                           <padding>
+                              <Insets right="15.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="19.0" prefWidth="393.0">
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
+                           <padding>
+                              <Insets right="15.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="19.0" prefWidth="393.0">
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
+                           <padding>
+                              <Insets right="15.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="19.0" prefWidth="393.0">
+                     <padding>
+                        <Insets right="15.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="19.0" prefWidth="295.0">
+                           <padding>
+                              <Insets right="15.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets left="40.0" right="40.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </HBox>
+                <HBox prefHeight="568.0" prefWidth="942.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox alignment="CENTER" prefHeight="472.0" prefWidth="1280.0" styleClass="img" HBox.hgrow="ALWAYS">
+                     <children>
+                        <VBox prefHeight="478.0" prefWidth="1254.0">
+                           <children>
+                              <HBox alignment="CENTER" prefHeight="529.0" prefWidth="1280.0">
+                                 <children>
+                                    <HBox prefHeight="515.0" prefWidth="502.0">
                                        <children>
-                                          <VBox prefHeight="100.0" prefWidth="230.0">
+                                          <VBox prefHeight="478.0" prefWidth="443.0" styleClass="FrameRequestLocker">
                                              <children>
-                                                <Label text="วันเริ่มต้นใช้บริการ">
-                                                   <font>
-                                                      <Font size="20.0" />
-                                                   </font>
-                                                </Label>
-                                                <Label text="เวลาเริ่มต้นใช้บริการ">
-                                                   <font>
-                                                      <Font size="20.0" />
-                                                   </font>
-                                                   <VBox.margin>
-                                                      <Insets top="30.0" />
-                                                   </VBox.margin>
-                                                </Label>
-                                             </children>
-                                          </VBox>
-                                       </children>
-                                       <HBox.margin>
-                                          <Insets left="70.0" />
-                                       </HBox.margin>
-                                    </HBox>
-                                    <HBox prefHeight="100.0" prefWidth="330.0">
-                                       <children>
-                                          <VBox prefHeight="100.0" prefWidth="372.0">
-                                             <children>
-                                                <DatePicker fx:id="startLockerDate" prefHeight="26.0" prefWidth="213.0" />
-                                                <VBox prefHeight="33.0" prefWidth="330.0">
+                                                <VBox prefHeight="34.0" prefWidth="528.0">
                                                    <children>
-                                                      <Label fx:id="errorStartDate" text="errorStartDate" textFill="RED">
+                                                      <Label opacity="0.5" text="Service Start Date">
                                                          <VBox.margin>
-                                                            <Insets left="15.0" />
+                                                            <Insets bottom="10.0" />
                                                          </VBox.margin>
                                                       </Label>
                                                    </children>
                                                 </VBox>
-                                                <HBox prefHeight="2.0" prefWidth="330.0">
+                                                <VBox prefHeight="45.0" prefWidth="442.0">
                                                    <children>
-                                                      <ComboBox fx:id="startHour" prefHeight="26.0" prefWidth="106.0">
+                                                      <DatePicker fx:id="startLockerDate" onAction="#startLockerDateDatePicker" prefHeight="29.0" prefWidth="347.0" promptText="Select the date you begin using the locker" styleClass="Field" />
+                                                      <Label fx:id="errorStartDate" prefHeight="17.0" prefWidth="442.0" styleClass="errorLabel" text="errorStartDate" textFill="RED">
+                                                         <VBox.margin>
+                                                            <Insets left="15.0" top="5.0" />
+                                                         </VBox.margin>
+                                                      </Label>
+                                                   </children>
+                                                </VBox>
+                                                <VBox prefHeight="45.0" prefWidth="528.0">
+                                                   <children>
+                                                      <HBox prefHeight="45.0" prefWidth="297.0">
+                                                         <children>
+                                                            <HBox prefHeight="45.0" prefWidth="151.0">
+                                                               <children>
+                                                                  <VBox prefHeight="45.0" prefWidth="153.0">
+                                                                     <children>
+                                                                        <ComboBox fx:id="startHour" editable="true" onAction="#startHourComboBox" prefWidth="150.0" promptText="Hour" styleClass="Field" />
+                                                                     </children>
+                                                                  </VBox>
+                                                               </children>
+                                                            </HBox>
+                                                            <Label text=":">
+                                                               <font>
+                                                                  <Font size="18.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="15.0" right="15.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                            <ComboBox fx:id="startMinute" editable="true" onAction="#startMinuteComboBox" prefHeight="29.0" prefWidth="159.0" promptText="Minute" styleClass="Field" />
+                                                         </children>
+                                                         <VBox.margin>
+                                                            <Insets top="10.0" />
+                                                         </VBox.margin>
+                                                      </HBox>
+                                                   </children>
+                                                </VBox>
+                                                <VBox alignment="CENTER" prefHeight="9.0" prefWidth="528.0">
+                                                   <children>
+                                                      <VBox maxWidth="-Infinity" minHeight="-Infinity" prefWidth="413.0">
+                                                         <children>
+                                                            <Label fx:id="errorStartTime" prefWidth="313.0" styleClass="errorLabel" text="errorStartTimes" textFill="RED" wrapText="true">
+                                                               <VBox.margin>
+                                                                  <Insets left="15.0" right="15.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                      <VBox prefHeight="34.0" prefWidth="528.0">
+                                                         <children>
+                                                            <Separator prefWidth="200.0">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="10.0" top="10.0" />
+                                                               </VBox.margin>
+                                                               <padding>
+                                                                  <Insets right="70.0" />
+                                                               </padding>
+                                                            </Separator>
+                                                            <Label opacity="0.5" text="Service End Date">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="10.0" />
+                                                               </VBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                         <VBox.margin>
+                                                            <Insets top="10.0" />
+                                                         </VBox.margin>
+                                                      </VBox>
+                                                      <VBox prefHeight="45.0" prefWidth="528.0">
+                                                         <children>
+                                                            <DatePicker fx:id="endLockerDate" onAction="#endLockerDateDatePicker" prefHeight="29.0" prefWidth="339.0" promptText="Select the date you begin using the locker" styleClass="Field" />
+                                                            <Label fx:id="errorEndDate" prefHeight="17.0" prefWidth="461.0" styleClass="errorLabel" text="errorEndDate" textFill="RED">
+                                                               <VBox.margin>
+                                                                  <Insets left="15.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                      <VBox prefHeight="45.0" prefWidth="528.0">
+                                                         <children>
+                                                            <HBox prefHeight="45.0" prefWidth="297.0">
+                                                               <children>
+                                                                  <HBox prefHeight="45.0" prefWidth="151.0">
+                                                                     <children>
+                                                                        <VBox prefHeight="51.0" prefWidth="211.0">
+                                                                           <children>
+                                                                              <ComboBox fx:id="endHour" editable="true" onAction="#endHourComboBox" prefWidth="150.0" promptText="Hour" styleClass="Field" />
+                                                                           </children>
+                                                                        </VBox>
+                                                                     </children>
+                                                                  </HBox>
+                                                                  <Label text=":">
+                                                                     <font>
+                                                                        <Font size="18.0" />
+                                                                     </font>
+                                                                     <HBox.margin>
+                                                                        <Insets left="15.0" right="15.0" />
+                                                                     </HBox.margin>
+                                                                  </Label>
+                                                                  <ComboBox fx:id="endMinute" editable="true" onAction="#endMinuteComboBox" prefHeight="29.0" prefWidth="155.0" promptText="minute" styleClass="Field" />
+                                                               </children>
+                                                               <VBox.margin>
+                                                                  <Insets top="10.0" />
+                                                               </VBox.margin>
+                                                            </HBox>
+                                                         </children>
+                                                      </VBox>
+                                                      <VBox maxWidth="-Infinity" minHeight="-Infinity" prefWidth="413.0">
+                                                         <children>
+                                                            <Label fx:id="errorEndTime" prefWidth="401.0" styleClass="errorLabel" text="errortEndTime" textFill="RED" wrapText="true">
+                                                               <VBox.margin>
+                                                                  <Insets left="15.0" right="15.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                </VBox>
+                                                <HBox alignment="CENTER_RIGHT" prefHeight="115.0" prefWidth="370.0">
+                                                   <children>
+                                                      <Button mnemonicParsing="false" onAction="#OnRequestLocker" styleClass="btn" text="Request">
                                                          <HBox.margin>
-                                                            <Insets />
+                                                            <Insets right="20.0" />
                                                          </HBox.margin>
-                                                      </ComboBox>
-                                                      <Label alignment="CENTER" prefHeight="26.0" prefWidth="22.0" text=":">
-                                                         <HBox.margin>
-                                                            <Insets left="15.0" right="15.0" />
-                                                         </HBox.margin>
+                                                      </Button>
+                                                      <Button mnemonicParsing="false" onAction="#OnCancel" styleClass="btn" text="Cancel" />
+                                                   </children>
+                                                </HBox>
+                                             </children>
+                                             <HBox.margin>
+                                                <Insets />
+                                             </HBox.margin>
+                                             <padding>
+                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                             </padding>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="478.0" prefWidth="429.0">
+                                       <children>
+                                          <VBox prefHeight="478.0" prefWidth="438.0">
+                                             <children>
+                                                <VBox prefHeight="287.0" prefWidth="445.0">
+                                                   <children>
+                                                      <Label text="Requst Summary">
                                                          <font>
                                                             <Font size="20.0" />
                                                          </font>
                                                       </Label>
-                                                      <ComboBox fx:id="startMinute" prefHeight="26.0" prefWidth="106.0">
-                                                         <HBox.margin>
-                                                            <Insets />
-                                                         </HBox.margin>
-                                                      </ComboBox>
+                                                      <Separator prefWidth="200.0">
+                                                         <padding>
+                                                            <Insets bottom="5.0" right="200.0" top="5.0" />
+                                                         </padding>
+                                                      </Separator>
+                                                      <HBox alignment="CENTER_LEFT" prefHeight="31.0" prefWidth="438.0">
+                                                         <children>
+                                                            <Label text="Username : " />
+                                                            <Label fx:id="usernameLabel" text="username">
+                                                               <HBox.margin>
+                                                                  <Insets left="15.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </HBox>
+                                                      <HBox alignment="CENTER_LEFT" prefHeight="31.0" prefWidth="411.0">
+                                                         <children>
+                                                            <Label text="Time Start :">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                            </Label>
+                                                            <Label fx:id="dateStartLabel" text="DateStartLabel">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="15.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                            <Label fx:id="timeStartLabel" text="Time : ">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="15.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                            <Label fx:id="hourStartLabel" text="HourStartLabel">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="5.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                            <Label fx:id="spiltStart" text=":">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="5.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                            <Label fx:id="minuteStartLabel" text="minuteStartLabel">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="5.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </HBox>
+                                                      <HBox alignment="CENTER_LEFT" prefHeight="31.0" prefWidth="438.0">
+                                                         <children>
+                                                            <Label text="Time End :">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                            </Label>
+                                                            <Label fx:id="dateEndLabel" text="DateEndLabel">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="15.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                            <Label fx:id="timeEndLabel" text="Time : ">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="23.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                            <Label fx:id="hourEndLabel" text="HourEndLabel">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="5.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                            <Label fx:id="spiltEnd" text=":">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="5.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                            <Label fx:id="minuteEndLabel" text="minuteEndtLabel">
+                                                               <font>
+                                                                  <Font size="12.0" />
+                                                               </font>
+                                                               <HBox.margin>
+                                                                  <Insets left="5.0" />
+                                                               </HBox.margin>
+                                                            </Label>
+                                                         </children>
+                                                      </HBox>
                                                    </children>
-                                                </HBox>
-                                                <Label fx:id="errorStartTime" text="errorStartTime" textFill="RED">
                                                    <VBox.margin>
-                                                      <Insets left="15.0" />
+                                                      <Insets />
                                                    </VBox.margin>
-                                                </Label>
+                                                </VBox>
                                              </children>
+                                             <HBox.margin>
+                                                <Insets />
+                                             </HBox.margin>
                                           </VBox>
                                        </children>
+                                       <HBox.margin>
+                                          <Insets left="150.0" />
+                                       </HBox.margin>
                                     </HBox>
                                  </children>
                                  <VBox.margin>
-                                    <Insets top="15.0" />
+                                    <Insets />
                                  </VBox.margin>
                               </HBox>
                            </children>
                         </VBox>
                      </children>
-                  </VBox>
-                  <Separator prefWidth="200.0" />
+                        </VBox>
                     </children>
-                </VBox>
-            <VBox prefHeight="211.0" prefWidth="982.0">
-               <children>
-                  <Label opacity="0.5" prefHeight="36.0" prefWidth="218.0" text="ระบุวันสิ้นสุดการใช้บริการ">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets left="60.0" top="15.0" />
-                     </VBox.margin>
-                  </Label>
-                  <HBox prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0">
-                           <children>
-                              <VBox prefHeight="100.0" prefWidth="230.0">
-                                 <children>
-                                    <Label text="วันสิ้นสุดใช้บริการ">
-                                       <font>
-                                          <Font size="20.0" />
-                                       </font>
-                                    </Label>
-                                    <Label text="เวลาสิ้นสุดใช้บริการ">
-                                       <font>
-                                          <Font size="20.0" />
-                                       </font>
-                                       <VBox.margin>
-                                          <Insets top="30.0" />
-                                       </VBox.margin>
-                                    </Label>
-                                 </children>
-                              </VBox>
-                           </children>
-                           <HBox.margin>
-                              <Insets left="70.0" />
-                           </HBox.margin>
-                        </HBox>
-                        <HBox prefHeight="100.0" prefWidth="330.0">
-                           <children>
-                              <VBox prefHeight="100.0" prefWidth="372.0">
-                                 <children>
-                                    <DatePicker fx:id="endLockerDate" prefHeight="26.0" prefWidth="213.0" />
-                                    <VBox prefHeight="33.0" prefWidth="330.0">
-                                       <children>
-                                          <Label fx:id="errorEndDate" text="errorEndDate" textFill="RED">
-                                             <VBox.margin>
-                                                <Insets left="15.0" />
-                                             </VBox.margin>
-                                          </Label>
-                                       </children>
-                                    </VBox>
-                                    <HBox prefHeight="2.0" prefWidth="330.0">
-                                       <children>
-                                          <ComboBox fx:id="endHour" prefHeight="26.0" prefWidth="106.0">
-                                             <HBox.margin>
-                                                <Insets />
-                                             </HBox.margin>
-                                          </ComboBox>
-                                          <Label alignment="CENTER" prefHeight="26.0" prefWidth="22.0" text=":">
-                                             <HBox.margin>
-                                                <Insets left="15.0" right="15.0" />
-                                             </HBox.margin>
-                                             <font>
-                                                <Font size="20.0" />
-                                             </font>
-                                          </Label>
-                                          <ComboBox fx:id="endMinute" prefHeight="26.0" prefWidth="106.0">
-                                             <HBox.margin>
-                                                <Insets />
-                                             </HBox.margin>
-                                          </ComboBox>
-                                       </children>
-                                    </HBox>
-                                    <Label fx:id="errorEndTime" text="errortEndTime" textFill="RED">
-                                       <VBox.margin>
-                                          <Insets left="15.0" />
-                                       </VBox.margin>
-                                    </Label>
-                                 </children>
-                              </VBox>
-                           </children>
-                        </HBox>
-                     </children>
-                     <VBox.margin>
-                        <Insets top="15.0" />
-                     </VBox.margin>
-                  </HBox>
-               </children>
-            </VBox>
-            <HBox prefHeight="100.0" prefWidth="200.0">
-               <children>
-                  <HBox prefHeight="100.0" prefWidth="200.0" />
-                  <HBox prefHeight="100.0" prefWidth="200.0" />
-                  <HBox prefHeight="100.0" prefWidth="200.0" />
-                  <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <Button alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#OnRequestLocker" text="ยื่นคำร้อง">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Button>
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <Button mnemonicParsing="false" onAction="#OnCancel" text="ยกเลิก">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Button>
-                     </children>
-                     <padding>
-                        <Insets left="30.0" />
-                     </padding>
-                  </HBox>
-               </children>
-            </HBox>
+                </HBox>
             </children>
+            <HBox.margin>
+                <Insets />
+            </HBox.margin>
         </VBox>
     </children>
+   <stylesheets>
+      <URL value="@../../../css/page/user-request-locker.css" />
+      <URL value="@../../../css/theme/light.css" />
+   </stylesheets>
 </HBox>

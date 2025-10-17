@@ -1,0 +1,29 @@
+
+.container{
+    -fx-background-color: -fx-color-background;
+}
+
+#locker{
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-border-width: 1.5;
+    -fx-border-color: transparent;
+    -fx-border-insets: 0;
+    -fx-padding: 15;
+}
+#locker:hover {
+    -fx-background-insets: 0;
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(186, 156, 255, 0.44) 0%, rgba(250, 127, 216, 0.34) 100%);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.5, 0, 3);
+}
+#btn{
+    -fx-text-fill: white;
+    -fx-background-color:   -fx-color-primary;
+}
+#btn:hover{
+    -fx-background-color: linear-gradient(to right, -fx-color-primary-light, -fx-color-primary);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0.5, 0, 3);
+}

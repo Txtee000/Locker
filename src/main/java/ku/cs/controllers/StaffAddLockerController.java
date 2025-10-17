@@ -2,16 +2,16 @@ package ku.cs.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.StackPane;
 import ku.cs.models.*;
 import ku.cs.services.AccountListDataSource;
-import ku.cs.services.Datasource;
+import ku.cs.services.DataSource;
 import ku.cs.services.FXRouter;
-import ku.cs.services.LockerZoneListFileDatasource;
+import ku.cs.services.LockerZoneListFileDataSource;
 
 
 public class StaffAddLockerController {
     @FXML private Label idLabel;
-    @FXML private Label usernameLabel;
     @FXML private RadioButton digitalRadio;
     @FXML private RadioButton manualRadio;
     @FXML private RadioButton smallSizeRadio;
@@ -21,14 +21,15 @@ public class StaffAddLockerController {
 
     @FXML private Label passKeyDigitalLabel;
     @FXML private TextField givePassKeyTextField;
+    @FXML private StackPane rootPane;
+
 
     @FXML private Label typeKeyLabel;
     @FXML private RadioButton masterKeyRadio;
     @FXML private RadioButton cableKeyRadio;
     private LockerZone lockerZone;
-    private Locker locker;
-    private Datasource<LockerZoneList> lockerZoneListDatasource;
-    private Datasource<AccountList>  accountDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private DataSource<AccountList> accountListDataSource;
     private LockerZoneList lockerZoneList;
     private AccountList accountList;
 
@@ -36,11 +37,13 @@ public class StaffAddLockerController {
 
     @FXML
     public void initialize(){
+
         loginSession = LoginSession.getLoginSession();
-        lockerZoneListDatasource = new LockerZoneListFileDatasource("lockerZone-list.json");
-        accountDataSource = new AccountListDataSource("account-list.json");
-        lockerZoneList = lockerZoneListDatasource.readData();
-        accountList = accountDataSource.readData();
+        loadPersonalSetting();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        accountListDataSource = new AccountListDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
+        accountList = accountListDataSource.readData();
 
         Staff staff = (Staff) accountList.findAccountByUsername(loginSession.getCurrentUsername());
         String zone = staff.getCurrentZone();
@@ -70,7 +73,22 @@ public class StaffAddLockerController {
         typeKeyLabel.setVisible(false);
 
     }
-    @FXML protected void onCloseButton(){
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        if (setting != null) {
+            rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontFamily/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontFamily/" + setting.getFontFamily() +".css").toExternalForm());
+        }
+
+    }
+    @FXML protected void onBackButton(){
 
         try{
             FXRouter.goTo("main-staff-manage-locker");
@@ -81,24 +99,24 @@ public class StaffAddLockerController {
     @FXML protected void onConfirmButton(){
         // check error
         if (!digitalRadio.isSelected() && !manualRadio.isSelected()){
-            errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
+            errorLabel.setText("Please fill in all the required information.");
             return;
         }
         if(digitalRadio.isSelected()){
             if(givePassKeyTextField.getText().equals("")){
-                errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
+                errorLabel.setText("Please fill in all the required information.\n");
                 return;
             }
         }
         if(manualRadio.isSelected()){
             if(!masterKeyRadio.isSelected() && !cableKeyRadio.isSelected()){
-                errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
+                errorLabel.setText("Please fill in all the required information.\n");
                 return;
             }
         }
         if(!smallSizeRadio.isSelected() && !mediumSizeRadio.isSelected() && !largeSizeRadio.isSelected()){
 
-            errorLabel.setText("กรุณากรอกข้อมูลให้ครบ");
+            errorLabel.setText("Please fill in all the required information.\n");
             return;
         }
 
@@ -139,7 +157,8 @@ public class StaffAddLockerController {
             else if(lockerType.equals("Manual")){
                 lockerZone.addLocker(lockerSize,lockerType,typeKey);
             }
-            lockerZoneListDatasource.writeData(lockerZoneList);
+            lockerZone.updateCountLockerList();
+            lockerZoneListDataSource.writeData(lockerZoneList);
 
             FXRouter.goTo("main-staff-manage-locker");
         }catch (Exception e){

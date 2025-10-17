@@ -1,0 +1,147 @@
+* {
+    -fx-text-fill: -fx-color-text-primary;
+}
+
+
+.body{
+    -fx-background-color: -fx-color-background;
+}
+.logoName{
+    -fx-padding: 0 0 0 40;
+    -fx-font-size: 32px;
+}
+.navBar{
+    -fx-background-color: -fx-color-surface;
+    -fx-background-radius: 0 20 20 0;
+}
+.btn{
+    -fx-background-color: -fx-color-surface;
+    -fx-border-color:  -fx-color-surface -fx-color-surface -fx-color-border -fx-color-surface ;
+    -fx-border-image-width: 2 0 2 0;
+    -fx-padding: 5 0 5 20;
+    -fx-font-size: 17px;
+
+}
+.btn:hover{
+    -fx-background-color:  -fx-color-surface2;
+    -fx-background-radius: 0 16 16 0;
+    -fx-border-color:  transparent;
+
+}
+
+#username {
+    -fx-font-size: 20px;
+}
+
+#role {
+    -fx-font-size: 12px;
+}
+
+#selectedBtn {
+    -fx-padding: 5 0 5 20;
+    -fx-background-color: linear-gradient(to right, -fx-color-primary-dark, -fx-color-primary-light);
+    -fx-background-radius: 0 16 16 0;
+    -fx-font-size: 17px;
+    -fx-text-fill: white;
+    -fx-border-color:  None;
+}
+#selectZone{
+    -fx-background-color: None;
+    -fx-border-color: #bababa;
+    -fx-border-radius: 10 10 10 10;
+    -fx-border-width: 2;
+}
+#selectZone:hover{
+    -fx-border-color: -fx-color-primary;
+}
+#selectZone:showing{
+    -fx-border-radius: 10 10 0 0;
+
+}
+#selectZone .list-view{
+    -fx-background-color: -fx-color-surface;
+    -fx-effect: dropshadow(gaussian, -fx-color-surface2, 25, 0.3, 0, 8);
+}
+
+#selectZone .list-cell{
+    -fx-padding: 10;
+    -fx-background-color: none;
+}
+#selectZone .list-cell:hover {
+    -fx-background-color: -fx-color-surface2;
+}
+
+
+.addObj{
+    -fx-background-color: None;
+    -fx-border-color: linear-gradient(to left,-fx-color-primary, -fx-color-primary-light, -fx-color-secondary-light,-fx-color-secondary);
+    -fx-background-radius: 12;
+    -fx-text-fill: linear-gradient(to left, -fx-color-primary, -fx-color-secondary);
+    -fx-font-size: 14;
+    -fx-font-weight: Bold;
+    -fx-border-radius: 10;
+    -fx-border-width: 3;
+    -fx-padding: 12;
+}
+.addObj:hover{
+    -fx-border-color: none;
+    -fx-text-fill: white;
+    -fx-background-color: linear-gradient(to right, rgb(103, 93, 214), rgb(255, 132, 194), rgb(255, 79, 144));
+
+}
+.setting{
+    -fx-background-color: None;
+    -fx-font-size: 13px;
+}
+.setting:hover{
+    -fx-text-fill: -fx-color-primary;
+    -fx-graphic: url("../../images/settingOn.png");
+}
+.logout {
+    -fx-background-color: None;
+    -fx-font-size: 13px;
+}
+.logout:hover {
+    -fx-text-fill: -fx-color-primary;
+    -fx-graphic: url("../../images/logoutOn.png");
+}
+.btn2:hover .label {
+    -fx-text-fill: -fx-color-primary;
+}
+.stats{
+    -fx-padding: 10;
+    -fx-background-radius: 10;
+
+}
+.stats > .label{
+    -fx-text-fill: white;
+}
+#total{
+    -fx-background-color: linear-gradient(to right, #C24A84, #E568A0);
+}
+#available {
+    -fx-background-color: linear-gradient(to right, #C24A84, #E568A0);
+}
+#unavailable{
+    -fx-background-color: linear-gradient(to right, #8E86F0, #6E63E5);
+}
+#maintain{
+    -fx-background-color: linear-gradient(to right, #8E86F0, #6E63E5);
+}
+.scroll-pane{
+    -fx-background-color: -fx-color-surface2;
+}
+.scroll-pane .viewport{
+    -fx-background-color: -fx-color-surface2;
+}
+.scroll-pane .scroll-bar {
+    -fx-background-color: transparent;
+}
+.scroll-pane .scroll-bar .thumb {
+    -fx-background-color: -fx-color-primary-dark;
+    -fx-background-radius: 10px;
+    -fx-background-insets: 3px;
+}
+#table-head-tab{
+    -fx-border-color: transparent transparent -fx-color-border transparent;
+}

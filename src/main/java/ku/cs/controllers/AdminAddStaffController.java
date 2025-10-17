@@ -1,18 +1,15 @@
 package ku.cs.controllers;
 
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import ku.cs.models.*;
 import ku.cs.services.*;
@@ -25,7 +22,6 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 
 public class AdminAddStaffController {
@@ -43,25 +39,51 @@ public class AdminAddStaffController {
 
     @FXML ScrollPane zoneScrollPane;
 
-    @FXML ImageView previewImage;
+    @FXML Circle profileCircle;
 
-    Datasource<AccountList> datasourceAccount;
-    Datasource<LockerZoneList> datasourceLockerZoneList;
-    LockerZoneList lockerZoneList;
-    AccountList accountList;
-    ArrayList<String> staffZones;
-    Account account;
+    @FXML StackPane rootPane;
+
+    private DataSource<AccountList> accountListDataSource;
+    private DataSource<LockerZoneList> lockerZoneListDataSource;
+    private LockerZoneList lockerZoneList;
+    private AccountList accountList;
+    private ArrayList<String> staffZones;
     private File pendingProfilePicture;
+
+    private LoginSession loginSession;
+
     @FXML
     private void initialize() {
 
-        datasourceAccount = new AccountListDataSource("account-list.json");
-        accountList = datasourceAccount.readData();
-        datasourceLockerZoneList = new LockerZoneListFileDatasource("lockerZone-list.json");
-        lockerZoneList = datasourceLockerZoneList.readData();
+        loginSession = loginSession.getLoginSession();
+        loadPersonalSetting();
+
+
+        accountListDataSource = new AccountListDataSource();
+        accountList = accountListDataSource.readData();
+        lockerZoneListDataSource = new LockerZoneListFileDataSource();
+        lockerZoneList = lockerZoneListDataSource.readData();
 
         showGrid(lockerZoneList.getZoneList());
         hideErrors();
+
+        profileCircle.setFill(new ImagePattern(new Image(getClass().getResource("/images/defaultPfp.jpg").toExternalForm())));
+    }
+
+
+    private void loadPersonalSetting() {
+        Setting setting = loginSession.getCurrentAccount().getSetting();
+
+        if (setting != null) {
+            rootPane.getStylesheets().removeIf(s -> s.contains("theme/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/theme/"+ setting.getTheme() +".css").toExternalForm());
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontSize/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontSize/"+ setting.getFontSize() +".css").toExternalForm());
+
+            rootPane.getStylesheets().removeIf(s -> s.contains("fontFamily/"));
+            rootPane.getStylesheets().add(getClass().getResource("/css/fontFamily/" + setting.getFontFamily() +".css").toExternalForm());
+        }
 
     }
 
@@ -70,9 +92,9 @@ public class AdminAddStaffController {
         try {
             VBox vBox = new VBox();
             vBox.setSpacing(5);
-
+            vBox.setPadding(new Insets(5,5,5,5));
             staffZones = new ArrayList<>();
-            HashMap<String, Object> data = new HashMap<>(); // data for component sent multiple object
+            HashMap<String, Object> data = new HashMap<>();
             data.put("staffZones", staffZones);
 
             for (LockerZone zone : zones) {
@@ -101,30 +123,58 @@ public class AdminAddStaffController {
 
     private boolean inputValidation() {
         boolean valid = true;
-        if (usernameTextField.getText().isEmpty()) {
-            usernameError.setText("Please enter username");
+        if (usernameTextField.getText().trim().isEmpty()) {
+            usernameError.setText("Please enter username.");
             valid = false;
-        } else if (accountList.findAccountByUsername(usernameTextField.getText()) != null  ) {
-            usernameError.setText("username already exists");
+        } else if (accountList.findAccountByUsername(usernameTextField.getText().trim()) != null  ) {
+            usernameError.setText("Username already exists.");
             valid = false;
-        }
-        if (firstnameTextField.getText().isEmpty()) {
-            firstnameError.setText("Please enter firstname");
+        } else if (usernameTextField.getText().trim().length() < 4) {
+            usernameError.setText("Username must be at least 4 characters.");
             valid = false;
-        }
-        if (lastnameTextField.getText().isEmpty()) {
-            lastnameError.setText("Please enter lastname");
+        } else if (usernameTextField.getText().trim().length() > 20) {
+            usernameError.setText("Username must be 20 characters or fewer.");
             valid = false;
         }
-        if (passwordTextField.getText().isEmpty()) {
-            pwError.setText("Please enter password");
+
+        if (firstnameTextField.getText().trim().isEmpty()) {
+            firstnameError.setText("Please enter firstname.");
+            valid = false;
+        } else if (accountList.findAccountByFirstname(firstnameTextField.getText().trim()) != null  ) {
+            firstnameError.setText("Firstname already exists.");
+            valid = false;
+        } else if (firstnameTextField.getText().trim().length() > 30) {
+            firstnameError.setText("First name must be 30 characters or fewer.");
             valid = false;
         }
-        if (confirmPwTextField.getText().isEmpty()) {
-            confirmPwError.setText("Please confirm password");
+
+        if (lastnameTextField.getText().trim().isEmpty()) {
+            lastnameError.setText("Please enter lastname.");
+            valid = false;
+        } else if (accountList.findAccountByLastname(lastnameTextField.getText().trim()) != null  ) {
+            lastnameError.setText("Lastname already exists.");
+            valid = false;
+        } else if (lastnameTextField.getText().trim().length() > 30) {
+            lastnameError.setText("Last name must be 30 characters or fewer.");
+            valid = false;
+        }
+
+        if (passwordTextField.getText().isEmpty() || passwordTextField.getText().isBlank()) {
+            pwError.setText("Please enter password.");
+            valid = false;
+        } else if (passwordTextField.getText().length() < 8) {
+            pwError.setText("Password must be at least 8 characters.");
+            valid = false;
+        } else if (passwordTextField.getText().length() > 64) {
+            pwError.setText("Password can be up to 64 characters.");
+            valid = false;
+        }
+
+        if (confirmPwTextField.getText().isEmpty() || confirmPwTextField.getText().isBlank()) {
+            confirmPwError.setText("Please confirm password.");
             valid = false;
         } else if (!passwordTextField.getText().equals(confirmPwTextField.getText())) {
-            confirmPwError.setText("password not match");
+            confirmPwError.setText("Password not match.");
             valid = false;
         }
 
@@ -150,29 +200,33 @@ public class AdminAddStaffController {
             File file = chooser.showOpenDialog(source.getScene().getWindow());
             if(file != null){
                 pendingProfilePicture = file;
-                previewImage.setImage(new Image(file.toURI().toString()));
+                profileCircle.setFill(new ImagePattern(new Image(file.toURI().toString())));
             }
         }catch (Exception e){
             e.printStackTrace();
         }
     }
 
+    @FXML protected void onRemoveProfile() {
+        pendingProfilePicture = null;
+        profileCircle.setFill(new ImagePattern(new Image(getClass().getResource("/images/defaultPfp.jpg").toExternalForm())));
+    }
+
     @FXML protected void onConfirmCreateStaff() {
 
         hideErrors();
-        System.out.println(staffZones);
         if (!inputValidation()) {return;} // if input wrong will return
 
-        Staff staff = new Staff(usernameTextField.getText(),
-                passwordTextField.getText(),
-                firstnameTextField.getText(),
-                lastnameTextField.getText()
+        Staff staff = new Staff(usernameTextField.getText().trim(),
+                passwordTextField.getText().trim(),
+                firstnameTextField.getText().trim(),
+                lastnameTextField.getText().trim()
         );
 
         staff.addZone(staffZones);
         if(pendingProfilePicture != null){
             try{
-                File destDir = new File("data/profile/");
+                File destDir = new File("data","profile");
                 if (!destDir.exists()) destDir.mkdirs();
                 String[] fileSplit = pendingProfilePicture.getName().split("\\.");
                 String filename = LocalDate.now() + "_" + System.currentTimeMillis() + "."+ fileSplit[fileSplit.length-1];
@@ -180,13 +234,13 @@ public class AdminAddStaffController {
                         destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
                 );
                 Files.copy(pendingProfilePicture.toPath(),target,StandardCopyOption.REPLACE_EXISTING);
-                staff.changeProfilePicture("data"+File.separator+"profile"+File.separator+filename);
+                staff.changeProfilePicture("data/profile/"+filename);
             }catch (IOException e){
                 e.printStackTrace();
             }
         }
         accountList.addAccount(staff);
-        datasourceAccount.writeData(accountList);
+        accountListDataSource.writeData(accountList);
 
         try {
             FXRouter.goTo("main-admin-manage-staff");

@@ -1,0 +1,17 @@
+.scroll-pane{
+    -fx-background-color: transparent;
+    -fx-border-color:  linear-gradient(from 0% 0% to 100% 100%, #A37BEA 0%, #f28bbd 100%) ;
+    -fx-background-insets: 0;
+    -fx-border-radius: 20;
+    -fx-border-width: 1.75;
+    -fx-background-radius: 20;
+    -fx-padding: 5;
+}
+
+.container{
+    -fx-background-color: -fx-color-background;
+}
+
+* {
+    -fx-text-fill: -fx-color-text-primary;
+}

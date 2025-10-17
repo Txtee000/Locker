@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox fx:id="lockerBox" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#onSelectRequest" prefHeight="90.0" prefWidth="560.0" style="-fx-border-radius: 20; -fx-border-color: Gainsboro;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffServiceLockerHistoryComponentController">
+<HBox fx:id="lockerBox" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#onSelectRequest" prefHeight="90.0" prefWidth="560.0" styleClass="body" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.StaffServiceLockerHistoryComponentController">
    <children>
-      <Label fx:id="idLockerLabel" alignment="CENTER" maxHeight="90.0" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="90.0" text="idLockerLabel" HBox.hgrow="ALWAYS">
+      <Label fx:id="idLockerLabel" alignment="CENTER" maxHeight="90.0" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="90.0"  text="idLockerLabel" HBox.hgrow="ALWAYS">
          <font>
             <Font size="15.0" />
          </font>
@@ -23,7 +24,7 @@
             <Insets />
          </HBox.margin>
       </Label>
-      <Label fx:id="typeKeyLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" text="typeKeyLabel" HBox.hgrow="ALWAYS">
+      <Label fx:id="typeKeyLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" styleClass="text" text="typeKeyLabel" HBox.hgrow="ALWAYS">
          <font>
             <Font size="15.0" />
          </font>
@@ -31,7 +32,7 @@
             <Insets />
          </HBox.margin>
       </Label>
-      <Label fx:id="sizeLockerLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" text="sizeLockerLabel" HBox.hgrow="ALWAYS">
+      <Label fx:id="sizeLockerLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="90.0" styleClass="text" text="sizeLockerLabel" HBox.hgrow="ALWAYS">
          <font>
             <Font size="15.0" />
          </font>
@@ -40,4 +41,8 @@
          </HBox.margin>
       </Label>
    </children>
+    <stylesheets>
+        <URL value="@../../../css/components/staff-component.css" />
+        <URL value="@../../../css/theme/light.css" />
+    </stylesheets>
 </HBox>

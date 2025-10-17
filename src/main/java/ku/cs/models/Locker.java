@@ -1,7 +1,6 @@
 package ku.cs.models;
 import jakarta.json.bind.annotation.*;
 
-import java.io.Serializable;
 
 @JsonbPropertyOrder({
         "id",
@@ -39,7 +38,7 @@ public class Locker implements Comparable<Locker>{
                   @JsonbProperty("inRequest") boolean inRequest,
                   @JsonbProperty("itemsPicturePath") String itemsPicturePath){
         this.id = id;
-        this.status = 0; // 0 ว่าง -1 พัง 1 กำลังใช้
+        this.status = 0;
         this.size = size;
         this.typeLocker = typeLocker;
         this.startDate = "";
@@ -47,7 +46,11 @@ public class Locker implements Comparable<Locker>{
         this.requester = "";
         this.passKey = passKey;
         this.inRequest = inRequest;
-        this.itemsPicturePath = itemsPicturePath;
+        if(itemsPicturePath == null || itemsPicturePath.isEmpty()){
+            this.itemsPicturePath = "/images/defaultImageLocker.png";
+        }else{
+            this.itemsPicturePath = itemsPicturePath;
+        }
 
     }
     public Locker(int id, int size, String typeLocker, String passKey) {
@@ -66,6 +69,16 @@ public class Locker implements Comparable<Locker>{
     public void changeItemsPicturePath(String itemsPicturePath) {
         this.itemsPicturePath = itemsPicturePath;
     }
+
+    public void clearLocker() {
+        this.status = 0;
+        this.requester = "";
+        this.inRequest = false;
+        this.startDate = "";
+        this.endDate = "";
+        this.itemsPicturePath = "/images/defaultImageLocker.png";
+    }
+
 
     public void setRequester(String requester){
         this.requester = requester;
