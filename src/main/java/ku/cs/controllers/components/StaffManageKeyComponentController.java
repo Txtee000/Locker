@@ -3,8 +3,6 @@ package ku.cs.controllers.components;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import ku.cs.models.Key;
-import ku.cs.models.Locker;
-import ku.cs.models.ManualLocker;
 import ku.cs.services.FXComponent;
 
 public class StaffManageKeyComponentController implements FXComponent.ComponentController {

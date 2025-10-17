@@ -1,7 +1,6 @@
 package ku.cs.controllers.components;
 
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.SimpleBooleanProperty;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -10,7 +9,6 @@ import ku.cs.services.FXComponent;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public class ZoneMiniComponent  implements FXComponent.ComponentController {
     @FXML Label zoneNameLabel;

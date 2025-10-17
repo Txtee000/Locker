@@ -65,7 +65,7 @@ public class RequestListFileDataSource implements DataSource<RequestList> {
             throw new RuntimeException(e);
         }
 
-        try (Jsonb jsonb = JsonbBuilder.create()) {  // read from json
+        try (Jsonb jsonb = JsonbBuilder.create()) {
             ArrayList<Request> requests = jsonb.fromJson(buffer, new ArrayList<Request>() {}.getClass().getGenericSuperclass());
             requestList.setNewList(requests);
         } catch (Exception e) {

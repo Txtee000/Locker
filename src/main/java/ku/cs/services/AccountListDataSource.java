@@ -70,7 +70,7 @@ public class AccountListDataSource implements DataSource<AccountList> {
             throw new RuntimeException(e);
         }
 
-        try (Jsonb jsonb = JsonbBuilder.create()) {  // read from json
+        try (Jsonb jsonb = JsonbBuilder.create()) {
             ArrayList<Account> accounts = jsonb.fromJson(buffer, new ArrayList<Account>() {}.getClass().getGenericSuperclass());
             accountList.setNewList(accounts);
         } catch (Exception e) {
