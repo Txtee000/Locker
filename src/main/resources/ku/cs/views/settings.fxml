@@ -85,31 +85,10 @@
                                                 <Font size="16.0" />
                                              </font>
                                           </Label>
-                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="154.0" prefWidth="153.0" HBox.hgrow="ALWAYS" />
-                                          <VBox alignment="CENTER_LEFT" prefHeight="157.0" prefWidth="320.0" spacing="10.0">
+                                          <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="157.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+                                          <VBox alignment="CENTER_LEFT" prefHeight="157.0" prefWidth="618.0" spacing="10.0">
                                              <children>
-                                                <Label styleClass="accountInfoLabel" text="First name" />
-                                                <Label fx:id="firstnameLabel" prefHeight="47.0" prefWidth="349.0" styleClass="display-name" text="firstname">
-                                                   <font>
-                                                      <Font size="32.0" />
-                                                   </font>
-                                                </Label>
-                                             </children>
-                                          </VBox>
-                                          <VBox alignment="CENTER_LEFT" prefHeight="157.0" prefWidth="320.0" spacing="10.0">
-                                             <children>
-                                                <Label styleClass="accountInfoLabel" text="Last name" />
-                                                <Label fx:id="lastnameLabel" prefHeight="47.0" prefWidth="349.0" styleClass="display-name" text="lastname">
-                                                   <font>
-                                                      <Font size="32.0" />
-                                                   </font>
-                                                </Label>
-                                             </children>
-                                          </VBox>
-                                          <VBox alignment="CENTER_LEFT" prefHeight="157.0" prefWidth="256.0" spacing="10.0">
-                                             <children>
-                                                <Label styleClass="accountInfoLabel" text="Username" />
-                                                <Label fx:id="usernameLabel" prefHeight="47.0" prefWidth="349.0" styleClass="display-name" text="username">
+                                                <Label fx:id="accountInfoLabel" prefHeight="157.0" prefWidth="548.0" styleClass="display-name" text="account info" wrapText="true">
                                                    <font>
                                                       <Font size="32.0" />
                                                    </font>

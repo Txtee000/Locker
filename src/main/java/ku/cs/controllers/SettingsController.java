@@ -28,9 +28,7 @@ public class SettingsController {
     @FXML private StackPane rootPane;
 
     private String prevPage;
-    @FXML private Label usernameLabel;
-    @FXML private Label firstnameLabel;
-    @FXML private Label lastnameLabel;
+    @FXML private Label accountInfoLabel;
     @FXML private Label changePwErrorLabel;
 
     @FXML private HBox notChangePwPane;
@@ -63,10 +61,7 @@ public class SettingsController {
         account = accountList.findAccountByUsername(loginSession.getCurrentUsername());
         displayProfileImage();
 
-
-        usernameLabel.setText(loginSession.getCurrentUsername());
-        firstnameLabel.setText(loginSession.getCurrentAccount().getFirstname());
-        lastnameLabel.setText(loginSession.getCurrentAccount().getLastname());
+        accountInfoLabel.setText(loginSession.getCurrentAccount().getInfo());
 
         changePwPane.setVisible(false);
         changePwPane.setManaged(false);

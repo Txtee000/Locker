@@ -97,6 +97,13 @@ public class Account implements Comparable<Account> {
     @JsonbProperty("setting")
     public Setting getSetting() {return setting;}
 
+    @JsonbTransient
+    public String getInfo() {
+        return "Username : " + authentication.getUsername() + "\n"
+                + "First Name : " + firstname + "\n"
+                + "Last Name : " + lastname + " ";
+    }
+
     @Override
     public int compareTo(Account o) {
         LocalDateTime thisDateTime = LocalDateTime.parse(this.getAuthentication().getLastLoginDateTime());

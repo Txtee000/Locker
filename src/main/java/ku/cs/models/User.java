@@ -47,5 +47,12 @@ public class User extends Account {
         return phoneNumber;
     }
 
-
+    @Override
+    public String getInfo() {
+        return "Username : " + super.getAuthentication().getUsername() + "\n"
+                + "First Name : " + super.getFirstname() + "\n"
+                + "Last Name : " + super.getLastname() + "\n"
+                + "Email : " + this.email + "\n"
+                + "Phone Number : " + this.phoneNumber;
+    }
 }
