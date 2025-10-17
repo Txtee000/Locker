@@ -3,8 +3,8 @@
         "zoneName": "อาคาร 6",
         "lockerIdCount": 14,
         "totalLocker": 13,
-        "availableLocker": 11,
-        "unavailableLocker": 1,
+        "availableLocker": 5,
+        "unavailableLocker": 7,
         "maintainLocker": 1,
         "lockerList": [
             {
@@ -16,49 +16,49 @@
                 "passKey": "A1Z9",
                 "requester": "user",
                 "inRequest": false,
-                "startDate": "2025-10-18 11:11",
+                "startDate": "2025-09-18 11:11",
                 "endDate": "2025-10-18 12:12",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "itemsPicturePath": "data/locker/2025-10-17_1760662747065.png"
             },
             {
                 "type": "ManualLocker",
                 "id": 2,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
+                "passKey": "3187",
+                "requester": "umtoto",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "startDate": "2025-10-11 13:00",
+                "endDate": "2025-10-24 13:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760667370174.png",
                 "typeKey": "Cable Key"
             },
             {
                 "type": "Locker",
                 "id": 3,
-                "status": 0,
+                "status": 1,
                 "size": 3,
                 "typeLocker": "Digital",
                 "passKey": "A103D",
-                "requester": "",
+                "requester": "napa",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-07-18 00:03",
+                "endDate": "2025-10-19 00:09",
+                "itemsPicturePath": "data/locker/2025-10-17_1760664481276.png"
             },
             {
                 "type": "ManualLocker",
                 "id": 4,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Manual",
                 "passKey": "2045",
-                "requester": "",
+                "requester": "kaidow",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "startDate": "2025-10-02 20:00",
+                "endDate": "2025-10-22 20:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760666427107.png",
                 "typeKey": "Master Key"
             },
             {
@@ -77,15 +77,15 @@
             {
                 "type": "Locker",
                 "id": 6,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "A106",
-                "requester": "",
+                "requester": "unainaja",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-09-18 00:00",
+                "endDate": "2025-10-22 00:04",
+                "itemsPicturePath": "data/locker/2025-10-17_1760664873313.png"
             },
             {
                 "type": "ManualLocker",
@@ -104,15 +104,15 @@
             {
                 "type": "Locker",
                 "id": 8,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "A108K",
-                "requester": "",
+                "requester": "deema",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-06-17 15:00",
+                "endDate": "2025-10-23 09:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760665223700.png"
             },
             {
                 "type": "Locker",
@@ -130,15 +130,15 @@
             {
                 "type": "ManualLocker",
                 "id": 10,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Manual",
                 "passKey": "4276",
-                "requester": "",
+                "requester": "user",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "startDate": "2025-09-11 08:00",
+                "endDate": "2025-10-20 00:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760662777912.png",
                 "typeKey": "Master Key"
             },
             {
@@ -191,20 +191,20 @@
             {
                 "TYPEKEY": "Master Key",
                 "passKey": "2045",
-                "available": true,
-                "lockerId": 0
+                "available": false,
+                "lockerId": 4
             },
             {
                 "TYPEKEY": "Cable Key",
                 "passKey": "3187",
-                "available": true,
-                "lockerId": 0
+                "available": false,
+                "lockerId": 2
             },
             {
                 "TYPEKEY": "Master Key",
                 "passKey": "4276",
-                "available": true,
-                "lockerId": 0
+                "available": false,
+                "lockerId": 10
             }
         ]
     },
@@ -212,48 +212,48 @@
         "zoneName": "โรงอาหารกลาง",
         "lockerIdCount": 13,
         "totalLocker": 12,
-        "availableLocker": 11,
-        "unavailableLocker": 0,
+        "availableLocker": 4,
+        "unavailableLocker": 7,
         "maintainLocker": 1,
         "lockerList": [
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "B101",
-                "requester": "",
+                "requester": "deema",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-07-19 00:00",
+                "endDate": "2025-10-21 00:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760665238297.png"
             },
             {
                 "type": "Locker",
                 "id": 2,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "B102X",
-                "requester": "",
+                "requester": "user",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-09-17 09:00",
+                "endDate": "2025-10-29 05:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760662876190.jpg"
             },
             {
                 "type": "ManualLocker",
                 "id": 3,
-                "status": 0,
+                "status": 1,
                 "size": 3,
                 "typeLocker": "Manual",
                 "passKey": "5362",
-                "requester": "",
+                "requester": "umtoto",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "startDate": "2025-10-01 09:00",
+                "endDate": "2025-10-22 12:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760667381474.png",
                 "typeKey": "Master Key"
             },
             {
@@ -312,15 +312,15 @@
             {
                 "type": "ManualLocker",
                 "id": 8,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Manual",
-                "passKey": "",
-                "requester": "",
+                "passKey": "6491",
+                "requester": "user",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "startDate": "2025-07-18 00:00",
+                "endDate": "2025-10-25 00:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760663435775.jpg",
                 "typeKey": "Cable Key"
             },
             {
@@ -340,55 +340,55 @@
             {
                 "type": "Locker",
                 "id": 10,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "B110",
-                "requester": "",
+                "requester": "kaidow",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-10-10 09:00",
+                "endDate": "2025-10-29 09:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760666438444.png"
             },
             {
                 "type": "Locker",
                 "id": 11,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "asdas123",
-                "requester": "",
+                "requester": "kaijaw",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-09-18 09:00",
+                "endDate": "2025-10-24 09:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760666621753.jpg"
             },
             {
                 "type": "Locker",
                 "id": 12,
-                "status": 0,
+                "status": 1,
                 "size": 3,
                 "typeLocker": "Digital",
                 "passKey": "123sad",
-                "requester": "",
+                "requester": "umata",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-10-10 00:00",
+                "endDate": "2025-10-30 00:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760666793122.png"
             }
         ],
         "keyList": [
             {
                 "TYPEKEY": "Master Key",
                 "passKey": "5362",
-                "available": true,
-                "lockerId": 0
+                "available": false,
+                "lockerId": 3
             },
             {
                 "TYPEKEY": "Cable Key",
                 "passKey": "6491",
-                "available": true,
-                "lockerId": 0
+                "available": false,
+                "lockerId": 8
             },
             {
                 "TYPEKEY": "Cable Key",
@@ -408,8 +408,8 @@
         "zoneName": "หอพักนิสิต",
         "lockerIdCount": 12,
         "totalLocker": 11,
-        "availableLocker": 10,
-        "unavailableLocker": 0,
+        "availableLocker": 4,
+        "unavailableLocker": 6,
         "maintainLocker": 1,
         "lockerList": [
             {
@@ -442,15 +442,15 @@
             {
                 "type": "Locker",
                 "id": 3,
-                "status": 0,
+                "status": 1,
                 "size": 3,
                 "typeLocker": "Digital",
                 "passKey": "C103Q",
-                "requester": "",
+                "requester": "opeemata",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-06-20 11:07",
+                "endDate": "2025-10-22 09:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760665842982.jpg"
             },
             {
                 "type": "ManualLocker",
@@ -469,28 +469,28 @@
             {
                 "type": "Locker",
                 "id": 5,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "C105",
-                "requester": "",
+                "requester": "upo12d",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-09-17 10:00",
+                "endDate": "2025-11-04 11:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760665515348.jpeg"
             },
             {
                 "type": "Locker",
                 "id": 6,
-                "status": 0,
+                "status": 1,
                 "size": 3,
                 "typeLocker": "Digital",
                 "passKey": "C106X",
-                "requester": "",
+                "requester": "napa",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-07-17 09:00",
+                "endDate": "2025-10-18 00:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760664494299.png"
             },
             {
                 "type": "ManualLocker",
@@ -509,15 +509,15 @@
             {
                 "type": "Locker",
                 "id": 8,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "C108",
-                "requester": "",
+                "requester": "user1",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-09-19 08:00",
+                "endDate": "2025-11-07 12:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760664028566.jpg"
             },
             {
                 "type": "ManualLocker",
@@ -536,28 +536,28 @@
             {
                 "type": "Locker",
                 "id": 10,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "C110",
-                "requester": "",
+                "requester": "kaijaw",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-10-10 00:00",
+                "endDate": "2025-10-20 00:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760666633017.png"
             },
             {
                 "type": "Locker",
                 "id": 11,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "sadsad1",
-                "requester": "",
+                "requester": "umtoto",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-10-11 13:00",
+                "endDate": "2025-10-24 13:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760667251879.png"
             }
         ],
         "keyList": [
@@ -591,22 +591,22 @@
         "zoneName": "ศร.1",
         "lockerIdCount": 12,
         "totalLocker": 11,
-        "availableLocker": 8,
-        "unavailableLocker": 0,
+        "availableLocker": 4,
+        "unavailableLocker": 4,
         "maintainLocker": 3,
         "lockerList": [
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 0,
+                "status": 1,
                 "size": 3,
                 "typeLocker": "Digital",
                 "passKey": "D101-ALP",
-                "requester": "",
+                "requester": "deema",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-07-18 14:00",
+                "endDate": "2025-12-19 17:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760665248784.png"
             },
             {
                 "type": "Locker",
@@ -638,15 +638,15 @@
             {
                 "type": "Locker",
                 "id": 4,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "D104",
-                "requester": "",
+                "requester": "user1",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-07-18 07:00",
+                "endDate": "2025-10-20 07:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760664049487.jpg"
             },
             {
                 "type": "ManualLocker",
@@ -678,15 +678,15 @@
             {
                 "type": "Locker",
                 "id": 7,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "D107Z",
-                "requester": "",
+                "requester": "opeemata",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-08-11 09:00",
+                "endDate": "2025-10-22 23:59",
+                "itemsPicturePath": "data/locker/2025-10-17_1760665855344.png"
             },
             {
                 "type": "ManualLocker",
@@ -732,15 +732,15 @@
             {
                 "type": "Locker",
                 "id": 11,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "TeEE1",
-                "requester": "",
+                "requester": "umtoto",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-10-01 10:00",
+                "endDate": "2025-11-08 13:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760667269357.png"
             }
         ],
         "keyList": [
@@ -774,76 +774,76 @@
         "zoneName": "ฟาร์มไก่",
         "lockerIdCount": 16,
         "totalLocker": 15,
-        "availableLocker": 15,
-        "unavailableLocker": 0,
+        "availableLocker": 7,
+        "unavailableLocker": 8,
         "maintainLocker": 0,
         "lockerList": [
             {
                 "type": "Locker",
                 "id": 1,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "F101-XY",
-                "requester": "",
+                "requester": "unainaja",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-07-18 21:05",
+                "endDate": "2025-11-23 00:04",
+                "itemsPicturePath": "data/locker/2025-10-17_1760664887225.png"
             },
             {
                 "type": "ManualLocker",
                 "id": 2,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Manual",
                 "passKey": "7532",
-                "requester": "",
+                "requester": "napa",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "startDate": "2025-09-20 00:00",
+                "endDate": "2025-11-17 00:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760664506984.png",
                 "typeKey": "Master Key"
             },
             {
                 "type": "Locker",
                 "id": 3,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "F103",
-                "requester": "",
+                "requester": "user1",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-09-19 00:00",
+                "endDate": "2025-10-29 00:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760664066615.png"
             },
             {
                 "type": "ManualLocker",
                 "id": 4,
-                "status": 0,
+                "status": 1,
                 "size": 3,
                 "typeLocker": "Manual",
                 "passKey": "8649",
-                "requester": "",
+                "requester": "upo12d",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png",
+                "startDate": "2025-10-10 00:00",
+                "endDate": "2025-10-30 00:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760665536767.jpg",
                 "typeKey": "Cable Key"
             },
             {
                 "type": "Locker",
                 "id": 5,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "F105",
-                "requester": "",
+                "requester": "opeemata",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-07-09 09:00",
+                "endDate": "2025-10-31 11:07",
+                "itemsPicturePath": "data/locker/2025-10-17_1760665866485.png"
             },
             {
                 "type": "Locker",
@@ -875,15 +875,15 @@
             {
                 "type": "Locker",
                 "id": 8,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "F108",
-                "requester": "",
+                "requester": "umata",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-10-16 22:00",
+                "endDate": "2025-11-01 22:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760666847023.png"
             },
             {
                 "type": "ManualLocker",
@@ -928,15 +928,15 @@
             {
                 "type": "Locker",
                 "id": 12,
-                "status": 0,
+                "status": 1,
                 "size": 1,
                 "typeLocker": "Digital",
                 "passKey": "asdsadas",
-                "requester": "",
+                "requester": "kaidow",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-10-01 00:00",
+                "endDate": "2025-10-31 00:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760666452025.jpeg"
             },
             {
                 "type": "Locker",
@@ -954,15 +954,15 @@
             {
                 "type": "Locker",
                 "id": 14,
-                "status": 0,
+                "status": 1,
                 "size": 2,
                 "typeLocker": "Digital",
                 "passKey": "tee1",
-                "requester": "",
+                "requester": "umtoto",
                 "inRequest": false,
-                "startDate": "",
-                "endDate": "",
-                "itemsPicturePath": "/images/defaultImageLocker.png"
+                "startDate": "2025-10-10 10:00",
+                "endDate": "2025-10-23 10:00",
+                "itemsPicturePath": "data/locker/2025-10-17_1760667305910.png"
             },
             {
                 "type": "Locker",
@@ -982,14 +982,14 @@
             {
                 "TYPEKEY": "Master Key",
                 "passKey": "7532",
-                "available": true,
-                "lockerId": 0
+                "available": false,
+                "lockerId": 2
             },
             {
                 "TYPEKEY": "Cable Key",
                 "passKey": "8649",
-                "available": true,
-                "lockerId": 0
+                "available": false,
+                "lockerId": 4
             },
             {
                 "TYPEKEY": "Master Key",

@@ -4,7 +4,7 @@
         "authentication": {
             "username": "admin_sup",
             "password": "h8CLf1deBIPWWFGH9eJDazZJDDRc0wEPRiY9l3oOASI=",
-            "lastLoginDateTime": "2025-10-16T22:53:41",
+            "lastLoginDateTime": "2025-10-17T09:17:43",
             "isDefaultPassword": false
         },
         "firstname": "สุดใจ",
@@ -61,7 +61,7 @@
         "authentication": {
             "username": "admin",
             "password": "Cb7f65btO90G9UnJoB85esBK5vRAElkOMQAz2UuQg7M=",
-            "lastLoginDateTime": "2025-10-16T22:48:10",
+            "lastLoginDateTime": "2025-10-17T09:47:26",
             "isDefaultPassword": false
         },
         "firstname": "เดียร์",
@@ -80,7 +80,7 @@
         "authentication": {
             "username": "tee",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-17T03:19:55",
+            "lastLoginDateTime": "2025-10-17T09:39:36",
             "isDefaultPassword": false
         },
         "firstname": "ณัฐพล",
@@ -94,13 +94,9 @@
             "theme": "light"
         },
         "zoneList": [
-            "อาคาร 6",
-            "โรงอาหารกลาง",
-            "ฟาร์มไก่",
-            "หอพักนิสิต",
-            "ศร.1"
+            "ฟาร์มไก่"
         ],
-        "currentZone": "อาคาร 6"
+        "currentZone": "ฟาร์มไก่"
     },
     {
         "type": "user",
@@ -128,7 +124,7 @@
         "authentication": {
             "username": "user",
             "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
-            "lastLoginDateTime": "2025-10-17T03:18:13",
+            "lastLoginDateTime": "2025-10-17T10:09:21",
             "isDefaultPassword": false
         },
         "firstname": "น้อย",
@@ -163,7 +159,7 @@
             "theme": "light"
         },
         "zoneList": [
-            "อาคาร 6"
+            "ฟาร์มไก่"
         ],
         "currentZone": ""
     },
@@ -187,7 +183,7 @@
         "type": "staff",
         "authentication": {
             "username": "staff_naja",
-            "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
+            "password": "YV7X+xUEsMckopbXpp5sey+eosV8HYIGxa/fOS69/SU=",
             "lastLoginDateTime": "2025-07-01T21:01:38",
             "isDefaultPassword": false
         },
@@ -202,7 +198,7 @@
             "theme": "light"
         },
         "zoneList": [
-            "หอพักนิสิต"
+            "อาคาร 6"
         ],
         "currentZone": ""
     },
@@ -210,7 +206,7 @@
         "type": "staff",
         "authentication": {
             "username": "staff_deff",
-            "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
+            "password": "PwjY+ttLZ/sFZiNWXtu8LHiAkdeP0ky8Rz/OMEPONHM=",
             "lastLoginDateTime": "2025-07-15T21:26:45",
             "isDefaultPassword": false
         },
@@ -234,7 +230,7 @@
         "authentication": {
             "username": "user1",
             "password": "73l8gRjwLftklgfdXT+MdiMEjJwGPVMsyVxe16iYpk8=",
-            "lastLoginDateTime": "2025-08-05T22:18:38",
+            "lastLoginDateTime": "2025-10-17T10:10:04",
             "isDefaultPassword": false
         },
         "firstname": "นาตาชา",
@@ -254,7 +250,7 @@
         "type": "staff",
         "authentication": {
             "username": "punpun84",
-            "password": "SdGA7PVhMoGVcb852bezQlIqKsbSPBQY0zOCUb/kacg=",
+            "password": "7nmXbJOA1eM3/BwJXs6MjyL5HzBs7rFh+lH+zt4sS6E=",
             "lastLoginDateTime": "2025-07-08T02:04:27",
             "isDefaultPassword": false
         },
@@ -269,9 +265,7 @@
             "theme": "light"
         },
         "zoneList": [
-            "อาคาร 6",
-            "โรงอาหารกลาง",
-            "ฟาร์มไก่"
+            "หอพักนิสิต"
         ],
         "currentZone": ""
     },
@@ -303,7 +297,7 @@
         "type": "staff",
         "authentication": {
             "username": "pipo1",
-            "password": "a4ayc/80/OGda4BO/1o/V0etpOqiLx1JwB5S3beHW0s=",
+            "password": "M6fT2kdqMqwjez9gOhvmL60AKZ4NS1qNuNkTEE7exik=",
             "lastLoginDateTime": "2025-06-10T23:35:59",
             "isDefaultPassword": false
         },
@@ -418,7 +412,7 @@
         "authentication": {
             "username": "napa",
             "password": "7nmXbJOA1eM3/BwJXs6MjyL5HzBs7rFh+lH+zt4sS6E=",
-            "lastLoginDateTime": "2025-08-16T22:05:27",
+            "lastLoginDateTime": "2025-10-17T10:10:35",
             "isDefaultPassword": false
         },
         "firstname": "นาดี",
@@ -439,7 +433,7 @@
         "authentication": {
             "username": "unainaja",
             "password": "M6fT2kdqMqwjez9gOhvmL60AKZ4NS1qNuNkTEE7exik=",
-            "lastLoginDateTime": "2025-08-16T22:06:37",
+            "lastLoginDateTime": "2025-10-17T10:11:01",
             "isDefaultPassword": false
         },
         "firstname": "ยามเช้า",
@@ -460,7 +454,7 @@
         "authentication": {
             "username": "deema",
             "password": "r7R+AFMRU+k4CFieQ9AsEfY5jFvId/eSTOvKghHI3Rg=",
-            "lastLoginDateTime": "2025-06-16T22:07:31",
+            "lastLoginDateTime": "2025-10-17T10:11:24",
             "isDefaultPassword": false
         },
         "firstname": "เต่าน้อย",
@@ -481,7 +475,7 @@
         "authentication": {
             "username": "upo12d",
             "password": "s8S0B1CpchLomB5KxJTR7HcFPx6vTgk0wna3T8T4fEg=",
-            "lastLoginDateTime": "2025-05-16T22:08:20",
+            "lastLoginDateTime": "2025-10-17T10:11:58",
             "isDefaultPassword": false
         },
         "firstname": "ไอพี",
@@ -502,7 +496,7 @@
         "authentication": {
             "username": "opeemata",
             "password": "AcAndtcpDpmcYK+EE5J98dOJaQqrjKwSUDBmz2LomfY=",
-            "lastLoginDateTime": "2025-04-16T22:09:30",
+            "lastLoginDateTime": "2025-10-17T10:12:23",
             "isDefaultPassword": false
         },
         "firstname": "น้ำปลา",
@@ -517,5 +511,89 @@
         },
         "phoneNumber": "0987644324",
         "email": "nampar@gmail.com"
+    },
+    {
+        "type": "user",
+        "authentication": {
+            "username": "kaidow",
+            "password": "zxqoId2rr6ahYhLro4BfvP+SxvyYHUOWfh/Khlf4Vxw=",
+            "lastLoginDateTime": "2025-10-17T10:13:50",
+            "isDefaultPassword": false
+        },
+        "firstname": "ข้าวสาร",
+        "lastname": "สวยจัง",
+        "role": "user",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontFamily": "prompt",
+            "fontSize": "medium",
+            "theme": "light"
+        },
+        "phoneNumber": "0643435356",
+        "email": "kaidow@gmail.com"
+    },
+    {
+        "type": "user",
+        "authentication": {
+            "username": "kaijaw",
+            "password": "uHDT44JwiNl4+8JgY5VUjfgKsAJ/v7+AajALe0+bvgE=",
+            "lastLoginDateTime": "2025-10-17T10:14:15",
+            "isDefaultPassword": false
+        },
+        "firstname": "ไข่เจียว",
+        "lastname": "สวยดี",
+        "role": "user",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontFamily": "prompt",
+            "fontSize": "medium",
+            "theme": "light"
+        },
+        "phoneNumber": "0987638434",
+        "email": "kaijaw@gmail.com"
+    },
+    {
+        "type": "user",
+        "authentication": {
+            "username": "umata",
+            "password": "73l8gRjwLftklgfdXT+MdiMEjJwGPVMsyVxe16iYpk8=",
+            "lastLoginDateTime": "2025-10-17T10:12:54",
+            "isDefaultPassword": false
+        },
+        "firstname": "ไฟข้าว",
+        "lastname": "ดินน้ำ",
+        "role": "user",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontFamily": "prompt",
+            "fontSize": "medium",
+            "theme": "light"
+        },
+        "phoneNumber": "0934535344",
+        "email": "umata@gmail.com"
+    },
+    {
+        "type": "user",
+        "authentication": {
+            "username": "umtoto",
+            "password": "FeKw08M4keuw8e9gnsQZQgwg4yDOlMZfvIwzEkSOsiU=",
+            "lastLoginDateTime": "2025-10-17T10:13:21",
+            "isDefaultPassword": false
+        },
+        "firstname": "น้ำปลาตรา",
+        "lastname": "พริกไฟ",
+        "role": "user",
+        "accountStatus": true,
+        "profilePicturePath": "/images/defaultPfp.jpg",
+        "setting": {
+            "fontFamily": "prompt",
+            "fontSize": "medium",
+            "theme": "light"
+        },
+        "phoneNumber": "0984545737",
+        "email": "umtoto@gmail.com"
     }
 ]
