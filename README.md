@@ -18,7 +18,7 @@
 project681-git-push-force
 ├── data/                          # เก็บข้อมูลทั้งหมดของระบบ
 │   ├── locker/                    # เก็บรูปภาพทั้งหมดที่ผู้ใช้อัปโหลด
-│   └── profile/                   # ข้อมูลบัญชีผู้ใช้ เช่น ผู้ดูแล เจ้าหน้าที่ และผู้ใช้บริการ
+│   └── profile/                   # เก็บรูปภาพของบัญชีในระบบ
 │
 └── src/                          
     └── main/
@@ -40,8 +40,8 @@ project681-git-push-force
             ├── fonts/             # เก็บไฟล์ฟอนต์ที่ใช้ในโปรแกรม
             ├── images/            # เก็บไฟล์รูปภาพที่ใช้ตกแต่งแต่ละหน้า
             └── ku/cs/
-                ├── components/    # FXML ของ components
-                └── views/         # FXML ของหน้าจอหลัก เช่น Login, Register
+                ├── components/    # เก็บไฟล์ FXML ของ components
+                └── views/         # เก็บไฟล์ FXML ของหน้าจอหลัก เช่น Login, Register
 ```
 
 
@@ -56,7 +56,7 @@ project681-git-push-force
 | ผู้ใช้งาน (User)  | napa    | NaPa#@$13   |
 
 
-> ## โครงงานที่สมบูรณ์ Release 4.0.0
+> ## โครงงานที่สมบูรณ์ Release 4.0.1
 > ระบบปฏิบัติการที่ใช้สร้าง `.jar` file : Windows 11 และ macOS
 >
 > youtube video : https://youtu.be/NNtDAHq1iUo
