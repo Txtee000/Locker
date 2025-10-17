@@ -56,7 +56,7 @@ project681-git-push-force
 | ผู้ใช้งาน (User)  | napa    | NaPa#@$13   |
 
 
-> ## โครงงานที่สมบูรณ์ Release 4.0.0
+> ## โครงงานที่สมบูรณ์ Release 4.0.1
 > ระบบปฏิบัติการที่ใช้สร้าง `.jar` file : Windows 11 และ macOS
 >
 > youtube video : https://youtu.be/NNtDAHq1iUo
