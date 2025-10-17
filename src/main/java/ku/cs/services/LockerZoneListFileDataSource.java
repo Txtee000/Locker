@@ -67,7 +67,7 @@ public class LockerZoneListFileDataSource implements DataSource<LockerZoneList> 
             throw new RuntimeException(e);
         }
 
-        try (Jsonb jsonb = JsonbBuilder.create()) {  // read from json
+        try (Jsonb jsonb = JsonbBuilder.create()) {
             ArrayList<LockerZone> lockerZoneList = jsonb.fromJson(buffer, new ArrayList<LockerZone>() {}.getClass().getGenericSuperclass());
             lockerZones.setNewList(lockerZoneList);
         } catch (Exception e) {
